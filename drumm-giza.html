@@ -53,6 +53,15 @@ button,select,input{touch-action:manipulation}
  main>section.wide{grid-column:1/-1}
  main>section>.fold-body>.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 }
+
+/* MODEL LAB · persistent visual workspace */
+#systemMap .diagram{position:sticky;top:0;z-index:6;max-height:62vh;box-shadow:0 8px 22px #0008}
+#systemMap .diagram svg{max-height:58vh;object-fit:contain}
+#nodeInspector{scroll-margin-top:12px;border-color:#536b4c;transition:border-color .2s,box-shadow .2s}
+#nodeInspector.node-active{border-color:var(--lime);box-shadow:0 0 0 1px #c7e38a55,0 8px 24px #0006}
+.hotspot:focus{outline:none;filter:drop-shadow(0 0 7px #c7e38a)!important}
+.hotspot[aria-pressed=true] rect,.hotspot[aria-pressed=true] path{stroke:#c7e38a!important;stroke-width:3!important}
+@media(max-width:650px){#systemMap .diagram{top:0;max-height:48vh;padding:2px}#systemMap .diagram svg{max-height:44vh}#nodeInspector .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <header><div class="eyebrow">DEEP TIME · LAND OF CHEM · GIZA</div><h1>Drumm's Giza Model</h1><p class="sub">An interactive systems map of the proposed lightning, megalithic, geological and chemical network. Follow the hypothesised energy pathway and explore where chemical transformations might fit. The diagram separates established natural processes from Drumm's proposed ancient system.</p>
 <nav class="tabs"><a class="tab" href="./index.html">Main explorer</a><a class="tab active" href="./drumm-giza.html">Drumm's Giza model</a><a class="back" href="./index.html">← Return to main page</a></nav></header>
@@ -474,13 +483,13 @@ ssToggles.forEach(([bid,gid,on,off])=>{const b=document.getElementById(bid),g=do
   btn.textContent='Expand';title.appendChild(btn);
   const initiallyOpen=panel.id==='systemMap';
   panel.classList.toggle('is-folded',!initiallyOpen);btn.textContent=initiallyOpen?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(initiallyOpen));
-  btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
+  body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
   targets.push({panel,label});
  });
  const wanted=["systemMap","lab-1","lab-2","lab-3","stormSimulator","materialFlow","geologyRegister","lab-8","lab-9","siteCoupling","lab-11","lab-12","sulfurAnalogue","subsurfaceModel","petrophysicsLab"];
- wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;if(p.classList.contains('is-folded')){p.classList.remove('is-folded');const b=p.querySelector(':scope>.fold-title .fold-toggle');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}targets.forEach(x=>{const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+x.panel.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
+ wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;targets.forEach(x=>{const other=x.panel, b=other.querySelector(':scope>.fold-title .fold-toggle');if(other!==p){other.classList.add('is-folded');if(b){b.textContent='Expand';b.setAttribute('aria-expanded','false')}}else{other.classList.remove('is-folded');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+other.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
  header.appendChild(nav);
- document.querySelectorAll('.hotspot').forEach(el=>el.addEventListener('click',()=>{const p=document.getElementById('nodeInspector');if(p&&p.classList.contains('is-folded')){p.classList.remove('is-folded');const b=p.querySelector(':scope>.fold-title .fold-toggle');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'nearest'}),80)}}));
+ document.querySelectorAll('.hotspot').forEach(el=>el.addEventListener('click',()=>{const p=document.getElementById('nodeInspector');if(p){p.classList.add('node-active');setTimeout(()=>p.classList.remove('node-active'),900);setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'nearest'}),80)}}));
  const defaultId='systemMap';const first=nav.querySelector('a[href="#'+defaultId+'"]')||nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
 })();
 </script></body></html>
