@@ -75,6 +75,25 @@ button,select,input{touch-action:manipulation}
 #coupledLab .lab-mode{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 #coupledLab .lab-mode button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#263728}
 @media(max-width:650px){#coupledLab .lab-flow{grid-template-columns:1fr}#coupledLab .lab-node{min-height:52px}#coupledLab .lab-arrow{transform:rotate(90deg)}}
+
+/* DT-GIZA-11 · spatial cross-section */
+#spatialModel .spatial-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#spatialModel .spatial-toolbar button{font-size:11px;padding:8px 10px}
+#spatialModel .spatial-toolbar button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#263728}
+#spatialModel .spatial-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:10px;align-items:start}
+#spatialModel .spatial-canvas{background:#0b120d;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
+#spatialModel .spatial-canvas svg{width:100%;height:auto;display:block}
+#spatialModel .spatial-inspector{background:#101a13;border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:8px}
+#spatialModel .spatial-inspector h3{font-size:18px;margin:10px 0}
+#spatialModel .spatial-inspector p{font-size:13px;line-height:1.55}
+#spatialModel .spatial-meta{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:4px;font-size:12px}
+#spatialModel .spatial-meta span{color:var(--muted);line-height:1.45}
+#spatialModel .sp-hotspot{cursor:pointer;outline:none}
+#spatialModel .sp-hotspot circle{fill:#c7e38a;stroke:#152017;stroke-width:3}
+#spatialModel .sp-hotspot text{fill:#142016;font-size:11px;font-weight:900;text-anchor:middle}
+#spatialModel .sp-hotspot:focus circle,#spatialModel .sp-hotspot:hover circle{fill:#f1b85b;stroke:#fff0c8;stroke-width:4}
+@media(max-width:760px){#spatialModel .spatial-layout{grid-template-columns:1fr}#spatialModel .spatial-inspector{position:static}#spatialModel .spatial-canvas svg{min-height:220px}}
+
 </style></head><body>
 <header><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><h1>DEEP TIME</h1><div class="sub">Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</div><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -110,7 +129,105 @@ button,select,input{touch-action:manipulation}
 <g id="hypothesisMarks" style="display:none"><path d="M170 58 L170 126 Q180 165 260 195 Q340 226 405 230 M405 230 Q500 260 630 300" stroke="#f1b85b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 6"/><circle cx="170" cy="58" r="9" fill="#f1b85b"/><circle cx="405" cy="230" r="10" fill="#f1b85b"/><circle cx="630" cy="300" r="10" fill="#f1b85b"/><g fill="#f1b85b" font-size="13"><text x="185" y="55">Proposed interception</text><text x="420" y="225">Hypothetical junction</text><text x="645" y="305">Proposed load</text></g></g>
 <g stroke="#70806f" stroke-width="1"><path d="M55 373H855 M55 373V380 M255 373V380 M455 373V380 M655 373V380 M855 373V380"/></g><g fill="#a5b5a2" font-size="12"><text x="52" y="415">0 m</text><text x="240" y="415">~30 m</text><text x="440" y="415">~60 m</text><text x="640" y="415">~90 m</text><text x="820" y="415">~120 m</text></g></svg></div>
 <div class="grid" style="margin-top:12px"><div class="card"><span class="pill">MEASURED / INTERPRETED</span><h2>What the survey tells us</h2><p>ERI uses electrical measurements at the surface to infer how resistivity changes underground. The published ERI-2 interpretation labels sands and gravels, limestone, marly limestone, a high-resistivity zone and a water-table marker.</p><p class="note">Resistivity is indirect. Water content, clay, fractures, porosity and mineral composition can all affect it. It does not identify a unique substance by itself.</p></div><div class="card"><span class="pill">HYPOTHESIS / TEST</span><h2>What we are asking</h2><p>The amber route asks whether a deliberately arranged path could couple an elevated interception point to a conductive geological feature and a secondary location. No such route is identified by the ERI survey.</p><p class="note">Switch the hypothesis layer off to return to evidence only. The two must never be confused.</p></div></div>
-<p class="note">Source: Sharafeldin et al. (2019), Figures 4, 7 and 11 and Table 4. The article reports ten ERI profiles, 26 shallow seismic refraction profiles and 19 GPR profiles. This drawing is schematic, not a digitisation of the paper's inversion data.</p><p><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Read the open-access paper</a> · <a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.pdf" target="_blank" rel="noopener">View original figures (PDF)</a></p></section><section class="card wide" id="profileExplorer">
+<p class="note">Source: Sharafeldin et al. (2019), Figures 4, 7 and 11 and Table 4. The article reports ten ERI profiles, 26 shallow seismic refraction profiles and 19 GPR profiles. This drawing is schematic, not a digitisation of the paper's inversion data.</p><p><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Read the open-access paper</a> · <a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.pdf" target="_blank" rel="noopener">View original figures (PDF)</a></p></section>
+<section class="card wide" id="spatialModel">
+<div class="eyebrow">DT–GIZA–11 · SPATIAL SUBSURFACE MODEL</div>
+<h2 style="font-size:25px">One landscape. Interacting systems.</h2>
+<p class="sub">A first-pass spatial synthesis of published Giza geology, structural observations, modern groundwater surveys and mineralogical observations. Select a feature or switch layers on and off. This is a conceptual cross-section, not a surveyed transect or a georeferenced 3D reconstruction.</p>
+<div class="spatial-toolbar" aria-label="Model layers">
+<button type="button" data-layer-toggle="strata" aria-pressed="true">Stratigraphy · ON</button>
+<button type="button" data-layer-toggle="structure" aria-pressed="true">Fractures · ON</button>
+<button type="button" data-layer-toggle="water" aria-pressed="true">Groundwater · ON</button>
+<button type="button" data-layer-toggle="minerals" aria-pressed="true">Mineral observations · ON</button>
+<button type="button" data-layer-toggle="electrical" aria-pressed="false">Electrical properties · OFF</button>
+<button type="button" data-layer-toggle="lightning" aria-pressed="false">Atmospheric input · OFF</button>
+<button type="button" data-layer-toggle="drumm" aria-pressed="false">Drumm proposal · OFF</button>
+</div>
+<div class="spatial-layout">
+<div class="spatial-canvas">
+<svg id="gizaSpatialSvg" viewBox="0 0 1000 570" role="img" aria-label="Schematic Giza subsurface cross-section showing geological formations, fractures, modern groundwater, sample-scale mineral observations, and optional hypothetical Drumm route.">
+<defs>
+<pattern id="spSand" width="18" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#d2b37d"/><circle cx="13" cy="10" r="1" fill="#d2b37d"/></pattern>
+<pattern id="spMarl" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L14 0" stroke="#a1b29d" stroke-width="1" opacity=".45"/></pattern>
+<pattern id="spDol" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 9H24M12 0V18" stroke="#d6d1a2" stroke-width=".8" opacity=".25"/></pattern>
+</defs>
+<rect x="22" y="24" width="956" height="500" rx="14" fill="#0c130e" stroke="#344536"/>
+<path d="M45 178 Q170 155 280 165 T500 151 T720 160 T955 145 L955 510 L45 510Z" fill="#263c2d"/>
+<g data-sp-layer="strata">
+<path d="M45 178 Q170 155 280 165 T500 151 T720 160 T955 145 L955 205 Q760 212 600 205 T280 215 T45 222Z" fill="#927b55"/>
+<path d="M45 178 Q170 155 280 165 T500 151 T720 160 T955 145 L955 205 Q760 212 600 205 T280 215 T45 222Z" fill="url(#spSand)"/>
+<path d="M45 222 Q210 215 360 224 T650 215 T955 205 L955 315 Q780 310 620 320 T300 325 T45 320Z" fill="#708c75"/>
+<path d="M45 315 Q210 325 360 320 T650 320 T955 310 L955 405 Q760 398 600 414 T280 410 T45 405Z" fill="#496653"/>
+<path d="M45 405 Q210 410 360 410 T650 414 T955 405 L955 510 L45 510Z" fill="#354d41"/>
+<path d="M45 315 Q210 325 360 320 T650 320 T955 310 L955 405 Q760 398 600 414 T280 410 T45 405Z" fill="url(#spMarl)"/>
+<path d="M45 405 Q210 410 360 410 T650 414 T955 405 L955 510 L45 510Z" fill="url(#spDol)"/>
+<g fill="#f1f0dc" font-size="15" font-weight="650">
+<text x="62" y="199">Surface sands / gravels · local cover</text>
+<text x="62" y="270">Upper carbonate succession · limestone / marly limestone</text>
+<text x="62" y="365">Argillaceous limestone / marl intervals</text>
+<text x="62" y="462">Deeper carbonate bedrock · limestone / dolomite</text>
+</g>
+<g fill="#c7e38a" font-size="12"><text x="750" y="195">Formation boundaries are schematic</text></g>
+</g>
+<g data-sp-layer="structure" fill="none" stroke="#e6c27b" stroke-width="3" stroke-linecap="round">
+<path d="M180 222L225 310L248 510"/><path d="M390 218L425 300L454 510"/><path d="M660 214L620 300L600 510"/><path d="M820 205L780 310L755 510"/>
+<path d="M120 350L230 320L300 330" stroke-dasharray="8 6"/><path d="M570 290L680 260L765 270" stroke-dasharray="8 6"/>
+<g fill="#e6c27b" stroke="none" font-size="12"><text x="75" y="493">Fracture traces</text><text x="75" y="508">illustrative orientation only</text></g>
+</g>
+<g data-sp-layer="water">
+<path d="M45 340 Q180 330 300 340 T560 345 T780 336 T955 342" fill="none" stroke="#65c6e4" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="700" y="329" fill="#8bdcf4" font-size="14">Modern interpreted groundwater</text>
+<text x="700" y="347" fill="#8bdcf4" font-size="11">not an ancient water level</text>
+</g>
+<g data-sp-layer="minerals">
+<ellipse cx="145" cy="380" rx="35" ry="17" fill="#d2a35a" stroke="#ffe0a2" stroke-width="2"/>
+<path d="M130 380l12 -8 12 13 12 -9" fill="none" stroke="#3a2b1d" stroke-width="3"/>
+<circle cx="145" cy="380" r="5" fill="#343a2e"/>
+<text x="85" y="420" fill="#f3d19a" font-size="13" font-weight="700">Darb El Fayum samples</text>
+<text x="85" y="437" fill="#f3d19a" font-size="11">pyrite + bituminous matter reported</text>
+</g>
+<g data-sp-layer="electrical" style="display:none">
+<path d="M300 250 Q420 275 520 260 T760 285" fill="none" stroke="#a8a6ff" stroke-width="5" stroke-dasharray="4 7"/>
+<g fill="#d1cfff" font-size="13"><text x="520" y="245">Electrical-property zones</text><text x="520" y="263">proxy layer · not a conductor trace</text></g>
+</g>
+<g data-sp-layer="lightning" style="display:none">
+<path d="M850 40L820 90L850 90L810 150L875 82L845 82Z" fill="#f3d36e" stroke="#fff0b0" stroke-width="2"/>
+<path d="M850 150L850 185" stroke="#f3d36e" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="700" y="60" fill="#f3d36e" font-size="13">Atmospheric process input</text>
+<text x="700" y="77" fill="#f3d36e" font-size="11">not a measured Giza strike</text>
+</g>
+<g data-sp-layer="drumm" style="display:none">
+<path d="M850 160 Q800 220 690 270 T470 370 T250 430" fill="none" stroke="#f0a64f" stroke-width="6" stroke-dasharray="12 8"/>
+<circle cx="850" cy="160" r="9" fill="#f0a64f"/><circle cx="470" cy="370" r="9" fill="#f0a64f"/><circle cx="250" cy="430" r="9" fill="#f0a64f"/>
+<text x="610" y="220" fill="#ffc47d" font-size="13" font-weight="700">DRUMM HYPOTHETICAL ROUTE</text>
+<text x="610" y="238" fill="#ffc47d" font-size="11">conceptual overlay · not archaeological evidence</text>
+</g>
+<g fill="#e9f0e7" font-size="12"><text x="45" y="548">Schematic section · no common vertical datum · not to scale · not a single measured survey line</text></g>
+<g class="sp-hotspot" tabindex="0" role="button" data-feature="carbonate" aria-label="Select carbonate succession"><circle cx="520" cy="285" r="13"/><text x="520" y="289">1</text></g>
+<g class="sp-hotspot" tabindex="0" role="button" data-feature="fractures" aria-label="Select fractures"><circle cx="425" cy="360" r="13"/><text x="425" y="364">2</text></g>
+<g class="sp-hotspot" tabindex="0" role="button" data-feature="water" aria-label="Select groundwater"><circle cx="730" cy="340" r="13"/><text x="730" y="344">3</text></g>
+<g class="sp-hotspot" tabindex="0" role="button" data-feature="minerals" aria-label="Select mineral observations"><circle cx="145" cy="380" r="13"/><text x="145" y="384">4</text></g>
+<g class="sp-hotspot" tabindex="0" role="button" data-feature="electrical" aria-label="Select electrical properties"><circle cx="580" cy="275" r="13"/><text x="580" y="279">5</text></g>
+</svg>
+</div>
+<aside class="spatial-inspector" aria-live="polite">
+<div class="pill">FEATURE INSPECTOR</div><h3 id="spFeatureTitle">Start with the carbonate succession</h3>
+<p id="spFeatureText">Giza's plateau is built largely from Eocene carbonate rocks. Their layering and fracture patterns affect water movement, karst development and bulk electrical properties. Select a numbered point in the section to inspect the evidence and its limits.</p>
+<div class="spatial-meta"><b>Evidence class</b><span id="spFeatureClass">Published geology · regional / outcrop scale</span></div>
+<div class="spatial-meta"><b>What would improve this layer?</b><span id="spFeatureTest">Georeferenced formation contacts, borehole logs, measured fracture orientations and matched sample locations.</span></div>
+<p class="note" id="spFeatureSource">Sources: Dowidar &amp; Abd-Allah (2001); Sharafeldin et al. (2019).</p>
+</aside>
+</div>
+<div class="grid">
+<div class="card"><span class="pill">OBSERVATION</span><h2>Geology and structure</h2><p>The plateau's Eocene carbonate rocks are reported as highly fractured, with WNW, NW and NE fracture trends. The 2001 structural paper interprets a deeper N52°E fault beneath en-echelon structures; that deeper fault is an interpretation, not a directly imaged open fluid conduit.</p></div>
+<div class="card"><span class="pill">SAMPLE-SCALE EVIDENCE</span><h2>Mineral chemistry</h2><p>Badawy's study reports natroalunite, gypsum, halite, fine pyrite inclusions and bituminous matter in sampled material at Darb El Fayum. This is not proof of a continuous mineral seam, free methane reservoir or industrial feedstock beneath the pyramids.</p></div>
+<div class="card"><span class="pill">MODERN GEOPHYSICS</span><h2>Water and electrical response</h2><p>The 2019 survey combined 10 ERI, 26 shallow seismic refraction and 19 GPR profiles. Resistivity responds to water, clay, porosity and lithology; it is not a unique mineral detector. Modern groundwater observations cannot simply be projected back 4,500 years.</p></div>
+</div>
+<p class="warning"><b>Model rule:</b> the layers share a schematic coordinate frame for exploration only. The mineral sample site, geophysical profiles and structural mapping are not all co-located measurements. The visual alignment is not evidence that the features connect underground.</p>
+<p class="note">Sources: <a href="https://research.asu.edu.eg/bitstream/123456789/167959/2/GizaPyraamidsplateau.pdf" target="_blank" rel="noopener">Dowidar &amp; Abd-Allah (2001)</a> · <a href="https://gi.copernicus.org/articles/8/29/2019/" target="_blank" rel="noopener">Sharafeldin et al. (2019)</a> · <a href="https://doi.org/10.1111/1755-6724.14512" target="_blank" rel="noopener">Badawy (2021)</a> · <a href="https://qspace.qu.edu.qa/bitstream/handle/10576/9650/petrophysical%20studies%20on%20samples%20from%20eocene%20exposures%20west%20cairo%2C%20egypt.pdf" target="_blank" rel="noopener">Hassan et al., petrophysical study</a>.</p>
+</section>
+
+<section class="card wide" id="profileExplorer">
 <div class="eyebrow">GIZA–08 · SURVEY PROFILE ATLAS</div><h2 style="font-size:25px">Choose a real survey location</h2>
 <p class="sub">The 2019 study reports ten 120 m electrical-resistivity imaging (ERI) profiles. Five are discussed in detail in the paper. Select one to see what the authors report and how it should influence our model.</p>
 <label for="profileSelect">Published ERI profile</label><p><select id="profileSelect"><option value="1">ERI–1 · Sphinx and Sphinx Temple</option><option value="2" selected>ERI–2 · Khafre Valley Temple / central mastaba field</option><option value="3">ERI–3 · Queen Khentkawes tomb</option><option value="4">ERI–4 · Menkaure Valley Temple</option><option value="7">ERI–7 · Menkaure causeway</option><option value="other">ERI–5, 6, 8, 9, 10 · other profiles</option></select></p>
@@ -271,7 +388,7 @@ $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach
   body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
   targets.push({panel,label});
  });
- const wanted=["story","geologyExplorer","profileExplorer","roadmap","lab-4","lab-5","lab-6","lab-7","lab-8","lab-9","lab-10","lab-11","coupledLab"];
+ const wanted=["story","geologyExplorer","profileExplorer","roadmap","lab-4","lab-5","lab-6","lab-7","lab-8","lab-9","lab-10","lab-11","coupledLab","spatialModel"];
  wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;targets.forEach(x=>{const other=x.panel,b=other.querySelector(':scope>.fold-title .fold-toggle');if(other!==p){other.classList.add('is-folded');if(b){b.textContent='Expand';b.setAttribute('aria-expanded','false')}}else{other.classList.remove('is-folded');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+other.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
  header.appendChild(nav);
  const defaultId='geologyExplorer';const first=nav.querySelector('a[href="#'+defaultId+'"]')||nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
@@ -285,4 +402,22 @@ function render(){ids.forEach(id=>$(id+'Out').textContent=v(id));const r=evaluat
 function setMode(m){mode=m;$('modeNatural').setAttribute('aria-pressed',String(m==='natural'));$('modeDrumm').setAttribute('aria-pressed',String(m==='drumm'));render();}
 ids.forEach(id=>$(id).addEventListener('input',render));$('modeNatural').addEventListener('click',()=>setMode('natural'));$('modeDrumm').addEventListener('click',()=>setMode('drumm'));$('labReset').addEventListener('click',()=>{[50,35,45,40,30,60].forEach((n,i)=>$(ids[i]).value=n);setMode('natural');});render();
 })();
-</script></body></html>
+</script>
+<script>
+/* DT-GIZA-11: evidence-aware spatial layers and feature inspector */
+(()=>{const root=document.getElementById('spatialModel');if(!root)return;
+const layers={strata:true,structure:true,water:true,minerals:true,electrical:false,lightning:false,drumm:false};
+root.querySelectorAll('[data-layer-toggle]').forEach(btn=>{btn.addEventListener('click',()=>{const key=btn.dataset.layerToggle;layers[key]=!layers[key];btn.setAttribute('aria-pressed',String(layers[key]));btn.textContent=({strata:'Stratigraphy',structure:'Fractures',water:'Groundwater',minerals:'Mineral observations',electrical:'Electrical properties',lightning:'Atmospheric input',drumm:'Drumm proposal'})[key]+' · '+(layers[key]?'ON':'OFF');root.querySelectorAll('[data-sp-layer="'+key+'"]').forEach(el=>el.style.display=layers[key]?'':'none');});});
+const data={
+carbonate:{title:'Eocene carbonate succession',text:'The plateau is formed largely from Eocene carbonate rocks, including limestone, dolomitic limestone, argillaceous limestone and marl. Mechanical layering affects fracture continuity and karst development. The cross-section groups several formations into broad teaching units; it is not a stratigraphic log at a single coordinate.',klass:'Published mapping and stratigraphic interpretation · regional / outcrop scale',test:'Digitise formation boundaries from published maps; tie them to measured sections, boreholes and monument elevations.',source:'Dowidar & Abd-Allah (2001); Atya et al. (2006).'},
+fractures:{title:'Fractures and interpreted faulting',text:'Field mapping reports WNW, NW and NE fracture sets. The paper also interprets left-stepped NW normal faults above a deeper N52°E fault. Fractures may be open, mineral-filled, sealed or discontinuous; a mapped fracture is not automatically a connected pathway for water, gas or current.',klass:'Mapped fracture observations plus interpreted deeper structure',test:'Obtain fracture-by-fracture orientation, aperture, infill, persistence and hydraulic test data; distinguish measured fault traces from inferred deep structure.',source:'Dowidar & Abd-Allah (2001), structural mapping and kinematic analysis.'},
+water:{title:'Groundwater: modern survey constraint',text:'The 2019 integrated survey used ERI, shallow seismic refraction and GPR. It interpreted modern groundwater and wet/saturated zones. Water and clay strongly influence resistivity, so the geophysical response is not a unique lithology or mineral fingerprint. This is not a reconstruction of Fourth Dynasty groundwater.',klass:'Modern geophysical observations and inversion · 2019',test:'Compare piezometer records, seasonal monitoring, water chemistry and palaeohydrological indicators; keep modern recharge effects separate.',source:'Sharafeldin et al. (2019), Geoscientific Instrumentation, Methods and Data Systems.'},
+minerals:{title:'Darb El Fayum mineral observations',text:'Badawy reports natroalunite-bearing nodules and horizons, gypsum, halite, fine pyrite inclusions, microbial textures and black bituminous matter in fractures and host mudstone. These are sample-scale observations at a described locality. They do not establish a continuous pyrite body, free methane, a reservoir or an ancient plant.',klass:'Petrography, microscopy, XRD and XRF · specific sampled locality',test:'Map the horizon; analyse bitumen biomarkers and isotopes; quantify pyrite/sulfur/iron; sample controls; test age and alternative diagenetic origins.',source:'Badawy (2021), DOI 10.1111/1755-6724.14512.'},
+electrical:{title:'Electrical properties are a separate layer',text:'Petrophysical measurements on Eocene samples show that resistivity varies with lithology, porosity, density, mineral composition and pore-fluid salinity. Electrical properties belong to the rock matrix plus fractures and pore fluids; they cannot be inferred from colour or a single ERI anomaly.',klass:'Laboratory petrophysics and modern geophysical inversion',test:'Measure local samples across lithologies at controlled saturation and salinity; report anisotropy, frequency response and contact effects.',source:'Hassan et al., Petrophysical studies on samples from Eocene exposures west of Cairo; Sharafeldin et al. (2019).'}
+};
+function select(key){const d=data[key];if(!d)return;root.querySelector('#spFeatureTitle').textContent=d.title;root.querySelector('#spFeatureText').textContent=d.text;root.querySelector('#spFeatureClass').textContent=d.klass;root.querySelector('#spFeatureTest').textContent=d.test;root.querySelector('#spFeatureSource').textContent='Sources: '+d.source;}
+root.querySelectorAll('.sp-hotspot').forEach(el=>{const run=()=>select(el.dataset.feature);el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});
+select('carbonate');
+})();
+</script>
+</body></html>
