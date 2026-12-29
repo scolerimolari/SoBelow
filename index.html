@@ -286,11 +286,16 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 <button type="button" data-atlas-layer="GPR" aria-pressed="true">GPR · 19 ON</button>
 <button type="button" id="atlasLabels" aria-pressed="true">Labels · ON</button>
 <button type="button" id="atlasGrid" aria-pressed="true">Grid · ON</button>
+<button type="button" id="atlasGeology" aria-pressed="true">Geology raster · ON</button>
 <button type="button" id="atlasReset">Reset</button>
 </div>
 <div class="atlas-layout">
 <div class="atlas-map-wrap"><svg id="gizaSurveyMap" viewBox="0 0 960 650" role="img" aria-label="Coordinate map of 55 ERI, SSR and GPR geophysical transects published for the Giza Plateau in 2019.">
 <rect x="50" y="30" width="870" height="555" rx="10" fill="#0b120d" stroke="#344536"/>
+<defs><clipPath id="geologyMapClip"><rect x="50" y="30" width="870" height="555"/></clipPath></defs>
+<g id="geologyRaster" clip-path="url(#geologyMapClip)" opacity=".48">
+<image href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f02.jpg" x="-3.87" y="-5.19" width="1347" height="625" preserveAspectRatio="none"/>
+</g>
 <g id="atlasGridLines" stroke="#344536" stroke-width="1" opacity=".8"></g><g id="atlasGridLabels" fill="#91a58e" font-size="12"></g>
 <g id="atlasTransects"></g>
 <g fill="#c7e38a" font-size="13" font-weight="800"><text x="875" y="65">N ↑</text><text x="55" y="615">UTM Zone 36N · Easting / Northing (metres)</text></g>
@@ -310,6 +315,7 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 <div class="atlas-meta"><b>Interpretation boundary</b><span id="atlasInterpretation">A survey path is not a subsurface image. Subsurface interpretations require the corresponding inversion or radargram.</span></div>
 </aside></div>
 <div class="atlas-legend"><span><i class="atlas-key eri"></i>ERI</span><span><i class="atlas-key ssr"></i>SSR</span><span><i class="atlas-key gpr"></i>GPR</span><span><i class="atlas-key selected"></i>Selected</span></div>
+<p class="note">Geology overlay status: the published Figure 2 raster is provisionally aligned to its printed UTM tick marks using an affine image fit. The map frame is clipped to the atlas extent; no vector boundaries have yet been digitised, no ground-control residual has been calculated, and this overlay must not be used for precise feature-to-transect intersection claims. The source legend distinguishes observed from inferred faults.</p>
 <p class="warning"><b>Coordinate quality check:</b> our first-pass audit flags 20 of the 55 transects because the straight-line distance calculated from the listed endpoints differs from the published length by more than 10% or 15 m. The atlas plots the published endpoints without silently adjusting them and flags each discrepancy. This may reflect source-table errors, transcription/OCR issues or inconsistent survey metadata; the coordinates must be checked against the original figures before high-precision spatial modelling. ERI1 contains a malformed easting in the machine-readable text extraction; its end easting is provisionally transcribed as 320436.</p>
 <div class="card" style="margin-top:12px">
 <h3 style="font-weight:800;color:var(--lime);padding:5px 0">Open published geological map reference · Yehia (1985), reproduced in Sharafeldin et al. (2019)</h3>
@@ -576,7 +582,8 @@ all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-tech':t
 root.querySelectorAll('[data-atlas-layer]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.atlasLayer;enabled[key]=!enabled[key];root.querySelectorAll('[data-tech="'+key+'"]').forEach(el=>el.style.display=enabled[key]?'':'none');btn.setAttribute('aria-pressed',String(enabled[key]));btn.textContent=key+' · '+datasets[key].length+' '+(enabled[key]?'ON':'OFF');}));
 root.querySelector('#atlasLabels').addEventListener('click',e=>{showLabels=!showLabels;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display=showLabels?'':'none');e.currentTarget.setAttribute('aria-pressed',String(showLabels));e.currentTarget.textContent='Labels · '+(showLabels?'ON':'OFF');});
 root.querySelector('#atlasGrid').addEventListener('click',e=>{showGrid=!showGrid;grid.style.display=labels.style.display=showGrid?'':'none';e.currentTarget.setAttribute('aria-pressed',String(showGrid));e.currentTarget.textContent='Grid · '+(showGrid?'ON':'OFF');});
-root.querySelector('#atlasReset').addEventListener('click',()=>{Object.keys(enabled).forEach(k=>{enabled[k]=true;root.querySelectorAll('[data-tech="'+k+'"]').forEach(el=>el.style.display='');const b=root.querySelector('[data-atlas-layer="'+k+'"]');b.setAttribute('aria-pressed','true');b.textContent=k+' · '+datasets[k].length+' ON';});showLabels=showGrid=true;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display='');grid.style.display=labels.style.display='';root.querySelector('#atlasLabels').setAttribute('aria-pressed','true');root.querySelector('#atlasLabels').textContent='Labels · ON';root.querySelector('#atlasGrid').setAttribute('aria-pressed','true');root.querySelector('#atlasGrid').textContent='Grid · ON';inspect('GPR',GPR[0]);});
+let geologyOn=true;root.querySelector('#atlasGeology').addEventListener('click',e=>{geologyOn=!geologyOn;root.querySelector('#geologyRaster').style.display=geologyOn?'':'none';e.currentTarget.setAttribute('aria-pressed',String(geologyOn));e.currentTarget.textContent='Geology raster · '+(geologyOn?'ON':'OFF');});
+root.querySelector('#atlasReset').addEventListener('click',()=>{Object.keys(enabled).forEach(k=>{enabled[k]=true;root.querySelectorAll('[data-tech="'+k+'"]').forEach(el=>el.style.display='');const b=root.querySelector('[data-atlas-layer="'+k+'"]');b.setAttribute('aria-pressed','true');b.textContent=k+' · '+datasets[k].length+' ON';});showLabels=showGrid=true;geologyOn=true;root.querySelector('#geologyRaster').style.display='';root.querySelector('#atlasGeology').setAttribute('aria-pressed','true');root.querySelector('#atlasGeology').textContent='Geology raster · ON';root.querySelectorAll('.atlas-label').forEach(x=>x.style.display='');grid.style.display=labels.style.display='';root.querySelector('#atlasLabels').setAttribute('aria-pressed','true');root.querySelector('#atlasLabels').textContent='Labels · ON';root.querySelector('#atlasGrid').setAttribute('aria-pressed','true');root.querySelector('#atlasGrid').textContent='Grid · ON';inspect('GPR',GPR[0]);});
 inspect('GPR',GPR[0]);
 })();
 </script>
