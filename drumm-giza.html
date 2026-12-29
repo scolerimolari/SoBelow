@@ -2,6 +2,57 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101812"><title>DEEP TIME · Drumm's Giza Model</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#151e17;--line:#344536;--text:#e9f0e7;--muted:#a5b5a2;--lime:#c7e38a;--amber:#e8b65b;--red:#e58c72;--blue:#77bfd0;--violet:#b8a0df}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263c29,#0b100d 65%);color:var(--text);font:15px system-ui,sans-serif}header,main{max-width:1180px;margin:auto;padding:17px}header{border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:.18em;color:var(--lime);font-size:11px;font-weight:800}h1{font-size:clamp(28px,5vw,46px);margin:5px 0}h2{font-size:19px;margin:0 0 10px}.sub{color:var(--muted);max-width:900px;line-height:1.55}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}.tab,button,.back{display:inline-block;background:#202d22;color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:9px;font:inherit;text-decoration:none;cursor:pointer}.tab.active{border-color:var(--lime);color:var(--lime)}.back{border-color:#718d58;color:var(--lime)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;margin:15px 0}.card{background:linear-gradient(145deg,#19251b,#111812);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.wide{grid-column:1/-1}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--lime);font-size:11px;margin:2px}.muted,.note{color:var(--muted)}.note{font-size:12px;line-height:1.55}.warning{border-left:3px solid var(--amber);padding-left:11px}.diagram{background:#0b120d;border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}.diagram svg{width:100%;height:auto;display:block}.legend{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.legend span{font-size:12px;padding:5px 8px;border-radius:7px;background:#0d140f;border:1px solid var(--line)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.controls button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}.process{border-left:3px solid var(--amber);padding:9px 12px;background:#0e1710;border-radius:0 8px 8px 0;margin:9px 0}.process h3{margin:0 0 5px;font-size:15px}.process p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}.metric{background:#0d140f;border:1px solid #29382b;border-radius:10px;padding:11px}.metric b{display:block;color:var(--lime);font-size:20px}.metric span{color:var(--muted);font-size:12px}.metric b{font-variant-numeric:tabular-nums}#simRange{margin:12px 0}#simSteps button{font-size:12px;padding:8px}#simSteps button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}#simPause:disabled{opacity:.45;cursor:not-allowed}select{background:#202d22;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;font:inherit;max-width:100%}footer{padding:24px;text-align:center;color:var(--muted);font-size:12px}a{color:var(--lime)}@media(max-width:560px){header,main{padding:12px}.diagram{padding:2px}.grid{grid-template-columns:1fr}}
+
+/* APP WORKSPACE · compact full-screen layout */
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{height:100dvh;min-height:0;display:flex;flex-direction:column}
+header{flex:0 0 auto;width:100%;max-width:none;padding:9px clamp(10px,2vw,24px) 7px;background:rgba(11,16,13,.96);border-bottom:1px solid var(--line);z-index:20}
+header h1{font-size:clamp(20px,3vw,30px);margin:2px 0}
+header .sub{font-size:12px;line-height:1.35;margin:3px 0;max-width:100%}
+header p{margin:5px 0 2px}
+header .tabs{margin:6px 0 0}
+main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:1500px;margin:0 auto;padding:10px clamp(10px,2vw,24px) 30px}
+.appnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:5px 0 2px;margin:3px 0 0}
+.appnav a{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:#17231a;color:var(--muted);padding:7px 10px;font-size:12px}
+.appnav a[aria-current="page"]{border-color:var(--lime);color:var(--lime);background:#223123}
+.foldable{padding:0;overflow:hidden}
+.fold-title{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;min-height:52px}
+.fold-title .eyebrow{margin-right:auto;font-size:10px}
+.fold-title h2{margin:0;font-size:clamp(15px,2vw,19px)!important;line-height:1.25}
+.fold-toggle{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:#202d22;color:var(--lime);padding:7px 10px;font-size:12px}
+.fold-body{padding:0 14px 14px}
+.foldable.is-folded>.fold-body{display:none}
+.foldable.is-folded>.fold-title{border-bottom:0}
+.foldable:not(.is-folded)>.fold-title{border-bottom:1px solid var(--line);margin-bottom:10px}
+.card{scroll-margin-top:8px}
+.metric{min-width:0}
+.diagram svg{max-height:58vh}
+canvas{max-height:42vh}
+button,select,input{touch-action:manipulation}
+@media(max-width:650px){
+ header{padding:7px 10px 5px}
+ header .eyebrow{font-size:9px}
+ header h1{font-size:20px}
+ header .sub{display:none}
+ header p{font-size:11px}
+ header .tabs .tab,header .tabs .back{padding:7px 9px;font-size:11px}
+ main{padding:8px 8px 24px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:9px 0}
+ .card{border-radius:11px}
+ .fold-title{padding:10px;gap:6px;flex-wrap:wrap}
+ .fold-title h2{flex:1 1 100%;order:3}
+ .fold-title .eyebrow{flex:1 1 auto}
+ .fold-body{padding:0 9px 10px}
+ .diagram svg{max-height:52vh}
+ .metric{padding:9px}
+ .metric b{font-size:17px}
+}
+@media(min-width:900px){
+ main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:10px}
+ main>section{grid-column:span 6;margin:0}
+ main>section.wide{grid-column:1/-1}
+ main>section>.fold-body>.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
 </style></head><body>
 <header><div class="eyebrow">DEEP TIME · LAND OF CHEM · GIZA</div><h1>Drumm's Giza Model</h1><p class="sub">An interactive systems map of the proposed lightning, megalithic, geological and chemical network. Follow the hypothesised energy pathway and explore where chemical transformations might fit. The diagram separates established natural processes from Drumm's proposed ancient system.</p>
 <nav class="tabs"><a class="tab" href="./index.html">Main explorer</a><a class="tab active" href="./drumm-giza.html">Drumm's Giza model</a><a class="back" href="./index.html">← Return to main page</a></nav></header>
@@ -397,4 +448,38 @@ const aq=document.getElementById('analogueQuestion');if(aq){aq.addEventListener(
 const petroData={resistivity:"Mokattam Formation samples generally show higher resistivity and formation-resistivity factor, associated with higher density, higher MgCO₃ and lower effective porosity. Maadi Formation values are generally lower. This is not evidence that limestone acts as a wire or transformer.",porosity:"Effective porosity is not the same as total porosity. The study found effective porosity varied by lithology and stratigraphic member; sparitic (crystalline) Mokattam rocks had higher effective porosity than micritic (muddy) rocks, while total porosity remained generally low because of compaction.",permeability:"Gas permeability was measured on 38 samples. The authors describe the investigated Eocene rocks as generally semipermeable, with modest variation. Fractures and dissolution cavities can dominate field-scale flow, so intact-core permeability cannot predict connected pathways across the plateau.",density:"Bulk density depends on mineral composition, porosity and fluid saturation; grain density reflects the mineral skeleton. Giza samples were generally denser and less porous than Saqqara samples. MgCO₃ content and clastic material help explain differences between formations."};const ps=document.getElementById('petroSelect');if(ps){ps.addEventListener('change',()=>{document.getElementById('petroOutput').textContent=petroData[ps.value];});}
 const ssToggles=[['ssFaultBtn','ssFault','Faults: on','Faults: off'],['ssWaterBtn','ssWater','Groundwater concept: on','Groundwater concept: off'],['ssFluidBtn','ssFluid','Hypothetical fluid route: on','Hypothetical fluid route: off']];
 ssToggles.forEach(([bid,gid,on,off])=>{const b=document.getElementById(bid),g=document.getElementById(gid);if(b&&g){b.addEventListener('click',()=>{const show=g.getAttribute('opacity')!=='0'&&g.style.display!=='none';g.style.display=show?'none':'inline';if(gid==='ssFluid')g.setAttribute('opacity',show?'0':'1');b.textContent=show?off:on;b.setAttribute('aria-pressed',String(!show));});}});
+</script><script>
+/* Compact workspace navigation and collapsible research panels */
+(()=>{
+ const main=document.querySelector('main'),header=document.querySelector('header');
+ if(!main||!header)return;
+ const panels=[...main.querySelectorAll(':scope>section')];
+ const shortNames={"systemMap":"System map","stormSimulator":"Storm lab","materialFlow":"Materials","geologyRegister":"Geology","siteCoupling":"Chemistry","sulfurAnalogue":"Sulfur test","subsurfaceModel":"Subsurface","petrophysicsLab":"Rock properties"};
+ const nav=document.createElement('nav');nav.className='appnav';nav.setAttribute('aria-label','Workspace navigation');
+ const targets=[];
+ panels.forEach((panel,i)=>{
+  let h=panel.querySelector(':scope>h2');
+  let eyebrow=panel.querySelector(':scope>.eyebrow');
+  if(!h)return;
+  if(!panel.id)panel.id=(Object.entries(shortNames).find(([k,v])=>v===h.textContent.trim())||[])[0]||('lab-'+i);
+  if(panel.id==='lab-0'&&true)panel.id='systemMap';
+  const label=shortNames[panel.id]||h.textContent.trim().replace(/\s+/g,' ').slice(0,24);
+  const title=document.createElement('div');title.className='fold-title';
+  if(eyebrow){title.appendChild(eyebrow);eyebrow.style.margin='0'}
+  h.parentNode.insertBefore(title,h);title.appendChild(h);
+  const body=document.createElement('div');body.className='fold-body';
+  while(title.nextSibling){body.appendChild(title.nextSibling)}
+  panel.appendChild(body);panel.classList.add('foldable');
+  const btn=document.createElement('button');btn.type='button';btn.className='fold-toggle';btn.setAttribute('aria-expanded','false');
+  btn.textContent='Expand';title.appendChild(btn);
+  const initiallyOpen=panel.id==='systemMap';
+  panel.classList.toggle('is-folded',!initiallyOpen);btn.textContent=initiallyOpen?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(initiallyOpen));
+  btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
+  targets.push({panel,label});
+ });
+ const wanted=["systemMap","stormSimulator","materialFlow","geologyRegister","siteCoupling","sulfurAnalogue","subsurfaceModel","petrophysicsLab"];
+ wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;if(p.classList.contains('is-folded')){p.classList.remove('is-folded');const b=p.querySelector(':scope>.fold-title .fold-toggle');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}targets.forEach(x=>{const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+x.panel.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
+ header.appendChild(nav);
+ const first=nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
+})();
 </script></body></html>
