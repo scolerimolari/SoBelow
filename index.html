@@ -94,6 +94,31 @@ button,select,input{touch-action:manipulation}
 #spatialModel .sp-hotspot:focus circle,#spatialModel .sp-hotspot:hover circle{fill:#f1b85b;stroke:#fff0c8;stroke-width:4}
 @media(max-width:760px){#spatialModel .spatial-layout{grid-template-columns:1fr}#spatialModel .spatial-inspector{position:static}#spatialModel .spatial-canvas svg{min-height:220px}}
 
+
+/* DT-GIZA-12 · coordinate atlas */
+#surveyAtlas .atlas-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#surveyAtlas .atlas-toolbar button{font-size:11px;padding:8px 10px}
+#surveyAtlas .atlas-toolbar button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+#surveyAtlas .atlas-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:10px;align-items:start}
+#surveyAtlas .atlas-map-wrap{min-width:0;background:#0b120d;border:1px solid var(--line);border-radius:12px;padding:5px}
+#surveyAtlas #gizaSurveyMap{width:100%;height:auto;display:block;touch-action:pan-y}
+#surveyAtlas .atlas-inspector{background:#101a13;border:1px solid var(--line);border-radius:12px;padding:13px;position:sticky;top:8px}
+#surveyAtlas .atlas-inspector h3{margin:10px 0;font-size:18px}
+#surveyAtlas .atlas-inspector p{font-size:12px;line-height:1.5;color:var(--muted)}
+#surveyAtlas .atlas-meta{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:3px;font-size:11px}
+#surveyAtlas .atlas-meta span{color:var(--muted);overflow-wrap:anywhere}
+#surveyAtlas .atlas-line{stroke:#65c6e4;stroke-width:3.5;stroke-linecap:round;cursor:pointer;opacity:.82}
+#surveyAtlas .atlas-line:hover,#surveyAtlas .atlas-line:focus{stroke:#f3d36e;stroke-width:6;opacity:1;outline:none}
+#surveyAtlas .atlas-line.selected{stroke:#f3d36e;stroke-width:6;opacity:1}
+#surveyAtlas .atlas-point{fill:#e9f0e7;stroke:#0b120d;stroke-width:1.5;pointer-events:none}
+#surveyAtlas .atlas-label{fill:#d7e4d3;font-size:10px;pointer-events:none}
+#surveyAtlas .atlas-legend{display:flex;gap:15px;flex-wrap:wrap;margin:9px 0;color:var(--muted);font-size:11px}
+#surveyAtlas .atlas-legend span{display:flex;align-items:center;gap:6px}
+#surveyAtlas .atlas-key{width:18px;height:4px;display:inline-block;background:#65c6e4}
+#surveyAtlas .atlas-key.endpoint{width:8px;height:8px;border-radius:50%;background:#e9f0e7}
+#surveyAtlas .atlas-key.selected{background:#f3d36e}
+@media(max-width:760px){#surveyAtlas .atlas-layout{grid-template-columns:1fr}#surveyAtlas .atlas-inspector{position:static}#surveyAtlas .atlas-map-wrap{overflow-x:auto}#surveyAtlas #gizaSurveyMap{min-width:580px}}
+
 </style></head><body>
 <header><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><h1>DEEP TIME</h1><div class="sub">Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</div><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -230,6 +255,44 @@ button,select,input{touch-action:manipulation}
 </div>
 <p class="warning"><b>Model rule:</b> the layers share a schematic coordinate frame for exploration only. The mineral sample site, geophysical profiles and structural mapping are not all co-located measurements. The visual alignment is not evidence that the features connect underground.</p>
 <p class="note">Sources: <a href="https://research.asu.edu.eg/bitstream/123456789/167959/2/GizaPyraamidsplateau.pdf" target="_blank" rel="noopener">Dowidar &amp; Abd-Allah (2001)</a> · <a href="https://gi.copernicus.org/articles/8/29/2019/" target="_blank" rel="noopener">Sharafeldin et al. (2019)</a> · <a href="https://doi.org/10.1111/1755-6724.14512" target="_blank" rel="noopener">Badawy (2021)</a> · <a href="https://qspace.qu.edu.qa/bitstream/handle/10576/9650/petrophysical%20studies%20on%20samples%20from%20eocene%20exposures%20west%20cairo%2C%20egypt.pdf" target="_blank" rel="noopener">Hassan et al., petrophysical study</a>.</p>
+</section>
+
+
+<section class="card wide" id="surveyAtlas">
+<div class="eyebrow">DT–GIZA–12 · GEORREFERENCED FIELD DATA</div>
+<h2 style="font-size:25px">Giza survey atlas · 2019 GPR transects</h2>
+<p class="sub">Nineteen published ground-penetrating radar transects plotted from their tabulated start and end coordinates. The map uses the UTM grid shown in the paper's survey-location figure. Select a line to inspect its published metadata.</p>
+<div class="atlas-toolbar">
+<button type="button" id="atlasLabels" aria-pressed="true">Profile labels · ON</button>
+<button type="button" id="atlasGrid" aria-pressed="true">Coordinate grid · ON</button>
+<button type="button" id="atlasReset">Reset view</button>
+</div>
+<div class="atlas-layout">
+<div class="atlas-map-wrap">
+<svg id="gizaSurveyMap" viewBox="0 0 960 650" role="img" aria-label="Coordinate map of the 19 GPR survey transects published by Sharafeldin and colleagues in 2019.">
+<rect x="50" y="30" width="870" height="555" rx="10" fill="#0b120d" stroke="#344536"/>
+<g id="atlasGridLines" stroke="#344536" stroke-width="1" opacity=".8"></g>
+<g id="atlasGridLabels" fill="#91a58e" font-size="12"></g>
+<g id="atlasTransects"></g>
+<g id="atlasCompass" fill="#c7e38a" font-size="13" font-weight="800"><text x="875" y="65">N ↑</text><text x="55" y="615">UTM Zone 36N · Easting / Northing (metres)</text></g>
+<g id="atlasScale" stroke="#e9f0e7" stroke-width="3"><path d="M720 610H963" transform="translate(-60,-10)"/><path d="M720 604V616M963 604V616" transform="translate(-60,-10)"/></g>
+<text x="770" y="620" fill="#e9f0e7" font-size="12">500 m</text>
+</svg>
+</div>
+<aside class="atlas-inspector" aria-live="polite">
+<div class="pill">TRANSECT INSPECTOR</div>
+<h3 id="atlasTitle">Select a survey line</h3>
+<p id="atlasDescription">Each line represents a published GPR acquisition transect. These are survey locations, not underground conduits or geological boundaries.</p>
+<div class="atlas-meta"><b>Direction / length</b><span id="atlasDirection">—</span></div>
+<div class="atlas-meta"><b>Start coordinate</b><span id="atlasStart">—</span></div>
+<div class="atlas-meta"><b>End coordinate</b><span id="atlasEnd">—</span></div>
+<div class="atlas-meta"><b>Ground elevation</b><span id="atlasElevation">—</span></div>
+<div class="atlas-meta"><b>Spatial interpretation</b><span id="atlasInterpretation">Coordinates are plotted in the published survey grid. No underground route is inferred from the line.</span></div>
+</aside>
+</div>
+<div class="atlas-legend"><span><i class="atlas-key gpr"></i>GPR acquisition line</span><span><i class="atlas-key endpoint"></i>Start / end point</span><span><i class="atlas-key selected"></i>Selected transect</span></div>
+<p class="note">Source: Sharafeldin et al. (2019), Table 3 and Figure 4. The table provides transect endpoints, elevation, direction and length. Coordinates are plotted as reported; the coordinate grid is UTM Zone 36N. The line geometry is an acquisition path, not a subsurface image. The paper's interpreted groundwater and subsurface results remain separate data layers.</p>
+<p><a href="https://gi.copernicus.org/articles/8/29/2019/" target="_blank" rel="noopener">Open the original paper</a> · <a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-t03.xlsx" target="_blank" rel="noopener">Original Table 3 data</a> · <a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.pdf" target="_blank" rel="noopener">Original figures and PDF</a></p>
 </section>
 
 <section class="card wide" id="profileExplorer">
@@ -393,7 +456,7 @@ $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach
   body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
   targets.push({panel,label});
  });
- const wanted=["story","geologyExplorer","profileExplorer","roadmap","lab-4","lab-5","lab-6","lab-7","lab-8","lab-9","lab-10","lab-11","coupledLab","spatialModel"];
+ const wanted=["story","geologyExplorer","profileExplorer","roadmap","lab-4","lab-5","lab-6","lab-7","lab-8","lab-9","lab-10","lab-11","coupledLab","spatialModel","surveyAtlas"];
  wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;targets.forEach(x=>{const other=x.panel,b=other.querySelector(':scope>.fold-title .fold-toggle');if(other!==p){other.classList.add('is-folded');if(b){b.textContent='Expand';b.setAttribute('aria-expanded','false')}}else{other.classList.remove('is-folded');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+other.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
  header.appendChild(nav);
  const defaultId='geologyExplorer';const first=nav.querySelector('a[href="#'+defaultId+'"]')||nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
@@ -423,6 +486,47 @@ electrical:{title:'Electrical properties are a separate layer',text:'Petrophysic
 function select(key){const d=data[key];if(!d)return;root.querySelector('#spFeatureTitle').textContent=d.title;root.querySelector('#spFeatureText').textContent=d.text;root.querySelector('#spFeatureClass').textContent=d.klass;root.querySelector('#spFeatureTest').textContent=d.test;root.querySelector('#spFeatureSource').textContent='Sources: '+d.source;}
 root.querySelectorAll('.sp-hotspot').forEach(el=>{const run=()=>select(el.dataset.feature);el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});
 select('carbonate');
+})();
+</script>
+
+<script>
+/* DT-GIZA-12: digitised GPR transect geometry from Sharafeldin et al. 2019 Table 3 */
+(()=>{const root=document.getElementById('surveyAtlas');if(!root)return;
+const rows=[
+[1,319421,3318640,319242,3318461,30,'NE–SW',182],
+[2,320452,3317841,320443,3317605,26,'N–S',193],
+[3,320603,3317195,320507,3317301,20,'NW–SE',140],
+[4,320471,3317343,320421,3317356,21,'NW–SE',58],
+[5,320421,3317363,320306,3317373,18,'NW–SE',146],
+[6,320766,3316848,320673,3316842,17,'E–W',91],
+[7,320671,3316842,320635,3316840,16,'E–W',38],
+[8,320627,3316842,320582,3316839,18,'E–W',57],
+[9,320430,3317527,320442,3317405,21,'N–S',120],
+[10,320465,3317370,320339,3317385,20,'NW–SE',116],
+[11,320283,3317322,320226,3317212,20,'NE–SW',120],
+[12,320168,3317134,320108,3317246,28,'NW–SE',120],
+[13,320023,3317224,319860,3317087,40,'NE–SW',200],
+[14,319827,3317123,319845,3316982,44,'N–S',131],
+[15,319823,3316986,319723,3316910,50,'NE–SW',118],
+[16,319568,3316936,319580,3316798,60,'N–S',125],
+[17,319501,3316864,319370,3316881,65,'NW–SE',123],
+[18,319380,3316908,319233,3316960,66,'NW–SE',146],
+[19,319249,3316979,319035,3317063,75,'NW–SE',162]
+];
+const bounds={minE:319000,maxE:320850,minN:3316750,maxN:3318700};
+const X=e=>70+(e-bounds.minE)/(bounds.maxE-bounds.minE)*830;
+const Y=n=>555-(n-bounds.minN)/(bounds.maxN-bounds.minN)*500;
+const ns='http://www.w3.org/2000/svg',lines=root.querySelector('#atlasTransects'),grid=root.querySelector('#atlasGridLines'),labels=root.querySelector('#atlasGridLabels');
+function svg(tag,attrs,parent){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el;}
+for(let e=319000;e<=320800;e+=300){const x=X(e);svg('line',{x1:x,y1:30,x2:x,y2:585},grid);const t=svg('text',{x:x+2,y:600},labels);t.textContent=String(e);}
+for(let n=3316800;n<=3318600;n+=300){const y=Y(n);svg('line',{x1:50,y1:y,x2:920,y2:y},grid);const t=svg('text',{x:3,y:y+4},labels);t.textContent=String(n);}
+let selected=null,showLabels=true,showGrid=true;
+function inspect(r){selected=r[0];root.querySelectorAll('.atlas-line').forEach(el=>el.classList.toggle('selected',Number(el.dataset.id)===selected));root.querySelector('#atlasTitle').textContent='GPR profile '+r[0];root.querySelector('#atlasDescription').textContent='Published ground-penetrating radar acquisition transect. This is the path followed by the instrument at the surface; the subsurface interpretation comes from the radar data, not from the line itself.';root.querySelector('#atlasDirection').textContent=r[6]+' · '+r[7]+' m';root.querySelector('#atlasStart').textContent=r[1]+' E, '+r[2]+' N';root.querySelector('#atlasEnd').textContent=r[3]+' E, '+r[4]+' N';root.querySelector('#atlasElevation').textContent=r[5]+' m';root.querySelector('#atlasInterpretation').textContent='Survey path located in the published coordinate grid. It does not identify a fault, aquifer boundary, mineral seam or ancient structure.';}
+rows.forEach(r=>{const x1=X(r[1]),y1=Y(r[2]),x2=X(r[3]),y2=Y(r[4]);const line=svg('line',{x1,y1,x2,y2,class:'atlas-line',tabindex:0,role:'button','aria-label':'Select GPR profile '+r[0],'data-id':r[0]},lines);line.addEventListener('click',()=>inspect(r));line.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(r);}});svg('circle',{cx:x1,cy:y1,r:3.5,class:'atlas-point'},lines);svg('circle',{cx:x2,cy:y2,r:3.5,class:'atlas-point'},lines);const label=svg('text',{x:(x1+x2)/2+5,y:(y1+y2)/2-5,class:'atlas-label','data-label':r[0]},lines);label.textContent='GPR'+r[0];});
+root.querySelector('#atlasLabels').addEventListener('click',e=>{showLabels=!showLabels;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display=showLabels?'':'none');e.currentTarget.setAttribute('aria-pressed',String(showLabels));e.currentTarget.textContent='Profile labels · '+(showLabels?'ON':'OFF');});
+root.querySelector('#atlasGrid').addEventListener('click',e=>{showGrid=!showGrid;grid.style.display=labels.style.display=showGrid?'':'none';e.currentTarget.setAttribute('aria-pressed',String(showGrid));e.currentTarget.textContent='Coordinate grid · '+(showGrid?'ON':'OFF');});
+root.querySelector('#atlasReset').addEventListener('click',()=>{showLabels=showGrid=true;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display='');grid.style.display=labels.style.display='';root.querySelector('#atlasLabels').setAttribute('aria-pressed','true');root.querySelector('#atlasLabels').textContent='Profile labels · ON';root.querySelector('#atlasGrid').setAttribute('aria-pressed','true');root.querySelector('#atlasGrid').textContent='Coordinate grid · ON';inspect(rows[0]);});
+inspect(rows[0]);
 })();
 </script>
 </body></html>
