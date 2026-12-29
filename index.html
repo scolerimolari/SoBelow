@@ -123,8 +123,22 @@ button,select,input{touch-action:manipulation}
 #surveyAtlas .atlas-key{width:18px;height:4px;display:inline-block;background:#e47c70}
 #surveyAtlas .atlas-key.eri{background:#f1c15e}#surveyAtlas .atlas-key.ssr{background:#74a8ee}#surveyAtlas .atlas-key.selected{background:#f3d36e}
 @media(max-width:760px){#surveyAtlas .atlas-layout{grid-template-columns:1fr}#surveyAtlas .atlas-inspector{position:static}#surveyAtlas .atlas-map-wrap{overflow-x:auto}#surveyAtlas #gizaSurveyMap{min-width:580px}}
+
+/* COMPACT WORKSPACE HEADER · maximise model viewport */
+header.workspace-head{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:5px 12px!important;background:rgba(11,16,13,.97);border-bottom:1px solid var(--line);}
+header.workspace-head>h1{flex:0 0 auto;font-size:15px!important;letter-spacing:.08em;margin:0!important;line-height:1.2;white-space:nowrap;}
+header.workspace-head .faces-nav{flex:0 0 auto;width:auto;display:flex;gap:3px;margin:0 0 0 auto;padding:2px;border-radius:8px;}
+header.workspace-head .faces-nav a{padding:6px 10px;font-size:11px;white-space:nowrap;}
+header.workspace-head .header-info{position:relative;flex:0 0 auto;}
+header.workspace-head .header-info>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:6px 9px;color:var(--muted);font-size:11px;}
+header.workspace-head .header-info>summary::-webkit-details-marker{display:none}
+header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:var(--lime)}
+.header-info-panel{position:absolute;right:0;top:calc(100% + 9px);width:min(560px,calc(100vw - 24px));padding:14px;background:#151e17;border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 35px #000b;z-index:60;color:var(--text);}
+.header-info-panel p{margin:7px 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.header-info-panel .wall-note{margin-top:9px;font-size:11px}
+@media(max-width:650px){header.workspace-head{min-height:44px;gap:6px;padding:4px 7px!important;}header.workspace-head>h1{font-size:12px!important;letter-spacing:.04em;}header.workspace-head .faces-nav{gap:2px;}header.workspace-head .faces-nav a{font-size:9px;padding:6px 6px;}header.workspace-head .header-info>summary{font-size:10px;padding:6px 7px;}}
 </style></head><body>
-<header><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><h1>DEEP TIME</h1><div class="sub">Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</div><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></header>
+<header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
 <p class="sub">This model explores one question raised by Geoffrey Drumm's Land of Chem work: could natural electrical energy, stone structures and the geology beneath Giza have interacted as parts of a deliberately arranged system? We do not assume the answer is yes. We build a testable model and compare the proposed system with ordinary geology.</p>
 <div class="grid">
