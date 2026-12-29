@@ -76,12 +76,22 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 .header-info-panel p{margin:7px 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .header-info-panel .wall-note{margin-top:9px;font-size:11px}
 @media(max-width:650px){header.workspace-head{min-height:44px;gap:6px;padding:4px 7px!important;}header.workspace-head>h1{font-size:12px!important;letter-spacing:.04em;}header.workspace-head .faces-nav{gap:2px;}header.workspace-head .faces-nav a{font-size:9px;padding:6px 6px;}header.workspace-head .header-info>summary{font-size:10px;padding:6px 7px;}}
+
+/* DRUMM OPERATIONAL GIF */
+.drumm-operation-visual{margin:12px 0 16px;padding:10px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,#171f19,#101511);}
+.drumm-operation-visual img{display:block;width:100%;height:auto;max-height:44vh;object-fit:contain;object-position:center;border-radius:8px;background:#090e0b;}
+.drumm-operation-visual figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:8px;font-size:11px;color:var(--muted);line-height:1.45;}
+.drumm-operation-visual figcaption strong{color:#e8b65b;letter-spacing:.08em;font-size:10px;}
 </style></head><body>
 <header class="workspace-head"><h1>DRUMM MODELS</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html">01 · DEEP TIME</a><a href="./drumm-giza.html" aria-current="page">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>A full conceptual reconstruction of Geoffrey Drumm's proposed Giza system: atmospheric electricity, megalithic pathways, geology, feedstocks and chemical processing.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> This workspace visualises Drumm's proposed system, including unverified components. Its outputs are hypotheses, not archaeological findings. Evidence must be independently established in Deep Time.</div><p><span class="pill">Conceptual reconstruction</span><span class="pill">Process chemistry</span><span class="pill">Hypotheses labelled</span></p></div></details></header>
 <main>
 <section class="card wide">
 <div class="eyebrow">SYSTEM OVERVIEW · SELECT A LAYER</div><h2 style="font-size:24px">From storm energy to chemical outputs</h2>
 <p class="sub">This is a conceptual reconstruction of the model presented by Geoffrey Drumm in Land of Chem and discussed in the Danny Jones interview. It is not a verified reconstruction of an ancient installation. Select layers to isolate the proposed energy, geological and chemical relationships.</p>
+<figure class="drumm-operation-visual">
+  <img src="./assets/drumm-giza-operation.gif" alt="Animated conceptual sequence showing a proposed lightning interception, energy routing through the Giza plateau, subsurface water and mineral reactions, and hypothetical chemical processing." loading="eager">
+  <figcaption><strong>THE SYSTEM IN OPERATION · CONCEPTUAL VISUALISATION</strong><span>Storm input → proposed monument capture → stone/mineral pathways → bedrock and groundwater interfaces → chemical processing. This is an illustration of Drumm's hypothesis, not a reconstruction of verified ancient machinery.</span></figcaption>
+</figure>
 <div class="controls"><button id="all" aria-pressed="true">All layers</button><button id="electric" aria-pressed="true">Electrical</button><button id="geo" aria-pressed="true">Geology &amp; water</button><button id="chem" aria-pressed="true">Chemical pathways</button><button id="evidence" aria-pressed="true">Evidence markers</button></div>
 <div class="diagram">
 <svg viewBox="0 0 1100 680" role="img" aria-label="Conceptual Drumm Giza model showing storm lightning, pyramid or obelisk interception, proposed stone routes, bedrock and groundwater, chemical reaction zones and collection or processing areas.">
