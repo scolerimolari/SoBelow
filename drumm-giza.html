@@ -248,6 +248,34 @@
 <p class="note">This page is an evolving research visualisation. It intentionally combines established chemistry with Drumm's proposed architecture while labelling the difference. It is not a statement that the hypothesis has been proven.</p>
 <a class="back" href="./index.html">← Return to main SoBelow page</a>
 </section>
+<section class="card wide" id="sulfurAnalogue">
+<div class="eyebrow">DEEP TIME · COMPARATIVE GEOLOGY · GIZA / GUADALUPE</div>
+<h2 style="font-size:24px">The sulfuric-acid test: Giza against a proven analogue</h2>
+<p class="sub">Compare Badawy's proposed natural H₂S–sulfuric-acid system with the better-characterised Guadalupe Mountains caves. Similar minerals are a starting point, not proof of a shared origin.</p>
+<div class="grid">
+<div class="metric"><span>GIZA · OBSERVED</span><b>Alunite, gypsum, pyrite, bitumen</b><small>Reported in sampled Middle Eocene host beds at Darb El Fayum.</small></div>
+<div class="metric"><span>GIZA · PROPOSED</span><b>Deep H₂S migration</b><small>Badawy links deposits to hydrocarbon-associated gas from Cretaceous reservoirs.</small></div>
+<div class="metric"><span>GUADALUPE · STRONGER TEST</span><b>Sulfur-isotope evidence</b><small>Very light δ³⁴S signatures, mineralogy and cave morphology support a hydrocarbon-linked H₂S model.</small></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Choose a research lens</h3>
+<select id="analogueQuestion" style="width:100%">
+<option value="isotope">1 · Sulfur isotope fingerprint</option><option value="gas">2 · Gas source and migration route</option><option value="mineral">3 · Mineral assemblage and textures</option><option value="time">4 · Timing and geological chronology</option><option value="human">5 · Natural geology versus human exploitation</option>
+</select>
+<p class="note" id="analogueOutput" aria-live="polite">Guadalupe's sulfur-isotope data provide a stronger source test than mineral resemblance alone. Giza needs δ³⁴S measurements on gypsum, alunite and pyrite, paired with local potential source materials and controls.</p></div>
+<h3>Evidence ladder — what each result would establish</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Evidence</th><th>Can support</th><th>Cannot establish alone</th></tr></thead><tbody>
+<tr><td>Minerals and textures</td><td>Acid-sulfate alteration and fluid-rock reactions.</td><td>Specific gas source, age or human involvement.</td></tr>
+<tr><td>Sulfur isotopes + mineral chemistry</td><td>Constraints on sulfur source and microbial/abiotic pathways.</td><td>Complete migration route or industrial use.</td></tr>
+<tr><td>Bitumen biomarkers + carbon isotopes</td><td>Comparison with candidate source rocks or oils.</td><td>Free methane, a productive reservoir or ancient extraction.</td></tr>
+<tr><td>Dated cross-cutting relationships</td><td>Brackets on fractures, veins and alteration.</td><td>Human use without securely dated installations.</td></tr>
+<tr><td>Archaeological residues + process equipment</td><td>Deliberate processing if products, vessels, residues and chronology cohere.</td><td>Does not follow from natural mineral deposits alone.</td></tr>
+</tbody></table></div>
+<p class="note warning"><b>Chronology warning.</b> Middle Eocene is the age of the host beds, not automatically the age of sulfuric-acid alteration, bitumen emplacement or pyrite formation. Those events need their own dating or cross-cutting constraints.</p>
+<h3>Next decisive measurements</h3>
+<ol><li>δ³⁴S and, where useful, δ¹⁸O of sulfate minerals; compare gypsum, natroalunite, pyrite and plausible local source materials.</li><li>Bitumen extraction, GC–MS biomarker profiling, Rock-Eval pyrolysis and carbon-isotope analysis; compare against candidate source-rock samples.</li><li>Map fracture orientations, vein relationships and alteration halos; test links to mapped faults or deeper structures.</li><li>Establish chronology using suitable authigenic phases or cross-cutting relationships.</li><li>Only then test whether archaeological evidence shows collection, concentration or deliberate chemical use.</li></ol>
+<p class="note">Regional Cretaceous petroleum systems in Egypt are not proof of a reservoir beneath Giza. Badawy's paper does not directly sample a live Giza gas seep, measure methane flow or fingerprint a local reservoir.</p>
+<p class="note"><a href="https://doi.org/10.1111/1755-6724.14512" target="_blank" rel="noopener">Badawy (2021) · Giza deposits</a> · <a href="https://digitalcommons.usf.edu/kip_articles/5143/" target="_blank" rel="noopener">Hill (1990) · Carlsbad and hydrocarbons</a> · <a href="https://pubs.usgs.gov/of/1992/0391/report.pdf" target="_blank" rel="noopener">USGS · Lechuguilla petroleum-assisted speleogenesis</a> · <a href="https://www.nature.com/articles/s40494-020-0356-9" target="_blank" rel="noopener">Giza plateau geology</a></p>
+</section>
 </main><footer>DEEP TIME · SO BELOW · DRUMM GIZA MODEL · CONCEPTUAL RESEARCH VISUALISATION</footer>
 <script>
 const groups={electric:['layerElectric'],geo:['layerGeo'],chem:['layerChem'],evidence:['layerEvidence']};const states={electric:true,geo:true,chem:true,evidence:true};
@@ -315,4 +343,12 @@ const nodeDetails={"lightning":["1 · Atmospheric lightning input","Lightning is
 function inspectNode(key){const n=nodeDetails[key];if(!n)return;const ids=['nodeTitle','nodeSummary','nodeInputs','nodeOutputs','nodeMechanism','nodeEvidence','nodeTest'];ids.forEach((id,i)=>document.getElementById(id).textContent=n[i]);document.querySelectorAll('.hotspot').forEach(el=>{const active=el.dataset.node===key;el.setAttribute('aria-pressed',String(active));el.style.opacity=active?'1':'.72';el.style.filter=active?'drop-shadow(0 0 5px #c7e38a)':'';});}
 document.querySelectorAll('.hotspot').forEach(el=>{el.addEventListener('click',()=>inspectNode(el.dataset.node));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectNode(el.dataset.node);}});});
 inspectNode('lightning');
+const analogueData={
+isotope:"Guadalupe's sulfur-isotope data provide a stronger source test than mineral resemblance alone. Giza needs δ³⁴S measurements on gypsum, alunite and pyrite, paired with local potential source materials and controls.",
+gas:"Badawy proposes H₂S associated with hydrocarbon seepage from Cretaceous reservoirs. The paper does not directly measure a live gas seep, methane, pressure, flow rate or a local reservoir. Seek well logs, fault maps, gas geochemistry and migration-path evidence specific to the Giza–Abu Rawash subsurface.",
+mineral:"Natroalunite, gypsum, iron/manganese oxides, pyrite and bituminous matter are reported in the Giza study. Similar alunite, gypsum and sulfur minerals occur in Guadalupe caves. This is compatible with acid-sulfate processes, but minerals alone do not uniquely identify the source.",
+time:"The host rocks are Middle Eocene. That does not date later alteration, bitumen, pyrite or vein formation. Establish relative sequence from cross-cutting textures and seek suitable geochronology before linking any deposit to Fourth Dynasty activity.",
+human:"Natural sulfuric-acid alteration can create cavities, mineral veins and reactive feedstocks without human intervention. To argue for exploitation, require securely dated installations, process residues, diagnostic vessels, coherent inputs/by-products and spatial association. A naturally occurring chemical system is not itself an industrial plant."
+};
+const aq=document.getElementById('analogueQuestion');if(aq){aq.addEventListener('change',()=>{document.getElementById('analogueOutput').textContent=analogueData[aq.value];});}
 </script></body></html>
