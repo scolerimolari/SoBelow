@@ -218,6 +218,6 @@ $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach
  const wanted=["story","geologyExplorer","profileExplorer","roadmap"];
  wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;if(p.classList.contains('is-folded')){p.classList.remove('is-folded');const b=p.querySelector(':scope>.fold-title .fold-toggle');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}targets.forEach(x=>{const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+x.panel.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
  header.appendChild(nav);
- const first=nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
+ const defaultId='geologyExplorer';const first=nav.querySelector('a[href="#'+defaultId+'"]')||nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
 })();
 </script></body></html>
