@@ -82,6 +82,20 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 .drumm-operation-visual img{display:block;width:100%;height:auto;max-height:44vh;object-fit:contain;object-position:center;border-radius:8px;background:#090e0b;}
 .drumm-operation-visual figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:8px;font-size:11px;color:var(--muted);line-height:1.45;}
 .drumm-operation-visual figcaption strong{color:#e8b65b;letter-spacing:.08em;font-size:10px;}
+
+.drumm-animation-fallback{display:none;position:relative;overflow:hidden;border-radius:8px;background:#101811;}
+.drumm-operation-visual.gif-missing .drumm-animation-fallback{display:block;}
+.drumm-operation-visual.gif-missing>img{display:none;}
+.drumm-animation-fallback svg{display:block;width:100%;height:auto;max-height:44vh;}
+.drumm-fallback-caption{padding:7px 10px;color:#e8b65b;font-size:10px;letter-spacing:.08em;text-align:center;}
+.dr-pulse{stroke-dasharray:20 10;animation:drStrike 2.8s infinite;}
+.dr-flow{stroke-dasharray:12 12;animation:drFlow 2.4s linear infinite;}
+.dr-flow-delay{animation-delay:1.1s;}
+.dr-water-flow{animation:drWater 4s linear infinite;}
+@keyframes drStrike{0%,12%,100%{opacity:.08}3%,8%{opacity:1}10%{opacity:.25}}
+@keyframes drFlow{from{stroke-dashoffset:96;opacity:.3}to{stroke-dashoffset:0;opacity:1}}
+@keyframes drWater{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dr-pulse,.dr-flow,.dr-water-flow{animation:none}}
 </style></head><body>
 <header class="workspace-head"><h1>DRUMM MODELS</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html">01 · DEEP TIME</a><a href="./drumm-giza.html" aria-current="page">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>A full conceptual reconstruction of Geoffrey Drumm's proposed Giza system: atmospheric electricity, megalithic pathways, geology, feedstocks and chemical processing.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> This workspace visualises Drumm's proposed system, including unverified components. Its outputs are hypotheses, not archaeological findings. Evidence must be independently established in Deep Time.</div><p><span class="pill">Conceptual reconstruction</span><span class="pill">Process chemistry</span><span class="pill">Hypotheses labelled</span></p></div></details></header>
 <main>
@@ -89,7 +103,32 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 <div class="eyebrow">SYSTEM OVERVIEW · SELECT A LAYER</div><h2 style="font-size:24px">From storm energy to chemical outputs</h2>
 <p class="sub">This is a conceptual reconstruction of the model presented by Geoffrey Drumm in Land of Chem and discussed in the Danny Jones interview. It is not a verified reconstruction of an ancient installation. Select layers to isolate the proposed energy, geological and chemical relationships.</p>
 <figure class="drumm-operation-visual">
-  <img src="./assets/drumm-giza-operation.gif" alt="Animated conceptual sequence showing a proposed lightning interception, energy routing through the Giza plateau, subsurface water and mineral reactions, and hypothetical chemical processing." loading="eager">
+  <img src="./assets/drumm-giza-operation.gif" alt="Animated conceptual sequence showing a proposed lightning interception, energy routing through the Giza plateau, subsurface water and mineral reactions, and hypothetical chemical processing." loading="eager" onerror="this.closest('figure').classList.add('gif-missing')" onload="this.closest('figure').classList.remove('gif-missing')">
+  <div class="drumm-animation-fallback" aria-label="Animated conceptual fallback of the proposed system">
+    <svg viewBox="0 0 1000 480" role="img" aria-label="Conceptual animation: lightning strikes a pyramid, a proposed energy route crosses the plateau, subsurface water and mineral reactions feed hypothetical processing vessels.">
+      <defs>
+        <linearGradient id="drSky" x2="0" y2="1"><stop stop-color="#172a3a"/><stop offset="1" stop-color="#b17b43"/></linearGradient>
+        <linearGradient id="drGround" x2="0" y2="1"><stop stop-color="#7b6848"/><stop offset="1" stop-color="#292f29"/></linearGradient>
+        <linearGradient id="drWater" x2="0" y2="1"><stop stop-color="#2a8491"/><stop offset="1" stop-color="#153d48"/></linearGradient>
+        <filter id="drGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="1000" height="480" fill="url(#drSky)"/>
+      <path d="M0 235Q160 215 320 232T640 226T1000 230V480H0Z" fill="url(#drGround)"/>
+      <path d="M0 335Q180 318 350 338T700 332T1000 337V480H0Z" fill="#243b35"/>
+      <path d="M0 405Q230 390 480 409T1000 403V480H0Z" fill="url(#drWater)" opacity=".9"/>
+      <path d="M0 405Q230 390 480 409T1000 403" fill="none" stroke="#77bfd0" stroke-width="3" stroke-dasharray="12 9"/>
+      <g fill="#a58a5b" stroke="#d4b77a" stroke-width="2"><path d="M90 235L190 58L290 235Z"/><path d="M300 235L370 112L440 235Z"/><path d="M485 235L550 128L615 235Z"/></g>
+      <path d="M685 235l26-25 34 8 20 17z" fill="#b49b70"/><path d="M690 230q24-18 50-7" fill="none" stroke="#dfc18d" stroke-width="5"/>
+      <g fill="none" stroke="#e8b65b" stroke-width="5" filter="url(#drGlow)"><path class="dr-pulse" d="M190 20L160 82L195 77L175 135L190 58"/><path class="dr-flow" d="M190 58L190 236L370 270L550 294L740 270L845 270"/><path class="dr-flow dr-flow-delay" d="M370 270L370 365L550 382L740 365"/></g>
+      <g fill="none" stroke="#77bfd0" stroke-width="4" stroke-dasharray="8 8"><path class="dr-water-flow" d="M75 420Q260 390 430 422T800 414T970 425"/></g>
+      <g stroke="#c7e38a" fill="#394b3b" stroke-width="3"><rect x="790" y="185" width="70" height="50" rx="8"/><rect x="875" y="168" width="72" height="67" rx="8"/><path d="M820 185V155H832V185M907 168V140H919V168" fill="none"/></g>
+      <g fill="#e9e1fa" font-size="16" font-family="sans-serif"><text x="785" y="125">PROPOSED PROCESSING</text><text x="36" y="455">BEDROCK / WATER INTERFACE</text><text x="35" y="35">CONCEPTUAL MODEL · NOT TO SCALE</text></g>
+      <g fill="none" stroke="#b8a0df" stroke-width="3" stroke-dasharray="7 7"><path d="M550 294Q690 120 790 185"/></g>
+      <g fill="#e8b65b" font-size="13" font-family="sans-serif"><text x="305" y="295">PROPOSED STONE ROUTE</text><text x="805" y="255">REACTION / COLLECTION</text></g>
+      <circle cx="190" cy="58" r="13" fill="#fff1b2" filter="url(#drGlow)"/>
+    </svg>
+    <div class="drumm-fallback-caption">LIVE CONCEPTUAL SEQUENCE · LIGHTNING → ROUTING → GEOLOGY / WATER → PROCESSING</div>
+  </div>
   <figcaption><strong>THE SYSTEM IN OPERATION · CONCEPTUAL VISUALISATION</strong><span>Storm input → proposed monument capture → stone/mineral pathways → bedrock and groundwater interfaces → chemical processing. This is an illustration of Drumm's hypothesis, not a reconstruction of verified ancient machinery.</span></figcaption>
 </figure>
 <div class="controls"><button id="all" aria-pressed="true">All layers</button><button id="electric" aria-pressed="true">Electrical</button><button id="geo" aria-pressed="true">Geology &amp; water</button><button id="chem" aria-pressed="true">Chemical pathways</button><button id="evidence" aria-pressed="true">Evidence markers</button></div>
