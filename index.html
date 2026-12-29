@@ -2,6 +2,57 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101812"><title>DEEP TIME · GIZA Geological Explorer</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#151e17;--line:#344536;--text:#e9f0e7;--muted:#a5b5a2;--lime:#c7e38a;--amber:#e8b65b;--red:#e58c72}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263c29,#0b100d 65%);color:var(--text);font:15px system-ui,sans-serif}header,main{max-width:1120px;margin:auto;padding:17px}header{border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:.18em;color:var(--lime);font-size:11px;font-weight:800}h1{font-size:clamp(28px,5vw,46px);margin:5px 0}h2{font-size:18px;margin:0 0 12px}.sub{color:var(--muted);max-width:800px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}.card{background:linear-gradient(145deg,#19251b,#111812);border:1px solid var(--line);border-radius:14px;padding:16px}.control{display:grid;grid-template-columns:1fr auto;gap:8px;margin:13px 0}.control input{grid-column:1/-1;width:100%;accent-color:var(--lime)}label,small,.muted{color:var(--muted)}output{color:var(--lime);font-variant-numeric:tabular-nums}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--lime);font-size:12px;margin:2px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#0d140f;border:1px solid #29382b;border-radius:10px;padding:11px;min-width:0}.metric b{display:block;font-size:clamp(17px,3vw,22px);color:var(--lime);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric span{font-size:12px;color:var(--muted)}select,button{background:#202d22;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--lime)}canvas{width:100%;height:230px;background:#0b120d;border:1px solid var(--line);border-radius:10px}.wide{grid-column:1/-1}.note{font-size:12px;color:var(--muted);line-height:1.55}.warning{border-left:3px solid var(--amber);padding-left:11px}.good{color:var(--lime)}.bad{color:var(--red)}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center;text-align:center}.node{padding:14px 5px;border:1px solid #536a4b;border-radius:10px;background:#1a281b;font-size:12px}.arrow{color:var(--amber);font-size:22px}a{color:var(--lime)}footer{padding:24px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:520px){header,main{padding:13px}.map{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+
+/* APP WORKSPACE · compact full-screen layout */
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{height:100dvh;min-height:0;display:flex;flex-direction:column}
+header{flex:0 0 auto;width:100%;max-width:none;padding:9px clamp(10px,2vw,24px) 7px;background:rgba(11,16,13,.96);border-bottom:1px solid var(--line);z-index:20}
+header h1{font-size:clamp(20px,3vw,30px);margin:2px 0}
+header .sub{font-size:12px;line-height:1.35;margin:3px 0;max-width:100%}
+header p{margin:5px 0 2px}
+header .tabs{margin:6px 0 0}
+main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:1500px;margin:0 auto;padding:10px clamp(10px,2vw,24px) 30px}
+.appnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:5px 0 2px;margin:3px 0 0}
+.appnav a{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:#17231a;color:var(--muted);padding:7px 10px;font-size:12px}
+.appnav a[aria-current="page"]{border-color:var(--lime);color:var(--lime);background:#223123}
+.foldable{padding:0;overflow:hidden}
+.fold-title{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;min-height:52px}
+.fold-title .eyebrow{margin-right:auto;font-size:10px}
+.fold-title h2{margin:0;font-size:clamp(15px,2vw,19px)!important;line-height:1.25}
+.fold-toggle{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:#202d22;color:var(--lime);padding:7px 10px;font-size:12px}
+.fold-body{padding:0 14px 14px}
+.foldable.is-folded>.fold-body{display:none}
+.foldable.is-folded>.fold-title{border-bottom:0}
+.foldable:not(.is-folded)>.fold-title{border-bottom:1px solid var(--line);margin-bottom:10px}
+.card{scroll-margin-top:8px}
+.metric{min-width:0}
+.diagram svg{max-height:58vh}
+canvas{max-height:42vh}
+button,select,input{touch-action:manipulation}
+@media(max-width:650px){
+ header{padding:7px 10px 5px}
+ header .eyebrow{font-size:9px}
+ header h1{font-size:20px}
+ header .sub{display:none}
+ header p{font-size:11px}
+ header .tabs .tab,header .tabs .back{padding:7px 9px;font-size:11px}
+ main{padding:8px 8px 24px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:9px 0}
+ .card{border-radius:11px}
+ .fold-title{padding:10px;gap:6px;flex-wrap:wrap}
+ .fold-title h2{flex:1 1 100%;order:3}
+ .fold-title .eyebrow{flex:1 1 auto}
+ .fold-body{padding:0 9px 10px}
+ .diagram svg{max-height:52vh}
+ .metric{padding:9px}
+ .metric b{font-size:17px}
+}
+@media(min-width:900px){
+ main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:10px}
+ main>section{grid-column:span 6;margin:0}
+ main>section.wide{grid-column:1/-1}
+ main>section>.fold-body>.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
 </style></head><body>
 <header><div class="eyebrow">DEEP TIME · LAND OF CHEM</div><h1>GIZA–07 · Geological Explorer</h1><div class="sub">Transient electrical network laboratory. A more rigorous, time-domain test bench for natural geology versus hypothetical engineered routing.</div><p><span class="pill">Time-domain circuit model</span><span class="pill">ERT-informed geology</span><span class="pill">Energy accounting</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a><a class="pill" href="./drumm-giza.html">Drumm's Giza model</a></p></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -135,4 +186,38 @@ ids.forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';run(
 ['rho','pathL','area'].forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';$('geoPreset').value='custom';run()}));
 $('geoPreset').addEventListener('change',()=>{let z=$('geoPreset').value;let values={aquifer:60,marly:125,clay:4,limestone:2000,surface:625};if(values[z])$('rho').value=values[z];run()});
 $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach(id=>$(id).value=defs[id]);$('rho').value=60;$('pathL').value=20;$('area').value=10;$('geoPreset').value='aquifer';$('scenario').value='0';run()};$('csv').onclick=()=>{let rows=Object.entries(last).filter(([k,v])=>typeof v!=='object').map(([k,v])=>k+','+v).join('\n');let blob=new Blob(['parameter,value\n'+rows],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='giza05-energy-balance.csv';a.click();URL.revokeObjectURL(a.href)};run();
+</script><script>
+/* Compact workspace navigation and collapsible research panels */
+(()=>{
+ const main=document.querySelector('main'),header=document.querySelector('header');
+ if(!main||!header)return;
+ const panels=[...main.querySelectorAll(':scope>section')];
+ const shortNames={"story":"Guide","geologyExplorer":"Geology","profileExplorer":"Survey atlas","roadmap":"Research plan"};
+ const nav=document.createElement('nav');nav.className='appnav';nav.setAttribute('aria-label','Workspace navigation');
+ const targets=[];
+ panels.forEach((panel,i)=>{
+  let h=panel.querySelector(':scope>h2');
+  let eyebrow=panel.querySelector(':scope>.eyebrow');
+  if(!h)return;
+  if(!panel.id)panel.id=(Object.entries(shortNames).find(([k,v])=>v===h.textContent.trim())||[])[0]||('lab-'+i);
+  if(panel.id==='lab-0'&&false)panel.id='systemMap';
+  const label=shortNames[panel.id]||h.textContent.trim().replace(/\s+/g,' ').slice(0,24);
+  const title=document.createElement('div');title.className='fold-title';
+  if(eyebrow){title.appendChild(eyebrow);eyebrow.style.margin='0'}
+  h.parentNode.insertBefore(title,h);title.appendChild(h);
+  const body=document.createElement('div');body.className='fold-body';
+  while(title.nextSibling){body.appendChild(title.nextSibling)}
+  panel.appendChild(body);panel.classList.add('foldable');
+  const btn=document.createElement('button');btn.type='button';btn.className='fold-toggle';btn.setAttribute('aria-expanded','false');
+  btn.textContent='Expand';title.appendChild(btn);
+  const initiallyOpen=panel.id==='geologyExplorer';
+  panel.classList.toggle('is-folded',!initiallyOpen);btn.textContent=initiallyOpen?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(initiallyOpen));
+  btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
+  targets.push({panel,label});
+ });
+ const wanted=["story","geologyExplorer","profileExplorer","roadmap"];
+ wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;if(p.classList.contains('is-folded')){p.classList.remove('is-folded');const b=p.querySelector(':scope>.fold-title .fold-toggle');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}targets.forEach(x=>{const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+x.panel.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
+ header.appendChild(nav);
+ const first=nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
+})();
 </script></body></html>
