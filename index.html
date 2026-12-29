@@ -9,7 +9,7 @@
 <section class="card"><h2>Network scenario</h2><label for="scenario">Select configuration</label><p><select id="scenario"><option value="0">A · Natural geology baseline (route open)</option><option value="1">B · Drumm-style resistive route</option><option value="2">C · Lower-resistance mineral route</option><option value="3">D · Capacitive junction route</option><option value="4">E · Integrated hypothetical route</option><option value="5">Manual configuration</option></select></p><p class="note" id="scenarioText">Baseline: lightning input divides between source impedance and the natural bedrock return. No deliberate A-to-B route is connected.</p>
 <div class="control"><label for="routeOn">Connect hypothetical A–B route</label><output id="routeOnOut">Off</output><input id="routeOn" type="range" min="0" max="1" step="1" value="0"></div>
 <div class="control"><label for="routeR">Route resistance</label><output id="routeROut">500 Ω</output><input id="routeR" type="range" min="1" max="5000" value="500"></div>
-<div class="control"><label for="geoR">Natural geology return resistance</label><output id="geoROut">100 Ω</output><input id="geoR" type="range" min="1" max="5000" value="100"></div>
+
 <div class="control"><label for="groundR">Node B grounding resistance</label><output id="groundROut">1000 Ω</output><input id="groundR" type="range" min="10" max="10000" value="1000"></div>
 <div class="control"><label for="loadR">Test load resistance</label><output id="loadROut">10 kΩ</output><input id="loadR" type="range" min="100" max="100000" value="10000"></div>
 </section>
@@ -35,7 +35,7 @@
 <section class="card"><h2>Evidence discipline & controls</h2><button id="reset">Reset model</button> <button id="csv">Export results CSV</button><p class="note warning">All lightning values and circuit parameters are user-selected modelling inputs, not measurements of ancient Giza. A successful numerical route does not establish that it existed or was used. A real lightning event is lethal; this is a software-only research model, not an engineering or construction guide.</p><p class="note">Energy balance includes source energy, source-impedance loss, geology loss, route loss, ground loss, load energy and residual capacitor storage. Small numerical residuals are expected from time discretisation.</p></section>
 </div></main><footer>DEEP TIME · GIZA–06 · Version 0.6 · ERT-informed research prototype</footer>
 <script>
-const ids=['routeOn','routeR','geoR','groundR','loadR','peakI','front','tail','sourceR','capA','capB'];
+const ids=['routeOn','routeR','groundR','loadR','peakI','front','tail','sourceR','capA','capB'];
 const defs={routeOn:0,routeR:500,geoR:100,groundR:1000,loadR:10000,peakI:30,front:8,tail:100,sourceR:1,capA:10,capB:100};
 const $=id=>document.getElementById(id);let last={},series={};
 const fmt=(n,u='')=>{if(!Number.isFinite(n))return '—';let a=Math.abs(n);if(a>=1e6)return (n/1e6).toFixed(3)+' M'+u;if(a>=1e3)return (n/1e3).toFixed(3)+' k'+u;if(a>=1)return n.toFixed(2)+' '+u; if(a>=.001)return (n*1e3).toFixed(2)+' m'+u;return (n*1e6).toFixed(2)+' μ'+u};
@@ -58,7 +58,7 @@ let dissip=Es+Egeo+Eroute+Eground+Eload;
 let residual=Esrc-dissip-capEnergy;
 return {peak1,peak2,Esrc,Es,Egeo,Eroute,Eground,Eload,capEnergy,dissip,residual,ts,a1,a2,curr,dt,n,tEnd};
 }
-function run(){let p={};ids.forEach(id=>p[id]=+$(id).value);let rho=+$('rho').value,L=+$('pathL').value,Acs=+$('area').value;p.geoR=Math.max(.001,rho*L/Acs);$('geoR').value=Math.min(5000,Math.max(1,p.geoR));let s=+$('scenario').value;
+function run(){let p={};ids.forEach(id=>p[id]=+$(id).value);let rho=+$('rho').value,L=+$('pathL').value,Acs=+$('area').value;p.geoR=Math.max(.001,rho*L/Acs);let s=+$('scenario').value;
 if(s===0)p.routeOn=0;if(s===1){p.routeOn=1;p.routeR=Math.max(p.routeR,350)}if(s===2){p.routeOn=1;p.routeR=Math.min(p.routeR,120)}if(s===3){p.routeOn=1;p.capB=Math.max(p.capB,1500)}if(s===4){p.routeOn=1;p.routeR=Math.min(p.routeR,250);p.capB=Math.max(p.capB,750)}
 $('routeOn').value=p.routeOn;$('routeR').value=p.routeR;$('capB').value=p.capB;
 let names=['Natural geology baseline','Drumm-style resistive route','Lower-resistance mineral route','Capacitive junction route','Integrated hypothetical route','Manual configuration'];
@@ -66,7 +66,7 @@ let descriptions=['Baseline: no deliberate A–B link. Current divides through s
 $('scenarioText').textContent=names[s]+'. '+descriptions[s];
 let r=solve(p);series=r;last={...p,...r};$('vA').textContent=fmt(r.peak1,'V');$('vB').textContent=fmt(r.peak2,'V');$('eLoad').textContent=fmt(r.Eload,'J');$('eInput').textContent=fmt(r.Esrc,'J');$('eLoss').textContent=fmt(r.dissip-r.Eload,'J');$('balance').textContent=fmt(r.residual,'J');
 $('summary').textContent='Simulation: '+r.n+' steps at '+(r.dt*1e6).toFixed(2)+' μs. Peak Node B / Node A ratio: '+(r.peak2/Math.max(r.peak1,1e-30)*100).toFixed(2)+'%. Final stored capacitor energy: '+fmt(r.capEnergy,'J')+'. Residual should approach zero as the time step is reduced.';
-$('rhoOut').textContent=rho+' Ω·m';$('pathLOut').textContent=L+' m';$('areaOut').textContent=Acs+' m²';$('derivedR').textContent=fmt(p.geoR,'Ω');let labels={routeOn:p.routeOn?'On':'Off',routeR:fmt(p.routeR,'Ω'),geoR:fmt(p.geoR,'Ω'),groundR:fmt(p.groundR,'Ω'),loadR:fmt(p.loadR,'Ω'),peakI:p.peakI+' kA',front:p.front+' μs',tail:p.tail+' μs',sourceR:p.sourceR+' Ω',capA:p.capA+' nF',capB:p.capB+' nF'};ids.forEach(id=>$(id+'Out').textContent=labels[id]);draw(r)}
+$('rhoOut').textContent=rho+' Ω·m';$('pathLOut').textContent=L+' m';$('areaOut').textContent=Acs+' m²';$('derivedR').textContent=fmt(p.geoR,'Ω');let labels={routeOn:p.routeOn?'On':'Off',routeR:fmt(p.routeR,'Ω'),groundR:fmt(p.groundR,'Ω'),loadR:fmt(p.loadR,'Ω'),peakI:p.peakI+' kA',front:p.front+' μs',tail:p.tail+' μs',sourceR:p.sourceR+' Ω',capA:p.capA+' nF',capB:p.capB+' nF'};ids.forEach(id=>$(id+'Out').textContent=labels[id]);draw(r)}
 function draw(r){let c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);let max=Math.max(1,...r.a1.map(Math.abs),...r.a2.map(Math.abs));x.strokeStyle='#344536';for(let j=0;j<=4;j++){let y=20+j*(h-45)/4;x.beginPath();x.moveTo(48,y);x.lineTo(w-15,y);x.stroke()}function line(arr,color){x.strokeStyle=color;x.lineWidth=2.5;x.beginPath();arr.forEach((v,i)=>{let px=48+i/(arr.length-1)*(w-65),py=h-25-(v/max)*(h-55);if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke()}line(r.a1,'#e8b65b');line(r.a2,'#c7e38a');x.fillStyle='#e8b65b';x.fillText('Node A',55,17);x.fillStyle='#c7e38a';x.fillText('Node B',130,17);x.fillStyle='#a5b5a2';x.fillText('0 ms',48,h-6);x.fillText((r.tEnd*1e3).toFixed(2)+' ms',w-90,h-6)}
 ids.forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';run()}));
 ['rho','pathL','area'].forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';$('geoPreset').value='custom';run()}));
