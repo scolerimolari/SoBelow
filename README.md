@@ -1,1 +1,46 @@
-# SoBelow
+# SoBelow · Giza research explorer
+
+SoBelow is a mobile-first research workspace for exploring the Giza Plateau and evaluating proposed ancient processes against archaeological, geological and geophysical evidence.
+
+## Two separate research faces
+
+- **Deep Time** is the evidence workspace. It maps the plateau, presents published survey geometry, compares survey paths with approximate mapped geology, and records the limits of current interpretations.
+- **Drumm Models** is a separate hypothesis workspace for Geoffrey Drumm's proposed Land of Chem / Giza mechanisms. Model outputs are scenarios, not historical evidence.
+
+The two faces inform one another, but a model result does not become evidence merely because it is physically imaginable or can be simulated.
+
+## Current development stages
+
+1. **Giza explorer:** interactive geographic map, monument references, survey atlas, map layers, search and fullscreen controls.
+2. **Evidence observatory:** guided evidence journey, searchable evidence register, competing explanations and falsifiable prediction standards.
+3. **Spatial intelligence:** the 55 published ERI, shallow seismic-refraction and GPR acquisition paths are compared with manually digitised geology and fault traces. These crossings are approximate map relationships, not subsurface discoveries.
+4. **Mechanism feasibility:** electrical, hydraulic, chemical and materials hypotheses each have explicit predictions, discriminating tests, failure criteria and conventional/natural alternatives.
+
+## Evidence and uncertainty
+
+The 2019 Giza geophysical paper reports 10 electrical resistivity imaging profiles, 26 shallow seismic-refraction profiles and 19 ground-penetrating radar profiles. Its primary focus is shallow groundwater and geotechnical hazard. The acquisition endpoints do not provide the full inversion sections or prove an engineered electrical, chemical or hydraulic system.
+
+Geology and fault vectors in the app are manually traced from a published figure and carry positional uncertainty. Monument footprints and some visitor map pins are approximate reference geometry, not survey-grade archaeological boundaries.
+
+Stage 4 uses established archaeological studies of Giza copper tools and Egyptian stone-working as conventional baselines. No claim of a novel process is promoted without a dated, site-specific and independently replicated diagnostic signature.
+
+## Running and contributing
+
+The site is static HTML, CSS and JavaScript and is deployed through GitHub Pages. It is designed for phone browsers and does not require an account or local installation.
+
+- Main workspace: [index.html](./index.html)
+- Drumm Models: [drumm-giza.html](./drumm-giza.html)
+- Historical GIZA–04 archive: [giza04-archive.html](./giza04-archive.html)
+
+A GitHub Actions workflow runs `scripts/validate_site.py` before deployment. It checks required research sections, duplicate IDs, fragment links, local link targets, safe external links and inline JavaScript syntax. These are static checks; they do not replace real-device interaction testing or independent scientific review.
+
+## Key sources
+
+- Sharafeldin et al. (2019), [Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza](https://gi.copernicus.org/articles/8/29/2019/).
+- Odler et al. (2021), [Arsenical copper tools of Old Kingdom Giza craftsmen: First data](https://www.sciencedirect.com/science/article/abs/pii/S2352409X21000808).
+- Serotta (2023), [Reading Tool Marks on Egyptian Stone Sculpture](https://rivista.museoegizio.it/article/reading-tool-marks-on-egyptian-stone-sculpture/).
+- [Photogrammetric measurement of dolerite quarrying](https://www.sciencedirect.com/science/article/pii/S2212054823000292) (2023).
+
+## Research rule
+
+Keep **observation**, **interpretation** and **hypothesis** separate. Prefer evidence that could disprove a proposed mechanism as much as evidence that might support it. Report uncertainty, alternative explanations and null results.
