@@ -1376,4 +1376,65 @@ inspect('GPR',GPR[0]);
 })();
 </script>
 
+
+<style id="sobelow-real-map-v1">
+#surveyAtlas .sobelow-geography{margin:14px 0 12px;border:1px solid #40513a;border-radius:14px;overflow:hidden;background:#101811}
+#surveyAtlas .sobelow-geography-head{padding:12px 13px 8px}
+#surveyAtlas .sobelow-geography-head strong{display:block;color:#e6efdc;font-size:16px}
+#surveyAtlas .sobelow-geography-head span{display:block;color:#aebda8;font-size:11px;line-height:1.4;margin-top:4px}
+#surveyAtlas #sobelowLeafletMap{height: min( sixty, 58vh);height:clamp(360px,58vh,560px);width:100%;background:#d8d1b8;z-index:1}
+#surveyAtlas .sobelow-map-actions{display:flex;gap:6px;overflow-x:auto;padding:9px 10px}
+#surveyAtlas .sobelow-map-actions button{flex:0 0 auto;border:1px solid #52694a;border-radius:9px;background:#1b291d;color:#e7efdf;padding:9px 11px;font-size:11px}
+#surveyAtlas .sobelow-map-actions button:active{background:#354b2e}
+#surveyAtlas .sobelow-geography .leaflet-popup-content-wrapper{border-radius:10px}
+#surveyAtlas .sobelow-geography .leaflet-popup-content{font:13px/1.45 system-ui,sans-serif;min-width:190px}
+#surveyAtlas .sobelow-geography .leaflet-popup-content b{font-size:14px}
+#surveyAtlas .sobelow-map-legend{padding:8px 12px;color:#b9c8b2;font-size:10px;line-height:1.4}
+#surveyAtlas .atlas-quickstart{display:none!important}
+#surveyAtlas .atlas-map-wrap:after{display:none}
+@media(max-width:650px){#surveyAtlas #sobelowLeafletMap{height:58vh;min-height:370px;max-height:520px}}
+</style>
+<script>
+/* SOBELOW · recognisable, geographic visitor map. Research SVG remains available below. */
+(()=>{
+ const root=document.getElementById('surveyAtlas');if(!root||root.dataset.geoMapV1)return;root.dataset.geoMapV1='1';
+ const intro=root.querySelector('.atlas-plain-intro');if(!intro)return;
+ intro.textContent='Explore the actual plateau. Tap a monument to learn what it is, what is known about it, and where the evidence is still uncertain.';
+ const panel=document.createElement('section');panel.className='sobelow-geography';panel.innerHTML=
+ '<div class="sobelow-geography-head"><strong>Giza Plateau · live geographic map</strong><span>Real-world map tiles with the principal monuments marked. Pan and zoom, or choose a landmark below.</span></div>'+
+ '<div id="sobelowLeafletMap" role="application" aria-label="Interactive map of the Giza Plateau"></div>'+
+ '<div class="sobelow-map-actions" aria-label="Jump to landmark">'+
+ '<button type="button" data-lat="29.9792" data-lon="31.1342" data-zoom="17">Great Pyramid</button>'+
+ '<button type="button" data-lat="29.9761" data-lon="31.1308" data-zoom="17">Khafre</button>'+
+ '<button type="button" data-lat="29.9725" data-lon="31.1285" data-zoom="17">Menkaure</button>'+
+ '<button type="button" data-lat="29.9753" data-lon="31.1376" data-zoom="18">Sphinx</button></div>'+
+ '<div class="sobelow-map-legend">Map base: © OpenStreetMap contributors. Monument pins are approximate visitor reference points, not survey-grade footprints.</div>';
+ intro.insertAdjacentElement('afterend',panel);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+ const load=()=>new Promise((resolve,reject)=>{if(window.L){resolve();return;}const js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.onload=resolve;js.onerror=reject;document.head.appendChild(js);});
+ const sites=[
+ {name:'Great Pyramid of Khufu',lat:29.9792,lon:31.1342,kind:'Pyramid',what:'The largest of the three main pyramids. Its visible monument is established archaeology; proposed construction methods and some internal interpretations remain debated.',evidence:'The standing structure, surveyed chambers, architectural features and archaeological context.',uncertain:'The precise construction sequence and the full logistics of material transport.'},
+ {name:'Pyramid of Khafre',lat:29.9761,lon:31.1308,kind:'Pyramid',what:'The middle pyramid, built for Khafre. Its surviving upper casing gives it a distinctive profile.',evidence:'The pyramid complex, associated temples and causeway are documented archaeological features.',uncertain:'Some details of construction organisation and the interpretation of individual subsurface anomalies.'},
+ {name:'Pyramid of Menkaure',lat:29.9725,lon:31.1285,kind:'Pyramid',what:'The smallest of the three principal Giza pyramids, with an associated temple and subsidiary pyramids.',evidence:'The monument complex and its architectural remains are mapped and studied.',uncertain:'The sequence and methods used in particular construction phases.'},
+ {name:'Great Sphinx',lat:29.9753,lon:31.1376,kind:'Monument',what:'A monumental limestone sculpture carved from the bedrock, associated with the Giza pyramid complex.',evidence:'Its carved form, geological setting and restoration history are directly observable and documented.',uncertain:'Debates remain over aspects of its precise chronology, phases of modification and weathering interpretation.'},
+ {name:'Khafre causeway',lat:29.9760,lon:31.1340,kind:'Processional causeway',what:'The monumental connection between Khafre’s upper temple and valley temple.',evidence:'The causeway is a mapped archaeological feature within the pyramid complex.',uncertain:'The exact chronology and construction details of all phases.'}
+ ];
+ let map;
+ load().then(()=>{
+  map=window.L.map('sobelowLeafletMap',{zoomControl:true,scrollWheelZoom:false}).setView([29.9761,31.1333],15);
+  window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+  sites.forEach((p,i)=>{
+   const marker=window.L.marker([p.lat,p.lon]).addTo(map);
+   marker.bindPopup('<b>'+p.name+'</b><br><span>'+p.kind+'</span><br>'+p.what+'<hr><b>What is established</b><br>'+p.evidence+'<br><br><b>What remains uncertain</b><br>'+p.uncertain);
+   const btn=panel.querySelector('[data-lat="'+p.lat+'"]');
+   if(btn)btn.addEventListener('click',()=>{map.flyTo([p.lat,p.lon],Number(btn.dataset.zoom)||17,{duration:.6});marker.openPopup();});
+  });
+  setTimeout(()=>map.invalidateSize(),250);
+  window.addEventListener('resize',()=>map&&map.invalidateSize());
+ }).catch(()=>{
+  const el=panel.querySelector('#sobelowLeafletMap');el.innerHTML='<div style="padding:20px;color:#263322;font:14px/1.5 system-ui">The live map could not load. Check your connection or content blocker. The research atlas remains available below.</div>';
+ });
+})();
+</script>
+
 </body></html>
