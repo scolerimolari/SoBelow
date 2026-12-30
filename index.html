@@ -249,7 +249,39 @@ a{color:#8db8d9}
 .dt4-grid b{display:block;color:#dfc276;font-size:12px}
 .dt4-grid span{display:block;color:#c7baa0;font-size:11px;margin-top:4px}
 @media(max-width:680px){.dt4-panel{grid-template-columns:1fr}.dt4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dt4-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dt4-tabs button{min-height:42px}}
-</style></head><body>
+</style>
+<style id="sobelow-stage5-css">
+#dataAcquisition{border:1px solid #a9853d!important;margin-top:14px}
+#dataAcquisition>h2{color:#dfc276}
+.dt5-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.dt5-stats>div,.dt5-paper,.dt5-gates{background:#0c1420;border:1px solid #394d61;border-radius:7px;padding:11px;min-width:0}
+.dt5-stats b{display:block;color:#dfbd72;font:700 21px Georgia,serif}
+.dt5-stats span,.dt5-gate-grid span{display:block;color:#c8c0ae;font-size:11px;line-height:1.4;margin-top:4px}
+.dt5-search-label{display:block;color:#dfbd72;font-size:12px;font-weight:700;margin-bottom:5px}
+#dt5Search{box-sizing:border-box;width:100%;padding:11px;border:1px solid #78643e;border-radius:6px;background:#080b10;color:#eee7d5;font:inherit}
+.dt5-filters{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 13px}
+.dt5-filters button{font-size:11px;padding:8px 10px}
+.dt5-filters button[aria-pressed=true]{background:#174a78!important;border-color:#d2b46b!important;color:#f4dfaa!important}
+.dt5-catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dt5-record{background:#e7d8b2;color:#302719;border:1px solid #b18e4c;border-radius:7px;padding:12px;min-width:0}
+.dt5-record h3{font:700 15px Georgia,serif;color:#174a78;margin:0 0 6px}
+.dt5-record p{font-size:12px;line-height:1.45;margin:7px 0}
+.dt5-record .dt5-meta{font-size:10px;color:#62543b;text-transform:uppercase;letter-spacing:.05em}
+.dt5-record a{color:#174a78;font-weight:700}
+.dt5-status{display:inline-block;border:1px solid #8b7446;border-radius:99px;padding:3px 7px;font-size:10px;color:#493a26;margin:3px 0}
+.dt5-record .dt5-next{border-top:1px solid #c4ad7e;padding-top:7px}
+.dt5-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.dt5-paper h3,.dt5-gates h3{font:700 16px Georgia,serif;color:#dfbd72;margin:0 0 8px}
+.dt5-paper ol{padding-left:19px;margin:0}
+.dt5-paper li{font-size:12px;line-height:1.5;color:#d6cfbd;margin:5px 0}
+.dt5-gates{margin-top:10px}
+.dt5-gate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dt5-gate-grid>div{padding:9px;background:#14253a;border:1px solid #4b6d87;border-radius:6px}
+.dt5-gate-grid b{color:#dfbd72;font-size:12px}
+.dt5-warning{border-left:3px solid #d2b46b;padding:9px 11px;background:#111720}
+@media(max-width:700px){.dt5-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dt5-catalogue,.dt5-columns{grid-template-columns:1fr}.dt5-gate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dt5-filters button{flex:1 1 42%}}
+</style>
+</head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
 <p class="sub">This model explores one question raised by Geoffrey Drumm's Land of Chem work: could natural electrical energy, stone structures and the geology beneath Giza have interacted as parts of a deliberately arranged system? We do not assume the answer is yes. We build a testable model and compare the proposed system with ordinary geology.</p>
@@ -631,7 +663,72 @@ a{color:#8db8d9}
  out.innerHTML='<div class="dt4-status">'+esc(d.status)+'</div><h3 style="color:#dfc276;font:700 20px Georgia,serif;margin:10px 0">'+esc(d.title)+'</h3><div class="dt4-panel"><article class="dt4-cell"><h3>What the evidence currently says</h3><p>'+esc(d.known)+'</p></article><article class="dt4-cell"><h3>Distinctive prediction</h3><p>'+esc(d.prediction)+'</p></article><article class="dt4-cell"><h3>Tests that discriminate</h3><ul>'+d.tests.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article><article class="dt4-cell"><h3>What would count against it?</h3><p>'+esc(d.against)+'</p></article><article class="dt4-cell" style="grid-column:1/-1"><h3>Competing explanations to test first</h3><p>'+esc(d.alternative)+'</p></article></div>';}
  buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.dt4)));show('electrical');
 })();
-</script></main><footer>DEEP TIME · GIZA–06 · Version 0.7 · Interactive geology and hypothesis layers</footer>
+</script>
+<section class="card wide" id="dataAcquisition">
+ <div class="eyebrow">DEEP TIME · STAGE 5</div>
+ <h2>Giza data acquisition &amp; verification</h2>
+ <p class="sub">Move from promising references to traceable, testable source data. This is an acquisition ledger, not a claim that every archive has been downloaded. Each record states what is actually available, what is already in SoBelow, what remains missing and the next practical step.</p>
+ <div class="dt5-stats"><div><b>9</b><span>catalogued source records</span></div><div><b>2</b><span>existing derived references in app</span></div><div><b>0</b><span>raw survey packages claimed as imported</span></div><div><b>2</b><span>coordinate reference roles defined</span></div></div>
+ <div class="dt5-controls">
+  <label class="dt5-search-label" for="dt5Search">Find a dataset or source</label>
+  <input id="dt5Search" type="search" placeholder="Try: Sphinx, laser scan, geology, ERI…" autocomplete="off">
+  <div class="dt5-filters" role="group" aria-label="Filter dataset records">
+   <button type="button" data-dt5-filter="all" aria-pressed="true">All records</button>
+   <button type="button" data-dt5-filter="priority" aria-pressed="false">Priority acquisition</button>
+   <button type="button" data-dt5-filter="available" aria-pressed="false">Public source route</button>
+   <button type="button" data-dt5-filter="inapp" aria-pressed="false">Already represented</button>
+  </div>
+ </div>
+ <div id="dt5Catalogue" class="dt5-catalogue" aria-live="polite"><p class="note">Loading the source register…</p></div>
+ <div class="dt5-columns">
+  <article class="dt5-paper"><h3>One coordinate framework — without erasing the originals</h3>
+   <ol><li><b>Preserve source coordinates.</b> Keep each source CRS, local grid, vertical datum, units and original file unchanged.</li><li><b>Canonical analysis frame.</b> Use WGS84 / UTM zone 36N (EPSG:32636) for metric Giza analysis only when the source transformation is documented and independently checked.</li><li><b>Display frame.</b> Convert verified geometry to WGS84 latitude/longitude (EPSG:4326) for the web map.</li><li><b>Local GPMP grid.</b> Do not invent a conversion. Require published control points and a reproducible transformation.</li><li><b>Uncertainty travels with geometry.</b> Store scale, control points, residuals, source resolution and estimated positional uncertainty.</li></ol>
+  </article>
+  <article class="dt5-paper"><h3>Data intake — mandatory checks</h3>
+   <ol><li>Original publisher, title, date, persistent URL and access date.</li><li>Original filename, file type, licence/permission and SHA-256 checksum.</li><li>CRS, units, vertical datum, coordinate epoch and control network.</li><li>Geometry type, attribute definitions, feature IDs and source page/table/figure.</li><li>Transformation parameters, ground-control points and independent checkpoints.</li><li>RMS residuals, positional uncertainty, topology checks and reviewer.</li></ol>
+  </article>
+ </div>
+ <div class="dt5-gates"><h3>Release gates before a dataset reaches the live map</h3>
+  <div class="dt5-gate-grid"><div><b>01 · Provenance</b><span>Source and licence verified; original preserved.</span></div><div><b>02 · Spatial reference</b><span>CRS and transformations explicit; no silent shifts.</span></div><div><b>03 · Independent check</b><span>Control points withheld from fitting; residuals reported.</span></div><div><b>04 · Scientific review</b><span>Observed, interpreted and inferred features separated.</span></div></div>
+ </div>
+ <p class="note dt5-warning"><b>Current boundary:</b> the existing 55 survey paths are transcribed published acquisition geometry. The app does not yet contain the full raw ERI, seismic or GPR datasets; the AERA laser point cloud; or a complete authoritative GPMP GIS. Stage 5 makes those gaps visible rather than filling them with guessed data.</p>
+</section>
+
+
+<script id="sobelow-stage5-catalogue">
+(function(){
+ const host=document.getElementById('dt5Catalogue'),search=document.getElementById('dt5Search');
+ if(!host||!search)return;
+ const buttons=[...document.querySelectorAll('[data-dt5-filter]')];
+ let records=[],filter='all';
+ const statusLabel={'partially-in-app':'Partly represented in app','request-or-locate-data':'Access route to establish','download-route-identified':'Public download route identified','archive-identified-not-ingested':'Archive identified · not ingested','report-only':'Published report only','digitised-reference-only':'Approximate digitised reference','reference-only':'Methods reference only'};
+ const priority=new Set(['DT-DATA-001','DT-DATA-002','DT-DATA-003','DT-DATA-006','DT-DATA-007','DT-DATA-008']);
+ function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+ function render(){
+  const q=search.value.trim().toLowerCase();
+  const shown=records.filter(r=>{
+   const hay=[r.id,r.title,r.theme,r.kind,r.source,r.limitations,r.next_step].join(' ').toLowerCase();
+   const match=!q||hay.includes(q);
+   const pass=filter==='all'||(filter==='priority'&&priority.has(r.id))||(filter==='available'&&['download-route-identified','archive-identified-not-ingested','report-only'].includes(r.status))||(filter==='inapp'&&r.in_app);
+   return match&&pass;
+  });
+  host.replaceChildren();
+  if(!shown.length){host.append(node('p','note','No source records match this search.'));return;}
+  shown.forEach(r=>{
+   const card=node('article','dt5-record'),meta=node('div','dt5-meta',r.id+' · '+r.theme+' · '+r.year),title=node('h3','',r.title),badge=node('span','dt5-status',statusLabel[r.status]||r.status),kind=node('p','',r.kind),source=node('p','',r.source),limit=node('p','',r.limitations),next=node('p','dt5-next','Next: '+r.next_step),link=node('a','', 'Open source record');
+   link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';
+   card.append(meta,title,badge,kind,source,limit,next,link);host.append(card);
+  });
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.dt5Filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+ search.addEventListener('input',render);
+ fetch('./data/giza-data-catalog.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{
+  if(!data||!Array.isArray(data.records))throw new Error('Invalid source register');
+  records=data.records;render();
+ }).catch(()=>{host.replaceChildren(node('p','note','The source register could not be loaded. Check that data/giza-data-catalog.json is present in the deployed site.'));});
+})();
+</script>
+</main><footer>DEEP TIME · GIZA–06 · Version 0.7 · Interactive geology and hypothesis layers</footer>
 <script>
 const ids=['routeOn','routeR','groundR','loadR','peakI','front','tail','sourceR','capA','capB'];
 const profileData={
@@ -689,7 +786,7 @@ $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach
 (()=>{
  const main=document.querySelector('main'),header=document.querySelector('header');
  if(!main||!header)return;
- const shortNames={story:'Guide',geologyExplorer:'Geology',profileExplorer:'Survey atlas',roadmap:'Research plan',coupledLab:'Coupled lab',spatialModel:'Subsurface model',surveyAtlas:'Giza map',evidenceBridge:'Evidence exchange',stage4Mechanisms:'Mechanism tests'};
+ const shortNames={story:'Guide',geologyExplorer:'Geology',profileExplorer:'Survey atlas',roadmap:'Research plan',coupledLab:'Coupled lab',spatialModel:'Subsurface model',surveyAtlas:'Giza map',evidenceBridge:'Evidence exchange',stage4Mechanisms:'Mechanism tests',dataAcquisition:'Data acquisition'};
  const panels=[...main.querySelectorAll('section')].filter(p=>p.querySelector(':scope>h2'));
  const nav=document.createElement('nav');nav.className='appnav';nav.setAttribute('aria-label','Research sections');
  const entries=[];
