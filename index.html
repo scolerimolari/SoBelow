@@ -1963,3 +1963,51 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
 @media(max-width:600px){.dt-spatial-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-spatial-controls{flex-direction:column}}
 </style>
 </body></html>
+
+<!-- DT-GIZA-12 · Leaflet fullscreen control-stack correction -->
+<style id="sobelow-giza12-fullscreen-stack">
+#surveyAtlas .sobelow-geography.geo-fullscreen{isolation:isolate}
+#surveyAtlas .sobelow-geography.geo-fullscreen #sobelowLeafletMap{z-index:1!important}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-geography-head{z-index:1003!important}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tools{
+ position:absolute!important;top:58px!important;left:8px!important;right:8px!important;
+ z-index:1002!important;max-height:34dvh!important;overflow:auto!important;
+ padding:8px!important;border:1px solid #8b713e!important;border-radius:10px!important;
+ background:rgba(8,12,18,.91)!important;backdrop-filter:blur(10px)!important;
+ box-shadow:0 5px 20px #0008!important
+}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tool-row{align-items:stretch}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-actions{z-index:1002!important}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-legend{display:none!important}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-layer-switches{flex-wrap:wrap;overflow:visible}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-search{min-width:min(100%,220px)}
+@media(max-width:650px){
+ #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-geography-head{top:env(safe-area-inset-top,0px)!important;padding:7px 9px!important}
+ #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tools{top:48px!important;left:6px!important;right:6px!important;max-height:32dvh!important;padding:7px!important}
+ #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tool-row{display:grid;grid-template-columns:1fr;gap:7px}
+ #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-base-switch{display:flex;gap:6px}
+ #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-base-switch button{flex:1;min-height:40px}
+ #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-actions{left:6px!important;right:6px!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
+}
+</style>
+<script id="sobelow-giza12-fullscreen-resize">
+(()=> {
+ const panel=document.querySelector('#surveyAtlas .sobelow-geography');
+ const mapEl=document.getElementById('sobelowLeafletMap');
+ if(!panel||!mapEl||panel.dataset.giza12Resize)return;
+ panel.dataset.giza12Resize='1';
+ const refresh=()=>{
+  const map=window.__sobelowGeoMap;
+  if(!map||!mapEl._leaflet_id)return;
+  requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+ };
+ if('ResizeObserver' in window){
+  const observer=new ResizeObserver(refresh);
+  observer.observe(panel);
+ }
+ document.addEventListener('fullscreenchange',refresh);
+ document.addEventListener('webkitfullscreenchange',refresh);
+ const button=document.getElementById('sobelowGeoFullscreen');
+ button?.addEventListener('click',()=>{setTimeout(refresh,180);setTimeout(refresh,520);});
+})();
+</script>
