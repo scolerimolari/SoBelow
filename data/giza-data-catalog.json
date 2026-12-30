@@ -41,14 +41,14 @@
       "theme": "Archaeology and survey control",
       "kind": "Survey points and monument geometry",
       "source": "Glen Dash Foundation for Archaeological Research",
-      "url": "https://www.dashfoundation.org/archaeology/survey.html",
+      "url": "https://www.dashfoundation.org/Surveys-at-Giza.htm",
       "year": 2012,
       "spatial_reference": "Survey coordinates and Google Earth/KMZ representation; preserve source coordinates and verify datum",
-      "availability": "Public survey download index identified",
+      "availability": "Public survey download index lists KMZ and spreadsheet files",
       "status": "download-route-identified",
       "in_app": false,
-      "limitations": "The index lists KMZ survey products and control points. KMZ display coordinates must not be mistaken for original field-book or local-grid observations.",
-      "next_step": "Acquire latest pyramid corner/centre, GDFS survey seasons and GPMP control-monument files; preserve original KMZ and extracted source tables."
+      "limitations": "The source index lists GDFS-2012-for-GE-21vii18.kmz, GDFS-2015-Master-25iii17-edited-child.xlsx, GDFS-2016-23ix18.xlsx, GDFS-2018-12xii18.xlsx, GPMP-Control-Monuments.kmz, Petries-Stations.kmz and pyramid corner/centre KMZ. These are public source products, but none has yet been ingested into SoBelow. Preserve original coordinates and confirm local-grid transformations; Google Earth display coordinates are not a substitute for field-book records.",
+      "next_step": "Acquire and checksum the listed files. Start with GPMP-Control-Monuments.kmz and GDFS 2015/2016/2018 spreadsheets; document coordinate fields, units, feature IDs, source photos and local-grid links before converting or mapping."
     },
     {
       "id": "DT-DATA-004",
