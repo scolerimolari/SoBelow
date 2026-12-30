@@ -360,6 +360,10 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <button type="button" id="atlasIntersections" aria-pressed="true">Candidate intersections · ON</button>
 <button type="button" id="atlasProbe" aria-pressed="false">Coordinate probe · OFF</button>
 <button type="button" id="atlasReset">Reset</button>
+<button type="button" id="atlasZoomIn" aria-label="Zoom in">＋ Zoom</button>
+<button type="button" id="atlasZoomOut" aria-label="Zoom out">－ Zoom</button>
+<button type="button" id="atlasHome" aria-label="Reset map view">Fit map</button>
+<span id="atlasZoomReadout" class="pill" aria-live="polite">100% · Drag to pan · Pinch to zoom</span>
 </div>
 <div class="atlas-layout">
 <div class="atlas-map-wrap"><svg id="gizaSurveyMap" viewBox="0 0 960 650" role="img" aria-label="Coordinate map of 55 ERI, SSR and GPR geophysical transects published for the Giza Plateau in 2019.">
@@ -808,6 +812,115 @@ inspect('GPR',GPR[0]);
  // Keep the map full-width on narrow screens and prevent the old 580px scroll trap.
  const svg=document.getElementById('gizaSurveyMap');
  if(svg){svg.style.minWidth='0';svg.style.width='100%';svg.style.height='auto';}
+})();
+</script>
+
+<style>
+/* DT-GIZA-16 · touch-first spatial navigation */
+#surveyAtlas #gizaSurveyMap{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#surveyAtlas #gizaSurveyMap.is-dragging{cursor:grabbing}
+#surveyAtlas #gizaSurveyMap .atlas-feature-hit{cursor:pointer}
+#surveyAtlas #gizaSurveyMap .atlas-feature-hit:focus{outline:none;filter:brightness(1.45)}
+#surveyAtlas .atlas-spatial-readout{margin:8px 0;padding:10px 11px;border:1px solid #536a4b;border-radius:9px;background:#111a13;font-size:12px;line-height:1.5;color:var(--muted)}
+#surveyAtlas .atlas-spatial-readout b{color:var(--lime)}
+#surveyAtlas .atlas-toolbar #atlasZoomReadout{align-self:center;font-size:10px}
+@media(max-width:650px){
+ #surveyAtlas .atlas-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #surveyAtlas .atlas-toolbar button{min-height:40px;font-size:11px;padding:7px 4px}
+ #surveyAtlas .atlas-toolbar #atlasZoomReadout{grid-column:1/-1;text-align:center}
+ #surveyAtlas .atlas-map-wrap{border-radius:9px}
+}
+</style>
+<script>
+/* DT-GIZA-16 · viewBox navigation; keeps all existing survey geometry and handlers intact */
+(()=>{
+ const root=document.getElementById('surveyAtlas');
+ const map=document.getElementById('gizaSurveyMap');
+ if(!root||!map||map.dataset.spatialNav16)return;
+ map.dataset.spatialNav16='1';
+ const base={x:0,y:0,w:960,h:650};
+ let view={...base}, pointers=new Map(), drag=null, pinch=null, moved=false;
+ const readout=root.querySelector('#atlasZoomReadout');
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const zoomPct=()=>Math.round(base.w/view.w*100);
+ function render(){
+   map.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
+   if(readout)readout.textContent=zoomPct()+'% · Drag to pan · Pinch to zoom';
+ }
+ function bounded(v){
+   const minW=base.w/8,maxW=base.w;
+   v.w=clamp(v.w,minW,maxW);v.h=v.w*base.h/base.w;
+   v.x=clamp(v.x,base.x,base.x+base.w-v.w);
+   v.y=clamp(v.y,base.y,base.y+base.h-v.h);
+   return v;
+ }
+ function point(e){
+   const r=map.getBoundingClientRect();
+   return {x:(e.clientX-r.left)/r.width*view.w+view.x,y:(e.clientY-r.top)/r.height*view.h+view.y};
+ }
+ function zoomAt(factor,c){
+   const w=clamp(view.w/factor,base.w/8,base.w),h=w*base.h/base.w;
+   const rx=(c.x-view.x)/view.w,ry=(c.y-view.y)/view.h;
+   view=bounded({x:c.x-rx*w,y:c.y-ry*h,w,h});render();
+ }
+ function reset(){view={...base};render();}
+ root.querySelector('#atlasZoomIn')?.addEventListener('click',()=>zoomAt(1.5,{x:view.x+view.w/2,y:view.y+view.h/2}));
+ root.querySelector('#atlasZoomOut')?.addEventListener('click',()=>zoomAt(1/1.5,{x:view.x+view.w/2,y:view.y+view.h/2}));
+ root.querySelector('#atlasHome')?.addEventListener('click',reset);
+ map.addEventListener('wheel',e=>{e.preventDefault();const c=point(e);zoomAt(e.deltaY<0?1.18:1/1.18,c);},{passive:false});
+ map.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   map.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   moved=false;
+   if(pointers.size===1){drag={id:e.pointerId,start:{x:e.clientX,y:e.clientY},view:{...view}};pinch=null;}
+   else if(pointers.size===2){
+     const a=[...pointers.values()];pinch={distance:Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y),center:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},view:{...view}};
+     drag=null;
+   }
+ });
+ map.addEventListener('pointermove',e=>{
+   if(!pointers.has(e.pointerId))return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pointers.size===1&&drag){
+     const r=map.getBoundingClientRect(),dx=(e.clientX-drag.start.x)/r.width*drag.view.w,dy=(e.clientY-drag.start.y)/r.height*drag.view.h;
+     if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+     view=bounded({...drag.view,x:drag.view.x-dx,y:drag.view.y-dy});render();
+   }else if(pointers.size===2&&pinch){
+     const a=[...pointers.values()],dist=Math.max(1,Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y)),center={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+     const r=map.getBoundingClientRect(),factor=dist/pinch.distance;
+     const cx=(center.x-r.left)/r.width*pinch.view.w+pinch.view.x,cy=(center.y-r.top)/r.height*pinch.view.h+pinch.view.y;
+     const w=clamp(pinch.view.w/factor,base.w/8,base.w),h=w*base.h/base.w,rx=(cx-pinch.view.x)/pinch.view.w,ry=(cy-pinch.view.y)/pinch.view.h;
+     view=bounded({x:cx-rx*w,y:cy-ry*h,w,h});moved=true;render();
+   }
+ });
+ const end=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;if(!pointers.size){drag=null;map.classList.remove('is-dragging');} };
+ map.addEventListener('pointerup',end);map.addEventListener('pointercancel',end);map.addEventListener('lostpointercapture',end);
+ map.addEventListener('pointerdown',()=>map.classList.add('is-dragging'));
+ map.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false;}},true);
+ const inspector=root.querySelector('.atlas-inspector');
+ if(inspector&&!inspector.querySelector('#atlasSpatialSelection')){
+   const panel=document.createElement('div');panel.id='atlasSpatialSelection';panel.className='atlas-spatial-readout';
+   panel.innerHTML='<b>SPATIAL FEATURE INSPECTOR</b><br>Select a mapped geological unit or fault trace to inspect its classification and evidence limits.';
+   inspector.insertBefore(panel,inspector.firstChild);
+   const describe=(kind,name,classification)=>{
+     panel.replaceChildren();
+     const b=document.createElement('b');b.textContent=kind.toUpperCase()+' · '+name;panel.appendChild(b);
+     const p=document.createElement('div');p.textContent=classification+' This is a mapped interpretation, not proof of a subsurface structure or active process.';panel.appendChild(p);
+   };
+   map.querySelectorAll('[data-feature]').forEach(el=>{
+     el.classList.add('atlas-feature-hit');el.setAttribute('tabindex','0');el.setAttribute('role','button');
+     const title=el.querySelector('title')?.textContent||el.getAttribute('data-feature');
+     const run=()=>{map.querySelectorAll('[data-feature]').forEach(x=>x.setAttribute('stroke-width','2'));el.setAttribute('stroke-width','4');describe('Geological unit',title,'Approximate hand-digitised formation boundary; indicative positional uncertainty ±100–200 m.');};
+     el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
+   });
+   map.querySelectorAll('[data-fault]').forEach(el=>{
+     el.classList.add('atlas-feature-hit');el.setAttribute('tabindex','0');el.setAttribute('role','button');
+     const title=el.querySelector('title')?.textContent||el.getAttribute('data-fault');
+     const run=()=>describe('Fault trace',title,title.includes('Observed')?'Trace shown as observed on the published source map.':'Trace shown as inferred on the published source map.');
+     el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
+   });
+ }
+ render();
 })();
 </script>
 </body></html>
