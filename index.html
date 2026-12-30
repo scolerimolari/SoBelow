@@ -1596,6 +1596,23 @@ body.sobelow-map-lock{overflow:hidden!important;overscroll-behavior:none!importa
  ];
  const cardsRoot=register.querySelector('#dtEvidenceCards'),search=register.querySelector('#dtEvidenceSearch'),filters=[...register.querySelectorAll('[data-evidence-filter]')];
  const render=()=>{const q=search.value.trim().toLowerCase(),filter=filters.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.evidenceFilter||'all';const found=cards.filter(c=>(filter==='all'||c.type===filter)&&(c.title+' '+c.method+' '+c.body+' '+c.source).toLowerCase().includes(q));cardsRoot.innerHTML=found.map(c=>'<article class="dt-evidence-card" data-status="'+c.type+'"><div class="dt-evidence-card-top"><span class="dt-status '+c.type+'">'+c.type+'</span><small>'+c.method+'</small></div><h3>'+c.title+'</h3><p>'+c.body+'</p><small>'+c.source+'</small><a href="'+c.url+'" target="_blank" rel="noopener">Open source / model ↗</a></article>').join('')||'<p class="note">No matching evidence cards. Try a broader search.</p>';};
+
+ // Stage 2 completion: falsifiable prediction bench and research-grade record standard.
+ const bench=document.createElement('section');bench.id='predictionBench';bench.className='card wide';
+ bench.innerHTML=`
+ <div class="eyebrow">DEEP TIME · TEST BENCH</div><h2>What would prove or disprove the proposed mechanisms?</h2>
+ <p class="sub">These are research tests, not claims that the mechanisms existed. Each proposed mechanism must make predictions that differ from ordinary geology, groundwater behaviour and known construction practices.</p>
+ <div class="dt-bench-summary"><b>Current result:</b> No mechanism below is demonstrated by the currently indexed Giza survey geometry. All remain open research questions.</div>
+ <div class="dt-test-grid">
+  <article class="dt-test-card"><span class="dt-test-tag">HYPOTHESIS A · ELECTRICAL</span><h3>Engineered conductive pathway</h3><p><b>Prediction:</b> A continuous, spatially coherent electrical pathway follows a pre-specified route through identified materials or structures.</p><p><b>Test:</b> Repeat multi-electrode resistivity measurements; control for moisture, salinity, clay, fractures and lithology; independently compare with seismic and GPR data.</p><p><b>Would weaken it:</b> The anomaly disappears after environmental controls, fails to repeat, or follows ordinary geological boundaries rather than the proposed route.</p><small>Current status: untested as an engineered network.</small></article>
+  <article class="dt-test-card"><span class="dt-test-tag">HYPOTHESIS B · CHEMICAL</span><h3>Deliberate chemical processing</h3><p><b>Prediction:</b> A dated installation should contain a coherent combination of feedstock residues, reaction products, by-products, waste handling and suitable process infrastructure.</p><p><b>Test:</b> Context-controlled sampling; mineralogical and elemental analysis; residue chemistry; dating of associated deposits; compare predicted mass balance with available materials.</p><p><b>Would weaken it:</b> Required products or waste are absent in well-preserved contexts, residues fit ordinary craft or geological processes, or the installation is not contemporaneous.</p><small>Current status: no diagnostic process assemblage established here.</small></article>
+  <article class="dt-test-card"><span class="dt-test-tag">HYPOTHESIS C · HYDRAULIC</span><h3>Engineered water management</h3><p><b>Prediction:</b> Purpose-built channels, barriers, storage or control features should form a hydraulically coherent system with a measurable relationship to the proposed process.</p><p><b>Test:</b> Map elevations and gradients; compare groundwater levels and chemistry; identify construction joints, sediment sequences, flow deposits and dated hydraulic features.</p><p><b>Would weaken it:</b> Water movement is adequately explained by natural aquifers, topography and later drainage, with no contemporaneous engineered control system.</p><small>Current status: groundwater is a documented concern; a Drumm-linked engineered system is not demonstrated.</small></article>
+  <article class="dt-test-card"><span class="dt-test-tag">HYPOTHESIS D · MATERIALS</span><h3>Purposeful stone or mineral transformation</h3><p><b>Prediction:</b> Proposed processing should leave repeatable material signatures, spatially associated with facilities and waste streams, distinct from natural weathering and ordinary masonry work.</p><p><b>Test:</b> Petrography, XRD, SEM-EDS and elemental/isotopic comparisons between candidate materials, local geology, quarry sources and control samples.</p><p><b>Would weaken it:</b> Material signatures match local stone, natural alteration or known construction techniques, without a process-specific residue pattern.</p><small>Current status: no diagnostic transformation signature catalogued.</small></article>
+ </div>
+ <div class="dt-record-standard"><h3>Evidence record standard</h3><p>Every new claim entering Deep Time should carry these fields before it can influence a conclusion:</p><div class="dt-record-fields"><span>Source &amp; exact location</span><span>Direct observation or interpretation</span><span>Dating &amp; context</span><span>Spatial accuracy</span><span>Alternative explanations</span><span>Test that could falsify it</span><span>Reproducibility</span><span>Confidence &amp; unresolved gaps</span></div></div>
+ <div class="dt-stage2-close"><b>Stage 2 completion rule</b><p>Deep Time can report a mechanism as supported only when independent, dated and reproducible observations satisfy its predictions better than competing explanations. A map alignment, anomaly or plausible chemical reaction is not enough.</p></div>`;
+ register.insertAdjacentElement('afterend',bench);
+
  search.addEventListener('input',render);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));render();
 })();
 </script>
@@ -1676,4 +1693,23 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
 .dt-evidence-card a{color:#174a78!important}
 .dt-status.observed{background:#d9dfcf}.dt-status.interpretation{background:#e9d9ac}.dt-status.hypothesis{background:#e4c6ad}
 @media(max-width:720px){#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tools{background:#0b121bE8;padding:8px;border:1px solid #8b713e;border-radius:8px}}
-</style></body></html>
+<style id="sobelow-stage2-testbench-css">
+#predictionBench{margin-top:14px;border:1px solid #a9853d!important}
+#predictionBench h2,#predictionBench h3{color:#dfc276}
+.dt-bench-summary,.dt-stage2-close{padding:12px;border:1px solid #a9853d;border-left:4px solid #c6a45b;background:#101a26;color:#e8dfc8;border-radius:6px;margin:12px 0}
+.dt-test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.dt-test-card{padding:13px;border:1px solid #80683c;border-radius:7px;background:linear-gradient(145deg,#151f2b,#101720);min-width:0}
+.dt-test-card h3{font-family:Georgia,serif;font-size:17px;margin:7px 0;color:#dfc276}
+.dt-test-card p{font-size:13px;line-height:1.5;color:#e1d8c5}
+.dt-test-card p b{color:#d8b969}
+.dt-test-card small{display:block;margin-top:9px;padding-top:8px;border-top:1px solid #55472e;color:#b9ad94}
+.dt-test-tag{font-size:10px;letter-spacing:.1em;color:#9bc5e5;font-weight:800}
+.dt-record-standard{padding:13px;background:#e7d8b2;color:#302719;border:1px solid #b18e4c;border-radius:7px;margin-top:12px}
+.dt-record-standard h3{color:#302719!important;font-family:Georgia,serif}
+.dt-record-standard p{color:#55452e}
+.dt-record-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dt-record-fields span{font-size:12px;padding:8px;background:#f1e6cb;border:1px solid #c4ad7e;color:#493a26;border-radius:4px}
+.dt-stage2-close{border-left-color:#174a78}
+.dt-stage2-close p{margin:6px 0 0;color:#c8c0ae;line-height:1.5}
+@media(max-width:720px){.dt-test-grid{grid-template-columns:1fr}.dt-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></style></body></html>
