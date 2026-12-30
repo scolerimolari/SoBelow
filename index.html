@@ -393,6 +393,7 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <div class="atlas-meta"><b>Interpretation boundary</b><span id="atlasInterpretation">A survey path is not a subsurface image. Subsurface interpretations require the corresponding inversion or radargram.</span></div>
 </aside></div>
 <div class="atlas-legend"><span><i class="atlas-key eri"></i>ERI</span><span><i class="atlas-key ssr"></i>SSR</span><span><i class="atlas-key gpr"></i>GPR</span><span><i class="atlas-key selected"></i>Selected</span></div>
+<p class="note">Archaeological base plan: <a href="https://aeraweb.org/projects/gpmp/" target="_blank" rel="noopener">Ancient Egypt Research Associates · Giza Plateau Mapping Project</a>. AERA reports that the Glen Dash Foundation Survey mapped the three main pyramids, mortuary temples, causeways, queens’ pyramids, quarries and surrounding surviving features. The monument outlines shown here are a first-pass digitisation of AERA’s published overview map, scale-calibrated against its 500 m bar and three pyramid-centre anchors. They are approximate and have not yet been checked against the original GPMP/GDFS survey files. <a href="https://www.dashfoundation.org/Surveys-at-Giza.htm" target="_blank" rel="noopener">Glen Dash Foundation survey data index</a>.</p>
 <p class="note">Geology source: Sharafeldin et al. (2019), Fig. 2, modified after Yehia (1985). The new vector traces are manually digitised, generalised interpretations of that printed figure—not author-supplied GIS data. They are approximate and carry an indicative positional uncertainty of ±100–200 m. The raster-to-atlas fit is still provisional; do not treat these as surveyed boundaries.</p>
 <div class="card" style="margin-top:12px"><h3 style="font-weight:800;color:var(--lime);padding:5px 0">Geological feature register · DT–GIZA–13</h3><p class="note">Candidate intersections are computed against the published transect endpoint segments and the approximate polygons/lines below. They are screening flags only: they do not prove a geological contact at depth, a transmissive fault, or a connection between features.</p><div id="geologySummary" class="atlas-meta">Calculating candidate intersections…</div><div id="geologyRegister" style="overflow:auto"></div>
 <div class="atlas-meta" style="margin-top:8px"><b>Positional uncertainty sensitivity</b><span>Choose an indicative buffer around the hand-digitised geology. This is a screening radius, not a statistical confidence interval.</span></div>
@@ -688,36 +689,82 @@ for(let n=3317000;n<=3318500;n+=500){const y=Y(n);svg('line',{x1:50,y1:y,x2:920,
 const color={ERI:'#f1c15e',SSR:'#74a8ee',GPR:'#e47c70'};
 /* Monument reference points: WGS84 public coordinate centres converted to UTM 36N.
    Approximate structure centres only; these are not surveyed corners or footprints. */
-const monuments=[
-{id:'MON-01',name:'Great Pyramid · Khufu',type:'Pyramid',lat:29.97917,lon:31.13417,e:319991.4,n:3317942.1,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'},
-{id:'MON-02',name:'Pyramid of Khafre',type:'Pyramid',lat:29.97611,lon:31.13083,e:319663.6,n:3317608.2,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'},
-{id:'MON-03',name:'Pyramid of Menkaure',type:'Pyramid',lat:29.97250,lon:31.12833,e:319415.8,n:3317212.0,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'},
-{id:'MON-04',name:'Great Sphinx',type:'Sphinx',lat:29.97526,lon:31.13758,e:320313.4,n:3317503.4,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'}
+/* AERA overview-plan digitisation. Pixel coordinates from the published AERA
+   Giza Plateau map (1000 x 800 image). Approximate similarity transform is
+   anchored to the three pyramid centres already plotted and checked against
+   the plan's 500 m scale bar. Not a substitute for the GPMP/GDFS survey GIS. */
+const planUTM=(x,y)=>({e:319321.369+1.65258*x-0.07431*y,n:3318111.29-0.07431*x-1.65258*y});
+const planXY=(p)=>{const q=planUTM(p[0],p[1]);return [X(q.e),Y(q.n)];};
+const monumentFeatures=[
+{id:'MON-01',name:'Great Pyramid · Khufu',kind:'pyramid',pts:[[347,15],[481,15],[481,149],[347,149]],status:'Plan-traced footprint; scale-calibrated approximate polygon.'},
+{id:'MON-02',name:'Pyramid of Khafre',kind:'pyramid',pts:[[147,236],[276,236],[276,365],[147,365]],status:'Plan-traced footprint; scale-calibrated approximate polygon.'},
+{id:'MON-03',name:'Pyramid of Menkaure',kind:'pyramid',pts:[[54,511],[119,511],[119,566],[54,566]],status:'Inner pyramid footprint interpreted from AERA overview plan; approximate.'},
+{id:'MON-05',name:'Khufu upper / mortuary temple',kind:'temple',pts:[[489,69],[519,69],[519,146],[489,146]],status:'Plan-traced temple outline; approximate georeferencing.'},
+{id:'MON-06',name:'Khafre upper / mortuary temple',kind:'temple',pts:[[279,282],[350,282],[350,320],[279,320]],status:'Plan-traced temple outline; approximate georeferencing.'},
+{id:'MON-07',name:'Khafre Valley Temple',kind:'temple',pts:[[635,368],[670,368],[670,408],[635,408]],status:'Plan-traced temple outline; approximate georeferencing.'},
+{id:'MON-08',name:'Sphinx Temple',kind:'temple',pts:[[635,289],[668,289],[668,328],[635,328]],status:'Plan-traced temple outline; approximate georeferencing.'},
+{id:'MON-09',name:'Menkaure upper / mortuary temple',kind:'temple',pts:[[140,516],[172,516],[172,556],[140,556]],status:'Plan-traced temple outline; approximate georeferencing.'},
+{id:'MON-10',name:'Menkaure Valley Temple',kind:'temple',pts:[[520,514],[554,514],[554,557],[520,557]],status:'Plan-traced temple outline; approximate georeferencing.'},
+{id:'MON-11',name:'Khafre causeway',kind:'causeway',pts:[[348,301],[390,314],[438,328],[488,344],[538,358],[586,372],[638,387]],status:'Centreline digitised from AERA overview; corridor width not surveyed here.'},
+{id:'MON-12',name:'Menkaure causeway',kind:'causeway',pts:[[170,536],[230,536],[290,536],[350,536],[410,536],[470,536],[521,536]],status:'Centreline digitised from AERA overview; corridor width not surveyed here.'},
+{id:'MON-13',name:'Queen pyramids · Khufu complex (group)',kind:'subsidiary',pts:[[0,0],[0,0]],status:'Not separately digitised in this overview layer; see archaeological plan references.'},
+{id:'MON-14',name:'Menkaure subsidiary / queens’ pyramids · group',kind:'subsidiary',pts:[[2,584],[19,584],[19,601],[2,601]],status:'Schematic group marker based on AERA overview; individual footprints require detailed survey data.'},
+{id:'ZONE-01',name:'Western Field Cemetery',kind:'zone',pts:[[0,0],[333,0],[333,224],[0,224]],status:'Schematic archaeological zone envelope from AERA overview; not an excavated boundary.'},
+{id:'ZONE-02',name:'Eastern Field Cemetery',kind:'zone',pts:[[490,57],[700,57],[700,270],[490,270]],status:'Schematic archaeological zone envelope from AERA overview; not an excavated boundary.'},
+{id:'ZONE-03',name:'Central Field Cemetery',kind:'zone',pts:[[350,315],[635,315],[635,505],[430,505],[350,430]],status:'Schematic archaeological zone envelope from AERA overview; not an excavated boundary.'},
+{id:'ZONE-04',name:'Khentkawes Town',kind:'zone',pts:[[430,432],[575,432],[575,510],[430,510]],status:'Schematic settlement envelope from AERA overview; not an excavated boundary.'},
+{id:'ZONE-05',name:'Heit el-Ghurab · Lost City',kind:'zone',pts:[[700,525],[900,525],[900,790],[700,790]],status:'Schematic settlement envelope from AERA overview; not an excavated boundary.'}
 ];
 const monumentGroup=root.querySelector('#monumentLayer');
-monuments.forEach(m=>{
- const g=svg('g',{class:'monument-marker',tabindex:'0',role:'button','aria-label':m.name,'data-monument':m.id},monumentGroup);
- svg('circle',{cx:X(m.e),cy:Y(m.n),r:10,fill:'#f2c56b',stroke:'#211b0d','stroke-width':2},g);
- svg('circle',{cx:X(m.e),cy:Y(m.n),r:3,fill:'#211b0d'},g);
- const label=svg('text',{x:X(m.e)+13,y:Y(m.n)-10,fill:'#ffe4a0','font-size':12,'font-weight':900,'paint-order':'stroke','stroke':'#0b120d','stroke-width':3},g);
- label.textContent=m.name;
- const title=svg('title',{},g);title.textContent=m.name+' · approximate centre coordinate';
+const monumentStyle={pyramid:{fill:'#e5b95e',stroke:'#ffe4a0'},temple:{fill:'#74a8a0',stroke:'#b8e3d8'},causeway:{fill:'none',stroke:'#d9a85b'},subsidiary:{fill:'#b9a2d8',stroke:'#e2d3f5'},zone:{fill:'#84916d',stroke:'#b3c09a'}};
+monumentFeatures.filter(f=>f.pts.length>2).forEach(f=>{
+ const g=svg('g',{class:'monument-feature',tabindex:'0',role:'button','aria-label':f.name,'data-feature':f.id},monumentGroup);
+ const pts=f.pts.map(planXY);
+ if(f.kind==='causeway'){
+  svg('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:monumentStyle[f.kind].stroke,'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.88},g);
+  svg('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#241e12','stroke-width':1.5,'stroke-dasharray':'5 5'},g);
+ }else{
+  const st=monumentStyle[f.kind];
+  svg('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:st.fill,'fill-opacity':f.kind==='zone'?.10:.34,stroke:st.stroke,'stroke-width':f.kind==='zone'?1.5:2,'stroke-dasharray':f.kind==='zone'?'5 4':'none'},g);
+  if(f.kind==='pyramid'){
+   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+   svg('path',{d:'M'+Math.min(...xs)+','+Math.min(...ys)+' L'+Math.max(...xs)+','+Math.max(...ys)+' M'+Math.max(...xs)+','+Math.min(...ys)+' L'+Math.min(...xs)+','+Math.max(...ys),stroke:st.stroke,'stroke-width':1.4,opacity:.75},g);
+   svg('circle',{cx,cy,r:3.5,fill:'#fff1c8',stroke:'#332713','stroke-width':1},g);
+  }
+ }
+ const centre=pts[Math.floor(pts.length/2)];
+ const label=svg('text',{x:centre[0]+5,y:centre[1]-5,fill:'#fff0c4','font-size':f.kind==='zone'?10:11,'font-weight':800,'paint-order':'stroke',stroke:'#0b120d','stroke-width':3},g);
+ label.textContent=f.name;
+ const title=svg('title',{},g);title.textContent=f.name+' · '+f.status;
  const select=()=>{
-  root.querySelector('#atlasTitle').textContent=m.name;
-  root.querySelector('#atlasDescription').textContent=m.type+' · mapped reference point. This marker represents an approximate centre coordinate, not the full monument footprint.';
-  root.querySelector('#atlasTechnique').textContent='Archaeological monument';
+  const q=planUTM(f.pts[Math.floor(f.pts.length/2)][0],f.pts[Math.floor(f.pts.length/2)][1]);
+  root.querySelector('#atlasTitle').textContent=f.name;
+  root.querySelector('#atlasDescription').textContent='Archaeological map feature · '+f.kind+'. Select the AERA source plan for context; this layer is a plan digitisation, not a primary survey dataset.';
+  root.querySelector('#atlasTechnique').textContent='AERA archaeological overview · '+f.kind;
   root.querySelector('#atlasLength').textContent='—';
   root.querySelector('#atlasDistance').textContent='—';
   root.querySelector('#atlasBearing').textContent='—';
-  root.querySelector('#atlasStart').textContent=m.lat.toFixed(5)+'° N, '+m.lon.toFixed(5)+'° E (WGS84)';
-  root.querySelector('#atlasEnd').textContent='UTM 36N · E '+Math.round(m.e)+' m, N '+Math.round(m.n)+' m';
-  root.querySelector('#atlasElevation').textContent='Not encoded in this point layer';
-  root.querySelector('#atlasQA').textContent='Rounded public coordinate; centre point only';
-  root.querySelector('#atlasInterpretation').textContent=m.source+' UTM conversion to EPSG:32636. Not an archaeological survey control point.';
+  root.querySelector('#atlasStart').textContent='UTM 36N · E '+Math.round(q.e)+' m, N '+Math.round(q.n)+' m (approx.)';
+  root.querySelector('#atlasEnd').textContent='Image-plan trace · '+f.pts.length+' vertices';
+  root.querySelector('#atlasElevation').textContent='Not encoded in this plan layer';
+  root.querySelector('#atlasQA').textContent='Approximate scale-calibrated digitisation; no independent check points yet.';
+  root.querySelector('#atlasInterpretation').textContent=f.status+' Georeferencing uses three pyramid-centre anchors and the published 500 m scale bar. Do not use for excavation, engineering or sub-metre spatial inference.';
  };
  g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});
 });
-/* Figure 2 manual trace: source pixels converted from printed UTM ticks.
+/* Retain original point references for the Great Sphinx and the four primary centres. */
+const monuments=[
+{id:'MON-04',name:'Great Sphinx',type:'Sphinx',lat:29.97526,lon:31.13758,e:320313.4,n:3317503.4,source:'Rounded public WGS84 coordinate; approximate centre point.'}
+];
+monuments.forEach(m=>{
+ const g=svg('g',{class:'monument-marker',tabindex:'0',role:'button','aria-label':m.name,'data-monument':m.id},monumentGroup);
+ svg('circle',{cx:X(m.e),cy:Y(m.n),r:8,fill:'#f2c56b',stroke:'#211b0d','stroke-width':2},g);
+ svg('circle',{cx:X(m.e),cy:Y(m.n),r:2.5,fill:'#211b0d'},g);
+ const label=svg('text',{x:X(m.e)+11,y:Y(m.n)-8,fill:'#ffe4a0','font-size':11,'font-weight':900,'paint-order':'stroke','stroke':'#0b120d','stroke-width':3},g);label.textContent=m.name;
+ const title=svg('title',{},g);title.textContent=m.name+' · approximate centre coordinate';
+ const select=()=>{root.querySelector('#atlasTitle').textContent=m.name;root.querySelector('#atlasDescription').textContent='Mapped reference point. Approximate centre coordinate, not a surveyed footprint.';root.querySelector('#atlasTechnique').textContent='Archaeological monument · point';root.querySelector('#atlasLength').textContent='—';root.querySelector('#atlasDistance').textContent='—';root.querySelector('#atlasBearing').textContent='—';root.querySelector('#atlasStart').textContent=m.lat.toFixed(5)+'° N, '+m.lon.toFixed(5)+'° E (WGS84)';root.querySelector('#atlasEnd').textContent='UTM 36N · E '+Math.round(m.e)+' m, N '+Math.round(m.n)+' m';root.querySelector('#atlasElevation').textContent='Not encoded';root.querySelector('#atlasQA').textContent='Rounded public coordinate; centre point only';root.querySelector('#atlasInterpretation').textContent=m.source+' Not an archaeological survey control point.';};
+ g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});
+});/* Figure 2 manual trace: source pixels converted from printed UTM ticks.
    Approximate source-pixel control: E=318000+(x-78)*5; N=3319000-(y-35)*5.
    Indicative uncertainty ±100–200 m; no original GIS vectors supplied. */
 const srcPts=a=>a.map(([x,y])=>[318000+(x-78)*5,3319000-(y-35)*5]);
