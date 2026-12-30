@@ -39,7 +39,7 @@ A GitHub Actions workflow runs `scripts/validate_site.py` before deployment. It 
 - AERA, [Giza Plateau Mapping Project](https://aeraweb.org/projects/gpmp/) and [Archaeological GIS](https://aeraweb.org/gis/).
 - Glen Dash Foundation, [Giza survey downloads and control points](https://www.dashfoundation.org/Surveys-at-Giza.htm).
 - Harvard University, [Digital Giza archive](https://giza.fas.harvard.edu/).
-- AERA / Open Context, [ARCE Sphinx Project 1979–1983 archive](https://doi.org/10.6078/M7CZ356B).
+- AERA / Open Context, [ARCE Sphinx Project 1979–1983 archive](https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9) (public data, CC BY 4.0; its local Sphinx grid is distinct from GPMP).
 - Sperber et al. (2024), [Where the Water Disappears: GPR near the Sphinx](https://aeraweb.org/wp-content/uploads/2026/05/AERAgram25_1-2.pdf#page=19).
 - AERA, [2024 Great Pyramid south-floor laser survey report](https://aeraweb.org/wp-content/uploads/2026/05/AERAgram25_1-2.pdf#page=3).
 - Sharafeldin et al. (2019), [Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza](https://gi.copernicus.org/articles/8/29/2019/).
