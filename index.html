@@ -923,4 +923,149 @@ inspect('GPR',GPR[0]);
  render();
 })();
 </script>
+
+<style>
+/* DT-GIZA-17 · immersive full-viewport Giza atlas */
+#surveyAtlas.atlas-fullscreen{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;margin:0!important;padding:8px!important;
+ overflow:hidden!important;display:flex!important;flex-direction:column!important;
+ background:#080e0a!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;order:initial!important;grid-column:auto!important;
+}
+#surveyAtlas.atlas-fullscreen>.eyebrow,
+#surveyAtlas.atlas-fullscreen>h2,
+#surveyAtlas.atlas-fullscreen>p.sub,
+#surveyAtlas.atlas-fullscreen>.atlas-legend,
+#surveyAtlas.atlas-fullscreen>.note,
+#surveyAtlas.atlas-fullscreen>.card{display:none!important}
+#surveyAtlas.atlas-fullscreen .atlas-toolbar{
+ flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+ overflow:visible;margin:0 0 7px;padding:3px 0;position:relative;z-index:5;
+}
+#surveyAtlas.atlas-fullscreen .atlas-toolbar>button[data-atlas-layer],
+#surveyAtlas.atlas-fullscreen #atlasLabels,
+#surveyAtlas.atlas-fullscreen #atlasGrid,
+#surveyAtlas.atlas-fullscreen #atlasGeology,
+#surveyAtlas.atlas-fullscreen #atlasVectors,
+#surveyAtlas.atlas-fullscreen #atlasFaults,
+#surveyAtlas.atlas-fullscreen #atlasIntersections,
+#surveyAtlas.atlas-fullscreen #atlasProbe{display:none!important}
+#surveyAtlas.atlas-fullscreen .atlas-toolbar button{min-height:38px;padding:7px 11px;white-space:nowrap}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu{position:relative;display:block;flex:0 0 auto}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu>summary{
+ list-style:none;cursor:pointer;padding:9px 12px;border:1px solid #536a4b;
+ border-radius:8px;color:#c7e38a;background:#111a13;font-size:12px;font-weight:800;
+}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu>summary::-webkit-details-marker{display:none}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop{
+ position:absolute;top:calc(100% + 7px);left:0;width:min(300px,85vw);max-height:65vh;
+ overflow:auto;padding:9px;background:#101a13;border:1px solid #536a4b;
+ border-radius:10px;box-shadow:0 12px 35px #000c;display:grid;grid-template-columns:1fr 1fr;gap:6px;
+}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop button{
+ display:block!important;width:100%;font-size:10px;padding:8px 5px;white-space:normal;
+}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop button[aria-pressed=true]{border-color:#c7e38a;color:#c7e38a}
+#surveyAtlas.atlas-fullscreen .atlas-layout{
+ flex:1 1 auto;min-height:0;display:block!important;position:relative;
+}
+#surveyAtlas.atlas-fullscreen .atlas-map-wrap{
+ position:absolute;inset:0;min-width:0;min-height:0;padding:0!important;
+ border:1px solid #344536;border-radius:10px;overflow:hidden;
+}
+#surveyAtlas.atlas-fullscreen #gizaSurveyMap{
+ display:block;width:100%!important;height:100%!important;min-width:0!important;
+ max-height:none!important;touch-action:none;
+}
+#surveyAtlas.atlas-fullscreen .atlas-inspector{
+ display:none;position:absolute;z-index:4;right:8px;top:8px;bottom:8px;
+ width:min(360px,calc(100% - 16px));max-height:none;overflow:auto;
+ background:#101a13f5;backdrop-filter:blur(12px);border:1px solid #647c50;
+ box-shadow:0 8px 30px #000b;
+}
+#surveyAtlas.atlas-fullscreen.atlas-show-inspector .atlas-inspector{display:block}
+#surveyAtlas.atlas-fullscreen #atlasZoomReadout{
+ flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ text-align:center;padding:7px 5px;
+}
+#surveyAtlas.atlasFullscreenExit{display:none}
+@media(max-width:650px){
+ #surveyAtlas.atlas-fullscreen{padding:5px!important}
+ #surveyAtlas.atlas-fullscreen .atlas-toolbar{gap:4px;margin-bottom:5px}
+ #surveyAtlas.atlas-fullscreen .atlas-toolbar button{font-size:11px;padding:7px 8px;min-height:40px}
+ #surveyAtlas.atlas-fullscreen #atlasLayerMenu>summary{font-size:11px;padding:10px 9px}
+ #surveyAtlas.atlas-fullscreen #atlasZoomReadout{font-size:9px;max-width:92px}
+ #surveyAtlas.atlas-fullscreen #atlasInspectToggle{font-size:10px;padding:7px 8px}
+ #surveyAtlas.atlas-fullscreen .atlas-map-wrap{border-radius:7px}
+ #surveyAtlas.atlas-fullscreen .atlas-inspector{left:7px;right:7px;top:auto;bottom:7px;width:auto;max-height:55%;padding:11px}
+}
+</style>
+<script>
+/* DT-GIZA-17 · native fullscreen with immersive CSS fallback */
+(()=>{
+ const root=document.getElementById('surveyAtlas');
+ if(!root||root.dataset.fullscreen17)return;
+ root.dataset.fullscreen17='1';
+ const toolbar=root.querySelector('.atlas-toolbar');
+ const layout=root.querySelector('.atlas-layout');
+ const inspector=root.querySelector('.atlas-inspector');
+ if(!toolbar||!layout||!inspector)return;
+
+ const layerIds=['atlasLabels','atlasGrid','atlasGeology','atlasVectors','atlasFaults','atlasIntersections','atlasProbe'];
+ const layerButtons=[...toolbar.querySelectorAll('[data-atlas-layer]'),...layerIds.map(id=>root.querySelector('#'+id)).filter(Boolean)];
+ const menu=document.createElement('details');menu.id='atlasLayerMenu';
+ const summary=document.createElement('summary');summary.textContent='LAYERS ▾';
+ const pop=document.createElement('div');pop.className='atlas-layer-pop';
+ layerButtons.forEach(b=>pop.appendChild(b));
+ menu.append(summary,pop);
+ toolbar.insertBefore(menu,toolbar.firstChild);
+
+ const fullscreen=document.createElement('button');
+ fullscreen.type='button';fullscreen.id='atlasFullscreenToggle';fullscreen.textContent='⛶ Fullscreen';
+ fullscreen.setAttribute('aria-label','Enter fullscreen Giza map');
+ toolbar.appendChild(fullscreen);
+
+ const inspect=document.createElement('button');
+ inspect.type='button';inspect.id='atlasInspectToggle';inspect.textContent='Inspect';
+ inspect.setAttribute('aria-expanded','false');toolbar.appendChild(inspect);
+
+ const setInspect=open=>{
+   root.classList.toggle('atlas-show-inspector',open);
+   inspect.setAttribute('aria-expanded',String(open));
+   inspect.textContent=open?'Close info':'Inspect';
+ };
+ inspect.addEventListener('click',()=>setInspect(!root.classList.contains('atlas-show-inspector')));
+
+ let fallback=false;
+ const nativeActive=()=>document.fullscreenElement===root;
+ const update=()=>{
+   const active=nativeActive()||fallback;
+   root.classList.toggle('atlas-fullscreen',active);
+   fullscreen.textContent=active?'✕ Exit':'⛶ Fullscreen';
+   fullscreen.setAttribute('aria-label',active?'Exit fullscreen Giza map':'Enter fullscreen Giza map');
+   if(!active){setInspect(false);menu.open=false;}
+   if(active){requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ };
+ fullscreen.addEventListener('click',async()=>{
+   if(nativeActive()||fallback){
+     if(nativeActive()&&document.exitFullscreen){try{await document.exitFullscreen();}catch(e){fallback=true;}}
+     fallback=false;update();return;
+   }
+   if(root.requestFullscreen){
+     try{await root.requestFullscreen();fallback=false;update();return;}
+     catch(e){/* Browser denied fullscreen; use fixed viewport presentation. */}
+   }
+   fallback=true;update();
+ });
+ document.addEventListener('fullscreenchange',()=>{if(!nativeActive())fallback=false;update();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fallback){fallback=false;update();}});
+ // Ensure a clean map viewport after entering fullscreen and preserve map sizing after exit.
+ if('ResizeObserver' in window){
+   const ro=new ResizeObserver(()=>{if(root.classList.contains('atlas-fullscreen'))window.dispatchEvent(new Event('resize'));});
+   ro.observe(root);
+ }
+})();
+</script>
 </body></html>
