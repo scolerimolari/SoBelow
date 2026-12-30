@@ -538,6 +538,7 @@ ssToggles.forEach(([bid,gid,on,off])=>{const b=document.getElementById(bid),g=do
   if(!title){const eyebrow=panel.querySelector(':scope>.eyebrow');title=document.createElement('div');title.className='fold-title';if(eyebrow){title.appendChild(eyebrow);eyebrow.style.margin='0'}h.parentNode.insertBefore(title,h);title.appendChild(h);body=document.createElement('div');body.className='fold-body';while(title.nextSibling)body.appendChild(title.nextSibling);panel.appendChild(body);}
   let btn=title.querySelector('.fold-toggle');if(!btn){btn=document.createElement('button');btn.type='button';btn.className='fold-toggle';title.appendChild(btn);}
   body=panel.querySelector(':scope>.fold-body');if(body){body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);}
+  panel.classList.add('foldable');
   const setOpen=open=>{panel.classList.toggle('is-folded',!open);btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));};
   setOpen(i===0);btn.addEventListener('click',()=>setOpen(panel.classList.contains('is-folded')));
   const a=document.createElement('a');a.href='#'+panel.id;a.textContent=label;
