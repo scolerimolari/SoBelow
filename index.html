@@ -356,7 +356,7 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <button type="button" id="atlasGrid" aria-pressed="true">Grid · ON</button>
 <button type="button" id="atlasGeology" aria-pressed="false">Figure 4 source · OFF</button>
 <button type="button" id="atlasVectors" aria-pressed="true">Geology vectors · ON</button>
-<button type="button" id="atlasFaults" aria-pressed="true">Fault traces · ON</button>
+<button type="button" id="atlasFaults" aria-pressed="true">Fault traces · ON</button><button type="button" id="atlasMonuments" aria-pressed="true">Monuments · ON</button>
 <button type="button" id="atlasIntersections" aria-pressed="true">Candidate intersections · ON</button>
 <button type="button" id="atlasProbe" aria-pressed="false">Coordinate probe · OFF</button>
 <button type="button" id="atlasReset">Reset</button>
@@ -372,7 +372,7 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <g id="geologyRaster" clip-path="url(#geologyMapClip)" opacity=".72" style="display:none">
 <image id="figure4Raster" href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f04.jpg" x="50" y="30" width="870" height="555" preserveAspectRatio="none"/>
 </g>
-<g id="geologyVectors" clip-path="url(#geologyMapClip)"></g><g id="geologyFaults" clip-path="url(#geologyMapClip)"></g><g id="geologyIntersections" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="geologyControlPoints" clip-path="url(#geologyMapClip)" pointer-events="none"></g>
+<g id="geologyVectors" clip-path="url(#geologyMapClip)"></g><g id="geologyFaults" clip-path="url(#geologyMapClip)"></g><g id="geologyIntersections" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="geologyControlPoints" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="monumentLayer" clip-path="url(#geologyMapClip)"></g>
 <g id="atlasGridLines" stroke="#344536" stroke-width="1" opacity=".8"></g><g id="atlasGridLabels" fill="#91a58e" font-size="12"></g>
 <g id="atlasTransects"></g><g id="atlasProbeMarker" pointer-events="none"></g>
 <g fill="#c7e38a" font-size="13" font-weight="800"><text x="810" y="58">N ↑</text><text x="110" y="655">UTM Zone 36N · metres · equal horizontal/vertical scale</text></g>
@@ -686,6 +686,37 @@ for(let n=3317000;n<=3318500;n+=500){const y=Y(n);svg('line',{x1:50,y1:y,x2:920,
 [320900].forEach(e=>{const x=X(e);svg('line',{x1:x,y1:20,x2:x,y2:620},grid).setAttribute('opacity','.35');svg('text',{x:x-5,y:645,'text-anchor':'end'},labels).textContent=String(e);});
 [3316750,3318750].forEach(n=>{const y=Y(n);svg('line',{x1:105,y1:y,x2:855,y2:y},grid).setAttribute('opacity','.35');svg('text',{x:8,y:y+4},labels).textContent=String(n);});
 const color={ERI:'#f1c15e',SSR:'#74a8ee',GPR:'#e47c70'};
+/* Monument reference points: WGS84 public coordinate centres converted to UTM 36N.
+   Approximate structure centres only; these are not surveyed corners or footprints. */
+const monuments=[
+{id:'MON-01',name:'Great Pyramid · Khufu',type:'Pyramid',lat:29.97917,lon:31.13417,e:319991.4,n:3317942.1,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'},
+{id:'MON-02',name:'Pyramid of Khafre',type:'Pyramid',lat:29.97611,lon:31.13083,e:319663.6,n:3317608.2,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'},
+{id:'MON-03',name:'Pyramid of Menkaure',type:'Pyramid',lat:29.97250,lon:31.12833,e:319415.8,n:3317212.0,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'},
+{id:'MON-04',name:'Great Sphinx',type:'Sphinx',lat:29.97526,lon:31.13758,e:320313.4,n:3317503.4,source:'Published WGS84 centre coordinate; rounded to 5 decimals.'}
+];
+const monumentGroup=root.querySelector('#monumentLayer');
+monuments.forEach(m=>{
+ const g=svg('g',{class:'monument-marker',tabindex:'0',role:'button','aria-label':m.name,'data-monument':m.id},monumentGroup);
+ svg('circle',{cx:X(m.e),cy:Y(m.n),r:10,fill:'#f2c56b',stroke:'#211b0d','stroke-width':2},g);
+ svg('circle',{cx:X(m.e),cy:Y(m.n),r:3,fill:'#211b0d'},g);
+ const label=svg('text',{x:X(m.e)+13,y:Y(m.n)-10,fill:'#ffe4a0','font-size':12,'font-weight':900,'paint-order':'stroke','stroke':'#0b120d','stroke-width':3},g);
+ label.textContent=m.name;
+ const title=svg('title',{},g);title.textContent=m.name+' · approximate centre coordinate';
+ const select=()=>{
+  root.querySelector('#atlasTitle').textContent=m.name;
+  root.querySelector('#atlasDescription').textContent=m.type+' · mapped reference point. This marker represents an approximate centre coordinate, not the full monument footprint.';
+  root.querySelector('#atlasTechnique').textContent='Archaeological monument';
+  root.querySelector('#atlasLength').textContent='—';
+  root.querySelector('#atlasDistance').textContent='—';
+  root.querySelector('#atlasBearing').textContent='—';
+  root.querySelector('#atlasStart').textContent=m.lat.toFixed(5)+'° N, '+m.lon.toFixed(5)+'° E (WGS84)';
+  root.querySelector('#atlasEnd').textContent='UTM 36N · E '+Math.round(m.e)+' m, N '+Math.round(m.n)+' m';
+  root.querySelector('#atlasElevation').textContent='Not encoded in this point layer';
+  root.querySelector('#atlasQA').textContent='Rounded public coordinate; centre point only';
+  root.querySelector('#atlasInterpretation').textContent=m.source+' UTM conversion to EPSG:32636. Not an archaeological survey control point.';
+ };
+ g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});
+});
 /* Figure 2 manual trace: source pixels converted from printed UTM ticks.
    Approximate source-pixel control: E=318000+(x-78)*5; N=3319000-(y-35)*5.
    Indicative uncertainty ±100–200 m; no original GIS vectors supplied. */
@@ -742,6 +773,7 @@ root.querySelector('#geologySummary').textContent='8 mapped units · 1 observed 
 root.querySelector('#geologyRegister').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:7px">Feature</th><th style="text-align:left;padding:7px">Class / age</th><th style="text-align:left;padding:7px">Candidate transects</th></tr></thead><tbody>'+candidates.map(f=>'<tr style="border-top:1px solid #354337"><td style="padding:7px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+f.color+';margin-right:6px"></span><b>'+f.id+'</b> · '+f.name+'</td><td style="padding:7px">'+f.age+'</td><td style="padding:7px">'+(f.hits.length?f.hits.join(', '):'None in current plotted segment set')+'</td></tr>').join('')+faultCandidates.map(f=>'<tr style="border-top:1px solid #354337"><td style="padding:7px"><b>'+f.id+'</b> · '+f.name+'</td><td style="padding:7px">'+f.classification+'</td><td style="padding:7px">'+(f.hits.length?f.hits.join(', '):'None in current plotted segment set')+'</td></tr>').join('')+'</tbody></table><p class="note">Digitisation method: hand-traced generalised polygons and line strings from Fig. 2 using its printed UTM tick labels. No georeferenced source file, surveyed contact coordinates or independent control points were supplied. Indicative uncertainty: ±100–200 m; complex boundaries and fault traces may be less certain.</p>';
 root.querySelector('#atlasVectors').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Geology vectors · '+(on?'ON':'OFF');vectorGroup.style.display=on?'':'none';});
 root.querySelector('#atlasFaults').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Fault traces · '+(on?'ON':'OFF');faultGroup.style.display=on?'':'none';});
+root.querySelector('#atlasMonuments').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Monuments · '+(on?'ON':'OFF');monumentGroup.style.display=on?'':'none';});
 root.querySelector('#atlasIntersections').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Candidate intersections · '+(on?'ON':'OFF');intersectionGroup.style.display=on?'':'none';});
 
 function clearProbe(){probeGroup.replaceChildren();root.querySelector('#atlasProbeReadout').textContent='Tap or click inside the map to read approximate UTM coordinates.';}
