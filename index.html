@@ -690,6 +690,7 @@ const GPR=[
 ['GPR19',319249,3316979,319035,3317063,162,'NW–SE','75 m','']];
 const datasets={ERI,SSR,GPR},enabled={ERI:true,SSR:true,GPR:true};
 const all=Object.entries(datasets).flatMap(([tech,rows])=>rows.map(r=>({tech,r})));
+window.__sobelowSurveyUTM=all.map(({tech,r})=>({id:r[0],tech,startE:r[1],startN:r[2],endE:r[3],endN:r[4],reportedLength:r[5],direction:r[6],depth:r[7],qa:r[8],source:'Sharafeldin et al. (2019), Tables 1–3',crs:'EPSG:32636'}));
 const bounds={minE:318500,maxE:320900,minN:3316750,maxN:3318750};
 const X=e=>120+(e-bounds.minE)*.30,Y=n=>620-(n-bounds.minN)*.30;
 const svg=(tag,attrs,parent)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el;};
@@ -728,6 +729,7 @@ const monumentFeatures=[
 {id:'ZONE-04',name:'Khentkawes Town',kind:'zone',pts:[[430,432],[575,432],[575,510],[430,510]],status:'Schematic settlement envelope from AERA overview; not an excavated boundary.'},
 {id:'ZONE-05',name:'Heit el-Ghurab · Lost City',kind:'zone',pts:[[700,525],[900,525],[900,790],[700,790]],status:'Schematic settlement envelope from AERA overview; not an excavated boundary.'}
 ];
+window.__sobelowArchaeologyFeatures=monumentFeatures.map(f=>({id:f.id,name:f.name,kind:f.kind,points:f.pts.map(planXY),status:f.status,source:'AERA overview plan digitisation; approximate scale calibration'}));
 const monumentGroup=root.querySelector('#monumentLayer');
 const monumentStyle={pyramid:{fill:'#e5b95e',stroke:'#ffe4a0'},temple:{fill:'#74a8a0',stroke:'#b8e3d8'},causeway:{fill:'none',stroke:'#d9a85b'},subsidiary:{fill:'#b9a2d8',stroke:'#e2d3f5'},zone:{fill:'#84916d',stroke:'#b3c09a'}};
 monumentFeatures.filter(f=>f.pts.length>2).forEach(f=>{
@@ -797,6 +799,8 @@ const geoFaults=[
 {id:'FLT-INF-02',name:'North-central short fault trace',classification:'Inferred on source map',style:'dashed',pts:[[230,150],[240,210]]},
 {id:'FLT-INF-03',name:'Central short fault trace',classification:'Inferred on source map',style:'dashed',pts:[[260,260],[270,300]]}
 ].map(f=>({...f,line:srcPts(f.pts)}));
+window.__sobelowGeologyFeatures=geoFeatures.map(f=>({id:f.id,name:f.name,kind:f.kind,points:f.ring,status:'Approximate manual trace from published geological map',source:'Sharafeldin et al. (2019), Figure 2'}));
+window.__sobelowFaultFeatures=geoFaults.map(f=>({id:f.id,name:f.name,kind:'fault',points:f.line,status:f.classification,source:'Published geological interpretation'}));
 let showLabels=true,showGrid=true,probeOn=false;
 const mapEl=root.querySelector('#gizaSurveyMap'),probeGroup=root.querySelector('#atlasProbeMarker');
 const vectorGroup=root.querySelector('#geologyVectors'),faultGroup=root.querySelector('#geologyFaults'),intersectionGroup=root.querySelector('#geologyIntersections');
@@ -1400,9 +1404,9 @@ inspect('GPR',GPR[0]);
 (()=>{
  const root=document.getElementById('surveyAtlas');if(!root||root.dataset.geoMapV1)return;root.dataset.geoMapV1='1';
  const intro=root.querySelector('.atlas-plain-intro');if(!intro)return;
- intro.textContent='Explore the actual plateau. Tap a monument to learn what it is, what is known about it, and where the evidence is still uncertain.';
+ intro.textContent='Explore Giza with selectable archaeological, geological and published geophysical survey layers. Every layer identifies its source and mapping confidence.';
  const panel=document.createElement('section');panel.className='sobelow-geography';panel.innerHTML=
- '<div class="sobelow-geography-head"><div class="sobelow-map-head-row"><div><strong>Giza Plateau · field map</strong><span>Explore the monuments and landscape. Switch map imagery, search landmarks, and open the research atlas below for published survey lines.</span></div><button type="button" id="sobelowGeoFullscreen" aria-label="Open map fullscreen">⛶ Fullscreen</button></div></div>'+'<div class="sobelow-map-tools" aria-label="Map tools"><div class="sobelow-base-switch" role="group" aria-label="Map imagery"><button type="button" data-basemap="street" aria-pressed="true">Street</button><button type="button" data-basemap="satellite" aria-pressed="false">Satellite</button></div><label class="sobelow-map-search"><span>Find a place</span><input id="sobelowPlaceSearch" type="search" placeholder="Pyramid, Sphinx, temple…" autocomplete="off"></label></div>'+
+ '<div class="sobelow-geography-head"><div class="sobelow-map-head-row"><div><strong>Giza Plateau · field map</strong><span>Explore the monuments and landscape. Switch map imagery, search landmarks, and open the research atlas below for published survey lines.</span></div><button type="button" id="sobelowGeoFullscreen" aria-label="Open map fullscreen">⛶ Fullscreen</button></div></div>'+'<div class="sobelow-map-tools" aria-label="Map tools"><div class="sobelow-map-tool-row"><div class="sobelow-base-switch" role="group" aria-label="Map imagery"><button type="button" data-basemap="street" aria-pressed="true">Street</button><button type="button" data-basemap="satellite" aria-pressed="false">Satellite</button></div><label class="sobelow-map-search"><span>Find a place or survey</span><input id="sobelowPlaceSearch" type="search" placeholder="Pyramid, Sphinx, ERI 1…" autocomplete="off"></label></div><div class="sobelow-layer-switches" role="group" aria-label="Research map layers"><button type="button" data-geolayer="archaeology" aria-pressed="true">Archaeology</button><button type="button" data-geolayer="surveys" aria-pressed="false">55 survey lines</button><button type="button" data-geolayer="geology" aria-pressed="false">Geology</button><button type="button" data-geolayer="faults" aria-pressed="false">Faults</button></div></div>'+
  '<div id="sobelowLeafletMap" role="application" aria-label="Interactive map of the Giza Plateau"></div>'+
  '<div class="sobelow-map-actions" aria-label="Jump to landmark">'+
  '<button type="button" data-lat="29.9792" data-lon="31.1342" data-zoom="17">Great Pyramid</button>'+
@@ -1431,6 +1435,13 @@ inspect('GPR',GPR[0]);
   const street=window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
   const satellite=window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
   street.addTo(map);window.__sobelowBaseLayers={street,satellite};
+  const overlays={archaeology:window.L.layerGroup().addTo(map),surveys:window.L.layerGroup(),geology:window.L.layerGroup(),faults:window.L.layerGroup()};window.__sobelowGeoOverlays=overlays;
+  const utmToLatLon=(E,N)=>{const a=6378137,e=.00669438,k=.9996,e1=(1-Math.sqrt(1-e))/(1+Math.sqrt(1-e)),x=E-500000,M=N/k,mu=M/(a*(1-e/4-3*e*e/64-5*e*e*e/256)),p=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu),ep=e/(1-e),C=ep*Math.cos(p)**2,T=Math.tan(p)**2,N1=a/Math.sqrt(1-e*Math.sin(p)**2),R1=a*(1-e)/Math.pow(1-e*Math.sin(p)**2,1.5),D=x/(N1*k),lat=p-(N1*Math.tan(p)/R1)*(D**2/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*D**6/720),lon=(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*ep+24*T*T)*D**5/120)/Math.cos(p);return [lat*180/Math.PI,33+lon*180/Math.PI];};
+  const popup=(title,desc,source,qa)=>'<div class="sobelow-popup"><strong>'+title+'</strong><p>'+desc+'</p><small>'+source+'</small><br><em>'+qa+'</em></div>';
+  (window.__sobelowArchaeologyFeatures||[]).forEach(f=>{const ll=f.points.map(p=>utmToLatLon(318500+(p[0]-120)/.30,3318750-(p[1]-20)/.30));if(ll.length<2)return;const style=f.kind==='temple'?{color:'#267c70'}:f.kind==='causeway'?{color:'#9c6429'}:f.kind==='zone'?{color:'#7c8155',dashArray:'5 5'}:{color:'#bd8a36'};const l=window.L.polygon(ll,{...style,weight:2,fillOpacity:f.kind==='zone'?.07:.23}).addTo(overlays.archaeology);l.bindPopup(popup(f.name,'Archaeological reference geometry. '+f.status,f.source,'Approximate plan digitisation; not a surveyed building footprint.'));});
+  (window.__sobelowSurveyUTM||[]).forEach(f=>{const a=utmToLatLon(f.startE,f.startN),b=utmToLatLon(f.endE,f.endN),color=f.tech==='ERI'?'#a56b18':f.tech==='SSR'?'#315f9a':'#a0443c';const l=window.L.polyline([a,b],{color,weight:4,opacity:.92}).addTo(overlays.surveys);l.bindPopup(popup(f.id+' · '+f.tech,'Published surface acquisition transect. Reported length: '+f.reportedLength+' m. Direction: '+f.direction+'. '+(f.qa||''),f.source+' · '+f.crs,'Endpoint geometry from published tables. Not an underground feature or interpreted anomaly.'));});
+  (window.__sobelowGeologyFeatures||[]).forEach(f=>{const ll=f.points.map(p=>utmToLatLon(p[0],p[1]));window.L.polygon(ll,{color:'#557d65',weight:1.5,fillColor:'#8fa98b',fillOpacity:.12}).addTo(overlays.geology).bindPopup(popup(f.name,f.status,f.source,'Manual trace; approximate boundary, not a field-surveyed contact.'));});
+  (window.__sobelowFaultFeatures||[]).forEach(f=>{const ll=f.points.map(p=>utmToLatLon(p[0],p[1])),inferred=f.status.toLowerCase().includes('inferred');window.L.polyline(ll,{color:inferred?'#a44c8b':'#9b3d2f',weight:3,dashArray:inferred?'6 5':null}).addTo(overlays.faults).bindPopup(popup(f.name,f.status,f.source,'Interpretive fault trace; not an independently surveyed fault plane.'));});
   window.__sobelowGeoMarkers=[];
   sites.forEach((p,i)=>{
    const marker=window.L.marker([p.lat,p.lon]).addTo(map);window.__sobelowGeoMarkers.push({data:p,marker});
@@ -1551,10 +1562,12 @@ button:hover{border-color:#65451f!important;background:#f5e7c7!important}
   switcher.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.basemap===kind)));
  };
  switcher.forEach(b=>b.addEventListener('click',()=>applyBase(b.dataset.basemap)));
+ const layerButtons=panel.querySelectorAll('[data-geolayer]');layerButtons.forEach(b=>b.addEventListener('click',()=>{const g=window.__sobelowGeoOverlays?.[b.dataset.geolayer],m=window.__sobelowGeoMap;if(!g||!m)return;const on=m.hasLayer(g);if(on)m.removeLayer(g);else m.addLayer(g);b.setAttribute('aria-pressed',String(!on));}));
  const jump=(query)=>{
   const entries=window.__sobelowGeoMarkers||[];
   const q=query.trim().toLowerCase();if(!q)return;
   const hit=entries.find(x=>x.data.name.toLowerCase().includes(q)||x.data.kind.toLowerCase().includes(q));
+  const survey=(window.__sobelowSurveyUTM||[]).find(x=>x.id.toLowerCase()===q||x.id.toLowerCase().includes(q));if(survey){const m=window.__sobelowGeoMap;if(m){m.addLayer(window.__sobelowGeoOverlays.surveys);const ll=(E,N)=>{const a=6378137,e=.00669438,k=.9996,e1=(1-Math.sqrt(1-e))/(1+Math.sqrt(1-e)),x=E-500000,M=N/k,mu=M/(a*(1-e/4-3*e*e/64-5*e*e*e/256)),p=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu),ep=e/(1-e),C=ep*Math.cos(p)**2,T=Math.tan(p)**2,N1=a/Math.sqrt(1-e*Math.sin(p)**2),R=a*(1-e)/Math.pow(1-e*Math.sin(p)**2,1.5),D=x/(N1*k);return [ (p-(N1*Math.tan(p)/R)*(D**2/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*D**6/720))*180/Math.PI,33+(D-(1+2*T+C)*D**3/6+(5-2*C+28*C*C-3*C*C+8*ep+24*T*T)*D**5/120)/Math.cos(p)*180/Math.PI]};m.flyTo(ll((survey.startE+survey.endE)/2,(survey.startN+survey.endN)/2),17,{duration:.6});}panel.querySelector('[data-geolayer=surveys]').setAttribute('aria-pressed','true');search.setCustomValidity('');return;}
   if(!hit){search.setCustomValidity('No matching landmark. Try pyramid, Sphinx or temple.');search.reportValidity();return;}
   search.setCustomValidity('');const map=window.__sobelowGeoMap;
   if(map){map.flyTo([hit.data.lat,hit.data.lon],17,{duration:.6});hit.marker.openPopup();}
@@ -1566,4 +1579,15 @@ button:hover{border-color:#65451f!important;background:#f5e7c7!important}
  fs?.addEventListener('click',()=>setTimeout(()=>{const map=window.__sobelowGeoMap;if(map)map.invalidateSize()},180));
 })();
 </script>
-</body></html>
+<style id="sobelow-geographic-research-layers">
+#surveyAtlas .sobelow-map-tools{display:grid!important;gap:8px}
+#surveyAtlas .sobelow-map-tool-row{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#surveyAtlas .sobelow-layer-switches{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+#surveyAtlas .sobelow-layer-switches button{white-space:nowrap;min-height:38px;padding:7px 11px;font-size:12px}
+#surveyAtlas .sobelow-layer-switches button[aria-pressed="true"]{background:#70512c!important;color:#fff0d0!important;border-color:#60431f!important}
+#surveyAtlas .sobelow-popup{font-family:Georgia,serif;line-height:1.4;color:#38291b}
+#surveyAtlas .sobelow-popup p{margin:6px 0}
+#surveyAtlas .sobelow-popup small{color:#72552e}
+#surveyAtlas .sobelow-popup em{font-size:11px;color:#755b39}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tools{max-height:38vh;overflow:auto}
+</style></body></html>
