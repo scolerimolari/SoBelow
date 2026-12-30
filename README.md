@@ -37,7 +37,7 @@ A GitHub Actions workflow runs `scripts/validate_site.py` before deployment. It 
 ## Key sources
 
 - AERA, [Giza Plateau Mapping Project](https://aeraweb.org/projects/gpmp/) and [Archaeological GIS](https://aeraweb.org/gis/).
-- Glen Dash Foundation, [Giza survey downloads and control points](https://www.dashfoundation.org/archaeology/survey.html).
+- Glen Dash Foundation, [Giza survey downloads and control points](https://www.dashfoundation.org/Surveys-at-Giza.htm).
 - Harvard University, [Digital Giza archive](https://giza.fas.harvard.edu/).
 - AERA / Open Context, [ARCE Sphinx Project 1979–1983 archive](https://doi.org/10.6078/M7CZ356B).
 - Sperber et al. (2024), [Where the Water Disappears: GPR near the Sphinx](https://aeraweb.org/wp-content/uploads/2026/05/AERAgram25_1-2.pdf#page=19).
