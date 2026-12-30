@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101812"><title>DEEP TIME · GIZA Geological Explorer</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b10"><title>DEEP TIME · GIZA Geological Explorer</title>
 <style>
-:root{color-scheme:dark;--bg:#0b100d;--panel:#151e17;--line:#344536;--text:#e9f0e7;--muted:#a5b5a2;--lime:#c7e38a;--amber:#e8b65b;--red:#e58c72}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263c29,#0b100d 65%);color:var(--text);font:15px system-ui,sans-serif}header,main{max-width:1120px;margin:auto;padding:17px}header{border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:.18em;color:var(--lime);font-size:11px;font-weight:800}h1{font-size:clamp(28px,5vw,46px);margin:5px 0}h2{font-size:18px;margin:0 0 12px}.sub{color:var(--muted);max-width:800px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}.card{background:linear-gradient(145deg,#19251b,#111812);border:1px solid var(--line);border-radius:14px;padding:16px}.control{display:grid;grid-template-columns:1fr auto;gap:8px;margin:13px 0}.control input{grid-column:1/-1;width:100%;accent-color:var(--lime)}label,small,.muted{color:var(--muted)}output{color:var(--lime);font-variant-numeric:tabular-nums}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--lime);font-size:12px;margin:2px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#0d140f;border:1px solid #29382b;border-radius:10px;padding:11px;min-width:0}.metric b{display:block;font-size:clamp(17px,3vw,22px);color:var(--lime);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric span{font-size:12px;color:var(--muted)}select,button{background:#202d22;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--lime)}canvas{width:100%;height:230px;background:#0b120d;border:1px solid var(--line);border-radius:10px}.wide{grid-column:1/-1}.note{font-size:12px;color:var(--muted);line-height:1.55}.warning{border-left:3px solid var(--amber);padding-left:11px}.good{color:var(--lime)}.bad{color:var(--red)}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center;text-align:center}.node{padding:14px 5px;border:1px solid #536a4b;border-radius:10px;background:#1a281b;font-size:12px}.arrow{color:var(--amber);font-size:22px}a{color:var(--lime)}footer{padding:24px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:520px){header,main{padding:13px}.map{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+:root{color-scheme:dark;--bg:#0b100d;--panel:#151e17;--line:#78643e;--text:#e9f0e7;--muted:#a5b5a2;--lime:#d2b46b;--amber:#dfbd72;--red:#e58c72}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172d43,#0b100d 65%);color:var(--text);font:15px system-ui,sans-serif}header,main{max-width:1120px;margin:auto;padding:17px}header{border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:.18em;color:var(--lime);font-size:11px;font-weight:800}h1{font-size:clamp(28px,5vw,46px);margin:5px 0}h2{font-size:18px;margin:0 0 12px}.sub{color:var(--muted);max-width:800px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}.card{background:linear-gradient(145deg,#151d28,#0d1420);border:1px solid var(--line);border-radius:14px;padding:16px}.control{display:grid;grid-template-columns:1fr auto;gap:8px;margin:13px 0}.control input{grid-column:1/-1;width:100%;accent-color:var(--lime)}label,small,.muted{color:var(--muted)}output{color:var(--lime);font-variant-numeric:tabular-nums}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--lime);font-size:12px;margin:2px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#0d1420;border:1px solid #394d61;border-radius:10px;padding:11px;min-width:0}.metric b{display:block;font-size:clamp(17px,3vw,22px);color:var(--lime);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric span{font-size:12px;color:var(--muted)}select,button{background:#14253a;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--lime)}canvas{width:100%;height:230px;background:#080b10;border:1px solid var(--line);border-radius:10px}.wide{grid-column:1/-1}.note{font-size:12px;color:var(--muted);line-height:1.55}.warning{border-left:3px solid var(--amber);padding-left:11px}.good{color:var(--lime)}.bad{color:var(--red)}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center;text-align:center}.node{padding:14px 5px;border:1px solid #78643e;border-radius:10px;background:#1a281b;font-size:12px}.arrow{color:var(--amber);font-size:22px}a{color:var(--lime)}footer{padding:24px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:520px){header,main{padding:13px}.map{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
 
 /* APP WORKSPACE · compact full-screen layout */
 html,body{height:100%;min-height:100%;overflow:hidden}
@@ -13,13 +13,13 @@ header p{margin:5px 0 2px}
 header .tabs{margin:6px 0 0}
 main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:1500px;margin:0 auto;padding:10px clamp(10px,2vw,24px) 30px}
 .appnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:5px 0 2px;margin:3px 0 0}
-.appnav a{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:#17231a;color:var(--muted);padding:7px 10px;font-size:12px}
-.appnav a[aria-current="page"]{border-color:var(--lime);color:var(--lime);background:#223123}
+.appnav a{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:#14253a;color:var(--muted);padding:7px 10px;font-size:12px}
+.appnav a[aria-current="page"]{border-color:var(--lime);color:var(--lime);background:#1a3047}
 .foldable{padding:0;overflow:visible}
 .fold-title{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;min-height:52px}
 .fold-title .eyebrow{margin-right:auto;font-size:10px}
 .fold-title h2{margin:0;font-size:clamp(15px,2vw,19px)!important;line-height:1.25}
-.fold-toggle{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:#202d22;color:var(--lime);padding:7px 10px;font-size:12px}
+.fold-toggle{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:#14253a;color:var(--lime);padding:7px 10px;font-size:12px}
 .fold-body{padding:0 14px 14px}
 .foldable.is-folded>.fold-body{display:none}
 .foldable.is-folded>.fold-title{border-bottom:0}
@@ -55,17 +55,17 @@ button,select,input{touch-action:manipulation}
 }
 
 /* FIELD LAB · keep the evidence cross-section in view while reading */
-#geologyExplorer .fold-body>div[style*="background:#0b120d"]{position:sticky;top:0;z-index:5;box-shadow:0 8px 22px #0008}
-#geologyExplorer .fold-body>div[style*="background:#0b120d"] svg{max-height:58vh;object-fit:contain}
-@media(max-width:650px){#geologyExplorer .fold-body>div[style*="background:#0b120d"] svg{max-height:43vh}}
-/* TWO-FACE ARCHITECTURE */.faces-nav{display:flex;gap:7px;align-items:center;margin:8px 0 3px;padding:5px;background:#0b120d;border:1px solid var(--line);border-radius:11px;width:max-content;max-width:100%}.faces-nav a{display:block;text-decoration:none;padding:9px 15px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:13px;font-weight:750}.faces-nav a[aria-current=page]{background:#263728;border-color:var(--lime);color:var(--lime)}.wall-note{margin:5px 0 0;padding:7px 10px;border-left:3px solid var(--amber);background:#171b13;border-radius:0 7px 7px 0;color:var(--muted);font-size:11px;line-height:1.4;max-width:1100px}.wall-note b{color:var(--amber)}@media(max-width:650px){.faces-nav{width:100%;display:grid;grid-template-columns:1fr 1fr}.faces-nav a{text-align:center;padding:9px 5px}.wall-note{font-size:10px}}
+#geologyExplorer .fold-body>div[style*="background:#080b10"]{position:sticky;top:0;z-index:5;box-shadow:0 8px 22px #0008}
+#geologyExplorer .fold-body>div[style*="background:#080b10"] svg{max-height:58vh;object-fit:contain}
+@media(max-width:650px){#geologyExplorer .fold-body>div[style*="background:#080b10"] svg{max-height:43vh}}
+/* TWO-FACE ARCHITECTURE */.faces-nav{display:flex;gap:7px;align-items:center;margin:8px 0 3px;padding:5px;background:#080b10;border:1px solid var(--line);border-radius:11px;width:max-content;max-width:100%}.faces-nav a{display:block;text-decoration:none;padding:9px 15px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:13px;font-weight:750}.faces-nav a[aria-current=page]{background:#1a3047;border-color:var(--lime);color:var(--lime)}.wall-note{margin:5px 0 0;padding:7px 10px;border-left:3px solid var(--amber);background:#171b13;border-radius:0 7px 7px 0;color:var(--muted);font-size:11px;line-height:1.4;max-width:1100px}.wall-note b{color:var(--amber)}@media(max-width:650px){.faces-nav{width:100%;display:grid;grid-template-columns:1fr 1fr}.faces-nav a{text-align:center;padding:9px 5px}.wall-note{font-size:10px}}
 /* COUPLED SYSTEMS LAB */
 #coupledLab .lab-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
-#coupledLab .lab-control{background:#0d140f;border:1px solid #29382b;border-radius:10px;padding:10px}
+#coupledLab .lab-control{background:#0d1420;border:1px solid #394d61;border-radius:10px;padding:10px}
 #coupledLab .lab-control label{display:flex;justify-content:space-between;gap:8px;font-size:12px}
 #coupledLab .lab-control input{width:100%;accent-color:var(--lime);margin:10px 0 2px}
 #coupledLab .lab-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
-#coupledLab .lab-result{padding:11px;background:#0d140f;border:1px solid #29382b;border-radius:10px}
+#coupledLab .lab-result{padding:11px;background:#0d1420;border:1px solid #394d61;border-radius:10px}
 #coupledLab .lab-result b{display:block;color:var(--lime);font-size:22px;font-variant-numeric:tabular-nums}
 #coupledLab .lab-result span{font-size:11px;color:var(--muted)}
 #coupledLab .lab-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
@@ -73,23 +73,23 @@ button,select,input{touch-action:manipulation}
 #coupledLab .lab-node b{color:var(--lime);font-size:12px}
 #coupledLab .lab-arrow{color:var(--amber);align-self:center;text-align:center}
 #coupledLab .lab-mode{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-#coupledLab .lab-mode button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#263728}
+#coupledLab .lab-mode button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#1a3047}
 @media(max-width:650px){#coupledLab .lab-flow{grid-template-columns:1fr}#coupledLab .lab-node{min-height:52px}#coupledLab .lab-arrow{transform:rotate(90deg)}}
 
 /* DT-GIZA-11 · spatial cross-section */
 #spatialModel .spatial-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 #spatialModel .spatial-toolbar button{font-size:11px;padding:8px 10px}
-#spatialModel .spatial-toolbar button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#263728}
+#spatialModel .spatial-toolbar button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#1a3047}
 #spatialModel .spatial-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:10px;align-items:start}
-#spatialModel .spatial-canvas{background:#0b120d;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
+#spatialModel .spatial-canvas{background:#080b10;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
 #spatialModel .spatial-canvas svg{width:100%;height:auto;display:block}
-#spatialModel .spatial-inspector{background:#101a13;border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:8px}
+#spatialModel .spatial-inspector{background:#111720;border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:8px}
 #spatialModel .spatial-inspector h3{font-size:18px;margin:10px 0}
 #spatialModel .spatial-inspector p{font-size:13px;line-height:1.55}
 #spatialModel .spatial-meta{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:4px;font-size:12px}
 #spatialModel .spatial-meta span{color:var(--muted);line-height:1.45}
 #spatialModel .sp-hotspot{cursor:pointer;outline:none}
-#spatialModel .sp-hotspot circle{fill:#c7e38a;stroke:#152017;stroke-width:3}
+#spatialModel .sp-hotspot circle{fill:#d2b46b;stroke:#152017;stroke-width:3}
 #spatialModel .sp-hotspot text{fill:#142016;font-size:11px;font-weight:900;text-anchor:middle}
 #spatialModel .sp-hotspot:focus circle,#spatialModel .sp-hotspot:hover circle{fill:#f1b85b;stroke:#fff0c8;stroke-width:4}
 @media(max-width:760px){#spatialModel .spatial-layout{grid-template-columns:1fr}#spatialModel .spatial-inspector{position:static}#spatialModel .spatial-canvas svg{min-height:220px}}
@@ -107,9 +107,9 @@ button,select,input{touch-action:manipulation}
 #surveyAtlas .atlas-toolbar button{font-size:11px;padding:8px 10px}
 #surveyAtlas .atlas-toolbar button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
 #surveyAtlas .atlas-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:10px;align-items:start}
-#surveyAtlas .atlas-map-wrap{min-width:0;background:#0b120d;border:1px solid var(--line);border-radius:12px;padding:5px}
+#surveyAtlas .atlas-map-wrap{min-width:0;background:#080b10;border:1px solid var(--line);border-radius:12px;padding:5px}
 #surveyAtlas #gizaSurveyMap{width:100%;height:auto;display:block;touch-action:pan-y}
-#surveyAtlas .atlas-inspector{background:#101a13;border:1px solid var(--line);border-radius:12px;padding:13px;position:sticky;top:8px}
+#surveyAtlas .atlas-inspector{background:#111720;border:1px solid var(--line);border-radius:12px;padding:13px;position:sticky;top:8px}
 #surveyAtlas .atlas-inspector h3{margin:10px 0;font-size:18px}
 #surveyAtlas .atlas-inspector p{font-size:12px;line-height:1.5;color:var(--muted)}
 #surveyAtlas .atlas-meta{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:3px;font-size:11px}
@@ -140,7 +140,7 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 
 /* MAIN LANDING MAP · DT-GIZA-15 */
 #surveyAtlas{order:-100;grid-column:1/-1!important;border-color:#637b50;box-shadow:0 12px 34px #0007}
-#surveyAtlas>.fold-title{background:linear-gradient(90deg,#1d2b1d,#121a14);border-bottom:1px solid #536a4b!important}
+#surveyAtlas>.fold-title{background:linear-gradient(90deg,#1d2b1d,#121a14);border-bottom:1px solid #78643e!important}
 #surveyAtlas>.fold-title h2{font-size:clamp(19px,3vw,27px)!important}
 #surveyAtlas .atlas-layout{grid-template-columns:minmax(0,2.4fr) minmax(230px,.8fr);gap:10px}
 #surveyAtlas .atlas-map-wrap{padding:3px}
@@ -150,7 +150,7 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 #surveyAtlas .atlas-inspector{max-height:62vh;overflow:auto}
 #surveyAtlas .atlas-legend{margin:7px 2px}
 #surveyAtlas .atlas-landing-tag{display:inline-flex;align-items:center;gap:7px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 7px}
-#surveyAtlas .atlas-landing-tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#c7e38a;box-shadow:0 0 10px #c7e38a}
+#surveyAtlas .atlas-landing-tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#d2b46b;box-shadow:0 0 10px #d2b46b}
 #surveyAtlas .atlas-landing-intro{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.45}
 @media(max-width:760px){
  #surveyAtlas .atlas-layout{grid-template-columns:1fr}
@@ -207,7 +207,7 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 @media(max-width:650px){#surveyAtlas .atlas-line{stroke-width:5}.atlas-toolbar button,.appnav a,.faces-nav a{touch-action:manipulation}}
 </style><style>
 /* DT-GIZA-18 · integrated geometry model */
-#surveyAtlas .atlas-model-note{display:flex;flex-direction:column;gap:3px;padding:10px 12px;margin:8px 0;border:1px solid #536a4b;border-radius:10px;background:#111a13;font-size:12px}
+#surveyAtlas .atlas-model-note{display:flex;flex-direction:column;gap:3px;padding:10px 12px;margin:8px 0;border:1px solid #78643e;border-radius:10px;background:#111720;font-size:12px}
 #surveyAtlas .atlas-model-note b{color:var(--lime);font-size:13px}
 #surveyAtlas .atlas-model-note span{color:var(--muted);line-height:1.45}
 #surveyAtlas #gizaSpatialModel [data-geometry-class]{vector-effect:non-scaling-stroke}
@@ -270,7 +270,7 @@ a{color:#8db8d9}
 <p class="sub">A guided, simplified cross-section based on the published interpretation of ERI-2 in the 2019 Giza geophysical survey. Switch evidence and hypothesis layers independently. This is a teaching reconstruction, not the original measured colour section or a surveyed line through the pyramids.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
 <button type="button" id="evidenceToggle" aria-pressed="true">Evidence layer: ON</button><button type="button" id="hypothesisToggle" aria-pressed="false">Hypothesis layer: OFF</button><button type="button" id="waterToggle" aria-pressed="true">Groundwater: ON</button></div>
-<div style="background:#0b120d;border:1px solid var(--line);border-radius:12px;padding:8px">
+<div style="background:#080b10;border:1px solid var(--line);border-radius:12px;padding:8px">
 <svg viewBox="0 0 900 440" role="img" aria-label="Schematic Giza subsurface section with surface sediments, limestone, marly limestone, high resistivity anomaly, water table and optional hypothetical electrical path." style="width:100%;height:auto;display:block">
 <defs><pattern id="sandDots" width="18" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.5" fill="#c6a875"/><circle cx="12" cy="10" r="1" fill="#c6a875"/></pattern><pattern id="marlHatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#718a77" stroke-width="1" opacity=".55"/></pattern></defs>
 <rect x="55" y="48" width="800" height="325" rx="8" fill="#121b15"/>
@@ -280,7 +280,7 @@ a{color:#8db8d9}
 <path d="M315 166 Q395 150 500 174 Q560 195 585 254 Q520 269 448 250 Q370 229 315 166Z" fill="#c2a15c" stroke="#e8c98b" stroke-width="2"/>
 <path d="M55 250 Q200 246 330 252 T570 255 T855 250" stroke="#63b6d2" stroke-width="3" stroke-dasharray="9 6" fill="none" id="waterLine"/>
 <g fill="#e9f0e7" font-size="15"><text x="68" y="88">SURFACE</text><text x="68" y="140" fill="#17140f">Sands &amp; gravels</text><text x="68" y="205">Limestone</text><text x="68" y="322">Marly limestone</text><text x="365" y="205" fill="#19170f" font-weight="bold">High-resistivity</text><text x="365" y="224" fill="#19170f" font-weight="bold">anomaly</text><text x="680" y="240" fill="#8bd6ef">Interpreted water table</text><text x="68" y="398" fill="#a5b5a2">Illustrative section · not to scale</text></g>
-<g id="evidenceMarks"><text x="88" y="82" fill="#c7e38a" font-size="13">Published ERI-2 interpretation</text><path d="M315 160L585 160" stroke="#f0d7a4" stroke-dasharray="4 4"/><text x="610" y="180" fill="#c7e38a" font-size="12">Resistivity contrast</text></g>
+<g id="evidenceMarks"><text x="88" y="82" fill="#d2b46b" font-size="13">Published ERI-2 interpretation</text><path d="M315 160L585 160" stroke="#f0d7a4" stroke-dasharray="4 4"/><text x="610" y="180" fill="#d2b46b" font-size="12">Resistivity contrast</text></g>
 <g id="hypothesisMarks" style="display:none"><path d="M170 58 L170 126 Q180 165 260 195 Q340 226 405 230 M405 230 Q500 260 630 300" stroke="#f1b85b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 6"/><circle cx="170" cy="58" r="9" fill="#f1b85b"/><circle cx="405" cy="230" r="10" fill="#f1b85b"/><circle cx="630" cy="300" r="10" fill="#f1b85b"/><g fill="#f1b85b" font-size="13"><text x="185" y="55">Proposed interception</text><text x="420" y="225">Hypothetical junction</text><text x="645" y="305">Proposed load</text></g></g>
 <g stroke="#70806f" stroke-width="1"><path d="M55 373H855 M55 373V380 M255 373V380 M455 373V380 M655 373V380 M855 373V380"/></g><g fill="#a5b5a2" font-size="12"><text x="52" y="415">0 m</text><text x="240" y="415">~30 m</text><text x="440" y="415">~60 m</text><text x="640" y="415">~90 m</text><text x="820" y="415">~120 m</text></g></svg></div>
 <div class="grid" style="margin-top:12px"><div class="card"><span class="pill">MEASURED / INTERPRETED</span><h2>What the survey tells us</h2><p>ERI uses electrical measurements at the surface to infer how resistivity changes underground. The published ERI-2 interpretation labels sands and gravels, limestone, marly limestone, a high-resistivity zone and a water-table marker.</p><p class="note">Resistivity is indirect. Water content, clay, fractures, porosity and mineral composition can all affect it. It does not identify a unique substance by itself.</p></div><div class="card"><span class="pill">HYPOTHESIS / TEST</span><h2>What we are asking</h2><p>The amber route asks whether a deliberately arranged path could couple an elevated interception point to a conductive geological feature and a secondary location. No such route is identified by the ERI survey.</p><p class="note">Switch the hypothesis layer off to return to evidence only. The two must never be confused.</p></div></div>
@@ -306,7 +306,7 @@ a{color:#8db8d9}
 <pattern id="spMarl" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L14 0" stroke="#a1b29d" stroke-width="1" opacity=".45"/></pattern>
 <pattern id="spDol" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 9H24M12 0V18" stroke="#d6d1a2" stroke-width=".8" opacity=".25"/></pattern>
 </defs>
-<rect x="22" y="24" width="956" height="500" rx="14" fill="#0c130e" stroke="#344536"/>
+<rect x="22" y="24" width="956" height="500" rx="14" fill="#0c130e" stroke="#78643e"/>
 <path d="M45 178 Q170 155 280 165 T500 151 T720 160 T955 145 L955 510 L45 510Z" fill="#263c2d"/>
 <g data-sp-layer="strata">
 <path d="M45 178 Q170 155 280 165 T500 151 T720 160 T955 145 L955 205 Q760 212 600 205 T280 215 T45 222Z" fill="#927b55"/>
@@ -322,7 +322,7 @@ a{color:#8db8d9}
 <text x="62" y="365">Argillaceous limestone / marl intervals</text>
 <text x="62" y="462">Deeper carbonate bedrock · limestone / dolomite</text>
 </g>
-<g fill="#c7e38a" font-size="12"><text x="750" y="195">Formation boundaries are schematic</text></g>
+<g fill="#d2b46b" font-size="12"><text x="750" y="195">Formation boundaries are schematic</text></g>
 </g>
 <g data-sp-layer="structure" fill="none" stroke="#e6c27b" stroke-width="3" stroke-linecap="round">
 <path d="M180 222L225 310L248 510"/><path d="M390 218L425 300L454 510"/><path d="M660 214L620 300L600 510"/><path d="M820 205L780 310L755 510"/>
@@ -412,17 +412,17 @@ a{color:#8db8d9}
 </div>
 <div class="atlas-layout">
 <div class="atlas-map-wrap"><svg id="gizaSurveyMap" viewBox="0 0 960 700" role="img" aria-label="Coordinate map of 55 ERI, SSR and GPR geophysical transects published for the Giza Plateau in 2019.">
-<rect x="50" y="20" width="870" height="600" rx="10" fill="#0b120d" stroke="#344536"/>
+<rect x="50" y="20" width="870" height="600" rx="10" fill="#080b10" stroke="#78643e"/>
 <defs><clipPath id="geologyMapClip"><rect x="50" y="20" width="870" height="600"/></clipPath></defs>
 <g id="gizaSpatialModel" data-coordinate-system="UTM Zone 36N" data-purpose="Integrated survey, archaeological and interpretive geometry">
 <g id="geologyRaster" data-geometry-class="source-raster" clip-path="url(#geologyMapClip)" opacity=".72" style="display:none">
 <image id="figure4Raster" href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f04.jpg" x="50" y="30" width="870" height="555" preserveAspectRatio="none"/>
 </g>
 <g id="geologyVectors" data-geometry-class="interpretive" clip-path="url(#geologyMapClip)"></g><g id="geologyFaults" data-geometry-class="interpretive" clip-path="url(#geologyMapClip)"></g><g id="geologyIntersections" data-geometry-class="derived-intersection" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="geologyControlPoints" data-geometry-class="survey-control" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="monumentLayer" data-geometry-class="archaeological" clip-path="url(#geologyMapClip)"></g>
-<g id="atlasGridLines" stroke="#344536" stroke-width="1" opacity=".8"></g><g id="atlasGridLabels" fill="#91a58e" font-size="12"></g>
+<g id="atlasGridLines" stroke="#78643e" stroke-width="1" opacity=".8"></g><g id="atlasGridLabels" fill="#91a58e" font-size="12"></g>
 <g id="atlasTransects" data-geometry-class="survey"></g><g id="atlasProbeMarker" pointer-events="none"></g>
 </g>
-<g fill="#c7e38a" font-size="13" font-weight="800"><text x="810" y="58">N ↑</text><text x="110" y="655">UTM Zone 36N · metres · equal horizontal/vertical scale</text></g>
+<g fill="#d2b46b" font-size="13" font-weight="800"><text x="810" y="58">N ↑</text><text x="110" y="655">UTM Zone 36N · metres · equal horizontal/vertical scale</text></g>
 <g stroke="#e9f0e7" stroke-width="3"><path d="M660 660H810"/><path d="M660 654V666M810 654V666"/></g><text x="720" y="680" fill="#e9f0e7" font-size="12">500 m · 150 SVG units</text>
 </svg></div>
 <aside class="atlas-inspector" aria-live="polite">
@@ -445,16 +445,16 @@ a{color:#8db8d9}
 <div class="card" style="margin-top:12px"><h3 style="font-weight:800;color:var(--lime);padding:5px 0">Geological feature register · DT–GIZA–13</h3><p class="note">Candidate intersections are computed against the published transect endpoint segments and the approximate polygons/lines below. They are screening flags only: they do not prove a geological contact at depth, a transmissive fault, or a connection between features.</p><div id="geologySummary" class="atlas-meta">Calculating candidate intersections…</div><div id="geologyRegister" style="overflow:auto"></div>
 <div class="atlas-meta" style="margin-top:8px"><b>Positional uncertainty sensitivity</b><span>Choose an indicative buffer around the hand-digitised geology. This is a screening radius, not a statistical confidence interval.</span></div>
 <label for="geologyUncertaintyRadius" class="note">Indicative geometry buffer</label>
-<select id="geologyUncertaintyRadius" style="width:100%;margin:5px 0 10px;padding:9px;background:#101a13;color:var(--text);border:1px solid var(--line);border-radius:8px">
+<select id="geologyUncertaintyRadius" style="width:100%;margin:5px 0 10px;padding:9px;background:#111720;color:var(--text);border:1px solid var(--line);border-radius:8px">
 <option value="100">100 m · lower working estimate</option><option value="150" selected>150 m · midpoint working estimate</option><option value="200">200 m · upper working estimate</option>
 </select>
 <div id="geologyUncertainty" class="atlas-meta" aria-live="polite">Calculating uncertainty-aware proximity…</div>
 <div class="atlas-meta" style="margin-top:12px"><b>Figure 4 georeferencing bench · DT–GIZA–19</b><span>Calibrate the published Figure 4 satellite survey map against its printed UTM grid. Known eastings: 318500, 319000, 319500, 320000, 320500 m. Known northings: 3318500, 3318000, 3317500, 3317000 m. Capture at least 4 well-spaced calibration points, then 2 independent check points. Only a checked fit can be applied to the raster; published transect coordinates remain unchanged.</span></div>
 <div class="grid" style="grid-template-columns:1fr 1fr;gap:7px">
-<label class="note">Known easting (m)<input id="gcpEasting" type="number" inputmode="numeric" placeholder="e.g. 319000" style="width:100%;padding:8px;margin-top:4px;background:#101a13;color:var(--text);border:1px solid var(--line);border-radius:7px"></label>
-<label class="note">Known northing (m)<input id="gcpNorthing" type="number" inputmode="numeric" placeholder="e.g. 3318000" style="width:100%;padding:8px;margin-top:4px;background:#101a13;color:var(--text);border:1px solid var(--line);border-radius:7px"></label>
+<label class="note">Known easting (m)<input id="gcpEasting" type="number" inputmode="numeric" placeholder="e.g. 319000" style="width:100%;padding:8px;margin-top:4px;background:#111720;color:var(--text);border:1px solid var(--line);border-radius:7px"></label>
+<label class="note">Known northing (m)<input id="gcpNorthing" type="number" inputmode="numeric" placeholder="e.g. 3318000" style="width:100%;padding:8px;margin-top:4px;background:#111720;color:var(--text);border:1px solid var(--line);border-radius:7px"></label>
 </div>
-<label class="note">Point purpose<select id="gcpRole" style="width:100%;padding:8px;margin-top:4px;background:#101a13;color:var(--text);border:1px solid var(--line);border-radius:7px"><option value="fit">Calibration point · used to calculate transform</option><option value="check">Independent check point · excluded from fit</option></select></label>
+<label class="note">Point purpose<select id="gcpRole" style="width:100%;padding:8px;margin-top:4px;background:#111720;color:var(--text);border:1px solid var(--line);border-radius:7px"><option value="fit">Calibration point · used to calculate transform</option><option value="check">Independent check point · excluded from fit</option></select></label>
 <div style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0">
 <button type="button" id="gcpCapture">Capture Figure 4 point</button><button type="button" id="gcpApply">Apply checked image fit</button><button type="button" id="gcpClearFit">Clear image fit</button><button type="button" id="gcpUndo">Undo last</button><button type="button" id="gcpClear">Clear points</button><button type="button" id="gcpExport">Export points JSON</button><button type="button" id="gcpImport">Import points JSON</button><input id="gcpImportFile" type="file" accept=".json,application/json" style="display:none">
 </div>
@@ -679,7 +679,7 @@ $('scenarioText').textContent=names[s]+'. '+descriptions[s];
 let r=solve(p);series=r;last={...p,...r};$('vA').textContent=fmt(r.peak1,'V');$('vB').textContent=fmt(r.peak2,'V');$('eLoad').textContent=fmt(r.Eload,'J');$('eInput').textContent=fmt(r.Esrc,'J');$('eLoss').textContent=fmt(r.dissip-r.Eload,'J');$('balance').textContent=fmt(r.residual,'J');
 $('summary').textContent='Simulation: '+r.n+' steps at '+(r.dt*1e6).toFixed(2)+' μs. Peak Node B / Node A ratio: '+(r.peak2/Math.max(r.peak1,1e-30)*100).toFixed(2)+'%. Final stored capacitor energy: '+fmt(r.capEnergy,'J')+'. Residual includes the backward-Euler numerical damping term and should approach zero with consistent accounting.';
 $('rhoOut').textContent=rho+' Ω·m';$('pathLOut').textContent=L+' m';$('areaOut').textContent=Acs+' m²';$('derivedR').textContent=fmt(p.geoR,'Ω');let labels={routeOn:p.routeOn?'On':'Off',routeR:fmt(p.routeR,'Ω'),groundR:fmt(p.groundR,'Ω'),loadR:fmt(p.loadR,'Ω'),peakI:p.peakI+' kA',front:p.front+' μs',tail:p.tail+' μs',sourceR:p.sourceR+' Ω',capA:p.capA+' nF',capB:p.capB+' nF'};ids.forEach(id=>$(id+'Out').textContent=labels[id]);draw(r)}
-function draw(r){let c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);let max=Math.max(1,...r.a1.map(Math.abs),...r.a2.map(Math.abs));x.strokeStyle='#344536';for(let j=0;j<=4;j++){let y=20+j*(h-45)/4;x.beginPath();x.moveTo(48,y);x.lineTo(w-15,y);x.stroke()}function line(arr,color){x.strokeStyle=color;x.lineWidth=2.5;x.beginPath();arr.forEach((v,i)=>{let px=48+i/(arr.length-1)*(w-65),py=h-25-(v/max)*(h-55);if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke()}line(r.a1,'#e8b65b');line(r.a2,'#c7e38a');x.fillStyle='#e8b65b';x.fillText('Node A',55,17);x.fillStyle='#c7e38a';x.fillText('Node B',130,17);x.fillStyle='#a5b5a2';x.fillText('0 ms',48,h-6);x.fillText((r.tEnd*1e3).toFixed(2)+' ms',w-90,h-6)}
+function draw(r){let c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);let max=Math.max(1,...r.a1.map(Math.abs),...r.a2.map(Math.abs));x.strokeStyle='#78643e';for(let j=0;j<=4;j++){let y=20+j*(h-45)/4;x.beginPath();x.moveTo(48,y);x.lineTo(w-15,y);x.stroke()}function line(arr,color){x.strokeStyle=color;x.lineWidth=2.5;x.beginPath();arr.forEach((v,i)=>{let px=48+i/(arr.length-1)*(w-65),py=h-25-(v/max)*(h-55);if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke()}line(r.a1,'#dfbd72');line(r.a2,'#d2b46b');x.fillStyle='#dfbd72';x.fillText('Node A',55,17);x.fillStyle='#d2b46b';x.fillText('Node B',130,17);x.fillStyle='#a5b5a2';x.fillText('0 ms',48,h-6);x.fillText((r.tEnd*1e3).toFixed(2)+' ms',w-90,h-6)}
 ids.forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';run()}));
 ['rho','pathL','area'].forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';$('geoPreset').value='custom';run()}));
 $('geoPreset').addEventListener('change',()=>{let z=$('geoPreset').value;let values={aquifer:60,marly:125,clay:4,limestone:2000,surface:625};if(values[z])$('rho').value=values[z];run()});
@@ -859,7 +859,7 @@ monumentFeatures.filter(f=>f.pts.length>2).forEach(f=>{
   }
  }
  const centre=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);
- const label=svg('text',{x:centre[0]+5,y:centre[1]-5,fill:'#fff0c4','font-size':f.kind==='zone'?10:11,'font-weight':800,'paint-order':'stroke',stroke:'#0b120d','stroke-width':3},g);
+ const label=svg('text',{x:centre[0]+5,y:centre[1]-5,fill:'#fff0c4','font-size':f.kind==='zone'?10:11,'font-weight':800,'paint-order':'stroke',stroke:'#080b10','stroke-width':3},g);
  label.textContent=f.name;
  const title=svg('title',{},g);title.textContent=f.name+' · '+f.status;
  const select=()=>{
@@ -886,7 +886,7 @@ monuments.forEach(m=>{
  const g=svg('g',{class:'monument-marker',tabindex:'0',role:'button','aria-label':m.name,'data-monument':m.id,'data-geometry-class':'archaeological','data-source':'Rounded public coordinate'},monumentGroup);
  svg('circle',{cx:X(m.e),cy:Y(m.n),r:8,fill:'#f2c56b',stroke:'#211b0d','stroke-width':2},g);
  svg('circle',{cx:X(m.e),cy:Y(m.n),r:2.5,fill:'#211b0d'},g);
- const label=svg('text',{x:X(m.e)+11,y:Y(m.n)-8,fill:'#ffe4a0','font-size':11,'font-weight':900,'paint-order':'stroke','stroke':'#0b120d','stroke-width':3},g);label.textContent=m.name;
+ const label=svg('text',{x:X(m.e)+11,y:Y(m.n)-8,fill:'#ffe4a0','font-size':11,'font-weight':900,'paint-order':'stroke','stroke':'#080b10','stroke-width':3},g);label.textContent=m.name;
  const title=svg('title',{},g);title.textContent=m.name+' · approximate centre coordinate';
  const select=()=>{root.querySelector('#atlasTitle').textContent=m.name;root.querySelector('#atlasDescription').textContent='Mapped reference point. Approximate centre coordinate, not a surveyed footprint.';root.querySelector('#atlasTechnique').textContent='Archaeological monument · point';root.querySelector('#atlasLength').textContent='—';root.querySelector('#atlasDistance').textContent='—';root.querySelector('#atlasBearing').textContent='—';root.querySelector('#atlasStart').textContent=m.lat.toFixed(5)+'° N, '+m.lon.toFixed(5)+'° E (WGS84)';root.querySelector('#atlasEnd').textContent='UTM 36N · E '+Math.round(m.e)+' m, N '+Math.round(m.n)+' m';root.querySelector('#atlasElevation').textContent='Not encoded';root.querySelector('#atlasQA').textContent='Rounded public coordinate; centre point only';root.querySelector('#atlasInterpretation').textContent=m.source+' Not an archaeological survey control point.';};
  g.addEventListener('click',select);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});
@@ -938,14 +938,14 @@ function renderUncertainty(){
  const unitPairs=nearUnits.reduce((n,x)=>n+x.records.length,0),faultPairs=nearFaults.reduce((n,x)=>n+x.records.length,0);
  const uniqueUnitLines=new Set(nearUnits.flatMap(x=>x.records.map(r=>r.id))).size,uniqueFaultLines=new Set(nearFaults.flatMap(x=>x.records.map(r=>r.id))).size;
  const rows=[...nearUnits.map(x=>({id:x.f.id,name:x.f.name,type:'Geological unit',records:x.records})),...nearFaults.map(x=>({id:x.f.id,name:x.f.name,type:x.f.classification,records:x.records}))].filter(x=>x.records.length);
- root.querySelector('#geologyUncertainty').innerHTML='<b>'+radius+' m screening radius</b><p class="note">'+unitPairs+' unit/profile proximity pairs across '+uniqueUnitLines+' distinct transects; '+faultPairs+' fault/profile proximity pairs across '+uniqueFaultLines+' distinct transects.</p>'+ (rows.length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th style="text-align:left;padding:6px">Feature</th><th style="text-align:left;padding:6px">Nearby transects</th><th style="text-align:left;padding:6px">Closest approach</th></tr></thead><tbody>'+rows.map(x=>'<tr style="border-top:1px solid #354337"><td style="padding:6px"><b>'+x.id+'</b><br>'+x.name+'</td><td style="padding:6px">'+x.records.map(r=>r.id+' ('+r.tech+')').join(', ')+'</td><td style="padding:6px">'+Math.round(Math.min(...x.records.map(r=>r.distance)))+' m</td></tr>').join('')+'</tbody></table></div>':'<p class="note">No transect segment falls within this screening radius of the current digitised features.</p>')+'<p class="note">Method: minimum plan-view distance between each published endpoint segment and the digitised polygon boundary or fault polyline. Distances ignore elevation, depth, survey-coordinate errors and geological connectivity. They do not demonstrate contact or a subsurface pathway. The buffer only explores sensitivity to the stated approximate digitisation uncertainty.</p>';
+ root.querySelector('#geologyUncertainty').innerHTML='<b>'+radius+' m screening radius</b><p class="note">'+unitPairs+' unit/profile proximity pairs across '+uniqueUnitLines+' distinct transects; '+faultPairs+' fault/profile proximity pairs across '+uniqueFaultLines+' distinct transects.</p>'+ (rows.length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th style="text-align:left;padding:6px">Feature</th><th style="text-align:left;padding:6px">Nearby transects</th><th style="text-align:left;padding:6px">Closest approach</th></tr></thead><tbody>'+rows.map(x=>'<tr style="border-top:1px solid #78643e"><td style="padding:6px"><b>'+x.id+'</b><br>'+x.name+'</td><td style="padding:6px">'+x.records.map(r=>r.id+' ('+r.tech+')').join(', ')+'</td><td style="padding:6px">'+Math.round(Math.min(...x.records.map(r=>r.distance)))+' m</td></tr>').join('')+'</tbody></table></div>':'<p class="note">No transect segment falls within this screening radius of the current digitised features.</p>')+'<p class="note">Method: minimum plan-view distance between each published endpoint segment and the digitised polygon boundary or fault polyline. Distances ignore elevation, depth, survey-coordinate errors and geological connectivity. They do not demonstrate contact or a subsurface pathway. The buffer only explores sensitivity to the stated approximate digitisation uncertainty.</p>';
 }
 root.querySelector('#geologyUncertaintyRadius').addEventListener('change',renderUncertainty);
 renderUncertainty();
 candidates.forEach(f=>f.records.forEach(rec=>rec.points.forEach(p=>svg('circle',{cx:X(p[0]),cy:Y(p[1]),r:3.2,fill:'#fff2a8',stroke:'#111','stroke-width':1,'data-intersection':f.id},intersectionGroup))));
 faultCandidates.forEach(f=>f.records.forEach(rec=>rec.points.forEach(p=>svg('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.2,fill:'none',stroke:'#ffcf70','stroke-width':2,'data-fault-intersection':f.id},intersectionGroup))));
 root.querySelector('#geologySummary').textContent='8 mapped units · 1 observed fault trace · 3 inferred fault traces · '+candidates.reduce((n,f)=>n+f.hits.length,0)+' unit/profile candidate overlaps · '+faultCandidates.reduce((n,f)=>n+f.hits.length,0)+' fault/profile crossings. All geometries approximate; counts are not subsurface confirmations.';
-root.querySelector('#geologyRegister').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:7px">Feature</th><th style="text-align:left;padding:7px">Class / age</th><th style="text-align:left;padding:7px">Candidate transects</th></tr></thead><tbody>'+candidates.map(f=>'<tr style="border-top:1px solid #354337"><td style="padding:7px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+f.color+';margin-right:6px"></span><b>'+f.id+'</b> · '+f.name+'</td><td style="padding:7px">'+f.age+'</td><td style="padding:7px">'+(f.hits.length?f.hits.join(', '):'None in current plotted segment set')+'</td></tr>').join('')+faultCandidates.map(f=>'<tr style="border-top:1px solid #354337"><td style="padding:7px"><b>'+f.id+'</b> · '+f.name+'</td><td style="padding:7px">'+f.classification+'</td><td style="padding:7px">'+(f.hits.length?f.hits.join(', '):'None in current plotted segment set')+'</td></tr>').join('')+'</tbody></table><p class="note">Digitisation method: hand-traced generalised polygons and line strings from Fig. 2 using its printed UTM tick labels. No georeferenced source file, surveyed contact coordinates or independent control points were supplied. Indicative uncertainty: ±100–200 m; complex boundaries and fault traces may be less certain.</p>';
+root.querySelector('#geologyRegister').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:7px">Feature</th><th style="text-align:left;padding:7px">Class / age</th><th style="text-align:left;padding:7px">Candidate transects</th></tr></thead><tbody>'+candidates.map(f=>'<tr style="border-top:1px solid #78643e"><td style="padding:7px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+f.color+';margin-right:6px"></span><b>'+f.id+'</b> · '+f.name+'</td><td style="padding:7px">'+f.age+'</td><td style="padding:7px">'+(f.hits.length?f.hits.join(', '):'None in current plotted segment set')+'</td></tr>').join('')+faultCandidates.map(f=>'<tr style="border-top:1px solid #78643e"><td style="padding:7px"><b>'+f.id+'</b> · '+f.name+'</td><td style="padding:7px">'+f.classification+'</td><td style="padding:7px">'+(f.hits.length?f.hits.join(', '):'None in current plotted segment set')+'</td></tr>').join('')+'</tbody></table><p class="note">Digitisation method: hand-traced generalised polygons and line strings from Fig. 2 using its printed UTM tick labels. No georeferenced source file, surveyed contact coordinates or independent control points were supplied. Indicative uncertainty: ±100–200 m; complex boundaries and fault traces may be less certain.</p>';
 root.querySelector('#atlasVectors').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Geology vectors · '+(on?'ON':'OFF');vectorGroup.style.display=on?'':'none';});
 root.querySelector('#atlasFaults').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Fault traces · '+(on?'ON':'OFF');faultGroup.style.display=on?'':'none';});
 root.querySelector('#atlasMonuments').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='Monuments · '+(on?'ON':'OFF');monumentGroup.style.display=on?'':'none';});
@@ -970,7 +970,7 @@ const renderGcp=()=>{
  const residuals=pts=>pts.map(p=>{const de=p.E-(ce[0]*p.x+ce[1]*p.y+ce[2]),dn=p.N-(cn[0]*p.x+cn[1]*p.y+cn[2]);return {id:p.id,de,dn,r:Math.hypot(de,dn)};});
  const fitRes=residuals(fit),checkRes=residuals(check),rms=a=>a.length?Math.sqrt(a.reduce((n,r)=>n+r.r*r,0)/a.length):null,max=a=>a.length?Math.max(...a.map(r=>r.r)):null;
  fittedTransform={ce,cn,fitCount:fit.length,checkCount:checkRes.length,checkRms:checkRes.length?rms(checkRes):null};
- const table=a=>a.length?'<table style="width:100%;font-size:11px;border-collapse:collapse"><thead><tr><th style="text-align:left">Point</th><th>ΔE (m)</th><th>ΔN (m)</th><th>Residual</th></tr></thead><tbody>'+a.map(r=>'<tr style="border-top:1px solid #354337"><td>'+r.id+'</td><td>'+r.de.toFixed(1)+'</td><td>'+r.dn.toFixed(1)+'</td><td>'+r.r.toFixed(1)+' m</td></tr>').join('')+'</tbody></table>':'<p class="note">No independent check points yet.</p>';
+ const table=a=>a.length?'<table style="width:100%;font-size:11px;border-collapse:collapse"><thead><tr><th style="text-align:left">Point</th><th>ΔE (m)</th><th>ΔN (m)</th><th>Residual</th></tr></thead><tbody>'+a.map(r=>'<tr style="border-top:1px solid #78643e"><td>'+r.id+'</td><td>'+r.de.toFixed(1)+'</td><td>'+r.dn.toFixed(1)+'</td><td>'+r.r.toFixed(1)+' m</td></tr>').join('')+'</tbody></table>':'<p class="note">No independent check points yet.</p>';
  gcpResults.innerHTML='<b>Least-squares affine fit · '+fit.length+' calibration points</b><p class="note">E = '+ce[0].toPrecision(6)+' × x + '+ce[1].toPrecision(6)+' × y + '+ce[2].toFixed(2)+'<br>N = '+cn[0].toPrecision(6)+' × x + '+cn[1].toPrecision(6)+' × y + '+cn[2].toFixed(2)+'</p><p class="note">Calibration RMS: <b>'+rms(fitRes).toFixed(1)+' m</b> · maximum: <b>'+max(fitRes).toFixed(1)+' m</b>.</p><b>Calibration residuals</b>'+table(fitRes)+'<p class="note"><b>Independent check RMS:</b> '+(checkRes.length?rms(checkRes).toFixed(1)+' m · maximum '+max(checkRes).toFixed(1)+' m':'not yet available')+'</p><b>Independent check residuals</b>'+table(checkRes)+'<p class="note">Only calibration points determine the transform. Check points test it independently and must not be used to improve the fit. Residuals assess entered points, not independent map accuracy. Keep the source image and coordinate identity verification in view; do not apply the transform until checks are satisfactory.</p>';
 };
 root.querySelector('#gcpApply').addEventListener('click',()=>{
@@ -1047,7 +1047,7 @@ inspect('GPR',GPR[0]);
 #surveyAtlas #gizaSurveyMap.is-dragging{cursor:grabbing}
 #surveyAtlas #gizaSurveyMap .atlas-feature-hit{cursor:pointer}
 #surveyAtlas #gizaSurveyMap .atlas-feature-hit:focus{outline:none;filter:brightness(1.45)}
-#surveyAtlas .atlas-spatial-readout{margin:8px 0;padding:10px 11px;border:1px solid #536a4b;border-radius:9px;background:#111a13;font-size:12px;line-height:1.5;color:var(--muted)}
+#surveyAtlas .atlas-spatial-readout{margin:8px 0;padding:10px 11px;border:1px solid #78643e;border-radius:9px;background:#111720;font-size:12px;line-height:1.5;color:var(--muted)}
 #surveyAtlas .atlas-spatial-readout b{color:var(--lime)}
 #surveyAtlas .atlas-toolbar #atlasZoomReadout{align-self:center;font-size:10px}
 @media(max-width:650px){
@@ -1160,9 +1160,9 @@ inspect('GPR',GPR[0]);
 /* DT-GIZA-17 toolbar polish */
 #surveyAtlas #atlasInspectToggle{display:none}
 #surveyAtlas #atlasLayerMenu{position:relative;flex:0 0 auto}
-#surveyAtlas #atlasLayerMenu>summary{list-style:none;cursor:pointer;padding:8px 11px;border:1px solid #536a4b;border-radius:8px;color:#c7e38a;background:#111a13;font-size:11px;font-weight:800}
+#surveyAtlas #atlasLayerMenu>summary{list-style:none;cursor:pointer;padding:8px 11px;border:1px solid #78643e;border-radius:8px;color:#d2b46b;background:#111720;font-size:11px;font-weight:800}
 #surveyAtlas #atlasLayerMenu>summary::-webkit-details-marker{display:none}
-#surveyAtlas #atlasLayerMenu[open] .atlas-layer-pop{position:absolute;top:calc(100% + 7px);left:0;z-index:20;width:min(300px,85vw);max-height:65vh;overflow:auto;padding:9px;background:#101a13;border:1px solid #536a4b;border-radius:10px;box-shadow:0 12px 35px #000c;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#surveyAtlas #atlasLayerMenu[open] .atlas-layer-pop{position:absolute;top:calc(100% + 7px);left:0;z-index:20;width:min(300px,85vw);max-height:65vh;overflow:auto;padding:9px;background:#111720;border:1px solid #78643e;border-radius:10px;box-shadow:0 12px 35px #000c;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #surveyAtlas #atlasLayerMenu[open] .atlas-layer-pop button{display:block;width:100%;font-size:10px;padding:8px 5px;white-space:normal}
 #surveyAtlas.atlas-fullscreen #atlasInspectToggle{display:inline-flex}
 /* DT-GIZA-17 · immersive full-viewport Giza atlas */
@@ -1195,25 +1195,25 @@ inspect('GPR',GPR[0]);
 #surveyAtlas.atlas-fullscreen .atlas-toolbar button{min-height:38px;padding:7px 11px;white-space:nowrap}
 #surveyAtlas.atlas-fullscreen #atlasLayerMenu{position:relative;display:block;flex:0 0 auto}
 #surveyAtlas.atlas-fullscreen #atlasLayerMenu>summary{
- list-style:none;cursor:pointer;padding:9px 12px;border:1px solid #536a4b;
- border-radius:8px;color:#c7e38a;background:#111a13;font-size:12px;font-weight:800;
+ list-style:none;cursor:pointer;padding:9px 12px;border:1px solid #78643e;
+ border-radius:8px;color:#d2b46b;background:#111720;font-size:12px;font-weight:800;
 }
 #surveyAtlas.atlas-fullscreen #atlasLayerMenu>summary::-webkit-details-marker{display:none}
 #surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop{
  position:absolute;top:calc(100% + 7px);left:0;width:min(300px,85vw);max-height:65vh;
- overflow:auto;padding:9px;background:#101a13;border:1px solid #536a4b;
+ overflow:auto;padding:9px;background:#111720;border:1px solid #78643e;
  border-radius:10px;box-shadow:0 12px 35px #000c;display:grid;grid-template-columns:1fr 1fr;gap:6px;
 }
 #surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop button{
  display:block!important;width:100%;font-size:10px;padding:8px 5px;white-space:normal;
 }
-#surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop button[aria-pressed=true]{border-color:#c7e38a;color:#c7e38a}
+#surveyAtlas.atlas-fullscreen #atlasLayerMenu[open] .atlas-layer-pop button[aria-pressed=true]{border-color:#d2b46b;color:#d2b46b}
 #surveyAtlas.atlas-fullscreen .atlas-layout{
  flex:1 1 auto;min-height:0;display:block!important;position:relative;
 }
 #surveyAtlas.atlas-fullscreen .atlas-map-wrap{
  position:absolute;inset:0;min-width:0;min-height:0;padding:0!important;
- border:1px solid #344536;border-radius:10px;overflow:hidden;
+ border:1px solid #78643e;border-radius:10px;overflow:hidden;
 }
 #surveyAtlas.atlas-fullscreen #gizaSurveyMap{
  display:block;width:100%!important;height:100%!important;min-width:0!important;
@@ -1222,7 +1222,7 @@ inspect('GPR',GPR[0]);
 #surveyAtlas.atlas-fullscreen .atlas-inspector{
  display:none;position:absolute;z-index:4;right:8px;top:8px;bottom:8px;
  width:min(360px,calc(100% - 16px));max-height:none;overflow:auto;
- background:#101a13f5;backdrop-filter:blur(12px);border:1px solid #647c50;
+ background:#111720f5;backdrop-filter:blur(12px);border:1px solid #647c50;
  box-shadow:0 8px 30px #000b;
 }
 #surveyAtlas.atlas-fullscreen.atlas-show-inspector .atlas-inspector{display:block}
@@ -1315,18 +1315,18 @@ inspect('GPR',GPR[0]);
 #surveyAtlas #atlasInventoryToggle{display:none}
 #surveyAtlas #atlasInventoryPanel{
  display:none;position:absolute;z-index:30;top:58px;right:10px;width:min(560px,calc(100% - 20px));
- max-height:min(72vh,720px);overflow:auto;padding:12px;background:#101a13f7;
+ max-height:min(72vh,720px);overflow:auto;padding:12px;background:#111720f7;
  border:1px solid #647c50;border-radius:12px;box-shadow:0 14px 40px #000c;backdrop-filter:blur(12px)
 }
 #surveyAtlas #atlasInventoryPanel.open{display:block}
 #surveyAtlas .atlas-inventory-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #surveyAtlas .atlas-inventory-tools{display:grid;grid-template-columns:1fr 140px;gap:7px;margin:10px 0}
 #surveyAtlas .atlas-inventory-tools input,#surveyAtlas .atlas-inventory-tools select{
- min-width:0;width:100%;padding:9px;background:#080e0a;color:#e7eee3;border:1px solid #536a4b;border-radius:7px
+ min-width:0;width:100%;padding:9px;background:#080e0a;color:#e7eee3;border:1px solid #78643e;border-radius:7px
 }
 #surveyAtlas .atlas-inventory-table{width:100%;border-collapse:collapse;font-size:11px}
-#surveyAtlas .atlas-inventory-table th{position:sticky;top:0;background:#18251a;color:#c7e38a;text-align:left}
-#surveyAtlas .atlas-inventory-table th,#surveyAtlas .atlas-inventory-table td{padding:7px 6px;border-bottom:1px solid #344536;white-space:nowrap}
+#surveyAtlas .atlas-inventory-table th{position:sticky;top:0;background:#18251a;color:#d2b46b;text-align:left}
+#surveyAtlas .atlas-inventory-table th,#surveyAtlas .atlas-inventory-table td{padding:7px 6px;border-bottom:1px solid #78643e;white-space:nowrap}
 #surveyAtlas .atlas-inventory-table tr[data-id]{cursor:pointer}
 #surveyAtlas .atlas-inventory-table tr[data-id]:hover{background:#253526}
 #surveyAtlas .atlas-qa-good{color:#a8d99a}
@@ -1350,7 +1350,7 @@ inspect('GPR',GPR[0]);
  const btn=document.createElement('button');btn.type='button';btn.id='atlasInventoryToggle';btn.textContent='55-line inventory';
  toolbar.appendChild(btn);
  const panel=document.createElement('section');panel.id='atlasInventoryPanel';panel.setAttribute('aria-label','Published survey transect inventory');
- panel.innerHTML='<div class="atlas-inventory-head"><b style="color:#c7e38a">PUBLISHED SURVEY INVENTORY</b><button type="button" id="atlasInventoryClose" aria-label="Close inventory">✕</button></div><p class="atlas-inventory-note">55 acquisition lines transcribed from Sharafeldin et al. (2019), Tables 1–3. Coordinates are published endpoint values in WGS 84 / UTM Zone 36N (EPSG:32636); they are not independent GPS re-surveys.</p><div class="atlas-inventory-tools"><input id="atlasInventorySearch" type="search" placeholder="Find ERI-2, Sphinx, etc." aria-label="Search survey lines"><select id="atlasInventoryFilter" aria-label="Filter technique"><option value="ALL">All techniques · 55</option><option value="ERI">ERI · 10</option><option value="SSR">SSR · 26</option><option value="GPR">GPR · 19</option><option value="REVIEW">Coordinate review</option></select></div><div id="atlasInventorySummary" class="atlas-inventory-note" aria-live="polite"></div><div style="overflow:auto;max-height:390px"><table class="atlas-inventory-table"><thead><tr><th>Line</th><th>Start E / N</th><th>End E / N</th><th>Paper length</th><th>Endpoint length</th><th>QA</th></tr></thead><tbody id="atlasInventoryRows"></tbody></table></div><div class="atlas-inventory-tools"><button type="button" id="atlasInventoryCsv">Export UTM CSV</button><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f04.jpg" target="_blank" rel="noopener" style="display:block;padding:9px;text-align:center;border:1px solid #536a4b;border-radius:7px;color:#c7e38a;text-decoration:none">Open source Fig. 4 ↗</a></div><p class="atlas-inventory-note">QA compares straight-line distance between the published endpoints with the reported profile length. A mismatch flags a record for source review; it does not prove the paper is wrong. ERI-1’s end easting remains a provisional transcription from malformed machine-readable table text. No coordinates have been silently adjusted.</p>';
+ panel.innerHTML='<div class="atlas-inventory-head"><b style="color:#d2b46b">PUBLISHED SURVEY INVENTORY</b><button type="button" id="atlasInventoryClose" aria-label="Close inventory">✕</button></div><p class="atlas-inventory-note">55 acquisition lines transcribed from Sharafeldin et al. (2019), Tables 1–3. Coordinates are published endpoint values in WGS 84 / UTM Zone 36N (EPSG:32636); they are not independent GPS re-surveys.</p><div class="atlas-inventory-tools"><input id="atlasInventorySearch" type="search" placeholder="Find ERI-2, Sphinx, etc." aria-label="Search survey lines"><select id="atlasInventoryFilter" aria-label="Filter technique"><option value="ALL">All techniques · 55</option><option value="ERI">ERI · 10</option><option value="SSR">SSR · 26</option><option value="GPR">GPR · 19</option><option value="REVIEW">Coordinate review</option></select></div><div id="atlasInventorySummary" class="atlas-inventory-note" aria-live="polite"></div><div style="overflow:auto;max-height:390px"><table class="atlas-inventory-table"><thead><tr><th>Line</th><th>Start E / N</th><th>End E / N</th><th>Paper length</th><th>Endpoint length</th><th>QA</th></tr></thead><tbody id="atlasInventoryRows"></tbody></table></div><div class="atlas-inventory-tools"><button type="button" id="atlasInventoryCsv">Export UTM CSV</button><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f04.jpg" target="_blank" rel="noopener" style="display:block;padding:9px;text-align:center;border:1px solid #78643e;border-radius:7px;color:#d2b46b;text-decoration:none">Open source Fig. 4 ↗</a></div><p class="atlas-inventory-note">QA compares straight-line distance between the published endpoints with the reported profile length. A mismatch flags a record for source review; it does not prove the paper is wrong. ERI-1’s end easting remains a provisional transcription from malformed machine-readable table text. No coordinates have been silently adjusted.</p>';
  root.appendChild(panel);
  const $=id=>root.querySelector('#'+id),rows=[...map.querySelectorAll('#atlasTransects g[data-tech]')].flatMap(g=>{
    const line=g.querySelector('.atlas-line');if(!line)return[];
@@ -1394,7 +1394,7 @@ inspect('GPR',GPR[0]);
 #surveyAtlas .atlas-plain-intro{font-size:13px;line-height:1.5;color:#c4d0c0;margin:4px 0 12px}
 #surveyAtlas .atlas-quickstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 #surveyAtlas .atlas-quickstart button{min-height:48px;padding:9px 7px;font-size:12px;font-weight:750;white-space:normal;background:#1b291d;border-color:#526b4b}
-#surveyAtlas .atlas-quickstart button[aria-pressed=true]{background:#31452d;border-color:#c7e38a;color:#eaf5d8}
+#surveyAtlas .atlas-quickstart button[aria-pressed=true]{background:#31452d;border-color:#d2b46b;color:#eaf5d8}
 #surveyAtlas .atlas-quickstart small{display:block;font-size:10px;font-weight:450;color:#b6c5ae;margin-top:3px}
 #surveyAtlas .atlas-toolbar{display:flex;gap:6px;flex-wrap:wrap}
 #surveyAtlas .atlas-toolbar>button[data-atlas-layer],
@@ -1409,17 +1409,17 @@ inspect('GPR',GPR[0]);
 #surveyAtlas .atlas-toolbar #atlasLayerMenu>summary{font-size:12px;padding:9px 12px}
 #surveyAtlas .atlas-toolbar #atlasZoomReadout{font-size:10px}
 #surveyAtlas .atlas-map-wrap{position:relative}
-#surveyAtlas .atlas-map-wrap:after{content:"GIZA PLATEAU · PUBLISHED SURVEY LOCATIONS";position:absolute;left:9px;top:9px;padding:6px 8px;border-radius:6px;background:#08100bdc;border:1px solid #536a4b;color:#dce9d3;font-size:9px;letter-spacing:.08em;pointer-events:none}
+#surveyAtlas .atlas-map-wrap:after{content:"GIZA PLATEAU · PUBLISHED SURVEY LOCATIONS";position:absolute;left:9px;top:9px;padding:6px 8px;border-radius:6px;background:#08100bdc;border:1px solid #78643e;color:#dce9d3;font-size:9px;letter-spacing:.08em;pointer-events:none}
 #surveyAtlas .atlas-inspector{position:static;max-height:none}
 #surveyAtlas .atlas-inspector .atlas-meta{font-size:11px}
-#surveyAtlas .atlas-research-drawer{margin-top:12px;border:1px solid #344536;border-radius:11px;background:#101812}
-#surveyAtlas .atlas-research-drawer>summary{padding:13px;cursor:pointer;color:#c7e38a;font-size:13px;font-weight:800;list-style:none}
+#surveyAtlas .atlas-research-drawer{margin-top:12px;border:1px solid #78643e;border-radius:11px;background:#080b10}
+#surveyAtlas .atlas-research-drawer>summary{padding:13px;cursor:pointer;color:#d2b46b;font-size:13px;font-weight:800;list-style:none}
 #surveyAtlas .atlas-research-drawer>summary::-webkit-details-marker{display:none}
 #surveyAtlas .atlas-research-drawer>summary:after{content:"＋";float:right}
 #surveyAtlas .atlas-research-drawer[open]>summary:after{content:"−"}
 #surveyAtlas .atlas-research-content{padding:0 12px 12px}
 #surveyAtlas .atlas-research-content .warning{font-size:12px;line-height:1.5}
-#surveyAtlas .atlas-friendly-inspector{padding:12px;border:1px solid #344536;border-radius:10px;background:#0d140f;margin-top:8px}
+#surveyAtlas .atlas-friendly-inspector{padding:12px;border:1px solid #78643e;border-radius:10px;background:#0d1420;margin-top:8px}
 #surveyAtlas .atlas-friendly-inspector h3{margin:5px 0;font-size:17px}
 #surveyAtlas .atlas-friendly-inspector p{font-size:12px;line-height:1.5;color:#bdcbb8}
 #surveyAtlas .atlas-inspector>.atlas-meta,#surveyAtlas .atlas-inspector>.pill{display:none!important}
