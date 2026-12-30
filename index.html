@@ -205,7 +205,15 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 #surveyAtlas .atlas-hit{cursor:pointer;outline:none}
 #surveyAtlas .atlas-hit:focus{stroke:#fff!important;stroke-opacity:.35!important;stroke-width:24}
 @media(max-width:650px){#surveyAtlas .atlas-line{stroke-width:5}.atlas-toolbar button,.appnav a,.faces-nav a{touch-action:manipulation}}
-</style></head><body>
+</style><style>
+/* DT-GIZA-18 · integrated geometry model */
+#surveyAtlas .atlas-model-note{display:flex;flex-direction:column;gap:3px;padding:10px 12px;margin:8px 0;border:1px solid #536a4b;border-radius:10px;background:#111a13;font-size:12px}
+#surveyAtlas .atlas-model-note b{color:var(--lime);font-size:13px}
+#surveyAtlas .atlas-model-note span{color:var(--muted);line-height:1.45}
+#surveyAtlas #gizaSpatialModel [data-geometry-class]{vector-effect:non-scaling-stroke}
+#surveyAtlas #gizaSpatialModel [data-geometry-class="archaeological"],#surveyAtlas #gizaSpatialModel [data-geometry-class="interpretive"]{cursor:pointer}
+</style>
+</head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
 <p class="sub">This model explores one question raised by Geoffrey Drumm's Land of Chem work: could natural electrical energy, stone structures and the geology beneath Giza have interacted as parts of a deliberately arranged system? We do not assume the answer is yes. We build a testable model and compare the proposed system with ordinary geology.</p>
@@ -348,6 +356,7 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <div class="eyebrow">DT–GIZA–12 · GEORREFERENCED FIELD DATA</div>
 <h2 style="font-size:25px">Giza survey atlas · 55 published transects</h2>
 <p class="sub">A coordinate plot of the 2019 integrated geophysical survey: 10 electrical-resistivity imaging (ERI), 26 shallow-seismic refraction (SSR) and 19 ground-penetrating radar (GPR) transects. Select a line to inspect its source metadata and coordinate quality.</p>
+<div class="atlas-model-note"><b>Unified Giza spatial model</b><span>Shared UTM Zone 36N frame · survey measurements · digitised archaeology · interpreted geology. Every feature retains its own source and uncertainty.</span></div>
 <div class="atlas-toolbar">
 <button type="button" data-atlas-layer="ERI" aria-pressed="true">ERI · 10 ON</button>
 <button type="button" data-atlas-layer="SSR" aria-pressed="true">SSR · 26 ON</button>
@@ -369,12 +378,14 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <div class="atlas-map-wrap"><svg id="gizaSurveyMap" viewBox="0 0 960 700" role="img" aria-label="Coordinate map of 55 ERI, SSR and GPR geophysical transects published for the Giza Plateau in 2019.">
 <rect x="50" y="20" width="870" height="600" rx="10" fill="#0b120d" stroke="#344536"/>
 <defs><clipPath id="geologyMapClip"><rect x="50" y="20" width="870" height="600"/></clipPath></defs>
-<g id="geologyRaster" clip-path="url(#geologyMapClip)" opacity=".72" style="display:none">
+<g id="gizaSpatialModel" data-coordinate-system="UTM Zone 36N" data-purpose="Integrated survey, archaeological and interpretive geometry">
+<g id="geologyRaster" data-geometry-class="source-raster" clip-path="url(#geologyMapClip)" opacity=".72" style="display:none">
 <image id="figure4Raster" href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f04.jpg" x="50" y="30" width="870" height="555" preserveAspectRatio="none"/>
 </g>
-<g id="geologyVectors" clip-path="url(#geologyMapClip)"></g><g id="geologyFaults" clip-path="url(#geologyMapClip)"></g><g id="geologyIntersections" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="geologyControlPoints" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="monumentLayer" clip-path="url(#geologyMapClip)"></g>
+<g id="geologyVectors" data-geometry-class="interpretive" clip-path="url(#geologyMapClip)"></g><g id="geologyFaults" data-geometry-class="interpretive" clip-path="url(#geologyMapClip)"></g><g id="geologyIntersections" data-geometry-class="derived-intersection" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="geologyControlPoints" data-geometry-class="survey-control" clip-path="url(#geologyMapClip)" pointer-events="none"></g><g id="monumentLayer" data-geometry-class="archaeological" clip-path="url(#geologyMapClip)"></g>
 <g id="atlasGridLines" stroke="#344536" stroke-width="1" opacity=".8"></g><g id="atlasGridLabels" fill="#91a58e" font-size="12"></g>
-<g id="atlasTransects"></g><g id="atlasProbeMarker" pointer-events="none"></g>
+<g id="atlasTransects" data-geometry-class="survey"></g><g id="atlasProbeMarker" pointer-events="none"></g>
+</g>
 <g fill="#c7e38a" font-size="13" font-weight="800"><text x="810" y="58">N ↑</text><text x="110" y="655">UTM Zone 36N · metres · equal horizontal/vertical scale</text></g>
 <g stroke="#e9f0e7" stroke-width="3"><path d="M660 660H810"/><path d="M660 654V666M810 654V666"/></g><text x="720" y="680" fill="#e9f0e7" font-size="12">500 m · 150 SVG units</text>
 </svg></div>
@@ -719,7 +730,7 @@ const monumentFeatures=[
 const monumentGroup=root.querySelector('#monumentLayer');
 const monumentStyle={pyramid:{fill:'#e5b95e',stroke:'#ffe4a0'},temple:{fill:'#74a8a0',stroke:'#b8e3d8'},causeway:{fill:'none',stroke:'#d9a85b'},subsidiary:{fill:'#b9a2d8',stroke:'#e2d3f5'},zone:{fill:'#84916d',stroke:'#b3c09a'}};
 monumentFeatures.filter(f=>f.pts.length>2).forEach(f=>{
- const g=svg('g',{class:'monument-feature',tabindex:'0',role:'button','aria-label':f.name,'data-feature':f.id},monumentGroup);
+ const g=svg('g',{class:'monument-feature',tabindex:'0',role:'button','aria-label':f.name,'data-feature':f.id,'data-geometry-class':'archaeological','data-source':'AERA overview plan digitisation'},monumentGroup);
  const pts=f.pts.map(planXY);
  if(f.kind==='causeway'){
   svg('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:monumentStyle[f.kind].stroke,'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.88},g);
@@ -758,7 +769,7 @@ const monuments=[
 {id:'MON-04',name:'Great Sphinx',type:'Sphinx',lat:29.97526,lon:31.13758,e:320313.4,n:3317503.4,source:'Rounded public WGS84 coordinate; approximate centre point.'}
 ];
 monuments.forEach(m=>{
- const g=svg('g',{class:'monument-marker',tabindex:'0',role:'button','aria-label':m.name,'data-monument':m.id},monumentGroup);
+ const g=svg('g',{class:'monument-marker',tabindex:'0',role:'button','aria-label':m.name,'data-monument':m.id,'data-geometry-class':'archaeological','data-source':'Rounded public coordinate'},monumentGroup);
  svg('circle',{cx:X(m.e),cy:Y(m.n),r:8,fill:'#f2c56b',stroke:'#211b0d','stroke-width':2},g);
  svg('circle',{cx:X(m.e),cy:Y(m.n),r:2.5,fill:'#211b0d'},g);
  const label=svg('text',{x:X(m.e)+11,y:Y(m.n)-8,fill:'#ffe4a0','font-size':11,'font-weight':900,'paint-order':'stroke','stroke':'#0b120d','stroke-width':3},g);label.textContent=m.name;
@@ -788,8 +799,8 @@ const geoFaults=[
 let showLabels=true,showGrid=true,probeOn=false;
 const mapEl=root.querySelector('#gizaSurveyMap'),probeGroup=root.querySelector('#atlasProbeMarker');
 const vectorGroup=root.querySelector('#geologyVectors'),faultGroup=root.querySelector('#geologyFaults'),intersectionGroup=root.querySelector('#geologyIntersections');
-geoFeatures.forEach(f=>{const points=f.ring.map(p=>X(p[0])+','+Y(p[1])).join(' ');const poly=svg('polygon',{points,fill:f.color,'fill-opacity':'.18',stroke:f.color,'stroke-width':2,'stroke-opacity':'.95','data-feature':f.id},vectorGroup);const title=svg('title',{},poly);title.textContent=f.name+' · approximate digitised boundary';});
-geoFaults.forEach(f=>{const points=f.line.map(p=>X(p[0])+','+Y(p[1])).join(' ');const el=svg('polyline',{points,fill:'none',stroke:f.style==='solid'?'#ffcf70':'#f0a3ff','stroke-width':f.style==='solid'?3:2.5,'stroke-dasharray':f.style==='dashed'?'8 6':'none','data-fault':f.id},faultGroup);const title=svg('title',{},el);title.textContent=f.name+' · '+f.classification;});
+geoFeatures.forEach(f=>{const points=f.ring.map(p=>X(p[0])+','+Y(p[1])).join(' ');const poly=svg('polygon',{points,fill:f.color,'fill-opacity':'.18',stroke:f.color,'stroke-width':2,'stroke-opacity':'.95','data-feature':f.id,'data-geometry-class':'interpretive','data-source':'Sharafeldin et al. (2019), Figure 2 manual trace'},vectorGroup);const title=svg('title',{},poly);title.textContent=f.name+' · approximate digitised boundary';});
+geoFaults.forEach(f=>{const points=f.line.map(p=>X(p[0])+','+Y(p[1])).join(' ');const el=svg('polyline',{points,fill:'none',stroke:f.style==='solid'?'#ffcf70':'#f0a3ff','stroke-width':f.style==='solid'?3:2.5,'stroke-dasharray':f.style==='dashed'?'8 6':'none','data-fault':f.id,'data-geometry-class':'interpretive','data-source':'Published geological interpretation'},faultGroup);const title=svg('title',{},el);title.textContent=f.name+' · '+f.classification;});
 const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const onSegment=(a,b,p)=>p[0]>=Math.min(a[0],b[0])-1e-8&&p[0]<=Math.max(a[0],b[0])+1e-8&&p[1]>=Math.min(a[1],b[1])-1e-8&&p[1]<=Math.max(a[1],b[1])+1e-8;
 const segmentPoint=(a,b,c,d)=>{const den=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]);if(Math.abs(den)<1e-9)return null;const t=((a[0]-c[0])*(c[1]-d[1])-(a[1]-c[1])*(c[0]-d[0]))/den,u=-((a[0]-b[0])*(a[1]-c[1])-(a[1]-b[1])*(a[0]-c[0]))/den;if(t<-1e-8||t>1+1e-8||u<-1e-8||u>1+1e-8)return null;return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];};
@@ -872,7 +883,7 @@ root.querySelector('#gcpImportFile').addEventListener('change',async e=>{const f
 mapEl.addEventListener('click',e=>{if(!gcpArmed)return;const p=mapEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mapEl.getScreenCTM().inverse());if(q.x<50||q.x>920||q.y<30||q.y>585)return;const E=Number(root.querySelector('#gcpEasting').value),N=Number(root.querySelector('#gcpNorthing').value);gcpPoints.push({id:'CP'+(gcpPoints.length+1),x:q.x,y:q.y,E,N,role:root.querySelector('#gcpRole').value});gcpArmed=false;renderGcp();});
 mapEl.addEventListener('click',e=>{if(!probeOn)return;const p=mapEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mapEl.getScreenCTM().inverse());if(q.x<120||q.x>840||q.y<20||q.y>620)return;const east=bounds.minE+(q.x-120)/.30,north=bounds.minN+(620-q.y)/.30;let nearest=null;for(const item of all){const [id,x1,y1,x2,y2]=item.r,dx=x2-x1,dy=y2-y1,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((east-x1)*dx+(north-y1)*dy)/den)):0,px=x1+t*dx,py=y1+t*dy,d=Math.hypot(east-px,north-py);if(!nearest||d<nearest.distance)nearest={id,tech:item.tech,distance:d};}probeGroup.replaceChildren();svg('circle',{cx:q.x,cy:q.y,r:8,fill:'none',stroke:'#fff2a8','stroke-width':3},probeGroup);svg('path',{d:`M${q.x-12},${q.y}H${q.x+12}M${q.x},${q.y-12}V${q.y+12}`,stroke:'#fff2a8','stroke-width':2},probeGroup);root.querySelector('#atlasProbeReadout').textContent=`E ${Math.round(east).toLocaleString('en-GB')} m · N ${Math.round(north).toLocaleString('en-GB')} m · UTM 36N (equal-scale atlas grid). Nearest listed transect: ${nearest.id} (${nearest.tech}), ${Math.round(nearest.distance)} m from its mapped segment.`;});
 function inspect(tech,r){const [id,x1,y1,x2,y2,len,dir,elev,qa]=r;const d=Math.hypot(x2-x1,y2-y1),diff=d-len,percent=Math.abs(diff)/len*100;let bearing=(Math.atan2(x2-x1,y2-y1)*180/Math.PI+360)%360;const compass=['N','NE','E','SE','S','SW','W','NW','N'][Math.round(bearing/45)];root.querySelectorAll('.atlas-line').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));root.querySelector('#atlasTitle').textContent=id;root.querySelector('#atlasDescription').textContent='Published surface acquisition transect. The line shows instrument path, not the shape or depth of a subsurface feature.';root.querySelector('#atlasTechnique').textContent=tech+(dir!=='—'?' · '+dir:'');root.querySelector('#atlasLength').textContent=len+' m';root.querySelector('#atlasDistance').textContent=Math.round(d)+' m (straight-line from listed endpoints)';root.querySelector('#atlasBearing').textContent=bearing.toFixed(1)+'° · '+compass+' (calculated from listed endpoints; not a source-reported azimuth)';root.querySelector('#atlasStart').textContent=x1+' E, '+y1+' N';root.querySelector('#atlasEnd').textContent=x2+' E, '+y2+' N';root.querySelector('#atlasElevation').textContent=elev+(tech==='ERI'?' maximum investigation depth: ~20 m':'');let status=qa||'';if(percent>10||Math.abs(diff)>15)status+=(status?' ':'')+'WARNING: coordinate distance differs from reported length by '+Math.round(diff)+' m ('+percent.toFixed(1)+'%).';if(!status)status='Endpoint-derived distance is broadly consistent with reported length; small differences may reflect rounding.';root.querySelector('#atlasQA').textContent=status;}
-all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-tech':tech,'data-source-length':r[5],'data-source-direction':r[6],'data-source-elevation':r[7],'data-source-qa':r[8]},lines);const line=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:'atlas-line '+tech.toLowerCase(),tabindex:0,role:'button','aria-label':'Select '+id,'data-id':id,'data-start-e':x1,'data-start-n':y1,'data-end-e':x2,'data-end-n':y2,stroke:color[tech]},g);const run=()=>inspect(tech,r);const hit=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:'#fff','stroke-opacity':0,'stroke-width':22,'pointer-events':'stroke',tabindex:0,role:'button','aria-label':'Select '+id,class:'atlas-hit'},g);hit.addEventListener('click',run);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});line.addEventListener('click',run);svg('circle',{cx:X(x1),cy:Y(y1),r:2.5,fill:color[tech]},g);svg('circle',{cx:X(x2),cy:Y(y2),r:2.5,fill:color[tech]},g);const label=svg('text',{x:(X(x1)+X(x2))/2+3,y:(Y(y1)+Y(y2))/2-3,class:'atlas-label','data-label':id,fill:color[tech]},g);label.textContent=id;});
+all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-geometry-class':'survey','data-tech':tech,'data-source-length':r[5],'data-source-direction':r[6],'data-source-elevation':r[7],'data-source-qa':r[8]},lines);const line=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:'atlas-line '+tech.toLowerCase(),tabindex:0,role:'button','aria-label':'Select '+id,'data-id':id,'data-start-e':x1,'data-start-n':y1,'data-end-e':x2,'data-end-n':y2,stroke:color[tech]},g);const run=()=>inspect(tech,r);const hit=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:'#fff','stroke-opacity':0,'stroke-width':22,'pointer-events':'stroke',tabindex:0,role:'button','aria-label':'Select '+id,class:'atlas-hit'},g);hit.addEventListener('click',run);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});line.addEventListener('click',run);svg('circle',{cx:X(x1),cy:Y(y1),r:2.5,fill:color[tech]},g);svg('circle',{cx:X(x2),cy:Y(y2),r:2.5,fill:color[tech]},g);const label=svg('text',{x:(X(x1)+X(x2))/2+3,y:(Y(y1)+Y(y2))/2-3,class:'atlas-label','data-label':id,fill:color[tech]},g);label.textContent=id;});
 root.querySelectorAll('[data-atlas-layer]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.atlasLayer;enabled[key]=!enabled[key];root.querySelectorAll('[data-tech="'+key+'"]').forEach(el=>el.style.display=enabled[key]?'':'none');btn.setAttribute('aria-pressed',String(enabled[key]));btn.textContent=key+' · '+datasets[key].length+' '+(enabled[key]?'ON':'OFF');}));
 root.querySelector('#atlasLabels').addEventListener('click',e=>{showLabels=!showLabels;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display=showLabels?'':'none');e.currentTarget.setAttribute('aria-pressed',String(showLabels));e.currentTarget.textContent='Labels · '+(showLabels?'ON':'OFF');});
 root.querySelector('#atlasGrid').addEventListener('click',e=>{showGrid=!showGrid;grid.style.display=labels.style.display=showGrid?'':'none';e.currentTarget.setAttribute('aria-pressed',String(showGrid));e.currentTarget.textContent='Grid · '+(showGrid?'ON':'OFF');});
@@ -1006,10 +1017,16 @@ inspect('GPR',GPR[0]);
      const b=document.createElement('b');b.textContent=kind.toUpperCase()+' · '+name;panel.appendChild(b);
      const p=document.createElement('div');p.textContent=classification+' This is a mapped interpretation, not proof of a subsurface structure or active process.';panel.appendChild(p);
    };
-   map.querySelectorAll('[data-feature]').forEach(el=>{
+   map.querySelectorAll('[data-geometry-class="interpretive"][data-feature]').forEach(el=>{
      el.classList.add('atlas-feature-hit');el.setAttribute('tabindex','0');el.setAttribute('role','button');
      const title=el.querySelector('title')?.textContent||el.getAttribute('data-feature');
-     const run=()=>{map.querySelectorAll('[data-feature]').forEach(x=>x.setAttribute('stroke-width','2'));el.setAttribute('stroke-width','4');describe('Geological unit',title,'Approximate hand-digitised formation boundary; indicative positional uncertainty ±100–200 m.');};
+     const run=()=>{map.querySelectorAll('[data-geometry-class="interpretive"]').forEach(x=>x.setAttribute('stroke-width','2'));el.setAttribute('stroke-width','4');describe('Interpretive geology',title,'Published-map interpretation manually digitised into the shared UTM frame; indicative positional uncertainty ±100–200 m. Not a surveyed boundary.');};
+     el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
+   });
+   map.querySelectorAll('[data-geometry-class="archaeological"][data-feature]').forEach(el=>{
+     el.classList.add('atlas-feature-hit');el.setAttribute('tabindex','0');el.setAttribute('role','button');
+     const title=el.querySelector('title')?.textContent||el.getAttribute('data-feature');
+     const run=()=>describe('Archaeological geometry',title,'AERA published overview-plan digitisation. Approximate, not original survey geometry; replace with GPMP/GDFS survey data when imported.');
      el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});
    });
    map.querySelectorAll('[data-fault]').forEach(el=>{
