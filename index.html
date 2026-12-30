@@ -600,6 +600,7 @@ $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach
   if(!btn){btn=document.createElement('button');btn.type='button';btn.className='fold-toggle';btn.textContent='Expand';title.appendChild(btn);}
   body=panel.querySelector(':scope>.fold-body');
   if(body){body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);}
+  panel.classList.add('foldable');
   btn.setAttribute('aria-expanded','false');
   const setOpen=open=>{panel.classList.toggle('is-folded',!open);btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));};
   setOpen(panel.id==='surveyAtlas');
