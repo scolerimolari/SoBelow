@@ -735,14 +735,17 @@ inspect('GPR',GPR[0]);
  const intro=document.createElement('p');intro.className='atlas-landing-intro';
  intro.textContent='Explore the plateau through published survey lines and geological mapping. Switch layers, select a transect or probe a coordinate. The map is the starting point; evidence and uncertainty remain visible.';
  const title=map.querySelector(':scope>.fold-title');
- if(title){title.insertBefore(tag,title.firstChild);title.appendChild(intro);}
+ const body=map.querySelector(':scope>.fold-body');
+ if(body){body.insertBefore(intro,body.firstChild);body.insertBefore(tag,intro);}
  else{map.insertBefore(intro,map.firstChild);map.insertBefore(tag,intro);}
  map.classList.remove('is-folded');
  const toggle=map.querySelector(':scope>.fold-title .fold-toggle');
- if(toggle){toggle.textContent='Collapse map';toggle.setAttribute('aria-expanded','true');}
+ if(toggle){toggle.textContent='Collapse';toggle.setAttribute('aria-expanded','true');}
  const nav=document.querySelector('.appnav');
  if(nav){
-  nav.querySelectorAll('a').forEach(a=>{a.removeAttribute('aria-current');if(a.getAttribute('href')==='#surveyAtlas'){a.textContent='GIZA MAP';a.setAttribute('aria-current','page');}});
+  const mapLink=nav.querySelector('a[href="#surveyAtlas"]');
+  nav.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));
+  if(mapLink){mapLink.textContent='GIZA MAP';nav.insertBefore(mapLink,nav.firstChild);mapLink.setAttribute('aria-current','page');}
  }
  // Keep the map full-width on narrow screens and prevent the old 580px scroll trap.
  const svg=document.getElementById('gizaSurveyMap');
