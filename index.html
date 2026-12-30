@@ -773,7 +773,7 @@ root.querySelector('#gcpImportFile').addEventListener('change',async e=>{const f
 mapEl.addEventListener('click',e=>{if(!gcpArmed)return;const p=mapEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mapEl.getScreenCTM().inverse());if(q.x<50||q.x>920||q.y<30||q.y>585)return;const E=Number(root.querySelector('#gcpEasting').value),N=Number(root.querySelector('#gcpNorthing').value);gcpPoints.push({id:'CP'+(gcpPoints.length+1),x:q.x,y:q.y,E,N,role:root.querySelector('#gcpRole').value});gcpArmed=false;renderGcp();});
 mapEl.addEventListener('click',e=>{if(!probeOn)return;const p=mapEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mapEl.getScreenCTM().inverse());if(q.x<70||q.x>900||q.y<55||q.y>555)return;const east=bounds.minE+(q.x-70)/830*(bounds.maxE-bounds.minE),north=bounds.minN+(555-q.y)/500*(bounds.maxN-bounds.minN);let nearest=null;for(const item of all){const [id,x1,y1,x2,y2]=item.r,dx=x2-x1,dy=y2-y1,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((east-x1)*dx+(north-y1)*dy)/den)):0,px=x1+t*dx,py=y1+t*dy,d=Math.hypot(east-px,north-py);if(!nearest||d<nearest.distance)nearest={id,tech:item.tech,distance:d};}probeGroup.replaceChildren();svg('circle',{cx:q.x,cy:q.y,r:8,fill:'none',stroke:'#fff2a8','stroke-width':3},probeGroup);svg('path',{d:`M${q.x-12},${q.y}H${q.x+12}M${q.x},${q.y-12}V${q.y+12}`,stroke:'#fff2a8','stroke-width':2},probeGroup);root.querySelector('#atlasProbeReadout').textContent=`E ${Math.round(east).toLocaleString('en-GB')} m · N ${Math.round(north).toLocaleString('en-GB')} m · UTM 36N (approx. atlas transform). Nearest listed transect: ${nearest.id} (${nearest.tech}), ${Math.round(nearest.distance)} m from its mapped segment.`;});
 function inspect(tech,r){const [id,x1,y1,x2,y2,len,dir,elev,qa]=r;const d=Math.hypot(x2-x1,y2-y1),diff=d-len,percent=Math.abs(diff)/len*100;let bearing=(Math.atan2(x2-x1,y2-y1)*180/Math.PI+360)%360;const compass=['N','NE','E','SE','S','SW','W','NW','N'][Math.round(bearing/45)];root.querySelectorAll('.atlas-line').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));root.querySelector('#atlasTitle').textContent=id;root.querySelector('#atlasDescription').textContent='Published surface acquisition transect. The line shows instrument path, not the shape or depth of a subsurface feature.';root.querySelector('#atlasTechnique').textContent=tech+(dir!=='—'?' · '+dir:'');root.querySelector('#atlasLength').textContent=len+' m';root.querySelector('#atlasDistance').textContent=Math.round(d)+' m (straight-line from listed endpoints)';root.querySelector('#atlasBearing').textContent=bearing.toFixed(1)+'° · '+compass+' (calculated from listed endpoints; not a source-reported azimuth)';root.querySelector('#atlasStart').textContent=x1+' E, '+y1+' N';root.querySelector('#atlasEnd').textContent=x2+' E, '+y2+' N';root.querySelector('#atlasElevation').textContent=elev+(tech==='ERI'?' maximum investigation depth: ~20 m':'');let status=qa||'';if(percent>10||Math.abs(diff)>15)status+=(status?' ':'')+'WARNING: coordinate distance differs from reported length by '+Math.round(diff)+' m ('+percent.toFixed(1)+'%).';if(!status)status='Endpoint-derived distance is broadly consistent with reported length; small differences may reflect rounding.';root.querySelector('#atlasQA').textContent=status;}
-all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-tech':tech},lines);const line=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:'atlas-line '+tech.toLowerCase(),tabindex:0,role:'button','aria-label':'Select '+id,'data-id':id,stroke:color[tech]},g);const run=()=>inspect(tech,r);const hit=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:'#fff','stroke-opacity':0,'stroke-width':22,'pointer-events':'stroke',tabindex:0,role:'button','aria-label':'Select '+id,class:'atlas-hit'},g);hit.addEventListener('click',run);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});line.addEventListener('click',run);svg('circle',{cx:X(x1),cy:Y(y1),r:2.5,fill:color[tech]},g);svg('circle',{cx:X(x2),cy:Y(y2),r:2.5,fill:color[tech]},g);const label=svg('text',{x:(X(x1)+X(x2))/2+3,y:(Y(y1)+Y(y2))/2-3,class:'atlas-label','data-label':id,fill:color[tech]},g);label.textContent=id;});
+all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-tech':tech,'data-source-length':r[5],'data-source-direction':r[6],'data-source-elevation':r[7],'data-source-qa':r[8]},lines);const line=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:'atlas-line '+tech.toLowerCase(),tabindex:0,role:'button','aria-label':'Select '+id,'data-id':id,'data-start-e':x1,'data-start-n':y1,'data-end-e':x2,'data-end-n':y2,stroke:color[tech]},g);const run=()=>inspect(tech,r);const hit=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:'#fff','stroke-opacity':0,'stroke-width':22,'pointer-events':'stroke',tabindex:0,role:'button','aria-label':'Select '+id,class:'atlas-hit'},g);hit.addEventListener('click',run);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});line.addEventListener('click',run);svg('circle',{cx:X(x1),cy:Y(y1),r:2.5,fill:color[tech]},g);svg('circle',{cx:X(x2),cy:Y(y2),r:2.5,fill:color[tech]},g);const label=svg('text',{x:(X(x1)+X(x2))/2+3,y:(Y(y1)+Y(y2))/2-3,class:'atlas-label','data-label':id,fill:color[tech]},g);label.textContent=id;});
 root.querySelectorAll('[data-atlas-layer]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.atlasLayer;enabled[key]=!enabled[key];root.querySelectorAll('[data-tech="'+key+'"]').forEach(el=>el.style.display=enabled[key]?'':'none');btn.setAttribute('aria-pressed',String(enabled[key]));btn.textContent=key+' · '+datasets[key].length+' '+(enabled[key]?'ON':'OFF');}));
 root.querySelector('#atlasLabels').addEventListener('click',e=>{showLabels=!showLabels;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display=showLabels?'':'none');e.currentTarget.setAttribute('aria-pressed',String(showLabels));e.currentTarget.textContent='Labels · '+(showLabels?'ON':'OFF');});
 root.querySelector('#atlasGrid').addEventListener('click',e=>{showGrid=!showGrid;grid.style.display=labels.style.display=showGrid?'':'none';e.currentTarget.setAttribute('aria-pressed',String(showGrid));e.currentTarget.textContent='Grid · '+(showGrid?'ON':'OFF');});
@@ -1074,6 +1074,86 @@ inspect('GPR',GPR[0]);
    const ro=new ResizeObserver(()=>{if(root.classList.contains('atlas-fullscreen'))window.dispatchEvent(new Event('resize'));});
    ro.observe(root);
  }
+})();
+</script>
+
+<style>
+/* DT-GIZA-18 · source-coordinate inventory and QA drawer */
+#surveyAtlas{position:relative}
+#surveyAtlas #atlasInventoryToggle{display:none}
+#surveyAtlas #atlasInventoryPanel{
+ display:none;position:absolute;z-index:30;top:58px;right:10px;width:min(560px,calc(100% - 20px));
+ max-height:min(72vh,720px);overflow:auto;padding:12px;background:#101a13f7;
+ border:1px solid #647c50;border-radius:12px;box-shadow:0 14px 40px #000c;backdrop-filter:blur(12px)
+}
+#surveyAtlas #atlasInventoryPanel.open{display:block}
+#surveyAtlas .atlas-inventory-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#surveyAtlas .atlas-inventory-tools{display:grid;grid-template-columns:1fr 140px;gap:7px;margin:10px 0}
+#surveyAtlas .atlas-inventory-tools input,#surveyAtlas .atlas-inventory-tools select{
+ min-width:0;width:100%;padding:9px;background:#080e0a;color:#e7eee3;border:1px solid #536a4b;border-radius:7px
+}
+#surveyAtlas .atlas-inventory-table{width:100%;border-collapse:collapse;font-size:11px}
+#surveyAtlas .atlas-inventory-table th{position:sticky;top:0;background:#18251a;color:#c7e38a;text-align:left}
+#surveyAtlas .atlas-inventory-table th,#surveyAtlas .atlas-inventory-table td{padding:7px 6px;border-bottom:1px solid #344536;white-space:nowrap}
+#surveyAtlas .atlas-inventory-table tr[data-id]{cursor:pointer}
+#surveyAtlas .atlas-inventory-table tr[data-id]:hover{background:#253526}
+#surveyAtlas .atlas-qa-good{color:#a8d99a}
+#surveyAtlas .atlas-qa-warn{color:#ffc875}
+#surveyAtlas .atlas-inventory-note{font-size:11px;line-height:1.45;color:#aab9a5}
+#surveyAtlas.atlas-fullscreen #atlasInventoryToggle{display:inline-flex}
+#surveyAtlas.atlas-fullscreen #atlasInventoryPanel{top:54px;right:8px;max-height:calc(100% - 65px)}
+@media(max-width:650px){
+ #surveyAtlas #atlasInventoryPanel{position:fixed;top:auto;bottom:8px;left:6px;right:6px;width:auto;max-height:58dvh;padding:10px}
+ #surveyAtlas.atlas-fullscreen #atlasInventoryPanel{top:auto;bottom:8px;max-height:58dvh}
+ #surveyAtlas .atlas-inventory-tools{grid-template-columns:1fr 112px}
+ #surveyAtlas .atlas-inventory-table{font-size:10px}
+}
+</style>
+<script>
+/* DT-GIZA-18 · inventory reads the published endpoint values attached to each plotted transect */
+(()=>{
+ const root=document.getElementById('surveyAtlas'),map=root?.querySelector('#gizaSurveyMap'),toolbar=root?.querySelector('.atlas-toolbar');
+ if(!root||!map||!toolbar||root.dataset.inventory18)return;
+ root.dataset.inventory18='1';
+ const btn=document.createElement('button');btn.type='button';btn.id='atlasInventoryToggle';btn.textContent='55-line inventory';
+ toolbar.appendChild(btn);
+ const panel=document.createElement('section');panel.id='atlasInventoryPanel';panel.setAttribute('aria-label','Published survey transect inventory');
+ panel.innerHTML='<div class="atlas-inventory-head"><b style="color:#c7e38a">PUBLISHED SURVEY INVENTORY</b><button type="button" id="atlasInventoryClose" aria-label="Close inventory">✕</button></div><p class="atlas-inventory-note">55 acquisition lines transcribed from Sharafeldin et al. (2019), Tables 1–3. Coordinates are published endpoint values in WGS 84 / UTM Zone 36N (EPSG:32636); they are not independent GPS re-surveys.</p><div class="atlas-inventory-tools"><input id="atlasInventorySearch" type="search" placeholder="Find ERI-2, Sphinx, etc." aria-label="Search survey lines"><select id="atlasInventoryFilter" aria-label="Filter technique"><option value="ALL">All techniques · 55</option><option value="ERI">ERI · 10</option><option value="SSR">SSR · 26</option><option value="GPR">GPR · 19</option><option value="REVIEW">Coordinate review</option></select></div><div id="atlasInventorySummary" class="atlas-inventory-note" aria-live="polite"></div><div style="overflow:auto;max-height:390px"><table class="atlas-inventory-table"><thead><tr><th>Line</th><th>Start E / N</th><th>End E / N</th><th>Paper length</th><th>Endpoint length</th><th>QA</th></tr></thead><tbody id="atlasInventoryRows"></tbody></table></div><div class="atlas-inventory-tools"><button type="button" id="atlasInventoryCsv">Export UTM CSV</button><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019-f04.jpg" target="_blank" rel="noopener" style="display:block;padding:9px;text-align:center;border:1px solid #536a4b;border-radius:7px;color:#c7e38a;text-decoration:none">Open source Fig. 4 ↗</a></div><p class="atlas-inventory-note">QA compares straight-line distance between the published endpoints with the reported profile length. A mismatch flags a record for source review; it does not prove the paper is wrong. ERI-1's end easting remains a provisional transcription from malformed machine-readable table text. No coordinates have been silently adjusted.</p>';
+ root.appendChild(panel);
+ const $=id=>root.querySelector('#'+id),rows=[...map.querySelectorAll('#atlasTransects g[data-tech]')].flatMap(g=>{
+   const line=g.querySelector('.atlas-line');if(!line)return[];
+   const d=line.dataset,tech=g.dataset.tech,id=d.id;
+   const sx=Number(d.startE),sy=Number(d.startN),ex=Number(d.endE),ey=Number(d.endN),paper=Number(g.dataset.sourceLength),calc=Math.hypot(ex-sx,ey-sy),delta=calc-paper,pct=Math.abs(delta)/paper*100;
+   const provisional=(g.dataset.sourceQa||'').toLowerCase().includes('provisional');
+   const warn=provisional||Math.abs(delta)>15||pct>10;
+   return [{id,tech,sx,sy,ex,ey,paper,calc,delta,pct,dir:g.dataset.sourceDirection||'',elev:g.dataset.sourceElevation||'',qa:g.dataset.sourceQa||'',warn,provisional,line}];
+ });
+ const fmt=n=>Math.round(n).toLocaleString('en-GB');
+ const summary=()=>{
+   const warnings=rows.filter(r=>r.warn).length;
+   $('atlasInventorySummary').textContent=rows.length+' records · '+warnings+' flagged for review · '+(rows.length-warnings)+' pass the simple endpoint-distance check. Select a row to highlight its line on the map.';
+ };
+ function render(){
+   const q=$('atlasInventorySearch').value.trim().toLowerCase(),filter=$('atlasInventoryFilter').value;
+   const shown=rows.filter(r=>(filter==='ALL'||(filter==='REVIEW'?r.warn:r.tech===filter))&&(!q||(r.id+' '+r.tech+' '+r.dir).toLowerCase().includes(q)));
+   $('atlasInventoryRows').innerHTML=shown.map(r=>'<tr data-id="'+r.id+'"><td><b>'+r.id+'</b><br><span class="atlas-inventory-note">'+r.tech+(r.dir?' · '+r.dir:'')+'</span></td><td>'+fmt(r.sx)+' / '+fmt(r.sy)+'</td><td>'+fmt(r.ex)+' / '+fmt(r.ey)+'</td><td>'+fmt(r.paper)+' m</td><td>'+fmt(r.calc)+' m</td><td class="'+(r.warn?'atlas-qa-warn':'atlas-qa-good')+'">'+(r.provisional?'PROVISIONAL':r.warn?'REVIEW':'OK')+'</td></tr>').join('');
+   $('atlasInventorySummary').textContent=shown.length+' of '+rows.length+' records shown · '+rows.filter(r=>r.warn).length+' flagged for source review.';
+ }
+ btn.addEventListener('click',()=>{panel.classList.toggle('open');if(panel.classList.contains('open'))render();});
+ $('atlasInventoryClose').addEventListener('click',()=>panel.classList.remove('open'));
+ $('atlasInventorySearch').addEventListener('input',render);$('atlasInventoryFilter').addEventListener('change',render);
+ $('atlasInventoryRows').addEventListener('click',e=>{
+   const tr=e.target.closest('tr[data-id]');if(!tr)return;
+   const hit=map.querySelector('.atlas-hit[data-id="'+tr.dataset.id+'"]');if(hit)hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+   if(!root.classList.contains('atlas-fullscreen'))root.scrollIntoView({behavior:'smooth',block:'start'});
+   panel.classList.remove('open');
+ });
+ $('atlasInventoryCsv').addEventListener('click',()=>{
+   const header=['id','technique','start_easting_m','start_northing_m','end_easting_m','end_northing_m','published_length_m','endpoint_distance_m','difference_m','difference_percent','direction_as_reported','elevation_or_depth_as_reported','qa_note','source','crs'];
+   const csv=[header.join(','),...rows.map(r=>[r.id,r.tech,r.sx,r.sy,r.ex,r.ey,r.paper,r.calc.toFixed(2),r.delta.toFixed(2),r.pct.toFixed(2),r.dir,r.elev,r.qa,'Sharafeldin et al. 2019 Tables 1-3','EPSG:32636'].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='sobelow-giza-55-survey-lines-utm36n.csv';a.click();URL.revokeObjectURL(url);
+ });
+ summary();render();
 })();
 </script>
 </body></html>
