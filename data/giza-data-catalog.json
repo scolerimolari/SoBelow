@@ -56,14 +56,14 @@
       "theme": "Archaeology and monument geometry",
       "kind": "Maps, drawings, photographs and survey archive",
       "source": "Open Context / AERA",
-      "url": "https://doi.org/10.6078/M7CZ356B",
+      "url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
       "year": 2017,
-      "spatial_reference": "Mixed historical survey frames; determine CRS and control separately for each record",
-      "availability": "Public digital archive identified",
+      "spatial_reference": "Separate local Sphinx grid: arbitrary origin, oriented to magnetic north in 1978; local vertical datum with published +9.331 m tie to mean sea level",
+      "availability": "Public Open Context archive; machine-readable JSON view and data-download/API routes; CC BY 4.0",
       "status": "archive-identified-not-ingested",
       "in_app": false,
-      "limitations": "The archive contains heterogeneous historic records. Each drawing requires its own scale, date, control and transformation assessment; not every record is georeferenced.",
-      "next_step": "Inventory plan drawings, sections, structural-geology maps, survey records and metadata; select only records with defensible spatial control."
+      "limitations": "The archive includes 1:50 Sphinx master plans/elevations, 1:100 temple maps, 1:200 topographic/geological maps, 1:20 and 1:10 masonry sections, photographs and 1981–82 water-table measurements. Its Sphinx grid is not the GPMP grid or a ready-made UTM layer: the origin is arbitrary, orientation was magnetic north in 1978, and vertical datum is local. Preserve source grid and establish independent control before georeferencing.",
+      "next_step": "Use the Open Context JSON/API and downloadable tables to inventory drawings, structural-geology maps, stratigraphic profiles and water-table records. Record each item's scale and local-grid coordinates; identify common control points before any transformation."
     },
     {
       "id": "DT-DATA-005",
