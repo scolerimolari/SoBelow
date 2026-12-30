@@ -9,6 +9,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [ROOT / "index.html", ROOT / "drumm-giza.html"]
+REQUIRED_IDS = {
+    "index.html": ["surveyAtlas", "coupledLab", "predictionBench", "spatialIntelligence", "stage4Mechanisms"],
+    "drumm-giza.html": ["nodeInspector", "stormSimulator", "materialFlow", "modelBoundary"],
+}
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
 ID_RE = re.compile(r"""\bid\s*=\s*["']([^"']+)["']""", re.I)
 HREF_RE = re.compile(r"""\bhref\s*=\s*["']#([^"']+)["']""", re.I)
@@ -24,6 +28,15 @@ for path in FILES:
     if duplicates:
         errors.append(f"{path.name}: duplicate HTML ids: {', '.join(duplicates)}")
     missing = sorted(set(HREF_RE.findall(source)) - set(ids))
+    required = sorted(set(REQUIRED_IDS.get(path.name, [])) - set(ids))
+    if required:
+        errors.append(f"{path.name}: required application sections missing: {', '.join(required)}")
+    if path.name == "index.html":
+        for token in ('data-dt4="electrical"', 'data-dt4="hydraulic"', 'data-dt4="chemical"', 'data-dt4="materials"'):
+            if token not in source:
+                errors.append(f"{path.name}: Stage 4 mechanism control missing: {token}")
+    if re.search(r'<a\\b(?=[^>]*target=["\']_blank["\'])(?![^>]*rel=["\'][^"\']*noopener)[^>]*>', source, re.I):
+        errors.append(f"{path.name}: target=_blank link without rel=noopener")
     if missing:
         errors.append(f"{path.name}: fragment links without matching ids: {', '.join(missing)}")
 
