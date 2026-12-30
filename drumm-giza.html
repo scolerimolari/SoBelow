@@ -262,7 +262,8 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 <p class="note">Slurry is not a necessary input to the proposed methane → ammonia chain. Do not count it as a source of hydrogen, nitrogen or sulfur unless a separate, chemically specified pathway is introduced and supported.</p>
 </div>
 </section>
-\n
+
+
 <section class="card wide" id="geologyRegister">
 <div class="eyebrow">GIZA SUBSURFACE REGISTER · GEOLOGY BEFORE INDUSTRY</div>
 <h2 style="font-size:24px">What is actually in the ground?</h2>
@@ -322,7 +323,8 @@ header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:
 </ul>
 </div>
 </section>
-\n<section class="card wide">
+
+<section class="card wide">
 <div class="eyebrow">CHEMISTRY LAYER · THE MOST INTERESTING TESTABLE BRIDGE</div><h2 style="font-size:24px">What chemical reactions could connect lightning to geology?</h2>
 <p class="sub">The strongest scientifically grounded bridge is not that a pyramid magically manufactures chemicals. It is that electrical discharge can create reactive nitrogen species, and those species can participate in water-rock chemistry. This gives us a testable chain to investigate at Giza.</p>
 <div class="grid">
@@ -472,7 +474,8 @@ central:{inputs:['Chloride source: rock salt / brine or another chloride-bearing
 };
 function renderPlant(key){const p=plantData[key];if(!p)return;document.getElementById('plantInputsTitle').textContent=key==='saqqara'?'Raw materials and infrastructure':key==='central'?'Required chloride / acid inputs':'Required inputs';document.getElementById('plantInputs').innerHTML=p.inputs.map(x=>'<li>'+x+'</li>').join('');document.getElementById('plantProcess').textContent=p.process;document.getElementById('plantOutputsTitle').textContent='Proposed outputs';document.getElementById('plantOutputs').innerHTML=p.outputs.map(x=>'<li>'+x+'</li>').join('');document.getElementById('plantGaps').innerHTML=p.gaps.map(x=>'<li>'+x+'</li>').join('');}
 document.getElementById('plantSelect').addEventListener('change',e=>renderPlant(e.target.value));renderPlant('saqqara');
-\n
+
+
 const geoQuestions={
 sulfur:{title:'Sulfur source · test the seepage hypothesis',text:'Map gypsum and sulfate-bearing paleokarst, identify sulfur minerals and gas-related textures, then test sulfur isotopes and fluid inclusions. Distinguish natural H₂S oxidation from any proposed human processing.',methodsTitle:'Petrography + mineral chemistry',methods:'Thin sections, XRD, SEM-EDS, sulfur speciation, sulfur isotopes and fluid-inclusion analysis.',resultTitle:'A coherent geological source',result:'A mapped, dated, chemically coherent seepage system with reproducible gas/mineral signatures. This would establish a natural source, not industrial exploitation.'},
 methane:{title:'Methane · distinguish seepage from a reservoir',text:'A past H₂S-bearing seepage interpretation does not establish an extractable methane reservoir at pyramid depth. Search for direct gas measurements, source-rock/reservoir correlation, migration pathways and dated seepage indicators.',methodsTitle:'Gas geochemistry + basin geology',methods:'Direct gas sampling where safe and permitted, hydrocarbon biomarkers, stable carbon isotopes, fluid inclusions, seismic interpretation and well records.',resultTitle:'A quantified, connected reservoir',result:'A reservoir with measured composition, pressure, thickness, porosity, permeability and sustainable flow, plus a credible route to the proposed ancient extraction point.'},
@@ -485,7 +488,8 @@ quartz:{title:'Quartz · test the piezoelectric fabric',text:'Quartz crystals ar
 };
 function renderGeoQuestion(key){const q=geoQuestions[key];if(!q)return;[['geoQuestionTitle','title'],['geoQuestionText','text'],['geoMethodsTitle','methodsTitle'],['geoMethods','methods'],['geoResultTitle','resultTitle'],['geoResult','result']].forEach(([id,k])=>document.getElementById(id).textContent=q[k]);}
 document.getElementById('geoQuestion').addEventListener('change',e=>renderGeoQuestion(e.target.value));renderGeoQuestion('sulfur');
-\nconst pathways={
+
+const pathways={
 nitrogen:{title:'Lightning-generated nitrogen oxides',desc:'Lightning dissociates atmospheric N₂ and O₂; cooling chemistry forms NO, followed by NO₂ and other reactive nitrogen compounds.',test:'Nitrate/nitrite in dated sediment or mineral deposits, nitrogen isotope patterns, and a plausible deposition and preservation pathway. Compare with natural storm deposition and modern contamination.'},
 pyrite:{title:'Oxidation of pyrite by lightning-generated NOₓ',desc:'Laboratory spark-discharge work found that NOₓ generated in gas mixtures can oxidise pyrite, increasing dissolved iron and sulfate. The result links atmospheric discharge chemistry to mineral weathering.',test:'First establish whether pyrite or related sulfides occur locally and in what abundance. Then test dated deposits for iron/sulfur speciation, sulfate, trace elements and isotope patterns. Rule out ordinary groundwater oxidation and modern pollution.'},
 electrochem:{title:'Electrical gradients and electrochemistry',desc:'A voltage difference across wet, ion-containing rock or water can drive electrochemical reactions if there are suitable electrodes, ionic pathways and a closed circuit. Natural self-potentials also occur without engineered devices.',test:'Mineralogy, electrode materials, redox gradients, corrosion products, spatially organised reaction fronts and a plausible circuit geometry. Look for paired oxidation/reduction signatures rather than isolated minerals.'},
