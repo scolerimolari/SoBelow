@@ -32,10 +32,16 @@ The site is static HTML, CSS and JavaScript and is deployed through GitHub Pages
 - Drumm Models: [drumm-giza.html](./drumm-giza.html)
 - Historical GIZA–04 archive: [giza04-archive.html](./giza04-archive.html)
 
-A GitHub Actions workflow runs `scripts/validate_site.py` before deployment. It checks required research sections, duplicate IDs, fragment links, local link targets, safe external links and inline JavaScript syntax. These are static checks; they do not replace real-device interaction testing or independent scientific review.
+A GitHub Actions workflow runs `scripts/validate_site.py` before deployment. It checks required research sections and mobile navigation, duplicate IDs, fragment links, local link targets, safe external links, inline JavaScript syntax, and the dataset catalogue's required fields, unique IDs, HTTPS source URLs and CRS policy. These are static checks; they do not replace real-device interaction testing or independent scientific review.
 
 ## Key sources
 
+- AERA, [Giza Plateau Mapping Project](https://aeraweb.org/projects/gpmp/) and [Archaeological GIS](https://aeraweb.org/gis/).
+- Glen Dash Foundation, [Giza survey downloads and control points](https://www.dashfoundation.org/archaeology/survey.html).
+- Harvard University, [Digital Giza archive](https://giza.fas.harvard.edu/).
+- AERA / Open Context, [ARCE Sphinx Project 1979–1983 archive](https://doi.org/10.6078/M7CZ356B).
+- Sperber et al. (2024), [Where the Water Disappears: GPR near the Sphinx](https://aeraweb.org/wp-content/uploads/2026/05/AERAgram25_1-2.pdf#page=19).
+- AERA, [2024 Great Pyramid south-floor laser survey report](https://aeraweb.org/wp-content/uploads/2026/05/AERAgram25_1-2.pdf#page=3).
 - Sharafeldin et al. (2019), [Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza](https://gi.copernicus.org/articles/8/29/2019/).
 - Odler et al. (2021), [Arsenical copper tools of Old Kingdom Giza craftsmen: First data](https://www.sciencedirect.com/science/article/abs/pii/S2352409X21000808).
 - Serotta (2023), [Reading Tool Marks on Egyptian Stone Sculpture](https://rivista.museoegizio.it/article/reading-tool-marks-on-egyptian-stone-sculpture/).
