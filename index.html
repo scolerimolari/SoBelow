@@ -1175,4 +1175,108 @@ inspect('GPR',GPR[0]);
  summary();render();
 })();
 </script>
+
+<style id="sobelow-layperson-v1">
+/* Layperson-first explorer: complexity remains available, but no longer leads. */
+#surveyAtlas .atlas-plain-intro{font-size:13px;line-height:1.5;color:#c4d0c0;margin:4px 0 12px}
+#surveyAtlas .atlas-quickstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#surveyAtlas .atlas-quickstart button{min-height:48px;padding:9px 7px;font-size:12px;font-weight:750;white-space:normal;background:#1b291d;border-color:#526b4b}
+#surveyAtlas .atlas-quickstart button[aria-pressed=true]{background:#31452d;border-color:#c7e38a;color:#eaf5d8}
+#surveyAtlas .atlas-quickstart small{display:block;font-size:10px;font-weight:450;color:#b6c5ae;margin-top:3px}
+#surveyAtlas .atlas-toolbar{display:flex;gap:6px;flex-wrap:wrap}
+#surveyAtlas .atlas-toolbar>button[data-atlas-layer],
+#surveyAtlas .atlas-toolbar>#atlasLabels,
+#surveyAtlas .atlas-toolbar>#atlasGrid,
+#surveyAtlas .atlas-toolbar>#atlasGeology,
+#surveyAtlas .atlas-toolbar>#atlasVectors,
+#surveyAtlas .atlas-toolbar>#atlasFaults,
+#surveyAtlas .atlas-toolbar>#atlasIntersections,
+#surveyAtlas .atlas-toolbar>#atlasProbe,
+#surveyAtlas .atlas-toolbar>#atlasReset{display:none!important}
+#surveyAtlas .atlas-toolbar #atlasLayerMenu>summary{font-size:12px;padding:9px 12px}
+#surveyAtlas .atlas-toolbar #atlasZoomReadout{font-size:10px}
+#surveyAtlas .atlas-map-wrap{position:relative}
+#surveyAtlas .atlas-map-wrap:after{content:"GIZA PLATEAU · PUBLISHED SURVEY LOCATIONS";position:absolute;left:9px;top:9px;padding:6px 8px;border-radius:6px;background:#08100bdc;border:1px solid #536a4b;color:#dce9d3;font-size:9px;letter-spacing:.08em;pointer-events:none}
+#surveyAtlas .atlas-inspector{position:static;max-height:none}
+#surveyAtlas .atlas-inspector .atlas-meta{font-size:11px}
+#surveyAtlas .atlas-research-drawer{margin-top:12px;border:1px solid #344536;border-radius:11px;background:#101812}
+#surveyAtlas .atlas-research-drawer>summary{padding:13px;cursor:pointer;color:#c7e38a;font-size:13px;font-weight:800;list-style:none}
+#surveyAtlas .atlas-research-drawer>summary::-webkit-details-marker{display:none}
+#surveyAtlas .atlas-research-drawer>summary:after{content:"＋";float:right}
+#surveyAtlas .atlas-research-drawer[open]>summary:after{content:"−"}
+#surveyAtlas .atlas-research-content{padding:0 12px 12px}
+#surveyAtlas .atlas-research-content .warning{font-size:12px;line-height:1.5}
+#surveyAtlas .atlas-friendly-inspector{padding:12px;border:1px solid #344536;border-radius:10px;background:#0d140f;margin-top:8px}
+#surveyAtlas .atlas-friendly-inspector h3{margin:5px 0;font-size:17px}
+#surveyAtlas .atlas-friendly-inspector p{font-size:12px;line-height:1.5;color:#bdcbb8}
+#surveyAtlas .atlas-inspector>.atlas-meta,#surveyAtlas .atlas-inspector>.pill{display:none!important}
+@media(max-width:650px){
+ #surveyAtlas .atlas-quickstart{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #surveyAtlas .atlas-quickstart button{font-size:11px;min-height:54px;padding:7px 4px}
+ #surveyAtlas .atlas-quickstart small{font-size:9px}
+ #surveyAtlas .atlas-toolbar{display:grid;grid-template-columns:1fr 1fr}
+ #surveyAtlas .atlas-toolbar #atlasLayerMenu{grid-column:1/-1}
+ #surveyAtlas .atlas-toolbar #atlasZoomReadout{display:none}
+ #surveyAtlas .atlas-map-wrap:after{font-size:8px;max-width:75%}
+}
+</style>
+<script>
+/* SOBELOW · layperson-first Giza explorer */
+(()=>{
+ const root=document.getElementById('surveyAtlas');if(!root||root.dataset.plainUi1)return;root.dataset.plainUi1='1';
+ const title=root.querySelector('h2');
+ const intro=root.querySelector(':scope>p.sub');
+ const toolbar=root.querySelector('.atlas-toolbar');
+ const layout=root.querySelector('.atlas-layout');
+ const legend=root.querySelector('.atlas-legend');
+ if(!title||!intro||!toolbar||!layout||!legend)return;
+ root.querySelector('.eyebrow').textContent='EXPLORE THE GIZA PLATEAU';
+ title.textContent='Explore Giza';
+ intro.className='atlas-plain-intro';
+ intro.textContent='Start with the survey paths recorded by researchers. Switch on the geology to see the landscape context. Tap any coloured line to find out what scientists measured there.';
+ const quick=document.createElement('div');quick.className='atlas-quickstart';quick.setAttribute('aria-label','Simple map views');
+ quick.innerHTML='<button type="button" data-view="surveys" aria-pressed="true">Survey paths<small>Where researchers measured</small></button><button type="button" data-view="geology" aria-pressed="false">Rock & faults<small>Geological interpretation</small></button><button type="button" data-view="all" aria-pressed="false">Everything<small>All available layers</small></button>';
+ toolbar.parentNode.insertBefore(quick,toolbar);
+ const buttons=[...toolbar.querySelectorAll('[data-atlas-layer]')];
+ const byId=id=>root.querySelector('#'+id);
+ const set=(id,on)=>{const b=byId(id);if(b&&b.getAttribute('aria-pressed')!==String(on))b.click();};
+ const setTechnique=(tech,on)=>{const b=buttons.find(x=>x.dataset.atlasLayer===tech);if(b&&b.getAttribute('aria-pressed')!==String(on))b.click();};
+ const presets={
+  surveys:()=>{['ERI','SSR','GPR'].forEach(t=>setTechnique(t,true));['atlasVectors','atlasFaults','atlasIntersections','atlasGeology','atlasProbe'].forEach(id=>set(id,false));},
+  geology:()=>{['ERI','SSR','GPR'].forEach(t=>setTechnique(t,false));set('atlasVectors',true);set('atlasFaults',true);set('atlasIntersections',false);set('atlasGeology',false);set('atlasProbe',false);},
+  all:()=>{['ERI','SSR','GPR'].forEach(t=>setTechnique(t,true));['atlasVectors','atlasFaults','atlasIntersections'].forEach(id=>set(id,true));set('atlasGeology',false);set('atlasProbe',false);}
+ };
+ quick.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;presets[b.dataset.view]();quick.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+ // Keep advanced layer controls available, but label them in ordinary language.
+ const rename={
+  ERI:'Electrical survey paths · 10',
+  SSR:'Seismic survey paths · 26',
+  GPR:'Radar survey paths · 19'
+ };
+ buttons.forEach(b=>{const t=b.dataset.atlasLayer;if(rename[t])b.textContent=rename[t];});
+ const names={atlasLabels:'Survey labels',atlasGrid:'Map grid',atlasGeology:'Original published survey image · not aligned',atlasVectors:'Rock formations · approximate',atlasFaults:'Fault traces · observed / inferred',atlasIntersections:'Possible crossings · exploratory',atlasProbe:'Coordinate readout'};
+ Object.entries(names).forEach(([id,label])=>{const b=byId(id);if(b)b.textContent=label;});
+ const layerMenu=byId('atlasLayerMenu');if(layerMenu){const sm=layerMenu.querySelector('summary');if(sm)sm.textContent='More map layers ▾';}
+ const zoomReadout=byId('atlasZoomReadout');if(zoomReadout)zoomReadout.textContent='Drag to move · pinch or use zoom';
+ // A concise explanation stays visible; technical line metadata is tucked away.
+ const inspector=root.querySelector('.atlas-inspector');
+ if(inspector){
+  const p=byId('atlasDescription');if(p)p.textContent='The coloured lines show where researchers carried out surface measurements. They are survey routes, not tunnels or underground structures.';
+  const friendly=document.createElement('div');friendly.className='atlas-friendly-inspector';
+  friendly.innerHTML='<div class="eyebrow">HOW TO READ THIS MAP</div><h3>What am I looking at?</h3><p>Each coloured line is a measurement route from a published 2019 study. Choose a line to see what method was used and what the researchers reported. The route alone does not reveal what lies underground.</p>';
+  inspector.appendChild(friendly);
+  const meta=[...inspector.querySelectorAll('.atlas-meta')];
+  if(meta.length){const d=document.createElement('details');d.className='atlas-research-drawer';d.innerHTML='<summary>Technical details for researchers</summary><div class="atlas-research-content"></div>';const content=d.querySelector('.atlas-research-content');meta.forEach(x=>content.appendChild(x));inspector.appendChild(d);}
+ }
+ // Put coordinate QA, calibration, digitising notes and source tables behind one drawer.
+ const drawer=document.createElement('details');drawer.className='atlas-research-drawer';
+ drawer.innerHTML='<summary>Research notes, source material & map accuracy</summary><div class="atlas-research-content"></div>';
+ let node=legend.nextElementSibling;const content=drawer.querySelector('.atlas-research-content');
+ while(node){const next=node.nextElementSibling;content.appendChild(node);node=next;}
+ root.appendChild(drawer);
+ // The original source image is deliberately not switched on: it has not yet been aligned.
+ const imageToggle=byId('atlasGeology');if(imageToggle)imageToggle.setAttribute('aria-label','Show unregistered source image (research use only)');
+})();
+</script>
+
 </body></html>
