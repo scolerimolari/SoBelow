@@ -1144,7 +1144,7 @@ inspect('GPR',GPR[0]);
  $('atlasInventorySearch').addEventListener('input',render);$('atlasInventoryFilter').addEventListener('change',render);
  $('atlasInventoryRows').addEventListener('click',e=>{
    const tr=e.target.closest('tr[data-id]');if(!tr)return;
-   const hit=map.querySelector('.atlas-hit[data-id="'+tr.dataset.id+'"]');if(hit)hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+   const hit=map.querySelector('.atlas-line[data-id="'+tr.dataset.id+'"]');if(hit)hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));
    if(!root.classList.contains('atlas-fullscreen'))root.scrollIntoView({behavior:'smooth',block:'start'});
    panel.classList.remove('open');
  });
