@@ -1718,6 +1718,18 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
  <h2>Spatial intelligence</h2>
  <p class="sub">Compare the 55 published ERI, SSR and GPR acquisition paths with the digitised geology and fault traces. This shows where measurements were taken relative to mapped surface geology; it does not reveal subsurface anomalies or prove a physical connection.</p>
  <div id="dtSpatialStats" class="dt-spatial-stats"><div><strong>55</strong><span>published survey paths</span></div><div><strong>8</strong><span>mapped geology units</span></div><div><strong>4</strong><span>mapped fault traces</span></div></div>
+ <div class="dt-published-findings">
+  <h3>What the published surveys actually reported</h3>
+  <div class="dt-finding-grid">
+   <article><span class="dt-finding-label">OBSERVED / MODELLED</span><b>Three broad subsurface layers</b><p>The authors interpreted a surface layer around 3–6 m thick, a second layer around 8 m to more than 30 m, and a deeper limestone/dolomite layer. These are geophysical interpretations, not direct excavated stratigraphy.</p></article>
+   <article><span class="dt-finding-label">MEASURED RESPONSE</span><b>Electrical resistivity varies widely</b><p>Reported values range from roughly 40 to over 1,200 Ω·m in the surface layer; the second layer is generally around 50–200 Ω·m, with local low values near 4 Ω·m. The authors stress sensitivity to clay, gypsum and water content.</p></article>
+   <article><span class="dt-finding-label">CROSS-METHOD INTERPRETATION</span><b>ERI-2 high-resistivity zone</b><p>A local 1,000–3,000 Ω·m zone was interpreted as a lithological/facies change toward limestone and dolomite. It was not traced on SSR-14, so it is not a confirmed continuous feature.</p></article>
+   <article><span class="dt-finding-label">GROUNDWATER INTERPRETATION</span><b>Water table around 15 m elevation in key areas</b><p>Integrated profiles near the Sphinx and temple area gave values around 15–15.8 m; the Khentkawes area was reported around 14.8–15.2 m. These are study-era estimates, not live groundwater readings.</p></article>
+   <article><span class="dt-finding-label">LOCAL VARIATION</span><b>Higher water levels toward Nazlet El-Samman</b><p>The study reports groundwater elevations around 16–17 m in the suburb and discusses possible recharge toward the Sphinx area. The authors identify urban leakage, irrigation and runoff as plausible contributors.</p></article>
+   <article><span class="dt-finding-label">INTERPRETATION WITH LIMITS</span><b>Perched water in elevated western areas</b><p>The authors suggest perched groundwater at higher western and southwestern locations. This is a hydrogeological interpretation; it does not establish an engineered hydraulic network.</p></article>
+  </div>
+  <p class="dt-finding-caveat">These findings concern shallow groundwater, lithology and geotechnical hazard. They do not report an ancient electrical system, energy generation, deliberate chemical processing or engineered conductive pathways.</p>
+ </div>
  <div class="dt-spatial-controls"><input id="dtSpatialSearch" type="search" placeholder="Search profile, geology or fault…" aria-label="Search spatial comparisons"><select id="dtSpatialFilter" aria-label="Filter spatial comparisons"><option value="all">All profiles</option><option value="geology">Geology crossings</option><option value="fault">Fault crossings</option><option value="both">Both</option><option value="none">No mapped crossing</option></select></div>
  <div id="dtSpatialResults" aria-live="polite">Calculating spatial comparisons…</div>
  <div class="dt-spatial-method"><b>Important limitation:</b> geological boundaries and fault traces are approximate manual digitisation from a published map, transformed into UTM coordinates. Positional accuracy has not been independently validated. A geometric crossing is only a map relationship, not proof of underground continuity, electrical conduction or causation. The 2019 paper's acquisition tables provide line endpoints, not measured anomaly results or full inversion sections.</div>
@@ -1744,6 +1756,17 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
  search.addEventListener('input',render);filter.addEventListener('change',render);render();
 })();
 </script>
+<style id="sobelow-stage3-findings-css">
+.dt-published-findings{margin:13px 0;padding:13px;background:#101a26;border:1px solid #8d713f;border-radius:7px}
+.dt-published-findings h3{font-family:Georgia,serif;color:#dfc276;margin:0 0 10px}
+.dt-finding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dt-finding-grid article{padding:11px;background:#e7d8b2;color:#302719;border:1px solid #b18e4c;border-radius:5px}
+.dt-finding-grid b{display:block;color:#302719;margin:5px 0;font-family:Georgia,serif}
+.dt-finding-grid p{font-size:12px;line-height:1.45;color:#59482f;margin:0}
+.dt-finding-label{font-size:9px;letter-spacing:.09em;font-weight:800;color:#174a78}
+.dt-finding-caveat{padding:10px;margin:10px 0 0;border-left:4px solid #c6a45b;background:#182333;color:#e6d9bd;font-size:12px;line-height:1.5}
+@media(max-width:650px){.dt-finding-grid{grid-template-columns:1fr}}
+</style>
 <style id="sobelow-stage3-spatial-css">
 #spatialIntelligence{margin-top:14px;border:1px solid #a9853d!important}#spatialIntelligence h2{color:#dfc276;font-family:Georgia,serif}
 .dt-spatial-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.dt-spatial-stats div{display:flex;flex-direction:column;gap:4px;padding:10px;background:#102033;border:1px solid #8d713f;border-radius:6px}.dt-spatial-stats strong{font-size:23px;color:#d9b968}.dt-spatial-stats span{font-size:11px;color:#c7baa0}
