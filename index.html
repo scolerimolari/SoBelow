@@ -1437,6 +1437,7 @@ inspect('GPR',GPR[0]);
   street.addTo(map);window.__sobelowBaseLayers={street,satellite};
   const overlays={archaeology:window.L.layerGroup().addTo(map),surveys:window.L.layerGroup(),geology:window.L.layerGroup(),faults:window.L.layerGroup()};window.__sobelowGeoOverlays=overlays;
   const utmToLatLon=(E,N)=>{const a=6378137,e=.00669438,k=.9996,e1=(1-Math.sqrt(1-e))/(1+Math.sqrt(1-e)),x=E-500000,M=N/k,mu=M/(a*(1-e/4-3*e*e/64-5*e*e*e/256)),p=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu),ep=e/(1-e),C=ep*Math.cos(p)**2,T=Math.tan(p)**2,N1=a/Math.sqrt(1-e*Math.sin(p)**2),R1=a*(1-e)/Math.pow(1-e*Math.sin(p)**2,1.5),D=x/(N1*k),lat=p-(N1*Math.tan(p)/R1)*(D**2/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*D**6/720),lon=(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*ep+24*T*T)*D**5/120)/Math.cos(p);return [lat*180/Math.PI,33+lon*180/Math.PI];};
+  window.__sobelowUTMToLatLon=utmToLatLon;
   const popup=(title,desc,source,qa)=>'<div class="sobelow-popup"><strong>'+title+'</strong><p>'+desc+'</p><small>'+source+'</small><br><em>'+qa+'</em></div>';
   (window.__sobelowArchaeologyFeatures||[]).forEach(f=>{const ll=f.points.map(p=>utmToLatLon(318500+(p[0]-120)/.30,3318750-(p[1]-20)/.30));if(ll.length<2)return;const style=f.kind==='temple'?{color:'#267c70'}:f.kind==='causeway'?{color:'#9c6429'}:f.kind==='zone'?{color:'#7c8155',dashArray:'5 5'}:{color:'#bd8a36'};const l=window.L.polygon(ll,{...style,weight:2,fillOpacity:f.kind==='zone'?.07:.23}).addTo(overlays.archaeology);l.bindPopup(popup(f.name,'Archaeological reference geometry. '+f.status,f.source,'Approximate plan digitisation; not a surveyed building footprint.'));});
   (window.__sobelowSurveyUTM||[]).forEach(f=>{const a=utmToLatLon(f.startE,f.startN),b=utmToLatLon(f.endE,f.endN),color=f.tech==='ERI'?'#a56b18':f.tech==='SSR'?'#315f9a':'#a0443c';const l=window.L.polyline([a,b],{color,weight:4,opacity:.92}).addTo(overlays.surveys);l.bindPopup(popup(f.id+' · '+f.tech,'Published surface acquisition transect. Reported length: '+f.reportedLength+' m. Direction: '+f.direction+'. '+(f.qa||''),f.source+' · '+f.crs,'Endpoint geometry from published tables. Not an underground feature or interpreted anomaly.'));});
@@ -1567,7 +1568,7 @@ button:hover{border-color:#65451f!important;background:#f5e7c7!important}
   const entries=window.__sobelowGeoMarkers||[];
   const q=query.trim().toLowerCase();if(!q)return;
   const hit=entries.find(x=>x.data.name.toLowerCase().includes(q)||x.data.kind.toLowerCase().includes(q));
-  const survey=(window.__sobelowSurveyUTM||[]).find(x=>x.id.toLowerCase()===q||x.id.toLowerCase().includes(q));if(survey){const m=window.__sobelowGeoMap;if(m){m.addLayer(window.__sobelowGeoOverlays.surveys);const ll=(E,N)=>{const a=6378137,e=.00669438,k=.9996,e1=(1-Math.sqrt(1-e))/(1+Math.sqrt(1-e)),x=E-500000,M=N/k,mu=M/(a*(1-e/4-3*e*e/64-5*e*e*e/256)),p=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu),ep=e/(1-e),C=ep*Math.cos(p)**2,T=Math.tan(p)**2,N1=a/Math.sqrt(1-e*Math.sin(p)**2),R=a*(1-e)/Math.pow(1-e*Math.sin(p)**2,1.5),D=x/(N1*k);return [ (p-(N1*Math.tan(p)/R)*(D**2/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*D**6/720))*180/Math.PI,33+(D-(1+2*T+C)*D**3/6+(5-2*C+28*C*C-3*C*C+8*ep+24*T*T)*D**5/120)/Math.cos(p)*180/Math.PI]};m.flyTo(ll((survey.startE+survey.endE)/2,(survey.startN+survey.endN)/2),17,{duration:.6});}panel.querySelector('[data-geolayer=surveys]').setAttribute('aria-pressed','true');search.setCustomValidity('');return;}
+  const survey=(window.__sobelowSurveyUTM||[]).find(x=>x.id.toLowerCase()===q||x.id.toLowerCase().includes(q));if(survey){const m=window.__sobelowGeoMap;if(m){m.addLayer(window.__sobelowGeoOverlays.surveys);const ll=window.__sobelowUTMToLatLon((survey.startE+survey.endE)/2,(survey.startN+survey.endN)/2);m.flyTo(ll,17,{duration:.6});}panel.querySelector('[data-geolayer=surveys]').setAttribute('aria-pressed','true');search.setCustomValidity('');return;}
   if(!hit){search.setCustomValidity('No matching landmark. Try pyramid, Sphinx or temple.');search.reportValidity();return;}
   search.setCustomValidity('');const map=window.__sobelowGeoMap;
   if(map){map.flyTo([hit.data.lat,hit.data.lon],17,{duration:.6});hit.marker.openPopup();}
@@ -1590,4 +1591,89 @@ button:hover{border-color:#65451f!important;background:#f5e7c7!important}
 #surveyAtlas .sobelow-popup small{color:#72552e}
 #surveyAtlas .sobelow-popup em{font-size:11px;color:#755b39}
 #surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tools{max-height:38vh;overflow:auto}
+</style><script id="sobelow-deep-time-observatory-stage2">
+(()=>{
+ const main=document.querySelector('main'),map=document.getElementById('surveyAtlas'),story=document.getElementById('story');
+ if(!main||!map||!story||document.getElementById('deepTimeJourney'))return;
+ const section=document.createElement('section');section.id='deepTimeJourney';section.className='card wide';
+ section.innerHTML=`
+ <div class="eyebrow">DEEP TIME · FIELD GUIDE</div><h2>Follow the evidence</h2>
+ <p class="sub">A guided route through the landscape, measurements and competing explanations. Start with what can be observed; move toward interpretation only when the evidence allows it.</p>
+ <div class="dt-journey-grid">
+  <a class="dt-journey-step" href="#surveyAtlas"><span>01 · LOCATE</span><b>Explore the plateau</b><small>Find monuments, survey lines and mapped geology.</small></a>
+  <a class="dt-journey-step" href="#geologyExplorer"><span>02 · UNDERSTAND</span><b>Read the ground</b><small>See what geophysical measurements can and cannot tell us.</small></a>
+  <a class="dt-journey-step" href="#profileExplorer"><span>03 · EXAMINE</span><b>Inspect real profiles</b><small>Compare the published survey sections and their limitations.</small></a>
+  <a class="dt-journey-step" href="#evidenceBridge"><span>04 · CHALLENGE</span><b>Test the explanations</b><small>Compare natural processes with Drumm's proposed mechanisms.</small></a>
+ </div>
+ <div class="dt-status-row"><span><b>Evidence</b> · measured or directly documented</span><span><b>Interpretation</b> · explanation of observations</span><span><b>Hypothesis</b> · proposed mechanism requiring tests</span></div>
+ <div class="dt-next-tests"><div><span class="pill">RESEARCH PRIORITIES</span><h3>What would move the investigation forward?</h3><ul>
+ <li>Georeference and independently check published survey geometries.</li>
+ <li>Obtain original inversion sections and retain their measured scales.</li>
+ <li>Compare ERI with seismic, GPR and groundwater observations.</li>
+ <li>Measure Giza-specific rock, water and fracture electrical properties.</li>
+ <li>Seek dated archaeological evidence for any proposed engineered interfaces.</li>
+ </ul></div><div class="dt-research-meter"><strong>55</strong><span>published survey lines indexed</span><strong>3</strong><span>complementary survey methods</span><strong>0</strong><span>proof of an engineered electrical network established by these lines</span></div></div>`;
+ map.insertAdjacentElement('afterend',section);
+ const register=document.createElement('section');register.id='evidenceDesk';register.className='card wide';
+ register.innerHTML=`
+ <div class="eyebrow">DEEP TIME · EVIDENCE DESK</div><h2>What do we actually know?</h2>
+ <p class="sub">Browse the principal evidence strands. The label describes the status of the information, not whether it supports a preferred explanation.</p>
+ <div class="dt-evidence-controls"><input id="dtEvidenceSearch" type="search" placeholder="Search evidence, method or subject…" aria-label="Search evidence cards"><div role="group" aria-label="Filter evidence"><button type="button" data-evidence-filter="all" aria-pressed="true">All</button><button type="button" data-evidence-filter="observed" aria-pressed="false">Observed</button><button type="button" data-evidence-filter="interpretation" aria-pressed="false">Interpretation</button><button type="button" data-evidence-filter="hypothesis" aria-pressed="false">Hypothesis</button></div></div>
+ <div id="dtEvidenceCards" class="dt-evidence-grid" aria-live="polite"></div>
+ <div class="dt-alternatives"><h3>Competing explanations are part of the investigation</h3><div class="dt-alt-grid">
+ <article><b>Resistivity anomaly</b><p>Possible explanations include moisture, clay, porosity, fractures, lithological boundaries or more resistive material. A resistivity contrast alone does not identify a unique substance.</p><small>Discriminating tests: seismic correlation, GPR, borehole control, water chemistry and petrophysical measurements.</small></article>
+ <article><b>Geological fault trace</b><p>A mapped line may represent an observed or inferred structural feature. It does not automatically indicate a conductive route or an ancient engineered interface.</p><small>Discriminating tests: field mapping, structural measurements, independent geophysical imaging and uncertainty-aware registration.</small></article>
+ <article><b>Monument material and geometry</b><p>Stone type, joints, moisture, contact conditions and construction phases can explain many physical properties without requiring an electrical network.</p><small>Discriminating tests: material characterisation, archaeological phasing and a physically plausible network model.</small></article>
+ </div></div>`;
+ section.insertAdjacentElement('afterend',register);
+ const cards=[
+ {type:'observed',title:'55 published geophysical acquisition lines',method:'ERI · SSR · GPR',body:'Sharafeldin et al. report 10 electrical-resistivity imaging, 26 shallow-seismic refraction and 19 ground-penetrating radar profiles. Their published endpoint coordinates are now available as selectable map overlays.',source:'Sharafeldin et al. (2019), Tables 1–3',url:'https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html'},
+ {type:'interpretation',title:'Subsurface resistivity contrasts',method:'Electrical-resistivity imaging',body:'The profiles show contrasts interpreted in relation to groundwater, sediments and bedrock. Resistivity responds to several physical properties and is not a unique mineral or void detector.',source:'Sharafeldin et al. (2019), profiles and discussion',url:'https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html'},
+ {type:'observed',title:'Pyramid, temple and causeway remains',method:'Archaeological landscape',body:'The principal monuments and associated built features are established archaeological remains. The current map geometry is an approximate plan digitisation, not a survey-grade footprint dataset.',source:'AERA Giza Plateau overview plan; see map-layer attribution',url:'https://www.aeraweb.org/'},
+ {type:'interpretation',title:'Mapped geological formations and faults',method:'Published geological map',body:'The geology layer is manually traced from a published map. Boundaries and fault classifications retain interpretation and positional uncertainty; they should guide questions, not excavation decisions.',source:'Sharafeldin et al. (2019), Figure 2; geological map attribution',url:'https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html'},
+ {type:'hypothesis',title:'A deliberately arranged electrical pathway',method:'Drumm model · proposed mechanism',body:'A connected pathway through monuments, stone or groundwater is a hypothesis. The geophysical acquisition lines do not demonstrate such a pathway, and natural current flow is a competing explanation.',source:'SoBelow research hypothesis; not an archaeological finding',url:'./drumm-giza.html'},
+ {type:'hypothesis',title:'Chemical processing at Giza',method:'Drumm model · proposed process',body:'A proposed chemical installation should predict feedstocks, reaction conditions, products, by-products, waste, dated facilities and a coherent material balance. A plausible reaction alone does not establish historical use.',source:'SoBelow research criteria; requires independent archaeological evidence',url:'./drumm-giza.html'}
+ ];
+ const cardsRoot=register.querySelector('#dtEvidenceCards'),search=register.querySelector('#dtEvidenceSearch'),filters=[...register.querySelectorAll('[data-evidence-filter]')];
+ const render=()=>{const q=search.value.trim().toLowerCase(),filter=filters.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.evidenceFilter||'all';const found=cards.filter(c=>(filter==='all'||c.type===filter)&&(c.title+' '+c.method+' '+c.body+' '+c.source).toLowerCase().includes(q));cardsRoot.innerHTML=found.map(c=>'<article class="dt-evidence-card" data-status="'+c.type+'"><div class="dt-evidence-card-top"><span class="dt-status '+c.type+'">'+c.type+'</span><small>'+c.method+'</small></div><h3>'+c.title+'</h3><p>'+c.body+'</p><small>'+c.source+'</small><a href="'+c.url+'" target="_blank" rel="noopener">Open source / model ↗</a></article>').join('')||'<p class="note">No matching evidence cards. Try a broader search.</p>';};
+ search.addEventListener('input',render);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));render();
+})();
+</script>
+<style id="sobelow-deep-time-observatory-stage2-css">
+#deepTimeJourney,#evidenceDesk{border:2px solid #9b7946!important}
+#deepTimeJourney h2,#evidenceDesk h2{font-family:Georgia,serif;color:#49311e}
+.dt-journey-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.dt-journey-step{display:flex;flex-direction:column;gap:7px;padding:13px;text-decoration:none!important;border:1px solid #a78a59;border-radius:5px;background:linear-gradient(145deg,#f0dfb8,#ddc99b);color:#3b291a!important;min-height:116px}
+.dt-journey-step span{font-size:10px;letter-spacing:.12em;color:#815d2b;font-weight:800}
+.dt-journey-step b{font-family:Georgia,serif;font-size:16px}
+.dt-journey-step small{font-size:12px;color:#665034!important;line-height:1.4}
+.dt-journey-step:focus,.dt-journey-step:hover{outline:2px solid #9c6c31;outline-offset:2px}
+.dt-status-row{display:flex;gap:8px;flex-wrap:wrap;padding:9px;background:#e3d0a5;border:1px solid #b79a68;color:#59432a;font-size:11px}
+.dt-next-tests{display:grid;grid-template-columns:minmax(0,2fr) minmax(150px,1fr);gap:12px;margin-top:12px;padding:13px;background:#e9d9b5;border:1px solid #b69a68}
+.dt-next-tests h3,.dt-alternatives h3{font-family:Georgia,serif;color:#49311e;margin:5px 0}
+.dt-next-tests li{margin:6px 0;color:#59432a;font-size:13px}
+.dt-research-meter{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:center;text-align:center}
+.dt-research-meter strong{font-size:23px;color:#805523;font-family:Georgia,serif}
+.dt-research-meter span{font-size:10px;color:#665034}
+.dt-evidence-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0}
+.dt-evidence-controls input{min-width:190px;flex:1;padding:10px;border:1px solid #a88b5c;background:#f4e8cb;color:#342719;border-radius:4px}
+.dt-evidence-controls [role=group]{display:flex;gap:5px;overflow-x:auto}
+.dt-evidence-controls button{font-size:11px;padding:8px}
+.dt-evidence-controls button[aria-pressed=true]{background:#70512c!important;color:#fff0d0!important}
+.dt-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dt-evidence-card{display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid #a78a59;background:linear-gradient(145deg,#f0dfb8,#dfc99b);color:#39291b;border-radius:5px;min-width:0}
+.dt-evidence-card h3{font-family:Georgia,serif;font-size:16px;margin:2px 0;color:#49311e}
+.dt-evidence-card p{font-size:12px;line-height:1.5;color:#59432a;margin:0;flex:1}
+.dt-evidence-card small{font-size:10px;color:#725b39!important;line-height:1.4}
+.dt-evidence-card a{font-size:12px;font-weight:700;color:#795020!important}
+.dt-evidence-card-top{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.dt-status{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;padding:4px 6px;border:1px solid #987546;color:#65451f}
+.dt-status.observed{background:#d5e0c2}.dt-status.interpretation{background:#e8d8aa}.dt-status.hypothesis{background:#e8c4a7}
+.dt-alternatives{margin-top:14px;padding:12px;background:#e9d9b5;border:1px solid #b69a68}
+.dt-alt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dt-alt-grid article{padding:10px;background:#f1e4c5;border:1px solid #c3aa79}
+.dt-alt-grid b{font-family:Georgia,serif;color:#49311e}
+.dt-alt-grid p{font-size:12px;color:#59432a;line-height:1.45}
+.dt-alt-grid small{font-size:10px;color:#725b39!important;line-height:1.4}
+@media(max-width:720px){.dt-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-next-tests{grid-template-columns:1fr}.dt-evidence-grid{grid-template-columns:1fr}.dt-alt-grid{grid-template-columns:1fr}.dt-evidence-controls{align-items:stretch}.dt-evidence-controls [role=group]{width:100%}}
 </style></body></html>
