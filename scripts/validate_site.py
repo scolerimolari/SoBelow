@@ -35,6 +35,12 @@ for path in FILES:
         errors.append(f"{path.name}: required application sections missing: {', '.join(required)}")
 
     if path.name == "index.html":
+        main_start = source.find("<main")
+        main_end = source.find("</main>", main_start)
+        for section_id in ("surveyAtlas", "spatialIntelligence", "stage4Mechanisms"):
+            position = source.find(f'id="{section_id}"')
+            if main_start < 0 or main_end < 0 or not (main_start < position < main_end):
+                errors.append(f"index.html: {section_id} must be inside the scrollable main workspace")
         stage4 = re.search(r"""<section[^>]+id=["']stage4Mechanisms["'][^>]*>\s*<div[^>]*class=["'][^"']*eyebrow""", source, re.I)
         if not stage4:
             errors.append("index.html: Stage 4 heading is not discoverable by the mobile section navigator")
