@@ -137,6 +137,29 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
 .header-info-panel p{margin:7px 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .header-info-panel .wall-note{margin-top:9px;font-size:11px}
 @media(max-width:650px){header.workspace-head{min-height:44px;gap:6px;padding:4px 7px!important;}header.workspace-head>h1{font-size:12px!important;letter-spacing:.04em;}header.workspace-head .faces-nav{gap:2px;}header.workspace-head .faces-nav a{font-size:9px;padding:6px 6px;}header.workspace-head .header-info>summary{font-size:10px;padding:6px 7px;}}
+
+/* MAIN LANDING MAP · DT-GIZA-15 */
+#surveyAtlas{order:-100;grid-column:1/-1!important;border-color:#637b50;box-shadow:0 12px 34px #0007}
+#surveyAtlas>.fold-title{background:linear-gradient(90deg,#1d2b1d,#121a14);border-bottom:1px solid #536a4b!important}
+#surveyAtlas>.fold-title h2{font-size:clamp(19px,3vw,27px)!important}
+#surveyAtlas .atlas-layout{grid-template-columns:minmax(0,2.4fr) minmax(230px,.8fr);gap:10px}
+#surveyAtlas .atlas-map-wrap{padding:3px}
+#surveyAtlas #gizaSurveyMap{width:100%;height:auto;min-width:0;display:block}
+#surveyAtlas .atlas-toolbar{position:relative;z-index:2;margin:8px 0}
+#surveyAtlas .atlas-toolbar button{padding:8px 10px}
+#surveyAtlas .atlas-inspector{max-height:62vh;overflow:auto}
+#surveyAtlas .atlas-legend{margin:7px 2px}
+#surveyAtlas .atlas-landing-tag{display:inline-flex;align-items:center;gap:7px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 7px}
+#surveyAtlas .atlas-landing-tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#c7e38a;box-shadow:0 0 10px #c7e38a}
+#surveyAtlas .atlas-landing-intro{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.45}
+@media(max-width:760px){
+ #surveyAtlas .atlas-layout{grid-template-columns:1fr}
+ #surveyAtlas .atlas-map-wrap{overflow:hidden}
+ #surveyAtlas #gizaSurveyMap{min-width:0;width:100%;height:auto}
+ #surveyAtlas .atlas-inspector{max-height:none;position:static}
+ #surveyAtlas .atlas-toolbar{gap:5px}
+ #surveyAtlas .atlas-toolbar button{font-size:10px;padding:7px 8px}
+}
 </style></head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -695,6 +718,35 @@ root.querySelector('#atlasGrid').addEventListener('click',e=>{showGrid=!showGrid
 let geologyOn=true;root.querySelector('#atlasGeology').addEventListener('click',e=>{geologyOn=!geologyOn;root.querySelector('#geologyRaster').style.display=geologyOn?'':'none';e.currentTarget.setAttribute('aria-pressed',String(geologyOn));e.currentTarget.textContent='Geology raster · '+(geologyOn?'ON':'OFF');});
 root.querySelector('#atlasReset').addEventListener('click',()=>{vectorGroup.style.display=faultGroup.style.display=intersectionGroup.style.display='';[['atlasVectors','Geology vectors'],['atlasFaults','Fault traces'],['atlasIntersections','Candidate intersections']].forEach(([id,label])=>{const b=root.querySelector('#'+id);b.setAttribute('aria-pressed','true');b.textContent=label+' · ON';});Object.keys(enabled).forEach(k=>{enabled[k]=true;root.querySelectorAll('[data-tech="'+k+'"]').forEach(el=>el.style.display='');const b=root.querySelector('[data-atlas-layer="'+k+'"]');b.setAttribute('aria-pressed','true');b.textContent=k+' · '+datasets[k].length+' ON';});showLabels=showGrid=true;geologyOn=true;probeOn=false;clearProbe();root.querySelector('#atlasProbe').setAttribute('aria-pressed','false');root.querySelector('#atlasProbe').textContent='Coordinate probe · OFF';root.querySelector('#geologyRaster').style.display='';root.querySelector('#atlasGeology').setAttribute('aria-pressed','true');root.querySelector('#atlasGeology').textContent='Geology raster · ON';root.querySelectorAll('.atlas-label').forEach(x=>x.style.display='');grid.style.display=labels.style.display='';root.querySelector('#atlasLabels').setAttribute('aria-pressed','true');root.querySelector('#atlasLabels').textContent='Labels · ON';root.querySelector('#atlasGrid').setAttribute('aria-pressed','true');root.querySelector('#atlasGrid').textContent='Grid · ON';inspect('GPR',GPR[0]);});
 inspect('GPR',GPR[0]);
+})();
+</script>
+
+<script>
+/* DT-GIZA-15 · make the live spatial atlas the DEEP TIME landing workspace */
+(()=> {
+ const main=document.querySelector('main');
+ const map=document.getElementById('surveyAtlas');
+ if(!main||!map)return;
+ // Put the existing interactive, data-backed atlas ahead of all explanatory panels.
+ main.insertBefore(map,main.firstChild);
+ const heading=map.querySelector(':scope>.fold-title h2')||map.querySelector(':scope>h2');
+ if(heading)heading.textContent='GIZA · LIVE FIELD MAP';
+ const tag=document.createElement('div');tag.className='atlas-landing-tag';tag.textContent='DEEP TIME · SPATIAL RESEARCH';
+ const intro=document.createElement('p');intro.className='atlas-landing-intro';
+ intro.textContent='Explore the plateau through published survey lines and geological mapping. Switch layers, select a transect or probe a coordinate. The map is the starting point; evidence and uncertainty remain visible.';
+ const title=map.querySelector(':scope>.fold-title');
+ if(title){title.insertBefore(tag,title.firstChild);title.appendChild(intro);}
+ else{map.insertBefore(intro,map.firstChild);map.insertBefore(tag,intro);}
+ map.classList.remove('is-folded');
+ const toggle=map.querySelector(':scope>.fold-title .fold-toggle');
+ if(toggle){toggle.textContent='Collapse map';toggle.setAttribute('aria-expanded','true');}
+ const nav=document.querySelector('.appnav');
+ if(nav){
+  nav.querySelectorAll('a').forEach(a=>{a.removeAttribute('aria-current');if(a.getAttribute('href')==='#surveyAtlas'){a.textContent='GIZA MAP';a.setAttribute('aria-current','page');}});
+ }
+ // Keep the map full-width on narrow screens and prevent the old 580px scroll trap.
+ const svg=document.getElementById('gizaSurveyMap');
+ if(svg){svg.style.minWidth='0';svg.style.width='100%';svg.style.height='auto';}
 })();
 </script>
 </body></html>
