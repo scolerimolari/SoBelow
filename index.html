@@ -1401,7 +1401,7 @@ inspect('GPR',GPR[0]);
  const intro=root.querySelector('.atlas-plain-intro');if(!intro)return;
  intro.textContent='Explore the actual plateau. Tap a monument to learn what it is, what is known about it, and where the evidence is still uncertain.';
  const panel=document.createElement('section');panel.className='sobelow-geography';panel.innerHTML=
- '<div class="sobelow-geography-head"><strong>Giza Plateau · live geographic map</strong><span>Real-world map tiles with the principal monuments marked. Pan and zoom, or choose a landmark below.</span></div>'+
+ '<div class="sobelow-geography-head"><div class="sobelow-map-head-row"><div><strong>Giza Plateau · live geographic map</strong><span>Real-world map tiles with the principal monuments marked. Pan and zoom, or choose a landmark below.</span></div><button type="button" id="sobelowGeoFullscreen" aria-label="Open map fullscreen">⛶ Fullscreen</button></div></div>'+
  '<div id="sobelowLeafletMap" role="application" aria-label="Interactive map of the Giza Plateau"></div>'+
  '<div class="sobelow-map-actions" aria-label="Jump to landmark">'+
  '<button type="button" data-lat="29.9792" data-lon="31.1342" data-zoom="17">Great Pyramid</button>'+
@@ -1434,6 +1434,52 @@ inspect('GPR',GPR[0]);
  }).catch(()=>{
   const el=panel.querySelector('#sobelowLeafletMap');el.innerHTML='<div style="padding:20px;color:#263322;font:14px/1.5 system-ui">The live map could not load. Check your connection or content blocker. The research atlas remains available below.</div>';
  });
+})();
+</script>
+
+
+<style id="sobelow-map-fullscreen-fix">
+#surveyAtlas .sobelow-map-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#surveyAtlas #sobelowGeoFullscreen{flex:0 0 auto;border:1px solid #8da879;border-radius:9px;background:#293b28;color:#f1f5e9;padding:10px 12px;font-size:12px;font-weight:650;min-height:40px}
+#surveyAtlas .sobelow-geography.geo-fullscreen{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100dvh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#101811!important;display:flex!important;flex-direction:column!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-geography-head{flex:0 0 auto;padding:10px 12px}
+#surveyAtlas .sobelow-geography.geo-fullscreen #sobelowLeafletMap{height:auto!important;min-height:0!important;max-height:none!important;flex:1 1 auto;width:100%!important}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-actions{flex:0 0 auto;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-legend{display:none}
+body.sobelow-map-lock{overflow:hidden!important;overscroll-behavior:none!important}
+</style>
+<script>
+(()=>{
+ const panel=document.querySelector('#surveyAtlas .sobelow-geography');
+ const mapEl=document.getElementById('sobelowLeafletMap');
+ const btn=document.getElementById('sobelowGeoFullscreen');
+ if(!panel||!mapEl||!btn||panel.dataset.fullscreenFix)return;
+ panel.dataset.fullscreenFix='1';
+ let fallback=false;
+ const isNative=()=>document.fullscreenElement===panel;
+ const active=()=>fallback||isNative();
+ const refresh=()=>{
+  panel.classList.toggle('geo-fullscreen',active());
+  document.body.classList.toggle('sobelow-map-lock',active());
+  btn.textContent=active()?'✕ Exit fullscreen':'⛶ Fullscreen';
+  btn.setAttribute('aria-label',active()?'Exit map fullscreen':'Open map fullscreen');
+  btn.setAttribute('aria-pressed',String(active()));
+  setTimeout(()=>{if(window.L&&mapEl._leaflet_id){const instance=window.L.DomUtil.get(mapEl);if(instance){};window.dispatchEvent(new Event('resize'));}},120);
+  setTimeout(()=>window.dispatchEvent(new Event('resize')),450);
+ };
+ const enter=async()=>{
+  if(panel.requestFullscreen){
+   try{await panel.requestFullscreen();fallback=false;refresh();return;}catch(e){}
+  }
+  fallback=true;refresh();
+ };
+ const leave=async()=>{
+  if(isNative()&&document.exitFullscreen){try{await document.exitFullscreen();}catch(e){}}
+  fallback=false;refresh();
+ };
+ btn.addEventListener('click',()=>active()?leave():enter());
+ document.addEventListener('fullscreenchange',()=>{if(!isNative())fallback=false;refresh();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fallback){fallback=false;refresh();}});
 })();
 </script>
 
