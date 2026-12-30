@@ -160,6 +160,51 @@ header.workspace-head .header-info[open]>summary{color:var(--lime);border-color:
  #surveyAtlas .atlas-toolbar{gap:5px}
  #surveyAtlas .atlas-toolbar button{font-size:10px;padding:7px 8px}
 }
+
+/* SOBELOW MOBILE RESTRUCTURE v2 */
+html,body{width:100%;max-width:100%;overscroll-behavior:none}
+body{min-height:100dvh}
+header.workspace-head{flex-wrap:wrap;row-gap:5px}
+header.workspace-head .appnav{flex:1 1 100%;width:100%;min-width:0;order:5;scrollbar-width:none;padding:4px 1px 5px}
+header.workspace-head .appnav::-webkit-scrollbar{display:none}
+header.workspace-head .appnav a{min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+.fold-title{cursor:default}
+.fold-toggle{min-height:38px;min-width:76px;touch-action:manipulation}
+@media(max-width:650px){
+ header.workspace-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px 7px;padding:7px 8px!important}
+ header.workspace-head>h1{font-size:13px!important;white-space:nowrap}
+ header.workspace-head .faces-nav{grid-column:2;grid-row:1;margin:0;max-width:none;display:flex}
+ header.workspace-head .faces-nav a{font-size:10px;padding:8px 7px;min-height:36px}
+ header.workspace-head .header-info{grid-column:3;grid-row:1}
+ header.workspace-head .appnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px;padding:2px 0 5px}
+ header.workspace-head .appnav a{font-size:11px;padding:8px 10px;min-height:38px}
+ main{min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 8px calc(28px + env(safe-area-inset-bottom))}
+ main>section{min-width:0}
+ .grid{grid-template-columns:minmax(0,1fr);min-width:0}
+ .card{min-width:0;overflow-wrap:anywhere}
+ #surveyAtlas{width:100%;min-width:0}
+ #surveyAtlas .atlas-layout{display:flex;flex-direction:column;gap:9px}
+ #surveyAtlas .atlas-map-wrap{width:100%;overflow:hidden;padding:2px}
+ #surveyAtlas #gizaSurveyMap{display:block;width:100%;height:auto;min-width:0;max-width:100%;touch-action:pan-y}
+ #surveyAtlas .atlas-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #surveyAtlas .atlas-toolbar button{width:100%;min-width:0;min-height:42px;padding:8px 6px;font-size:11px;white-space:normal}
+ #surveyAtlas .atlas-inspector{width:100%;max-height:none;overflow:visible}
+ #surveyAtlas .atlas-legend{gap:9px}
+ #surveyAtlas .atlas-inspector h3{font-size:17px}
+ #surveyAtlas .atlas-meta{overflow-wrap:anywhere}
+ #surveyAtlas .grid{grid-template-columns:minmax(0,1fr)!important}
+ #surveyAtlas input,#surveyAtlas select{min-height:42px;font-size:16px}
+ #surveyAtlas button{min-height:42px}
+ .spatial-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:651px) and (max-width:899px){
+ main{padding:10px 12px 28px}
+ #surveyAtlas .atlas-layout{grid-template-columns:minmax(0,1.8fr) minmax(210px,1fr)}
+}
+
+#surveyAtlas .atlas-hit{cursor:pointer;outline:none}
+#surveyAtlas .atlas-hit:focus{stroke:#fff!important;stroke-opacity:.35!important;stroke-width:24}
+@media(max-width:650px){#surveyAtlas .atlas-line{stroke-width:5}.atlas-toolbar button,.appnav a,.faces-nav a{touch-action:manipulation}}
 </style></head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -513,38 +558,51 @@ ids.forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='5';run(
 $('geoPreset').addEventListener('change',()=>{let z=$('geoPreset').value;let values={aquifer:60,marly:125,clay:4,limestone:2000,surface:625};if(values[z])$('rho').value=values[z];run()});
 $('scenario').addEventListener('change',run);$('reset').onclick=()=>{ids.forEach(id=>$(id).value=defs[id]);$('rho').value=60;$('pathL').value=20;$('area').value=10;$('geoPreset').value='aquifer';$('scenario').value='0';run()};$('csv').onclick=()=>{let rows=Object.entries(last).filter(([k,v])=>typeof v!=='object').map(([k,v])=>k+','+v).join('\n');let blob=new Blob(['parameter,value\n'+rows],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='giza05-energy-balance.csv';a.click();URL.revokeObjectURL(a.href)};run();
 </script><script>
-/* Compact workspace navigation and collapsible research panels */
+/* SOBELOW MOBILE NAV v2 · stable section discovery and accessible panel state */
 (()=>{
  const main=document.querySelector('main'),header=document.querySelector('header');
  if(!main||!header)return;
- const panels=[...main.querySelectorAll(':scope>section')];
- const shortNames={"story":"Guide","geologyExplorer":"Geology","profileExplorer":"Survey atlas","roadmap":"Research plan"};
- const nav=document.createElement('nav');nav.className='appnav';nav.setAttribute('aria-label','Workspace navigation');
- const targets=[];
+ const shortNames={story:'Guide',geologyExplorer:'Geology',profileExplorer:'Survey atlas',roadmap:'Research plan',coupledLab:'Coupled lab',spatialModel:'Subsurface model',surveyAtlas:'Giza map',evidenceBridge:'Evidence exchange'};
+ const panels=[...main.querySelectorAll('section')].filter(p=>p.querySelector(':scope>h2'));
+ const nav=document.createElement('nav');nav.className='appnav';nav.setAttribute('aria-label','Research sections');
+ const entries=[];
  panels.forEach((panel,i)=>{
-  let h=panel.querySelector(':scope>h2');
-  let eyebrow=panel.querySelector(':scope>.eyebrow');
-  if(!h)return;
-  if(!panel.id)panel.id=(Object.entries(shortNames).find(([k,v])=>v===h.textContent.trim())||[])[0]||('lab-'+i);
-  if(panel.id==='lab-0'&&false)panel.id='systemMap';
-  const label=shortNames[panel.id]||h.textContent.trim().replace(/\s+/g,' ').slice(0,24);
-  const title=document.createElement('div');title.className='fold-title';
-  if(eyebrow){title.appendChild(eyebrow);eyebrow.style.margin='0'}
-  h.parentNode.insertBefore(title,h);title.appendChild(h);
-  const body=document.createElement('div');body.className='fold-body';
-  while(title.nextSibling){body.appendChild(title.nextSibling)}
-  panel.appendChild(body);panel.classList.add('foldable');
-  const btn=document.createElement('button');btn.type='button';btn.className='fold-toggle';btn.setAttribute('aria-expanded','false');
-  btn.textContent='Expand';title.appendChild(btn);
-  const initiallyOpen=panel.id==='geologyExplorer';
-  panel.classList.toggle('is-folded',!initiallyOpen);btn.textContent=initiallyOpen?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(initiallyOpen));
-  body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);btn.addEventListener('click',()=>{const open=panel.classList.toggle('is-folded')===false;btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));});
-  targets.push({panel,label});
+  const h=panel.querySelector(':scope>h2');if(!h)return;
+  if(!panel.id)panel.id='research-'+(i+1);
+  const label=shortNames[panel.id]||h.textContent.trim().replace(/\s+/g,' ').slice(0,25);
+  let title=panel.querySelector(':scope>.fold-title'),body=panel.querySelector(':scope>.fold-body'),btn;
+  if(!title){
+   const eyebrow=panel.querySelector(':scope>.eyebrow');
+   title=document.createElement('div');title.className='fold-title';
+   if(eyebrow){title.appendChild(eyebrow);eyebrow.style.margin='0'}
+   h.parentNode.insertBefore(title,h);title.appendChild(h);
+   body=document.createElement('div');body.className='fold-body';
+   while(title.nextSibling)body.appendChild(title.nextSibling);
+   panel.appendChild(body);
+  }
+  btn=title.querySelector('.fold-toggle');
+  if(!btn){btn=document.createElement('button');btn.type='button';btn.className='fold-toggle';btn.textContent='Expand';title.appendChild(btn);}
+  body=panel.querySelector(':scope>.fold-body');
+  if(body){body.id=panel.id+'-content';btn.setAttribute('aria-controls',body.id);}
+  btn.setAttribute('aria-expanded','false');
+  const setOpen=open=>{panel.classList.toggle('is-folded',!open);btn.textContent=open?'Collapse':'Expand';btn.setAttribute('aria-expanded',String(open));};
+  setOpen(panel.id==='surveyAtlas');
+  btn.addEventListener('click',()=>setOpen(panel.classList.contains('is-folded')));
+  const a=document.createElement('a');a.href='#'+panel.id;a.textContent=label;
+  a.addEventListener('click',e=>{
+   e.preventDefault();
+   entries.forEach(x=>{x.setOpen(x.panel===panel);x.a.removeAttribute('aria-current');});
+   a.setAttribute('aria-current','page');
+   panel.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  entries.push({panel,a,setOpen,label});
  });
- const wanted=["story","geologyExplorer","profileExplorer","roadmap","lab-4","lab-5","lab-6","lab-7","lab-8","lab-9","lab-10","lab-11","coupledLab","spatialModel","surveyAtlas"];
- wanted.forEach(id=>{const t=targets.find(x=>x.panel.id===id);if(!t)return;const a=document.createElement('a');a.href='#'+id;a.textContent=t.label;a.addEventListener('click',e=>{e.preventDefault();const p=t.panel;targets.forEach(x=>{const other=x.panel,b=other.querySelector(':scope>.fold-title .fold-toggle');if(other!==p){other.classList.add('is-folded');if(b){b.textContent='Expand';b.setAttribute('aria-expanded','false')}}else{other.classList.remove('is-folded');if(b){b.textContent='Collapse';b.setAttribute('aria-expanded','true')}}const link=[...nav.children].find(n=>n.getAttribute('href')==='#'+other.id);if(link)link.removeAttribute('aria-current')});a.setAttribute('aria-current','page');p.scrollIntoView({behavior:'smooth',block:'start'});});nav.appendChild(a)});
+ entries.sort((a,b)=>(a.panel.id==='surveyAtlas'?-1:b.panel.id==='surveyAtlas'?1:0));
+ entries.forEach(x=>nav.appendChild(x.a));
+ const old=header.querySelector('.appnav');if(old)old.remove();
  header.appendChild(nav);
- const defaultId='geologyExplorer';const first=nav.querySelector('a[href="#'+defaultId+'"]')||nav.querySelector('a');if(first)first.setAttribute('aria-current','page');
+ const first=entries.find(x=>x.panel.id==='surveyAtlas')||entries[0];
+ if(first){first.setOpen(true);first.a.setAttribute('aria-current','page');}
 })();
 </script>
 <script>
@@ -711,7 +769,7 @@ root.querySelector('#gcpImportFile').addEventListener('change',async e=>{const f
 mapEl.addEventListener('click',e=>{if(!gcpArmed)return;const p=mapEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mapEl.getScreenCTM().inverse());if(q.x<50||q.x>920||q.y<30||q.y>585)return;const E=Number(root.querySelector('#gcpEasting').value),N=Number(root.querySelector('#gcpNorthing').value);gcpPoints.push({id:'CP'+(gcpPoints.length+1),x:q.x,y:q.y,E,N,role:root.querySelector('#gcpRole').value});gcpArmed=false;renderGcp();});
 mapEl.addEventListener('click',e=>{if(!probeOn)return;const p=mapEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(mapEl.getScreenCTM().inverse());if(q.x<70||q.x>900||q.y<55||q.y>555)return;const east=bounds.minE+(q.x-70)/830*(bounds.maxE-bounds.minE),north=bounds.minN+(555-q.y)/500*(bounds.maxN-bounds.minN);let nearest=null;for(const item of all){const [id,x1,y1,x2,y2]=item.r,dx=x2-x1,dy=y2-y1,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((east-x1)*dx+(north-y1)*dy)/den)):0,px=x1+t*dx,py=y1+t*dy,d=Math.hypot(east-px,north-py);if(!nearest||d<nearest.distance)nearest={id,tech:item.tech,distance:d};}probeGroup.replaceChildren();svg('circle',{cx:q.x,cy:q.y,r:8,fill:'none',stroke:'#fff2a8','stroke-width':3},probeGroup);svg('path',{d:`M${q.x-12},${q.y}H${q.x+12}M${q.x},${q.y-12}V${q.y+12}`,stroke:'#fff2a8','stroke-width':2},probeGroup);root.querySelector('#atlasProbeReadout').textContent=`E ${Math.round(east).toLocaleString('en-GB')} m · N ${Math.round(north).toLocaleString('en-GB')} m · UTM 36N (approx. atlas transform). Nearest listed transect: ${nearest.id} (${nearest.tech}), ${Math.round(nearest.distance)} m from its mapped segment.`;});
 function inspect(tech,r){const [id,x1,y1,x2,y2,len,dir,elev,qa]=r;const d=Math.hypot(x2-x1,y2-y1),diff=d-len,percent=Math.abs(diff)/len*100;let bearing=(Math.atan2(x2-x1,y2-y1)*180/Math.PI+360)%360;const compass=['N','NE','E','SE','S','SW','W','NW','N'][Math.round(bearing/45)];root.querySelectorAll('.atlas-line').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));root.querySelector('#atlasTitle').textContent=id;root.querySelector('#atlasDescription').textContent='Published surface acquisition transect. The line shows instrument path, not the shape or depth of a subsurface feature.';root.querySelector('#atlasTechnique').textContent=tech+(dir!=='—'?' · '+dir:'');root.querySelector('#atlasLength').textContent=len+' m';root.querySelector('#atlasDistance').textContent=Math.round(d)+' m (straight-line from listed endpoints)';root.querySelector('#atlasBearing').textContent=bearing.toFixed(1)+'° · '+compass+' (calculated from listed endpoints; not a source-reported azimuth)';root.querySelector('#atlasStart').textContent=x1+' E, '+y1+' N';root.querySelector('#atlasEnd').textContent=x2+' E, '+y2+' N';root.querySelector('#atlasElevation').textContent=elev+(tech==='ERI'?' maximum investigation depth: ~20 m':'');let status=qa||'';if(percent>10||Math.abs(diff)>15)status+=(status?' ':'')+'WARNING: coordinate distance differs from reported length by '+Math.round(diff)+' m ('+percent.toFixed(1)+'%).';if(!status)status='Endpoint-derived distance is broadly consistent with reported length; small differences may reflect rounding.';root.querySelector('#atlasQA').textContent=status;}
-all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-tech':tech},lines);const line=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:'atlas-line '+tech.toLowerCase(),tabindex:0,role:'button','aria-label':'Select '+id,'data-id':id,stroke:color[tech]},g);const run=()=>inspect(tech,r);line.addEventListener('click',run);line.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});svg('circle',{cx:X(x1),cy:Y(y1),r:2.5,fill:color[tech]},g);svg('circle',{cx:X(x2),cy:Y(y2),r:2.5,fill:color[tech]},g);const label=svg('text',{x:(X(x1)+X(x2))/2+3,y:(Y(y1)+Y(y2))/2-3,class:'atlas-label','data-label':id,fill:color[tech]},g);label.textContent=id;});
+all.forEach(({tech,r})=>{const [id,x1,y1,x2,y2]=r;const g=svg('g',{'data-tech':tech},lines);const line=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:'atlas-line '+tech.toLowerCase(),tabindex:0,role:'button','aria-label':'Select '+id,'data-id':id,stroke:color[tech]},g);const run=()=>inspect(tech,r);const hit=svg('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:'#fff','stroke-opacity':0,'stroke-width':22,'pointer-events':'stroke',tabindex:0,role:'button','aria-label':'Select '+id,class:'atlas-hit'},g);hit.addEventListener('click',run);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});line.addEventListener('click',run);svg('circle',{cx:X(x1),cy:Y(y1),r:2.5,fill:color[tech]},g);svg('circle',{cx:X(x2),cy:Y(y2),r:2.5,fill:color[tech]},g);const label=svg('text',{x:(X(x1)+X(x2))/2+3,y:(Y(y1)+Y(y2))/2-3,class:'atlas-label','data-label':id,fill:color[tech]},g);label.textContent=id;});
 root.querySelectorAll('[data-atlas-layer]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.atlasLayer;enabled[key]=!enabled[key];root.querySelectorAll('[data-tech="'+key+'"]').forEach(el=>el.style.display=enabled[key]?'':'none');btn.setAttribute('aria-pressed',String(enabled[key]));btn.textContent=key+' · '+datasets[key].length+' '+(enabled[key]?'ON':'OFF');}));
 root.querySelector('#atlasLabels').addEventListener('click',e=>{showLabels=!showLabels;root.querySelectorAll('.atlas-label').forEach(x=>x.style.display=showLabels?'':'none');e.currentTarget.setAttribute('aria-pressed',String(showLabels));e.currentTarget.textContent='Labels · '+(showLabels?'ON':'OFF');});
 root.querySelector('#atlasGrid').addEventListener('click',e=>{showGrid=!showGrid;grid.style.display=labels.style.display=showGrid?'':'none';e.currentTarget.setAttribute('aria-pressed',String(showGrid));e.currentTarget.textContent='Grid · '+(showGrid?'ON':'OFF');});
