@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoBelow Giza dataset catalogue",
+  "type": "object",
+  "required": [
+    "catalog_version",
+    "updated_utc",
+    "canonical_analysis_crs",
+    "display_crs",
+    "policy",
+    "records"
+  ],
+  "properties": {
+    "catalog_version": {
+      "type": "string"
+    },
+    "updated_utc": {
+      "type": "string",
+      "format": "date"
+    },
+    "canonical_analysis_crs": {
+      "const": "EPSG:32636"
+    },
+    "display_crs": {
+      "const": "EPSG:4326"
+    },
+    "policy": {
+      "type": "string",
+      "minLength": 30
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "theme",
+          "kind",
+          "source",
+          "url",
+          "year",
+          "spatial_reference",
+          "availability",
+          "status",
+          "in_app",
+          "limitations",
+          "next_step"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DT-DATA-[0-9]{3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2100
+          },
+          "spatial_reference": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "partially-in-app",
+              "request-or-locate-data",
+              "download-route-identified",
+              "archive-identified-not-ingested",
+              "report-only",
+              "digitised-reference-only",
+              "reference-only"
+            ]
+          },
+          "in_app": {
+            "type": "boolean"
+          },
+          "limitations": {
+            "type": "string"
+          },
+          "next_step": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
