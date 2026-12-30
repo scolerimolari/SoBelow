@@ -925,6 +925,14 @@ inspect('GPR',GPR[0]);
 </script>
 
 <style>
+/* DT-GIZA-17 toolbar polish */
+#surveyAtlas #atlasInspectToggle{display:none}
+#surveyAtlas #atlasLayerMenu{position:relative;flex:0 0 auto}
+#surveyAtlas #atlasLayerMenu>summary{list-style:none;cursor:pointer;padding:8px 11px;border:1px solid #536a4b;border-radius:8px;color:#c7e38a;background:#111a13;font-size:11px;font-weight:800}
+#surveyAtlas #atlasLayerMenu>summary::-webkit-details-marker{display:none}
+#surveyAtlas #atlasLayerMenu[open] .atlas-layer-pop{position:absolute;top:calc(100% + 7px);left:0;z-index:20;width:min(300px,85vw);max-height:65vh;overflow:auto;padding:9px;background:#101a13;border:1px solid #536a4b;border-radius:10px;box-shadow:0 12px 35px #000c;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#surveyAtlas #atlasLayerMenu[open] .atlas-layer-pop button{display:block;width:100%;font-size:10px;padding:8px 5px;white-space:normal}
+#surveyAtlas.atlas-fullscreen #atlasInspectToggle{display:inline-flex}
 /* DT-GIZA-17 · immersive full-viewport Giza atlas */
 #surveyAtlas.atlas-fullscreen{
  position:fixed!important;inset:0!important;z-index:99999!important;
