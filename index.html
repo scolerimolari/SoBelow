@@ -1693,7 +1693,7 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
 .dt-evidence-card a{color:#174a78!important}
 .dt-status.observed{background:#d9dfcf}.dt-status.interpretation{background:#e9d9ac}.dt-status.hypothesis{background:#e4c6ad}
 @media(max-width:720px){#surveyAtlas .sobelow-geography.geo-fullscreen .sobelow-map-tools{background:#0b121bE8;padding:8px;border:1px solid #8b713e;border-radius:8px}}
-<style id="sobelow-stage2-testbench-css">
+</style><style id="sobelow-stage2-testbench-css">
 #predictionBench{margin-top:14px;border:1px solid #a9853d!important}
 #predictionBench h2,#predictionBench h3{color:#dfc276}
 .dt-bench-summary,.dt-stage2-close{padding:12px;border:1px solid #a9853d;border-left:4px solid #c6a45b;background:#101a26;color:#e8dfc8;border-radius:6px;margin:12px 0}
@@ -1712,4 +1712,44 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
 .dt-stage2-close{border-left-color:#174a78}
 .dt-stage2-close p{margin:6px 0 0;color:#c8c0ae;line-height:1.5}
 @media(max-width:720px){.dt-test-grid{grid-template-columns:1fr}.dt-record-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></style></body></html>
+</style>
+<section id="spatialIntelligence" class="card wide">
+ <div class="eyebrow">DEEP TIME · STAGE 3</div>
+ <h2>Spatial intelligence</h2>
+ <p class="sub">Compare the 55 published ERI, SSR and GPR acquisition paths with the digitised geology and fault traces. This shows where measurements were taken relative to mapped surface geology; it does not reveal subsurface anomalies or prove a physical connection.</p>
+ <div id="dtSpatialStats" class="dt-spatial-stats"><div><strong>55</strong><span>published survey paths</span></div><div><strong>8</strong><span>mapped geology units</span></div><div><strong>4</strong><span>mapped fault traces</span></div></div>
+ <div class="dt-spatial-controls"><input id="dtSpatialSearch" type="search" placeholder="Search profile, geology or fault…" aria-label="Search spatial comparisons"><select id="dtSpatialFilter" aria-label="Filter spatial comparisons"><option value="all">All profiles</option><option value="geology">Geology crossings</option><option value="fault">Fault crossings</option><option value="both">Both</option><option value="none">No mapped crossing</option></select></div>
+ <div id="dtSpatialResults" aria-live="polite">Calculating spatial comparisons…</div>
+ <div class="dt-spatial-method"><b>Important limitation:</b> geological boundaries and fault traces are approximate manual digitisation from a published map, transformed into UTM coordinates. Positional accuracy has not been independently validated. A geometric crossing is only a map relationship, not proof of underground continuity, electrical conduction or causation. The 2019 paper's acquisition tables provide line endpoints, not measured anomaly results or full inversion sections.</div>
+ <div class="dt-spatial-sources"><b>Sources</b><ul><li>Sharafeldin et al. (2019), Tables 1–3: ERI, SSR and GPR acquisition endpoints.</li><li>Sharafeldin et al. (2019), Figure 2: geological map used for approximate manual digitisation.</li><li>Observed and inferred fault traces remain separately labelled.</li></ul><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Open original research paper</a></div>
+</section>
+<script id="sobelow-stage3-spatial-engine">
+(function(){
+ const host=document.getElementById('spatialIntelligence');if(!host)return;
+ const surveys=window.__sobelowSurveyUTM||[],geology=window.__sobelowGeologyFeatures||[],faults=window.__sobelowFaultFeatures||[];
+ const cross=(a,b,c,d)=>{const den=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]);if(Math.abs(den)<1e-9)return false;const t=((a[0]-c[0])*(c[1]-d[1])-(a[1]-c[1])*(c[0]-d[0]))/den,u=-((a[0]-b[0])*(a[1]-c[1])-(a[1]-b[1])*(a[0]-c[0]))/den;return t>=0&&t<=1&&u>=0&&u<=1;};
+ const inside=(p,poly)=>{let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
+ const polyHit=(a,b,p)=>inside(a,p)||inside(b,p)||p.some((v,i)=>cross(a,b,v,p[(i+1)%p.length]));
+ const lineHit=(a,b,p)=>p.some((v,i)=>i>0&&cross(a,b,p[i-1],v));
+ const rows=surveys.map(s=>{const a=[s.startE,s.startN],b=[s.endE,s.endN],g=geology.filter(x=>x.points?.length>2&&polyHit(a,b,x.points)),f=faults.filter(x=>x.points?.length>1&&lineHit(a,b,x.points));return {...s,g:g.map(x=>x.name),f:f.map(x=>x.name),fc:f.map(x=>x.status)};});
+ window.__sobelowSpatialComparisons=rows;
+ const nG=rows.filter(x=>x.g.length).length,nF=rows.filter(x=>x.f.length).length,nBoth=rows.filter(x=>x.g.length&&x.f.length).length;
+ document.getElementById('dtSpatialStats').innerHTML='<div><strong>'+rows.length+'</strong><span>published survey paths</span></div><div><strong>'+geology.length+'</strong><span>mapped geology units</span></div><div><strong>'+faults.length+'</strong><span>mapped fault traces</span></div><div><strong>'+nG+'</strong><span>paths crossing mapped geology</span></div><div><strong>'+nF+'</strong><span>paths crossing mapped faults</span></div><div><strong>'+nBoth+'</strong><span>paths crossing both</span></div>';
+ const search=document.getElementById('dtSpatialSearch'),filter=document.getElementById('dtSpatialFilter'),out=document.getElementById('dtSpatialResults');
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){const q=search.value.toLowerCase().trim(),f=filter.value;const shown=rows.filter(r=>{const g=!!r.g.length,h=!!r.f.length;if((f==='geology'&&!g)||(f==='fault'&&!h)||(f==='both'&&!(g&&h))||(f==='none'&&(g||h)))return false;return [r.id,r.tech,...r.g,...r.f,...r.fc].join(' ').toLowerCase().includes(q);});
+ if(!shown.length){out.textContent='No profiles match this filter.';return;}
+ out.innerHTML='<div class="dt-spatial-table-wrap"><table class="dt-spatial-table"><thead><tr><th>Profile</th><th>Method</th><th>Mapped geology crossed</th><th>Mapped fault traces crossed</th><th>Published length</th></tr></thead><tbody>'+shown.map(r=>'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.tech)+'</td><td>'+(r.g.length?r.g.map(esc).join('; '):'—')+'</td><td>'+(r.f.length?r.f.map(esc).join('; '):'—')+'</td><td>'+esc(r.reportedLength)+' m</td></tr>').join('')+'</tbody></table></div><p class="dt-spatial-count">Showing '+shown.length+' of '+rows.length+' profiles. Crossings are calculated from approximate map geometry.</p>';
+ }
+ search.addEventListener('input',render);filter.addEventListener('change',render);render();
+})();
+</script>
+<style id="sobelow-stage3-spatial-css">
+#spatialIntelligence{margin-top:14px;border:1px solid #a9853d!important}#spatialIntelligence h2{color:#dfc276;font-family:Georgia,serif}
+.dt-spatial-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.dt-spatial-stats div{display:flex;flex-direction:column;gap:4px;padding:10px;background:#102033;border:1px solid #8d713f;border-radius:6px}.dt-spatial-stats strong{font-size:23px;color:#d9b968}.dt-spatial-stats span{font-size:11px;color:#c7baa0}
+.dt-spatial-controls{display:flex;gap:8px;margin:10px 0}.dt-spatial-controls input,.dt-spatial-controls select{min-width:0;padding:10px;background:#e7d8b2;color:#302719;border:1px solid #a9853d;border-radius:5px}.dt-spatial-controls input{flex:1}
+.dt-spatial-table-wrap{overflow-x:auto;border:1px solid #8d713f;border-radius:6px}.dt-spatial-table{width:100%;border-collapse:collapse;min-width:680px;background:#e7d8b2;color:#302719;font-size:12px}.dt-spatial-table th{background:#174a78;color:#f2e5c5;text-align:left}.dt-spatial-table th,.dt-spatial-table td{padding:9px;border-bottom:1px solid #c4ad7e;vertical-align:top}
+.dt-spatial-count{font-size:11px;color:#b9ad94}.dt-spatial-method{padding:12px;margin-top:10px;background:#101a26;border-left:4px solid #c6a45b;color:#d7ccb5;font-size:12px;line-height:1.5}.dt-spatial-sources{padding:12px;margin-top:10px;background:#e7d8b2;color:#493a26;border:1px solid #b18e4c;border-radius:6px;font-size:12px}.dt-spatial-sources ul{padding-left:18px}.dt-spatial-sources li{margin:5px 0}.dt-spatial-sources a{color:#174a78!important;font-weight:700}
+@media(max-width:600px){.dt-spatial-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-spatial-controls{flex-direction:column}}
+</style>
+</body></html>
