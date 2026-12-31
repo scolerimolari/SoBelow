@@ -143,8 +143,10 @@ else:
                 errors.append("ARCE archive: crosswalk count cannot exceed successfully retrieved manifests")
             if not isinstance(listed, int) or listed < 0:
                 errors.append("ARCE archive: invalid listed-file count")
-            if summary.get("source_files_ingested") != 0:
-                errors.append("ARCE archive: do not count metadata/crosswalks as ingested source media")
+            ingested = summary.get("source_files_ingested")
+            downloaded = summary.get("source_binary_files_downloaded")
+            if not isinstance(ingested, int) or not isinstance(downloaded, int) or ingested != downloaded or ingested < 0:
+                errors.append("ARCE archive: original source download and ingestion counts must be consistent")
             if not (ROOT / "data" / "arce-sphinx-archive-audit.json").is_file():
                 errors.append("ARCE archive: generated manifest/crosswalk audit output is missing")
             for part in sphinx["archive_parts"]:
