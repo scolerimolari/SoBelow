@@ -55,7 +55,7 @@ for path in FILES:
             errors.append("index.html: Stage 5 is missing from the mobile section navigator")
         if "link.rel='noopener noreferrer'" not in source:
             errors.append("index.html: Stage 5 source links must set noopener noreferrer")
-        for token in ('id="sobelow-sphinx-control-loader"', 'id="scWaterChart"', 'TRANSFORM BLOCKED', 'SOURCE RECOVERED · NOT MAPPED'):
+        for token in ('id="sobelow-sphinx-control-loader"', 'id="scWaterChart"', 'HISTORIC LINK · PARAMETERS NOT RECOVERED', 'SOURCE RECOVERED · NOT MAPPED'):
             if token not in source:
                 errors.append(f"index.html: Sphinx spatial control viewer missing expected element/text: {token}")
         for token in ('data-dt4="electrical"', 'data-dt4="hydraulic"', 'data-dt4="chemical"', 'data-dt4="materials"'):
@@ -255,8 +255,13 @@ try:
     points = control["control_point_register"]["records"]
     if horizontal.get("origin_grid_coordinate") != {"easting": 500, "northing": 3000, "label": "E500/N3000"}:
         errors.append("ARCE spatial control: published E500/N3000 origin reference changed or missing")
-    if horizontal.get("transformation_status") != "blocked-no-independent-common-control":
-        errors.append("ARCE spatial control: horizontal transformation must remain blocked without verified shared controls")
+    if horizontal.get("transformation_status") != "blocked-parameters-and-checkpoints-not-recovered":
+        errors.append("ARCE spatial control: transformation must remain blocked until historical parameters and independent checkpoints are recovered")
+    correspondence = horizontal.get("historical_correspondence", {})
+    if correspondence.get("status") != "documented-in-published-1992-account" or "2.3 million faces" not in correspondence.get("reported_work", ""):
+        errors.append("ARCE spatial control: published 1991 Sphinx/GPMP grid correspondence must be recorded")
+    if not horizontal.get("origin_source_variation", {}).get("arce_retrospective"):
+        errors.append("ARCE spatial control: differing 3.5 m / 3.64 m origin descriptions must remain explicit")
     if points:
         errors.append("ARCE spatial control: do not claim verified shared controls until each is independently sourced and reviewed")
     if horizontal.get("transformation_parameters") is not None:
