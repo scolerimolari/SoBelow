@@ -248,8 +248,37 @@ def main():
                     "source_url": url, "error": type(exc).__name__ + ": " + str(exc)[:300]}
 
     download_targets = [x for x in targets if x.get("media_stem") in selected_assets]
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         downloaded_assets = list(pool.map(download_selected, download_targets))
+
+    # For original temple TIFFs, also retrieve JPEG derivatives for mobile viewing.
+    original_temple_slugs = {"101-drawing-d-st-014", "101-drawing-d-kvt-006", "101-drawing-d-kvt-007"}
+    for item in download_targets:
+        slug = item.get("media_stem", "")
+        if slug not in original_temple_slugs:
+            continue
+        metadata = item.get("open_context_metadata") or {}
+        preview_file = next((v for v in metadata.get("oc-gen:has-files", [])
+                             if v.get("type") == "oc-gen:preview"), None)
+        output_name = slug.replace("101-drawing-", "") + "-preview.jpg"
+        if not preview_file or not preview_file.get("id"):
+            downloaded_assets.append({"filename": output_name, "status": "missing-file-link", "asset_type": "preview"})
+            continue
+        try:
+            req = urllib.request.Request(preview_file["id"], headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=45) as response:
+                preview_bytes = response.read()
+            if not preview_bytes.startswith(bytes.fromhex("ffd8ff")):
+                raise ValueError("Open Context preview is not a JPEG image")
+            preview_path = recovered_dir / output_name
+            preview_path.write_bytes(preview_bytes)
+            downloaded_assets.append({"filename": output_name, "status": "downloaded", "asset_type": "preview",
+                                      "source_url": preview_file["id"], "bytes": len(preview_bytes),
+                                      "sha256": hashlib.sha256(preview_bytes).hexdigest(),
+                                      "site_path": "./data/arce-sphinx-recovered/" + output_name})
+        except Exception as exc:
+            downloaded_assets.append({"filename": output_name, "status": "download-failed", "asset_type": "preview",
+                                      "source_url": preview_file["id"], "error": type(exc).__name__ + ": " + str(exc)[:300]})
 
     # Also recover a lightweight preview of the original geological drawing for
     # browser inspection. Keep the checksum-verified TIFF as the authoritative source.
@@ -408,7 +437,7 @@ def main():
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     INVENTORY_PATH.write_text(json.dumps({"generated_utc": now, "project_uri": "http://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
                                          "license": "https://creativecommons.org/licenses/by/4.0/", "files": inventory}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for all archive documents and six selected drawings; hits are leads, not verified subject identifications.",
+    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for all archive documents and twelve selected drawings; hits are leads, not verified subject identifications.",
                                         "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
                                         "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
                                         "candidates": candidates, "downloaded_assets": downloaded_assets}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
