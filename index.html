@@ -874,6 +874,15 @@ a{color:#8db8d9}
    <div id="dt24TestsList" class="dt24-tests"></div>
    <details><summary>What does this model establish?</summary><p id="dt24Limits">The register separates what the source plan shows from relationships that still need block-level, quarry-face and stratigraphic evidence. It is not a registered map or proof of continuity.</p></details>
   </div>
+  <div id="dt25CoreBlockPanel" class="dt25-core" aria-live="polite">
+   <div class="dt25-head"><b>DT–GIZA–25 · TEMPLE BLOCK PROVENANCE</b><span id="dt25Status">EVIDENCE CHECK PENDING</span></div>
+   <p id="dt25Intro">What can the published stone-by-stone study tell us about where the temple blocks came from?</p>
+   <div class="dt25-metrics"><div><b id="dt25BlockCount">—</b><span>Blocks reported</span></div><div><b id="dt25TypeCount">—</b><span>Stone types</span></div><div><b id="dt25PredictionCount">—</b><span>Testable predictions</span></div></div>
+   <div id="dt25TypeCards" class="dt25-types"></div>
+   <details><summary>What is the strongest evidence?</summary><p id="dt25Strongest">The published report describes a repeated three-layer Type A block with a yellow marl band, sometimes continuous across adjacent blocks. This is a useful geological clue, but not a unique quarry fingerprint on its own.</p></details>
+   <details><summary>What remains uncertain?</summary><ul id="dt25Limits"><li>The original 173-block field log and block-by-block plans have not yet been recovered into this project.</li><li>Types B and D are proposed to come from quarries near Khentkawes, not necessarily the Sphinx ditch.</li><li>Types E and G have tentative assignments; Type C is complicated by possible rebuilding.</li></ul></details>
+   <p class="dt25-source"><b>Source:</b> Mark Lehner, Giza Plateau Mapping Project, Oriental Institute Annual Report 2016–17, pp. 100–105. <a href="https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Annual-Reports/2016-2017/AR-2016-2017-Giza-Plateau-Mapping.pdf" target="_blank" rel="noopener noreferrer">Read the published report</a> · <a href="https://arce.org/project/sphinx-mapping-digital-database/" target="_blank" rel="noopener noreferrer">ARCE archive overview</a>.</p>
+  </div>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
   <div class="sc-legend"><span><i class="sc-key"></i>Water level</span><span><i class="sc-key surface"></i>Ground/surface elevation</span></div>
@@ -2362,6 +2371,41 @@ fetch('./data/sphinx-geological-relationships.json',{cache:'no-store'}).then(r=>
  if(host)host.innerHTML=d.relationship_tests.map(x=>'<article class="dt24-test"><b>'+x.question+'</b><span>'+x.status.replaceAll('-',' ')+'</span><p><strong>Next evidence:</strong> '+x.next_test+'</p></article>').join('');
  put('dt24Limits',d.release_gates.interpretation_rule);
 }).catch(e=>{put('dt24Status','REGISTER UNAVAILABLE');put('dt24Summary','The relationship model could not be validated: '+e.message);});
+})();
+</script>
+
+
+<style id="dt25-core-block-styles">
+#dt25CoreBlockPanel{margin:12px 0;padding:12px;border:1px solid #a9853d;border-radius:10px;background:linear-gradient(145deg,#101923,#17140e);color:#e7ddc8}
+#dt25CoreBlockPanel .dt25-head{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#dfbd72;font-size:11px;letter-spacing:.04em}
+#dt25CoreBlockPanel .dt25-head span{border:1px solid #9a762e;border-radius:99px;padding:3px 8px}
+#dt25CoreBlockPanel p{font-size:12px;line-height:1.55;color:#c9bea5}
+#dt25CoreBlockPanel .dt25-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#dt25CoreBlockPanel .dt25-metrics div{padding:9px;background:#14253a;border:1px solid #4b6d87;border-radius:6px}
+#dt25CoreBlockPanel .dt25-metrics b{display:block;color:#dfc276;font:700 20px Georgia,serif}
+#dt25CoreBlockPanel .dt25-metrics span{display:block;color:#c8bea5;font-size:10px;line-height:1.4}
+#dt25CoreBlockPanel .dt25-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+#dt25CoreBlockPanel .dt25-type{padding:10px;background:#e7d8b2;color:#302719;border:1px solid #b18e4c;border-radius:6px}
+#dt25CoreBlockPanel .dt25-type b{display:block;color:#174a78;font:700 17px Georgia,serif}
+#dt25CoreBlockPanel .dt25-type small{display:block;color:#5c4c34;font-size:10px;margin:3px 0 6px}
+#dt25CoreBlockPanel .dt25-type p{margin:4px 0;color:#51432f;font-size:11px}
+#dt25CoreBlockPanel details summary{cursor:pointer;color:#dfbd72;font-size:12px;margin:7px 0}
+#dt25CoreBlockPanel details p,#dt25CoreBlockPanel details li{font-size:11px;color:#c9bea5;line-height:1.5}
+#dt25CoreBlockPanel .dt25-source{font-size:10px;border-top:1px solid #65502d;padding-top:8px}
+#dt25CoreBlockPanel a{color:#dfbd72}
+@media(max-width:650px){#dt25CoreBlockPanel .dt25-types{grid-template-columns:1fr}#dt25CoreBlockPanel .dt25-metrics div{padding:7px}#dt25CoreBlockPanel .dt25-metrics b{font-size:18px}}
+</style>
+<script id="dt25-core-block-loader">
+(()=>{const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+fetch('./data/sphinx-core-block-provenance.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Core-block register HTTP '+r.status);return r.json();}).then(d=>fetch('./data/sphinx-core-block-provenance-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Core-block audit HTTP '+r.status);return r.json();}).then(a=>({d,a}))).then(({d,a})=>{
+ if(a.status!=='core-block-evidence-register-validated')throw Error('Audit status not passed');
+ put('dt25Status','PUBLISHED EVIDENCE · PRIMARY LOGS PENDING');
+ put('dt25Intro','The published study reports 173 numbered blocks, classified A–G using stone qualities and fossils. This register summarises the published assignments; it is not the original field log.');
+ put('dt25BlockCount',d.archive.reported_block_count);put('dt25TypeCount',d.types.length);put('dt25PredictionCount',d.falsifiable_predictions.length);
+ const host=document.getElementById('dt25TypeCards');
+ if(host){host.replaceChildren();d.types.forEach(x=>{const card=make('article','dt25-type');card.append(make('b','', 'Type '+x.type));card.append(make('small','',x.frequency));card.append(make('p','',x.published_assignment));card.append(make('p','', 'Evidence clue: '+x.marker));card.append(make('p','', 'Confidence: '+x.confidence));host.append(card);});}
+}).catch(e=>{put('dt25Status','EVIDENCE REGISTER UNAVAILABLE');put('dt25Intro','The evidence register could not be validated: '+e.message);});
 })();
 </script>
 
