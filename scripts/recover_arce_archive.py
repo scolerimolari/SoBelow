@@ -13,7 +13,7 @@ CATALOG_PATH = DATA / "giza-data-catalog.json"
 OUTPUT_PATH = DATA / "arce-sphinx-archive-audit.json"
 INVENTORY_PATH = DATA / "arce-sphinx-file-inventory.json"
 RESEARCH_PATH = DATA / "arce-sphinx-research-index.json"
-TIMEOUT = 15
+TIMEOUT = 8
 ZENODO_UA = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
 OC_UA = "oc-api-client"
 
@@ -124,7 +124,7 @@ def main():
                         filename = cf.get("filename") or zf.get("key") or "unknown"
                         inventory.append({
                             "part": part["part"], "record_id": recid, "filename": filename,
-                            "kind": classify(filename), "checksum": cf.get("checksum"),
+                            "kind": classify(filename), "media_stem": re.sub(r"^(fz|pz)---", "", Path(filename).stem),\n                            "file_variant": "full" if filename.startswith("fz---") else "preview" if filename.startswith("pz---") else "unspecified",\n                            "checksum": cf.get("checksum"),
                             "size_bytes": zf.get("size_bytes"), "zenodo_download_url": zf.get("download_url"),
                             "zenodo_preview_url": zf.get("preview_url"),
                             "open_context_uri": cf.get("dc-terms:isPartOf"),
