@@ -1,0 +1,270 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-25-CORE-BLOCK-PROVENANCE",
+  "version": "1.0.0",
+  "title": "Sphinx and temple core-block provenance evidence register",
+  "status": "published-secondary-synthesis-primary-archive-recovery-pending",
+  "purpose": "Translate the published Giza Plateau Mapping Project account into testable, source-linked block-type hypotheses. This is not the original 173-row field log and contains no invented block coordinates or individual block IDs.",
+  "primary_publication": {
+    "author": "Mark Lehner",
+    "title": "Giza Plateau Mapping Project: Season 2017: The Old and the New",
+    "publication": "Oriental Institute Annual Report 2016–2017",
+    "pages": "94–109",
+    "url": "https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Annual-Reports/2016-2017/AR-2016-2017-Giza-Plateau-Mapping.pdf",
+    "relevant_pages": [
+      96,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "source_type": "project-author's published synthesis of 1979–83 mapping and 1980 geology study",
+    "limitations": "The report summarises the original mapping and geological logging. It is not a substitute for the original numbered block schedules, measured logs, photographs and full-scale drawings."
+  },
+  "archive": {
+    "project": "ARCE Sphinx Project 1979–1983",
+    "catalogue": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+    "institutional_overview": "https://arce.org/project/sphinx-mapping-digital-database/",
+    "total_archive_drawings_and_maps": 364,
+    "total_archive_photographs_slides": 5597,
+    "reported_block_count": 173,
+    "block_type_count": 7,
+    "block_types": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "block_level_original_dataset_recovered": false,
+    "note": "The 173 count and A–G classification are reported in the 2016–17 publication. Individual records are not yet present in this SoBelow dataset."
+  },
+  "method": {
+    "mapping": "Stone-by-stone mapping of the Sphinx and two large temples between 1979 and 1983; the temple mapping scale is 1:100.",
+    "geology": "Aigner and Lehner recorded bed numbers, lithic qualities and fossil content; beds were marked on photographs and photogrammetric profiles.",
+    "provenance_indicators": [
+      "stratigraphic bed sequence",
+      "marl marker bands",
+      "lithic fabric",
+      "fossil assemblage",
+      "block-to-block layer continuity",
+      "quarry-face context",
+      "architectural reuse or rebuilding context"
+    ],
+    "caution": "A matching sedimentary sequence is evidence of geological compatibility, not automatically a unique quarry location or proof of the exact construction order."
+  },
+  "types": [
+    {
+      "type": "A",
+      "frequency": "majority of Sphinx Temple core blocks",
+      "published_assignment": "Mostly Sphinx Member II Beds 4b–c to 5b; some may derive from Beds 3c to 4b.",
+      "marker": "Three-layer blocks with hard upper and lower beds separated by a soft yellow marl band. The yellow band is most often assigned to Bed 5a, but Bed 4a is also considered possible.",
+      "source_pages": [
+        100,
+        101,
+        102,
+        109
+      ],
+      "confidence": "published interpretation; source-bed range includes explicit alternatives",
+      "source_location": "Sphinx lower chest and ditch / broader Sphinx Amphitheatre layers are discussed as candidate extraction areas.",
+      "open_test": "Compare original block numbers, mapped wall positions, bed logs and quarry-face sections. Test whether the yellow band and adjacent beds uniquely match a local source."
+    },
+    {
+      "type": "B",
+      "frequency": "regularly distributed within Sphinx Temple core walls",
+      "published_assignment": "Proposed source in quarries towards the Khentkawes Monument, southwest of the Sphinx.",
+      "marker": "Type assigned from logged lithic qualities and fossil content; this register does not have the full diagnostic description.",
+      "source_pages": [
+        103,
+        104,
+        105
+      ],
+      "confidence": "proposed source; not a direct modern geochemical fingerprint",
+      "source_location": "Quarry area near Khentkawes Monument, roughly southwest of the Sphinx.",
+      "open_test": "Recover Type B block records and compare with logged Khentkawes quarry beds using petrography, fossils and measured stratigraphic position."
+    },
+    {
+      "type": "C",
+      "frequency": "clusters near the front of the Sphinx Temple",
+      "published_assignment": "Layers near the top of Member II, preserved in the upper Sphinx chest and base of neck.",
+      "marker": "Bedrock layers in upper Member II; report discusses blocks sitting on Type A blocks and possible later rebuilding as a complication.",
+      "source_pages": [
+        102,
+        103,
+        109
+      ],
+      "confidence": "published interpretation with construction-sequence caveat",
+      "source_location": "Upper Sphinx chest / base of neck layers are proposed source.",
+      "open_test": "Check each Type C block's position and bedding, then separate primary placement from later rebuilding and wall reconfiguration."
+    },
+    {
+      "type": "D",
+      "frequency": "regularly distributed within Sphinx Temple core walls",
+      "published_assignment": "Proposed source in quarries towards the Khentkawes Monument, southwest of the Sphinx, alongside Type B.",
+      "marker": "Type assigned from lithic qualities and fossil content; full diagnostic log not yet recovered here.",
+      "source_pages": [
+        103,
+        104,
+        105
+      ],
+      "confidence": "proposed source; exact quarry and bed require direct testing",
+      "source_location": "Quarry area near Khentkawes Monument.",
+      "open_test": "Recover Type D descriptions and match to measured quarry-face sections; test whether B and D share a source or represent separate beds."
+    },
+    {
+      "type": "E",
+      "frequency": "infrequent in Sphinx Temple",
+      "published_assignment": "May derive from Bed 8a, the marker horizon near the Member II/III boundary.",
+      "marker": "Bed 8a is described as an Operculina-rich fossil marker bed; the assignment is explicitly tentative.",
+      "source_pages": [
+        98,
+        104
+      ],
+      "confidence": "tentative",
+      "source_location": "Bed 8a in the Sphinx stratigraphic sequence; exact extraction location not fixed.",
+      "open_test": "Compare original Type E block fossils and lithology with Bed 8a samples and the Sphinx bed log."
+    },
+    {
+      "type": "F",
+      "frequency": "infrequent in Sphinx Temple",
+      "published_assignment": "Derived from the reef limestone of Member I; may have come from within the Sphinx ditch.",
+      "marker": "Member I is described as hard, grey reef limestone; report identifies Type F as rare.",
+      "source_pages": [
+        98,
+        104
+      ],
+      "confidence": "published assignment; exact quarry position remains open",
+      "source_location": "Member I reef limestone, possibly within the Sphinx ditch.",
+      "open_test": "Recover Type F block numbers and compare fossil assemblages and reef fabric with exposed Member I quarry faces."
+    },
+    {
+      "type": "G",
+      "frequency": "Khafre Valley Temple blocks discussed as a group",
+      "published_assignment": "Tentatively matched to Sphinx head layers (Member III); this is a hypothesis, not a definitive fingerprint.",
+      "marker": "The report calls the match tentative and discusses an earlier hypothesis by Hölscher.",
+      "source_pages": [
+        102,
+        105
+      ],
+      "confidence": "tentative hypothesis",
+      "source_location": "Sphinx head layers / Member III proposed.",
+      "open_test": "Recover the Khafre Valley Temple block map and Type G log; compare block petrography and fossil assemblages against Member III and alternative quarry sources."
+    }
+  ],
+  "important_qualifications": [
+    {
+      "id": "Q1",
+      "claim": "Type A is the dominant Sphinx Temple core-block type.",
+      "status": "reported-in-publication",
+      "why_it_matters": "The most common type anchors the quarry-sequence hypothesis but does not imply every block came from one face."
+    },
+    {
+      "id": "Q2",
+      "claim": "The yellow marl band can continue visually across adjoining Type A blocks.",
+      "status": "reported-observation",
+      "why_it_matters": "This is a useful continuity clue; it needs checking against original mapped block boundaries and possible reconstruction."
+    },
+    {
+      "id": "Q3",
+      "claim": "Type B and D are proposed to originate farther away near Khentkawes.",
+      "status": "published-provenance-proposal",
+      "why_it_matters": "The model must allow multiple quarry sources and transport, not force every temple block into the immediate Sphinx enclosure."
+    },
+    {
+      "id": "Q4",
+      "claim": "Some Type C blocks overlie Type A blocks.",
+      "status": "reported-observation-with-rebuilding-explanation",
+      "why_it_matters": "Block stacking alone cannot establish quarrying order because wall rebuilding may have displaced blocks."
+    },
+    {
+      "id": "Q5",
+      "claim": "Type E, F and G assignments are comparatively sparse or tentative.",
+      "status": "explicitly-qualified",
+      "why_it_matters": "Do not present the seven types as equally well-resolved."
+    },
+    {
+      "id": "Q6",
+      "claim": "The published quarry-construction sequence is an interpretation of mapped geology and architecture.",
+      "status": "testable-archaeological-model",
+      "why_it_matters": "Alternative extraction, stockpiling, reuse and rebuilding explanations remain relevant."
+    }
+  ],
+  "spatial_data_status": {
+    "temple_plan_scale": "1:100 reported by ARCE",
+    "original_block_map_recovered": false,
+    "original_block_schedule_recovered": false,
+    "individual_block_coordinates_available": false,
+    "quarry_face_registered_to_modern_survey": false,
+    "spatial_overlay_performed": false,
+    "note": "Do not convert publication figures into geospatial coordinates or invent block centroids."
+  },
+  "next_acquisition_targets": [
+    {
+      "priority": 1,
+      "target": "Original Sphinx Temple 1:100 stone-by-stone plan with block numbers and type colour coding",
+      "purpose": "Recover block IDs, wall positions and the A–G distribution."
+    },
+    {
+      "priority": 2,
+      "target": "Khafre Valley Temple stone-by-stone plan and Type G mapping",
+      "purpose": "Test the proposed Member III relationship."
+    },
+    {
+      "priority": 3,
+      "target": "Aigner's block lithology and fossil logs for all 173 blocks",
+      "purpose": "Recover the actual fingerprint criteria and uncertainty."
+    },
+    {
+      "priority": 4,
+      "target": "Sphinx bed-by-bed stratigraphic logs and profiles",
+      "purpose": "Match source horizons to blocks using measured succession."
+    },
+    {
+      "priority": 5,
+      "target": "Quarry-face plans and sections around Sphinx ditch, amphitheatre and Khentkawes",
+      "purpose": "Test near and distant source alternatives."
+    },
+    {
+      "priority": 6,
+      "target": "Later rebuilding and conservation records",
+      "purpose": "Identify reused, displaced, covered or replaced blocks."
+    }
+  ],
+  "falsifiable_predictions": [
+    {
+      "id": "P1",
+      "prediction": "If Type A blocks were extracted from the proposed Sphinx lower-chest horizons, their three-layer sequence and yellow marl marker should match the relevant bed logs in correct stratigraphic order.",
+      "falsifier": "Repeated original block records show incompatible bed order, lithology or marker horizons."
+    },
+    {
+      "id": "P2",
+      "prediction": "If Type B and D came from Khentkawes-area quarries, independent block and quarry samples should share diagnostic fossil and petrographic signatures that distinguish them from local Sphinx Member II beds.",
+      "falsifier": "Diagnostic signatures consistently match another source or fail to distinguish candidate sources."
+    },
+    {
+      "id": "P3",
+      "prediction": "If Type G derives from Member III head layers, the full block log should show a reproducible match beyond general visual resemblance.",
+      "falsifier": "Member III diagnostic features are absent or an alternative source matches better."
+    },
+    {
+      "id": "P4",
+      "prediction": "If layer continuity across multiple Type A blocks reflects an ordered quarry-to-wall transfer, original block maps and construction stratigraphy should preserve coherent matching bed sequences after accounting for rebuilding.",
+      "falsifier": "Continuity disappears when wall phases, repair, re-use or block orientation are reconstructed."
+    }
+  ],
+  "guardrails": {
+    "original_173_block_log_claimed_present": false,
+    "unique_quarry_provenance_claimed": false,
+    "all_blocks_assumed_local": false,
+    "construction_sequence_proven": false,
+    "map_georeferencing_performed": false,
+    "rule": "Keep observations, published interpretations and SoBelow tests visibly separate. A source match is not a claim of lost technology or an ancient energy system."
+  }
+}
