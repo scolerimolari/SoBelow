@@ -163,7 +163,10 @@ def main():
     # Full and preview files share one Open Context media URI. Fetch metadata once per unique item.
     targets_by_uri = {}
     for x in inventory:
-        if x["kind"] == "document" and x.get("open_context_uri"):
+        if x.get("open_context_uri") and (
+            (x["kind"] == "document" and "digital-document-survey-" in x["filename"])
+            or (x["kind"] == "drawing" and "drawing-d-gen-" in x["filename"])
+        ):
             targets_by_uri.setdefault(x["open_context_uri"], x)
     targets = list(targets_by_uri.values())
     metadata_ok = 0
@@ -213,7 +216,7 @@ def main():
                    "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),
                    "difference_from_AERA_2017_report": unique_kind_counts.get("photograph", 0) - 5597,
                    "note": "Published archive headline totals vary. Inventory unique counts deduplicate full and preview variants and should not be assumed to match every earlier published count."},
-               "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique PDF document URI; drawing records are inventoried by checksum and filename but their item metadata lookup is deferred because the service rate-limited bulk requests. No binary source photographs, drawings or PDFs were downloaded or ingested."}
+               "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique survey-PDF and general-drawing URI; all other drawing/document media remain fully inventoried by filename and checksum but are not queried in this targeted recovery pass. No binary source photographs, drawings or PDFs were downloaded or ingested."}
     sphinx["archive_audit_summary"] = summary
     for result in deposits:
         part = next(p for p in sphinx["archive_parts"] if p["part"] == result["part"])
@@ -243,7 +246,7 @@ def main():
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     INVENTORY_PATH.write_text(json.dumps({"generated_utc": now, "project_uri": "http://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
                                          "license": "https://creativecommons.org/licenses/by/4.0/", "files": inventory}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for unique PDF documents; hits are leads, not verified subject identifications.",
+    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for targeted survey PDFs and general drawings; hits are leads, not verified subject identifications.",
                                         "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
                                         "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
                                         "candidates": candidates}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
