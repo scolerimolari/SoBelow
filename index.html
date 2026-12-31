@@ -837,6 +837,13 @@ a{color:#8db8d9}
  <section id="sphinxControlRegister" aria-labelledby="sphinxControlHeading">
   <h3 id="sphinxControlHeading">ARCE Sphinx grid · control &amp; historical water profile</h3>
   <p>This is a separate local survey system. We have the published grid description and a recovered historical profile, but not the independent shared control points needed to place it accurately on the modern Giza map.</p>
+  <div id="dt21RegistrationPanel" class="dt21-registration" role="status" aria-live="polite">
+   <div class="dt21-registration-head"><b>DT–GIZA–21 · SPATIAL REGISTRATION GATE</b><span id="dt21Status">AUDIT LOADING</span></div>
+   <p id="dt21Summary">Checking whether the historical Sphinx grid can be tied to the modern Giza survey frame.</p>
+   <div class="dt21-registration-metrics"><div><b id="dt21Controls">—</b><span>Verified shared controls</span></div><div><b id="dt21Checks">—</b><span>Independent checkpoints</span></div><div><b id="dt21Profiles">—</b><span>Survey profiles in combined model</span></div></div>
+   <details><summary>What is still needed?</summary><ul id="dt21Blockers"><li>Loading registration audit…</li></ul></details>
+   <p class="dt21-registration-foot">No coordinate shift is applied. The 1991 historical grid correspondence is documented, but its numeric parameters and independent residual checks have not yet been recovered.</p>
+  </div>
   <div class="sc-grid">
    <div class="sc-cell"><b>Horizontal grid</b><span id="scHorizontalStatus" class="sc-status">Loading register…</span><p id="scHorizontalText">Checking the source register.</p></div>
    <div class="sc-cell"><b>Vertical datum</b><span id="scVerticalStatus" class="sc-status">Loading register…</span><p id="scVerticalText">Checking the published elevation tie.</p></div>
@@ -2487,5 +2494,30 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
     status.innerHTML='<b>ARCE SPHINX ARCHIVE GIS</b> · Build-time export unavailable ('+esc(error.message)+'). The historic Sphinx local grid remains separate from the modern Giza map.';
    });
  },100);
+})();
+</script>
+
+<style id="dt21-registration-styles">
+#sphinxControlRegister .dt21-registration{margin:12px 0;padding:12px;border:1px solid #78643e;border-radius:11px;background:linear-gradient(145deg,#111d2a,#101710);font-size:12px;line-height:1.5}
+#sphinxControlRegister .dt21-registration-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#dfbd72;font-size:11px;letter-spacing:.04em}
+#sphinxControlRegister .dt21-registration-head span{border:1px solid #a56b18;border-radius:99px;padding:3px 8px;color:#f0c77a}
+#sphinxControlRegister .dt21-registration-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#sphinxControlRegister .dt21-registration-metrics>div{padding:9px;background:#080f18;border:1px solid #394d61;border-radius:8px;min-width:0}
+#sphinxControlRegister .dt21-registration-metrics b{display:block;font-size:20px;color:#dfbd72}
+#sphinxControlRegister .dt21-registration-metrics span{display:block;color:#a5b5a2;font-size:10px}
+#sphinxControlRegister .dt21-registration details{margin-top:7px}
+#sphinxControlRegister .dt21-registration summary{color:#d8c17b;cursor:pointer}
+#sphinxControlRegister .dt21-registration-foot{margin:9px 0 0;color:#a5b5a2;font-size:10px}
+@media(max-width:480px){#sphinxControlRegister .dt21-registration{padding:9px}#sphinxControlRegister .dt21-registration-metrics{gap:5px}#sphinxControlRegister .dt21-registration-metrics>div{padding:7px}#sphinxControlRegister .dt21-registration-metrics b{font-size:17px}}
+</style>
+<script id="dt21-registration-loader">
+(()=>{const $=id=>document.getElementById(id);const put=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+fetch('./data/arce-sphinx-registration-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Audit report HTTP '+r.status);return r.json();}).then(d=>{
+ put('dt21Status',d.status==='ready-for-independent-fit'?'READY FOR FIT':'TRANSFORM BLOCKED');
+ put('dt21Summary',d.status==='ready-for-independent-fit'?'The archive now contains enough valid shared controls and independent checks to begin a documented transformation fit.':'The historic Sphinx grid cannot yet be safely placed on the modern Giza map. This is a data gap, not a failed archaeological result.');
+ put('dt21Controls',d.valid_shared_controls);put('dt21Checks',d.independent_checkpoints);
+ put('dt21Profiles',d.survey_geometry?.total_profiles??'—');
+ const list=$('dt21Blockers');if(list){list.replaceChildren();(d.blockers||[]).forEach(v=>{const li=document.createElement('li');li.textContent=v;list.appendChild(li);});if(!d.blockers?.length){const li=document.createElement('li');li.textContent='Minimum registration inputs are present; transformation fitting and residual review are the next separate step.';list.appendChild(li);}}
+}).catch(e=>{put('dt21Status','AUDIT UNAVAILABLE');put('dt21Summary','Registration readiness could not be checked: '+e.message);});
 })();
 </script>
