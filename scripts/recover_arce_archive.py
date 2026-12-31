@@ -13,7 +13,7 @@ CATALOG_PATH = DATA / "giza-data-catalog.json"
 OUTPUT_PATH = DATA / "arce-sphinx-archive-audit.json"
 INVENTORY_PATH = DATA / "arce-sphinx-file-inventory.json"
 RESEARCH_PATH = DATA / "arce-sphinx-research-index.json"
-TIMEOUT = 8
+TIMEOUT = 15
 ZENODO_UA = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
 OC_UA = "oc-api-client"
 
@@ -48,23 +48,42 @@ def fetch_oc(item):
     uri = item.get("open_context_uri")
     if not uri:
         return item["filename"], {"status": "no-open-context-uri"}
-    url = uri.rstrip("/") + ".json"
-    try:
-        data, raw = request_json(url, OC_UA)
-        strings = []
-        flatten_text(data, strings)
-        text = " | ".join(strings)
-        item["open_context_api_url"] = url
-        item["open_context_metadata_status"] = "retrieved"
-        item["open_context_metadata_bytes"] = len(raw)
-        item["open_context_search_text"] = text[:12000]
-        item["open_context_metadata"] = data
-        return item["filename"], None
-    except Exception as exc:
-        item["open_context_api_url"] = url
-        item["open_context_metadata_status"] = "failed"
-        item["open_context_error"] = type(exc).__name__ + ": " + str(exc)[:300]
-        return item["filename"], item["open_context_error"]
+    url = uri.replace("http://opencontext.org/", "https://opencontext.org/").rstrip("/") + ".json"
+    last_error = None
+    for attempt in range(4):
+        try:
+            data, raw = request_json(url, OC_UA)
+            strings = []
+            flatten_text(data, strings)
+            text = " | ".join(strings)
+            item["open_context_api_url"] = url
+            item["open_context_metadata_status"] = "retrieved"
+            item["open_context_metadata_bytes"] = len(raw)
+            item["open_context_search_text"] = text[:12000]
+            item["open_context_metadata"] = data
+            time.sleep(0.25)
+            return item["filename"], None
+        except urllib.error.HTTPError as exc:
+            last_error = type(exc).__name__ + ": " + str(exc)[:300]
+            if exc.code == 429 and attempt < 3:
+                retry = exc.headers.get("Retry-After")
+                try:
+                    delay = max(float(retry), 2 ** (attempt + 1) * 2) if retry else 2 ** (attempt + 1) * 2
+                except (TypeError, ValueError):
+                    delay = 2 ** (attempt + 1) * 2
+                time.sleep(min(delay, 30))
+                continue
+            break
+        except Exception as exc:
+            last_error = type(exc).__name__ + ": " + str(exc)[:300]
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
+            break
+    item["open_context_api_url"] = url
+    item["open_context_metadata_status"] = "failed"
+    item["open_context_error"] = last_error or "Unknown metadata retrieval error"
+    return item["filename"], item["open_context_error"]
 
 def main():
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
@@ -144,11 +163,11 @@ def main():
     # Full and preview files share one Open Context media URI. Fetch metadata once per unique item.
     targets_by_uri = {}
     for x in inventory:
-        if x["kind"] in ("drawing", "document") and x.get("open_context_uri"):
+        if x["kind"] == "document" and x.get("open_context_uri"):
             targets_by_uri.setdefault(x["open_context_uri"], x)
     targets = list(targets_by_uri.values())
     metadata_ok = 0
-    with ThreadPoolExecutor(max_workers=24) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
             _, error = future.result()
@@ -194,7 +213,7 @@ def main():
                    "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),
                    "difference_from_AERA_2017_report": unique_kind_counts.get("photograph", 0) - 5597,
                    "note": "Published archive headline totals vary. Inventory unique counts deduplicate full and preview variants and should not be assumed to match every earlier published count."},
-               "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique drawing/document media URI. No binary source photographs, drawings or PDFs were downloaded or ingested."}
+               "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique PDF document URI; drawing records are inventoried by checksum and filename but their item metadata lookup is deferred because the service rate-limited bulk requests. No binary source photographs, drawings or PDFs were downloaded or ingested."}
     sphinx["archive_audit_summary"] = summary
     for result in deposits:
         part = next(p for p in sphinx["archive_parts"] if p["part"] == result["part"])
@@ -202,10 +221,29 @@ def main():
         part["observed_content"] = (f'{result.get("record_title") or "Zenodo record"}: {result.get("crosswalk_entry_count", 0)} crosswalk file records; '
                                     + ", ".join(f'{k}: {v}' for k, v in Counter(x["kind"] for x in inventory if x["part"] == result["part"]).items()))
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    OUTPUT_PATH.write_text(json.dumps({"generated_utc": now, "summary": summary, "deposits": deposits}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT_PATH.write_text(json.dumps({
+        "generated_utc": now, "summary": summary, "deposits": deposits,
+        "spatial_reference": {
+            "horizontal_system": "Local ARCE Sphinx survey grid; no EPSG code assigned in the archive documentation.",
+            "origin": "Intersection of grid lines N3000 and E500, defined at an arbitrary point 3.5 m in front of the Sphinx south forepaw, near the east-west centre axis of the Sphinx Temple.",
+            "orientation": "Aligned to magnetic north as read on 20 February 1978; grid values decrease northward and eastward and increase southward and westward.",
+            "vertical_datum": "Local arbitrary Sphinx datum transferred by differential levelling from a cement marker east of the Sphinx near Nazlet es-Semman, defined as +10 m.",
+            "mean_sea_level_conversion": "Add 9.331 m to local Sphinx vertical values for approximate elevation above mean sea level.",
+            "georeferencing_rule": "Do not overlay local-grid coordinates directly on EPSG:32636 or WGS84. A control-point transformation and orientation check are required first.",
+            "source_url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9"
+        },
+        "water_table_profile": {
+            "period": "1981-1982",
+            "description": "The archive explicitly lists a profile of the Sphinx area with water-table measurements taken during 1981-1982. Lehner's 1991 dissertation lists Figure 1.8 as an east-west profile across the Sphinx site illustrating the water table measured from indicated points.",
+            "vertical_datum_note": "The dissertation figure caption says elevations use an arbitrary datum and instructs adding 9.331 m for approximate elevation above sea level.",
+            "raw_point_values_extracted": False,
+            "current_monitoring": False,
+            "source_url": "https://artiraq.org/static/opencontext/giza-sphinx/full/Archaeology-of-an-Image.pdf"
+        }
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     INVENTORY_PATH.write_text(json.dumps({"generated_utc": now, "project_uri": "http://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
                                          "license": "https://creativecommons.org/licenses/by/4.0/", "files": inventory}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for all drawings and documents; hits are leads, not verified subject identifications.",
+    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for unique PDF documents; hits are leads, not verified subject identifications.",
                                         "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
                                         "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
                                         "candidates": candidates}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
