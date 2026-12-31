@@ -125,6 +125,18 @@ else:
                 errors.append(f"Giza catalogue: in-app flag/status conflict for {record['id']}")
         if len(records) != 12:
             errors.append(f"Giza catalogue: expected 12 source records, found {len(records)}")
+        sphinx = next((r for r in records if r.get("id") == "DT-DATA-004"), None)
+        if not sphinx or len(sphinx.get("archive_parts", [])) != 7:
+            errors.append("ARCE archive: expected seven linked Zenodo deposits")
+        elif len({p.get("part") for p in sphinx["archive_parts"]}) != 7:
+            errors.append("ARCE archive: duplicate or missing deposit part numbers")
+        else:
+            summary = sphinx.get("archive_audit_summary", {})
+            if summary.get("deposits_total") != 7 or summary.get("file_manifests_downloaded") != 0 or summary.get("crosswalk_manifests_parsed") != 0 or summary.get("source_files_ingested") != 0:
+                errors.append("ARCE archive: audit summary must accurately report current ingestion state")
+            for part in sphinx["archive_parts"]:
+                if not part.get("doi", "").startswith("10.5281/zenodo.") or not part.get("audit_status") or not part.get("evidence_url", "").startswith("https://"):
+                    errors.append(f"ARCE archive: incomplete deposit audit metadata for part {part.get('part')}")
         for source_id in ("DT-DATA-010", "DT-DATA-011", "DT-DATA-012"):
             if source_id not in seen:
                 errors.append(f"Giza catalogue: missing independent source record {source_id}")
