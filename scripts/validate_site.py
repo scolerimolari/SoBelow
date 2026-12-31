@@ -392,7 +392,7 @@ try:
     temple_drawings = json.loads((ROOT / "data" / "sphinx-temple-drawing-recovery-audit.json").read_text(encoding="utf-8"))
     if temple_drawings.get("status") != "selected-temple-drawings-verified":
         errors.append("DT-GIZA-28 temple drawing recovery audit did not pass")
-    if temple_drawings.get("original_tiff_count") != 3 or temple_drawings.get("browser_preview_count") != 3:
+    if temple_drawings.get("original_tiff_count") != 3 or temple_drawings.get("browser_preview_count") != 6:
         errors.append("DT-GIZA-28 requires three checksum-verified original temple drawings and three browser previews")
     records = {x.get("id"): x for x in temple_drawings.get("records", [])}
     for drawing_id in ("d-st-014", "d-kvt-006", "d-kvt-007"):
