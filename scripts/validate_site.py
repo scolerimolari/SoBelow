@@ -134,7 +134,7 @@ else:
             summary = sphinx.get("archive_audit_summary", {})
             manifests = summary.get("file_manifests_downloaded")
             crosswalks = summary.get("crosswalk_manifests_parsed")
-            listed = summary.get("listed_file_count")
+            listed = summary.get("crosswalk_file_entries")
             if summary.get("deposits_total") != 7:
                 errors.append("ARCE archive: audit must account for all seven deposits")
             if not isinstance(manifests, int) or not 0 <= manifests <= 7:
