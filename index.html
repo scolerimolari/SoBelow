@@ -2039,9 +2039,10 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
  const sync=()=>{
   const map=window.__sobelowGeoMap,groups=get();
   if(!map||!groups)return false;
-  const all=keys.every(k=>map.hasLayer(groups[k]));
+  const count=keys.filter(k=>map.hasLayer(groups[k])).length;
+  const all=count===keys.length,none=count===0;
   btn.setAttribute('aria-pressed',String(all));
-  btn.textContent=all?'All spatial layers · ON':'All spatial layers · OFF';
+  btn.textContent=all?'All spatial layers · ON':none?'All spatial layers · OFF':'Combined view · MIXED';
   keys.forEach(k=>{const b=row.querySelector('[data-geolayer="'+k+'"]');if(b)b.setAttribute('aria-pressed',String(map.hasLayer(groups[k])));});
   return true;
  };
