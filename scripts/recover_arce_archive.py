@@ -165,7 +165,9 @@ def main():
     # Full and preview files share one Open Context media URI, so query each URI once.
     metadata_drawings = {
         "101-drawing-d-gen-040", "101-drawing-d-gen-047", "101-drawing-d-gen-006",
-        "101-drawing-d-gen-034", "101-drawing-d-gen-036", "101-drawing-d-gen-027"
+        "101-drawing-d-gen-034", "101-drawing-d-gen-036", "101-drawing-d-gen-027",
+        "101-drawing-d-st-001", "101-drawing-d-st-006", "101-drawing-d-st-010",
+        "101-drawing-d-st-014", "101-drawing-d-kvt-006", "101-drawing-d-kvt-007"
     }
     targets_by_uri = {}
     for x in inventory:
@@ -176,7 +178,7 @@ def main():
             targets_by_uri.setdefault(x["open_context_uri"], x)
     targets = list(targets_by_uri.values())
     metadata_ok = 0
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
             _, error = future.result()
@@ -190,7 +192,13 @@ def main():
         "101-drawing-d-gen-006": "original",
         "101-drawing-d-gen-034": "preview",
         "101-drawing-d-gen-036": "preview",
-        "101-drawing-d-gen-027": "preview"
+        "101-drawing-d-gen-027": "preview",
+        "101-drawing-d-st-001": "preview",
+        "101-drawing-d-st-006": "preview",
+        "101-drawing-d-st-010": "preview",
+        "101-drawing-d-st-014": "original",
+        "101-drawing-d-kvt-006": "original",
+        "101-drawing-d-kvt-007": "original"
     }
     recovered_dir = DATA / "arce-sphinx-recovered"
     recovered_dir.mkdir(parents=True, exist_ok=True)
