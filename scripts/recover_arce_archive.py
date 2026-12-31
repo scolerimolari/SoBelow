@@ -275,7 +275,10 @@ def main():
                "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
                "published_archive_count_comparison": {"AERA_2017_report_slides": 3857,
                    "AERA_2017_report_black_and_white_photographs": 1740, "AERA_2017_report_total_photographic_items": 5597,
-                   "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),\n                   "AERA_published_maps_and_drawings": 364,\n                   "inventory_unique_drawings": unique_kind_counts.get("drawing", 0),\n                   "difference_from_AERA_published_drawings": unique_kind_counts.get("drawing", 0) - 364,
+                   "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),
+                   "AERA_published_maps_and_drawings": 364,
+                   "inventory_unique_drawings": unique_kind_counts.get("drawing", 0),
+                   "difference_from_AERA_published_drawings": unique_kind_counts.get("drawing", 0) - 364,
                    "difference_from_AERA_2017_report": unique_kind_counts.get("photograph", 0) - 5597,
                    "note": "Published archive headline totals vary. Inventory unique counts deduplicate full and preview variants and should not be assumed to match every earlier published count."},
                "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique survey-PDF and general-drawing URI; all other drawing/document media remain fully inventoried by filename and checksum but are not queried in this targeted recovery pass. Only the explicitly selected original drawings and preview derivatives listed in downloaded_assets are downloaded; the rest of the archive is not bulk-downloaded. Raw water-table point values are not yet transcribed."}
