@@ -1,6 +1,6 @@
 {
   "dataset_id": "SOBELOW-DT-GIZA-25-CORE-BLOCK-PROVENANCE",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Sphinx and temple core-block provenance evidence register",
   "status": "published-secondary-synthesis-primary-archive-recovery-pending",
   "purpose": "Translate the published Giza Plateau Mapping Project account into testable, source-linked block-type hypotheses. This is not the original 173-row field log and contains no invented block coordinates or individual block IDs.",
@@ -44,7 +44,27 @@
       "G"
     ],
     "block_level_original_dataset_recovered": false,
-    "note": "The 173 count and A–G classification are reported in the 2016–17 publication. Individual records are not yet present in this SoBelow dataset."
+    "note": "The 173 count and A–G classification are reported in the 2016–17 publication. Individual records are not yet present in this SoBelow dataset.",
+    "count_scope": {
+      "reported_count": 173,
+      "applies_to": "The numbered block set sketched onto Ricke's 1970 Sphinx Temple plan during the 1980 Aigner-Lehner core-block study.",
+      "does_not_mean": "A combined count for both the Sphinx Temple and Khafre Valley Temple.",
+      "later_mapping": "Lehner separately states that he later remapped each block of both the Sphinx Temple and Khafre Valley Temple; the published summary does not provide a total for that later two-temple remapping.",
+      "source_pages": [
+        100,
+        101
+      ],
+      "confidence": "explicit wording in the published account; original numbered schedule still not recovered"
+    },
+    "bed_numbering_warning": {
+      "status": "two-numbering-systems-must-not-be-mixed",
+      "aigner_system": "Aigner's sequence starts with Beds 1a–c in Member I and continues to Bed 9 in the Sphinx head.",
+      "gauri_system": "Gauri's later sequence restarts at the lowest Member II bed and uses alternating soft/hard sub-beds (1i, 1ii, 2i, 2ii, etc.); the head layers are numbered 8-plus-letter.",
+      "rule": "The A–G core-block study uses Aigner's bed designations. Any comparison with publications using Gauri's numbering must first establish a documented crosswalk.",
+      "source_page": 109
+    },
+    "primary_report_status": "cited-as-report-on-file-at-AERA; not recovered in this project",
+    "count_note": "The 173 figure belongs to the numbered Sphinx Temple core-block study. Lehner then says he later remapped both the Sphinx Temple and Khafre Valley Temple; no combined count for that later mapping is stated."
   },
   "method": {
     "mapping": "Stone-by-stone mapping of the Sphinx and two large temples between 1979 and 1983; the temple mapping scale is 1:100.",
@@ -86,7 +106,7 @@
         104,
         105
       ],
-      "confidence": "proposed source; not a direct modern geochemical fingerprint",
+      "confidence": "proposed source; Lehner notes observations revisited with Aigner in 2010 still required further testing, documentation, survey and photographs; not a direct modern geochemical fingerprint",
       "source_location": "Quarry area near Khentkawes Monument, roughly southwest of the Sphinx.",
       "open_test": "Recover Type B block records and compare with logged Khentkawes quarry beds using petrography, fossils and measured stratigraphic position."
     },
@@ -114,7 +134,7 @@
         104,
         105
       ],
-      "confidence": "proposed source; exact quarry and bed require direct testing",
+      "confidence": "proposed source; Lehner notes observations revisited with Aigner in 2010 still required further testing, documentation, survey and photographs; not a direct modern geochemical fingerprint",
       "source_location": "Quarry area near Khentkawes Monument.",
       "open_test": "Recover Type D descriptions and match to measured quarry-face sections; test whether B and D share a source or represent separate beds."
     },
@@ -155,7 +175,8 @@
       ],
       "confidence": "tentative hypothesis",
       "source_location": "Sphinx head layers / Member III proposed.",
-      "open_test": "Recover the Khafre Valley Temple block map and Type G log; compare block petrography and fossil assemblages against Member III and alternative quarry sources."
+      "open_test": "Recover the Khafre Valley Temple block map and Type G log; compare block petrography and fossil assemblages against Member III and alternative quarry sources.",
+      "dataset_scope": "Khafre Valley Temple group discussed separately from the 173 numbered Sphinx Temple study; no individual Type G block count or recovered block schedule in this register."
     }
   ],
   "important_qualifications": [
@@ -194,6 +215,24 @@
       "claim": "The published quarry-construction sequence is an interpretation of mapped geology and architecture.",
       "status": "testable-archaeological-model",
       "why_it_matters": "Alternative extraction, stockpiling, reuse and rebuilding explanations remain relevant."
+    },
+    {
+      "id": "Q7",
+      "claim": "The 173 numbered blocks are described in the Sphinx Temple core-block study, while a later remapping covered both the Sphinx Temple and Khafre Valley Temple.",
+      "status": "scope-explicit-in-published-account",
+      "why_it_matters": "Do not use 173 as the total number of blocks across both temples or as a complete two-temple inventory."
+    },
+    {
+      "id": "Q8",
+      "claim": "The core-block study uses Aigner's bed numbering, while other publications may use Gauri's different Member II numbering system.",
+      "status": "explicit-methodological-warning",
+      "why_it_matters": "A bed label can refer to a different horizon under the two systems. Cross-publication comparisons require a verified crosswalk."
+    },
+    {
+      "id": "Q9",
+      "claim": "Aigner and Lehner's observations on some provenance assignments were revisited in 2010 but still required further testing, documentation and publication with survey and photographs.",
+      "status": "explicit-unresolved-validation-requirement",
+      "why_it_matters": "The proposed B/D source and related provenance interpretations must not be treated as fully documented, independently reproducible quarry fingerprints."
     }
   ],
   "spatial_data_status": {
@@ -208,31 +247,37 @@
   "next_acquisition_targets": [
     {
       "priority": 1,
+      "target": "Aigner 1980 report held by AERA: 'An Attempt to Trace Core Blocks of the Sphinx Temple at Giza Based on Sedimentary and Architectural Stratification'",
+      "purpose": "Recover the original method, numbered block schedule, lithology/fossil descriptions, survey references and photographs; establish what was actually measured versus inferred.",
+      "acquisition_status": "cited as report on file; not recovered"
+    },
+    {
+      "priority": 2,
       "target": "Original Sphinx Temple 1:100 stone-by-stone plan with block numbers and type colour coding",
       "purpose": "Recover block IDs, wall positions and the A–G distribution."
     },
     {
-      "priority": 2,
+      "priority": 3,
       "target": "Khafre Valley Temple stone-by-stone plan and Type G mapping",
       "purpose": "Test the proposed Member III relationship."
     },
     {
-      "priority": 3,
+      "priority": 4,
       "target": "Aigner's block lithology and fossil logs for all 173 blocks",
       "purpose": "Recover the actual fingerprint criteria and uncertainty."
     },
     {
-      "priority": 4,
+      "priority": 5,
       "target": "Sphinx bed-by-bed stratigraphic logs and profiles",
       "purpose": "Match source horizons to blocks using measured succession."
     },
     {
-      "priority": 5,
+      "priority": 6,
       "target": "Quarry-face plans and sections around Sphinx ditch, amphitheatre and Khentkawes",
       "purpose": "Test near and distant source alternatives."
     },
     {
-      "priority": 6,
+      "priority": 7,
       "target": "Later rebuilding and conservation records",
       "purpose": "Identify reused, displaced, covered or replaced blocks."
     }
