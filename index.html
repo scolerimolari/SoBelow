@@ -826,7 +826,7 @@ a{color:#8db8d9}
  const host=document.getElementById('dt5Catalogue'),search=document.getElementById('dt5Search');
  if(!host||!search)return;
  const buttons=[...document.querySelectorAll('[data-dt5-filter]')];
- let records=[],filter='all';
+ let records=[],filter='all',waterProfile=null;
  const statusLabel={'partially-in-app':'Partly represented in app','request-or-locate-data':'Access route to establish','download-route-identified':'Public download route identified','archive-identified-not-ingested':'Archive identified · not ingested','archive-files-identified-not-ingested':'Archive files located · not ingested','report-only':'Published report only','digitised-reference-only':'Approximate digitised reference','reference-only':'Methods reference only'};
  const priority=new Set(['DT-DATA-001','DT-DATA-002','DT-DATA-003','DT-DATA-006','DT-DATA-007','DT-DATA-008','DT-DATA-010','DT-DATA-011','DT-DATA-012']);
  function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
@@ -843,7 +843,22 @@ a{color:#8db8d9}
   shown.forEach(r=>{
    const card=node('article','dt5-record'),meta=node('div','dt5-meta',r.id+' · '+r.theme+' · '+r.year),title=node('h3','',r.title),badge=node('span','dt5-status',statusLabel[r.status]||r.status),kind=node('p','',r.kind),source=node('p','',r.source),limit=node('p','',r.limitations),next=node('p','dt5-next','Next: '+r.next_step),link=node('a','', 'Open source record');
    link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';
-   card.append(meta,title,badge,kind,source,limit,next,link);if(Array.isArray(r.archive_parts)&&r.archive_parts.length){const parts=node('div','dt5-archive-parts');parts.append(node('strong','','Archive file deposits:'));if(r.archive_audit_summary){
+   card.append(meta,title,badge,kind,source,limit,next,link);
+   if(r.id==='DT-DATA-010'&&waterProfile){
+    const profilePanel=node('div','dt5-archive-parts');
+    profilePanel.append(node('strong','','Recovered 1981–82 water-table readings'));
+    const readings=node('ul','','');
+    waterProfile.measurements.filter(m=>m.water_level_local_m!==null).forEach(m=>{
+     const li=node('li','',m.location+': '+Number(m.water_level_local_m).toFixed(2)+' m local datum · '+Number(m.water_level_approx_masl).toFixed(2)+' m approximate elevation above sea level'+(m.derived_depth_below_surface_m!==null?' · '+Number(m.derived_depth_below_surface_m).toFixed(2)+' m below local surface':''));
+     readings.append(li);
+    });
+    profilePanel.append(readings);
+    profilePanel.append(node('p','dt5-next','The source labels four water levels. Two other points show surface elevations only. The +9.331 m conversion is approximate; measurement uncertainty is not stated.'));
+    const asset=node('a','','Open recovered original profile drawing (TIFF)');
+    asset.href='./data/arce-sphinx-recovered/d-gen-040.tif';asset.target='_blank';asset.rel='noopener noreferrer';
+    profilePanel.append(asset);
+    card.append(profilePanel);
+   }if(Array.isArray(r.archive_parts)&&r.archive_parts.length){const parts=node('div','dt5-archive-parts');parts.append(node('strong','','Archive file deposits:'));if(r.archive_audit_summary){
     const q=r.archive_audit_summary,counts=q.unique_media_kind_counts||{};
     parts.append(node('p','dt5-next',q.record_pages_individually_checked+'/'+q.deposits_total+' deposits checked · '+q.file_manifests_downloaded+' manifests · '+q.crosswalk_manifests_parsed+' crosswalks recovered'));
     parts.append(node('p','dt5-next',(q.crosswalk_file_entries||0).toLocaleString()+' file records · '+(q.unique_media_items||0).toLocaleString()+' unique items · '+(counts.photograph||0).toLocaleString()+' photos · '+(counts.drawing||0)+' drawings · '+(counts.document||0)+' documents'));
@@ -862,7 +877,8 @@ a{color:#8db8d9}
  search.addEventListener('input',render);
  fetch('./data/giza-data-catalog.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{
   if(!data||!Array.isArray(data.records))throw new Error('Invalid source register');
-  records=data.records;render();
+  records=data.records;
+  return fetch('./data/arce-sphinx-water-table-profile.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(profile=>{waterProfile=profile;render();}).catch(()=>{render();});
  }).catch(()=>{host.replaceChildren(node('p','note','The source register could not be loaded. Check that data/giza-data-catalog.json is present in the deployed site.'));});
 })();
 </script>
