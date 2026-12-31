@@ -1,0 +1,1794 @@
+{
+  "model_id": "SOBELOW-GIZA-SURVEY-001",
+  "title": "Giza Plateau combined surface geophysical acquisition geometry",
+  "version": "1.0.0",
+  "created": "2026-12-31",
+  "coordinate_reference_system": {
+    "id": "EPSG:32636",
+    "name": "WGS 84 / UTM zone 36N",
+    "units": "metres",
+    "axis_order": [
+      "easting",
+      "northing"
+    ],
+    "note": "Coordinates are retained as projected UTM values. This is a GeoJSON-like research exchange model, not RFC 7946 longitude/latitude GeoJSON."
+  },
+  "source": {
+    "citation": "Sharafeldin et al. (2019), Tables 1–3",
+    "url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html",
+    "limitations": [
+      "Published acquisition endpoints only; original raw measurements and inversion grids are not included.",
+      "Reported lengths and depths are source-reported values and may not equal endpoint-derived lengths.",
+      "ERI1 contains a malformed endpoint easting in the source table transcription and is flagged provisional."
+    ]
+  },
+  "method_counts": {
+    "ERI": 10,
+    "SSR": 26,
+    "GPR": 19,
+    "total": 55
+  },
+  "geometry_type": "LineString",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ERI1",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320446,
+            3317418
+          ],
+          [
+            320436,
+            3317527
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI1",
+        "method": "ERI",
+        "start_easting_m": 320446,
+        "start_northing_m": 3317418,
+        "end_easting_m": 320436,
+        "end_northing_m": 3317527,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": "Table text has malformed end easting; provisional transcription.",
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320356,
+            3317386
+          ],
+          [
+            320469,
+            3317368
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI2",
+        "method": "ERI",
+        "start_easting_m": 320356,
+        "start_northing_m": 3317386,
+        "end_easting_m": 320469,
+        "end_northing_m": 3317368,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI3",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320228,
+            3317226
+          ],
+          [
+            320285,
+            3317327
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI3",
+        "method": "ERI",
+        "start_easting_m": 320228,
+        "start_northing_m": 3317226,
+        "end_easting_m": 320285,
+        "end_northing_m": 3317327,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI4",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320110,
+            3317236
+          ],
+          [
+            320166,
+            3317134
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI4",
+        "method": "ERI",
+        "start_easting_m": 320110,
+        "start_northing_m": 3317236,
+        "end_easting_m": 320166,
+        "end_northing_m": 3317134,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI5",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320028,
+            3317179
+          ],
+          [
+            319934,
+            3317112
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI5",
+        "method": "ERI",
+        "start_easting_m": 320028,
+        "start_northing_m": 3317179,
+        "end_easting_m": 319934,
+        "end_northing_m": 3317112,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI6",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319845,
+            3317010
+          ],
+          [
+            319825,
+            3317123
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI6",
+        "method": "ERI",
+        "start_easting_m": 319845,
+        "start_northing_m": 3317010,
+        "end_easting_m": 319825,
+        "end_northing_m": 3317123,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI7",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319739,
+            3316914
+          ],
+          [
+            319830,
+            3316992
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI7",
+        "method": "ERI",
+        "start_easting_m": 319739,
+        "start_northing_m": 3316914,
+        "end_easting_m": 319830,
+        "end_northing_m": 3316992,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI8",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319582,
+            3316803
+          ],
+          [
+            319574,
+            3316922
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI8",
+        "method": "ERI",
+        "start_easting_m": 319582,
+        "start_northing_m": 3316803,
+        "end_easting_m": 319574,
+        "end_northing_m": 3316922,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319392,
+            3316898
+          ],
+          [
+            319499,
+            3316865
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI9",
+        "method": "ERI",
+        "start_easting_m": 319392,
+        "start_northing_m": 3316898,
+        "end_easting_m": 319499,
+        "end_northing_m": 3316865,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERI10",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319238,
+            3316958
+          ],
+          [
+            319347,
+            3316923
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ERI10",
+        "method": "ERI",
+        "start_easting_m": 319238,
+        "start_northing_m": 3316958,
+        "end_easting_m": 319347,
+        "end_northing_m": 3316923,
+        "reported_length_m": 120,
+        "direction": "—",
+        "reported_investigation_depth": "~20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR1",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319403,
+            3318602
+          ],
+          [
+            319348,
+            3318549
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR1",
+        "method": "SSR",
+        "start_easting_m": 319403,
+        "start_northing_m": 3318602,
+        "end_easting_m": 319348,
+        "end_northing_m": 3318549,
+        "reported_length_m": 55,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319344,
+            3318544
+          ],
+          [
+            319280,
+            3318480
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR2",
+        "method": "SSR",
+        "start_easting_m": 319344,
+        "start_northing_m": 3318544,
+        "end_easting_m": 319280,
+        "end_northing_m": 3318480,
+        "reported_length_m": 55,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR3",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320463,
+            3317802
+          ],
+          [
+            320459,
+            3317734
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR3",
+        "method": "SSR",
+        "start_easting_m": 320463,
+        "start_northing_m": 3317802,
+        "end_easting_m": 320459,
+        "end_northing_m": 3317734,
+        "reported_length_m": 55,
+        "direction": "N–S",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR4",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320455,
+            3317716
+          ],
+          [
+            320448,
+            3317650
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR4",
+        "method": "SSR",
+        "start_easting_m": 320455,
+        "start_northing_m": 3317716,
+        "end_easting_m": 320448,
+        "end_northing_m": 3317650,
+        "reported_length_m": 55,
+        "direction": "N–S",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR5",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320581,
+            3317211
+          ],
+          [
+            320547,
+            3317246
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR5",
+        "method": "SSR",
+        "start_easting_m": 320581,
+        "start_northing_m": 3317211,
+        "end_easting_m": 320547,
+        "end_northing_m": 3317246,
+        "reported_length_m": 55,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR6",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320542,
+            3317251
+          ],
+          [
+            320511,
+            3317283
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR6",
+        "method": "SSR",
+        "start_easting_m": 320542,
+        "start_northing_m": 3317251,
+        "end_easting_m": 320511,
+        "end_northing_m": 3317283,
+        "reported_length_m": 55,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR7",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320462,
+            3317336
+          ],
+          [
+            320422,
+            3317348
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR7",
+        "method": "SSR",
+        "start_easting_m": 320462,
+        "start_northing_m": 3317336,
+        "end_easting_m": 320422,
+        "end_northing_m": 3317348,
+        "reported_length_m": 55,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR8",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320394,
+            3317358
+          ],
+          [
+            320352,
+            3317364
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR8",
+        "method": "SSR",
+        "start_easting_m": 320394,
+        "start_northing_m": 3317358,
+        "end_easting_m": 320352,
+        "end_northing_m": 3317364,
+        "reported_length_m": 55,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320753,
+            3316848
+          ],
+          [
+            320716,
+            3316844
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR9",
+        "method": "SSR",
+        "start_easting_m": 320753,
+        "start_northing_m": 3316848,
+        "end_easting_m": 320716,
+        "end_northing_m": 3316844,
+        "reported_length_m": 55,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR10",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320713,
+            3316845
+          ],
+          [
+            320679,
+            3316847
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR10",
+        "method": "SSR",
+        "start_easting_m": 320713,
+        "start_northing_m": 3316845,
+        "end_easting_m": 320679,
+        "end_northing_m": 3316847,
+        "reported_length_m": 55,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR11",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320667,
+            3316846
+          ],
+          [
+            320634,
+            3316843
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR11",
+        "method": "SSR",
+        "start_easting_m": 320667,
+        "start_northing_m": 3316846,
+        "end_easting_m": 320634,
+        "end_northing_m": 3316843,
+        "reported_length_m": 55,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR12",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320625,
+            3316845
+          ],
+          [
+            320594,
+            3316843
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR12",
+        "method": "SSR",
+        "start_easting_m": 320625,
+        "start_northing_m": 3316845,
+        "end_easting_m": 320594,
+        "end_northing_m": 3316843,
+        "reported_length_m": 55,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR13",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320441,
+            3317414
+          ],
+          [
+            320432,
+            3317527
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR13",
+        "method": "SSR",
+        "start_easting_m": 320441,
+        "start_northing_m": 3317414,
+        "end_easting_m": 320432,
+        "end_northing_m": 3317527,
+        "reported_length_m": 120,
+        "direction": "N–S",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR14",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320370,
+            3317381
+          ],
+          [
+            320488,
+            3317363
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR14",
+        "method": "SSR",
+        "start_easting_m": 320370,
+        "start_northing_m": 3317381,
+        "end_easting_m": 320488,
+        "end_northing_m": 3317363,
+        "reported_length_m": 120,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR15",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320284,
+            3317316
+          ],
+          [
+            320230,
+            3317212
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR15",
+        "method": "SSR",
+        "start_easting_m": 320284,
+        "start_northing_m": 3317316,
+        "end_easting_m": 320230,
+        "end_northing_m": 3317212,
+        "reported_length_m": 120,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR16",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320169,
+            3317128
+          ],
+          [
+            320106,
+            3317229
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR16",
+        "method": "SSR",
+        "start_easting_m": 320169,
+        "start_northing_m": 3317128,
+        "end_easting_m": 320106,
+        "end_northing_m": 3317229,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR17",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320035,
+            3317033
+          ],
+          [
+            319921,
+            3317029
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR17",
+        "method": "SSR",
+        "start_easting_m": 320035,
+        "start_northing_m": 3317033,
+        "end_easting_m": 319921,
+        "end_northing_m": 3317029,
+        "reported_length_m": 120,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR18",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319847,
+            3316990
+          ],
+          [
+            319826,
+            3317103
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR18",
+        "method": "SSR",
+        "start_easting_m": 319847,
+        "start_northing_m": 3316990,
+        "end_easting_m": 319826,
+        "end_northing_m": 3317103,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR19",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319729,
+            3316976
+          ],
+          [
+            319813,
+            3316979
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR19",
+        "method": "SSR",
+        "start_easting_m": 319729,
+        "start_northing_m": 3316976,
+        "end_easting_m": 319813,
+        "end_northing_m": 3316979,
+        "reported_length_m": 120,
+        "direction": "E–W",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR20",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319573,
+            3316917
+          ],
+          [
+            319579,
+            3316809
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR20",
+        "method": "SSR",
+        "start_easting_m": 319573,
+        "start_northing_m": 3316917,
+        "end_easting_m": 319579,
+        "end_northing_m": 3316809,
+        "reported_length_m": 120,
+        "direction": "N–S",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR21",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319453,
+            3316880
+          ],
+          [
+            319344,
+            3316905
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR21",
+        "method": "SSR",
+        "start_easting_m": 319453,
+        "start_northing_m": 3316880,
+        "end_easting_m": 319344,
+        "end_northing_m": 3316905,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR22",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319243,
+            3316951
+          ],
+          [
+            319137,
+            3316995
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR22",
+        "method": "SSR",
+        "start_easting_m": 319243,
+        "start_northing_m": 3316951,
+        "end_easting_m": 319137,
+        "end_northing_m": 3316995,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR23",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319091,
+            3317025
+          ],
+          [
+            318994,
+            3317087
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR23",
+        "method": "SSR",
+        "start_easting_m": 319091,
+        "start_northing_m": 3317025,
+        "end_easting_m": 318994,
+        "end_northing_m": 3317087,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR24",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            318932,
+            3317126
+          ],
+          [
+            318840,
+            3317194
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR24",
+        "method": "SSR",
+        "start_easting_m": 318932,
+        "start_northing_m": 3317126,
+        "end_easting_m": 318840,
+        "end_northing_m": 3317194,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR25",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            318719,
+            3317371
+          ],
+          [
+            318611,
+            3317334
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR25",
+        "method": "SSR",
+        "start_easting_m": 318719,
+        "start_northing_m": 3317371,
+        "end_easting_m": 318611,
+        "end_northing_m": 3317334,
+        "reported_length_m": 120,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SSR26",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319068,
+            3317570
+          ],
+          [
+            319042,
+            3317459
+          ]
+        ]
+      },
+      "properties": {
+        "id": "SSR26",
+        "method": "SSR",
+        "start_easting_m": 319068,
+        "start_northing_m": 3317570,
+        "end_easting_m": 319042,
+        "end_northing_m": 3317459,
+        "reported_length_m": 120,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "—",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR1",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319421,
+            3318640
+          ],
+          [
+            319242,
+            3318461
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR1",
+        "method": "GPR",
+        "start_easting_m": 319421,
+        "start_northing_m": 3318640,
+        "end_easting_m": 319242,
+        "end_northing_m": 3318461,
+        "reported_length_m": 182,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "30 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320452,
+            3317841
+          ],
+          [
+            320443,
+            3317605
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR2",
+        "method": "GPR",
+        "start_easting_m": 320452,
+        "start_northing_m": 3317841,
+        "end_easting_m": 320443,
+        "end_northing_m": 3317605,
+        "reported_length_m": 193,
+        "direction": "N–S",
+        "reported_investigation_depth": "26 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR3",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320603,
+            3317195
+          ],
+          [
+            320507,
+            3317301
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR3",
+        "method": "GPR",
+        "start_easting_m": 320603,
+        "start_northing_m": 3317195,
+        "end_easting_m": 320507,
+        "end_northing_m": 3317301,
+        "reported_length_m": 140,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR4",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320471,
+            3317343
+          ],
+          [
+            320421,
+            3317356
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR4",
+        "method": "GPR",
+        "start_easting_m": 320471,
+        "start_northing_m": 3317343,
+        "end_easting_m": 320421,
+        "end_northing_m": 3317356,
+        "reported_length_m": 58,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "21 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR5",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320421,
+            3317363
+          ],
+          [
+            320306,
+            3317373
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR5",
+        "method": "GPR",
+        "start_easting_m": 320421,
+        "start_northing_m": 3317363,
+        "end_easting_m": 320306,
+        "end_northing_m": 3317373,
+        "reported_length_m": 146,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "18 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR6",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320766,
+            3316848
+          ],
+          [
+            320673,
+            3316842
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR6",
+        "method": "GPR",
+        "start_easting_m": 320766,
+        "start_northing_m": 3316848,
+        "end_easting_m": 320673,
+        "end_northing_m": 3316842,
+        "reported_length_m": 91,
+        "direction": "E–W",
+        "reported_investigation_depth": "17 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR7",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320671,
+            3316842
+          ],
+          [
+            320635,
+            3316840
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR7",
+        "method": "GPR",
+        "start_easting_m": 320671,
+        "start_northing_m": 3316842,
+        "end_easting_m": 320635,
+        "end_northing_m": 3316840,
+        "reported_length_m": 38,
+        "direction": "E–W",
+        "reported_investigation_depth": "16 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR8",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320627,
+            3316842
+          ],
+          [
+            320582,
+            3316839
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR8",
+        "method": "GPR",
+        "start_easting_m": 320627,
+        "start_northing_m": 3316842,
+        "end_easting_m": 320582,
+        "end_northing_m": 3316839,
+        "reported_length_m": 57,
+        "direction": "E–W",
+        "reported_investigation_depth": "18 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320430,
+            3317527
+          ],
+          [
+            320442,
+            3317405
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR9",
+        "method": "GPR",
+        "start_easting_m": 320430,
+        "start_northing_m": 3317527,
+        "end_easting_m": 320442,
+        "end_northing_m": 3317405,
+        "reported_length_m": 120,
+        "direction": "N–S",
+        "reported_investigation_depth": "21 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR10",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320465,
+            3317370
+          ],
+          [
+            320339,
+            3317385
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR10",
+        "method": "GPR",
+        "start_easting_m": 320465,
+        "start_northing_m": 3317370,
+        "end_easting_m": 320339,
+        "end_northing_m": 3317385,
+        "reported_length_m": 116,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR11",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320283,
+            3317322
+          ],
+          [
+            320226,
+            3317212
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR11",
+        "method": "GPR",
+        "start_easting_m": 320283,
+        "start_northing_m": 3317322,
+        "end_easting_m": 320226,
+        "end_northing_m": 3317212,
+        "reported_length_m": 120,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "20 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR12",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320168,
+            3317134
+          ],
+          [
+            320108,
+            3317246
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR12",
+        "method": "GPR",
+        "start_easting_m": 320168,
+        "start_northing_m": 3317134,
+        "end_easting_m": 320108,
+        "end_northing_m": 3317246,
+        "reported_length_m": 120,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "28 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR13",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            320023,
+            3317224
+          ],
+          [
+            319860,
+            3317087
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR13",
+        "method": "GPR",
+        "start_easting_m": 320023,
+        "start_northing_m": 3317224,
+        "end_easting_m": 319860,
+        "end_northing_m": 3317087,
+        "reported_length_m": 200,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "40 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR14",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319827,
+            3317123
+          ],
+          [
+            319845,
+            3316982
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR14",
+        "method": "GPR",
+        "start_easting_m": 319827,
+        "start_northing_m": 3317123,
+        "end_easting_m": 319845,
+        "end_northing_m": 3316982,
+        "reported_length_m": 131,
+        "direction": "N–S",
+        "reported_investigation_depth": "44 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR15",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319823,
+            3316986
+          ],
+          [
+            319723,
+            3316910
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR15",
+        "method": "GPR",
+        "start_easting_m": 319823,
+        "start_northing_m": 3316986,
+        "end_easting_m": 319723,
+        "end_northing_m": 3316910,
+        "reported_length_m": 118,
+        "direction": "NE–SW",
+        "reported_investigation_depth": "50 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR16",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319568,
+            3316936
+          ],
+          [
+            319580,
+            3316798
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR16",
+        "method": "GPR",
+        "start_easting_m": 319568,
+        "start_northing_m": 3316936,
+        "end_easting_m": 319580,
+        "end_northing_m": 3316798,
+        "reported_length_m": 125,
+        "direction": "N–S",
+        "reported_investigation_depth": "60 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR17",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319501,
+            3316864
+          ],
+          [
+            319370,
+            3316881
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR17",
+        "method": "GPR",
+        "start_easting_m": 319501,
+        "start_northing_m": 3316864,
+        "end_easting_m": 319370,
+        "end_northing_m": 3316881,
+        "reported_length_m": 123,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "65 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR18",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319380,
+            3316908
+          ],
+          [
+            319233,
+            3316960
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR18",
+        "method": "GPR",
+        "start_easting_m": 319380,
+        "start_northing_m": 3316908,
+        "end_easting_m": 319233,
+        "end_northing_m": 3316960,
+        "reported_length_m": 146,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "66 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GPR19",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            319249,
+            3316979
+          ],
+          [
+            319035,
+            3317063
+          ]
+        ]
+      },
+      "properties": {
+        "id": "GPR19",
+        "method": "GPR",
+        "start_easting_m": 319249,
+        "start_northing_m": 3316979,
+        "end_easting_m": 319035,
+        "end_northing_m": 3317063,
+        "reported_length_m": 162,
+        "direction": "NW–SE",
+        "reported_investigation_depth": "75 m",
+        "quality_note": null,
+        "source": "Sharafeldin et al. (2019), Tables 1–3",
+        "geometry_status": "Digitised from published acquisition endpoints",
+        "interpretation_status": "Acquisition path only; not an anomaly geometry"
+      }
+    }
+  ]
+}
