@@ -867,6 +867,13 @@ a{color:#8db8d9}
    <p class="dt23-geology-caveat">This is the original source drawing, not a registered GIS layer. Geological boundaries have not been traced or moved onto the modern map. The printed legend, scale, orientation and grid references still need visual review.</p>
    <details><summary>What must be checked before mapping it?</summary><ul><li>Read the original legend and identify each geological unit.</li><li>Check the printed scale, north arrow and any grid annotations.</li><li>Find independently verified features shared with modern survey data.</li><li>Only then test registration and digitise geological boundaries.</li></ul></details>
   </div>
+  <div id="dt24RelationshipPanel" class="dt24-relationship" aria-live="polite">
+   <div class="dt24-head"><b>DT–GIZA–24 · GEOLOGICAL RELATIONSHIP MODEL</b><span id="dt24Status">REGISTER CHECK PENDING</span></div>
+   <p id="dt24Summary">Building a source-led relationship register for enclosure bedrock, quarry faces and temple construction blocks.</p>
+   <div class="dt24-counts"><div><b id="dt24Units">—</b><span>Map legend categories</span></div><div><b id="dt24Features">—</b><span>Visible plan features</span></div><div><b id="dt24Tests">—</b><span>Testable questions</span></div></div>
+   <div id="dt24TestsList" class="dt24-tests"></div>
+   <details><summary>What does this model establish?</summary><p id="dt24Limits">The register separates what the source plan shows from relationships that still need block-level, quarry-face and stratigraphic evidence. It is not a registered map or proof of continuity.</p></details>
+  </div>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
   <div class="sc-legend"><span><i class="sc-key"></i>Water level</span><span><i class="sc-key surface"></i>Ground/surface elevation</span></div>
@@ -2323,6 +2330,41 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
  }).catch(e=>{select.innerHTML='<option>Published findings unavailable</option>';detail.textContent='Could not load the findings record: '+e.message;});
 })();
 </script>
+
+<style id="dt24-relationship-styles">
+#dt24RelationshipPanel{margin:12px 0;padding:12px;border:1px solid #a9853d;border-radius:10px;background:linear-gradient(145deg,#101923,#17140e);color:#e7ddc8}
+#dt24RelationshipPanel .dt24-head{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#dfbd72;font-size:11px;letter-spacing:.04em}
+#dt24RelationshipPanel .dt24-head span{border:1px solid #9a762e;border-radius:99px;padding:3px 8px}
+#dt24RelationshipPanel p{font-size:12px;line-height:1.55;color:#c9bea5}
+#dt24RelationshipPanel .dt24-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#dt24RelationshipPanel .dt24-counts div{padding:9px;background:#14253a;border:1px solid #4b6d87;border-radius:6px}
+#dt24RelationshipPanel .dt24-counts b{display:block;color:#dfc276;font:700 20px Georgia,serif}
+#dt24RelationshipPanel .dt24-counts span{display:block;color:#c8bea5;font-size:10px;line-height:1.4}
+#dt24RelationshipPanel .dt24-tests{display:grid;gap:7px;margin:10px 0}
+#dt24RelationshipPanel .dt24-test{padding:10px;background:#e7d8b2;color:#302719;border:1px solid #b18e4c;border-radius:6px}
+#dt24RelationshipPanel .dt24-test b{display:block;color:#174a78;font:700 14px Georgia,serif}
+#dt24RelationshipPanel .dt24-test span{display:inline-block;margin:5px 0;padding:3px 7px;border:1px solid #8b7446;border-radius:99px;font-size:10px;color:#493a26}
+#dt24RelationshipPanel .dt24-test p{margin:4px 0;color:#51432f;font-size:11px}
+#dt24RelationshipPanel details summary{cursor:pointer;color:#dfbd72;font-size:12px}
+@media(max-width:650px){#dt24RelationshipPanel .dt24-counts{grid-template-columns:repeat(3,minmax(0,1fr))}#dt24RelationshipPanel .dt24-counts div{padding:7px}#dt24RelationshipPanel .dt24-counts b{font-size:18px}}
+</style>
+<script id="dt24-relationship-loader">
+(()=>{const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+fetch('./data/sphinx-geological-relationships.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Relationship register HTTP '+r.status);return r.json();}).then(d=>{
+ const auditFetch=fetch('./data/sphinx-geological-relationships-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Relationship audit HTTP '+r.status);return r.json();});
+ return auditFetch.then(a=>({d,a}));
+}).then(({d,a})=>{
+ if(a.status!=='relationship-register-validated')throw Error('Audit status not passed');
+ put('dt24Status','REGISTER VALIDATED · NON-SPATIAL');
+ put('dt24Summary','The archive legend is now linked to six testable questions. No geological boundaries have been moved onto the modern map, and no temple block has been assigned a quarry source.');
+ put('dt24Units',d.geological_units.length);put('dt24Features',d.mapped_features.length);put('dt24Tests',d.relationship_tests.length);
+ const host=document.getElementById('dt24TestsList');
+ if(host)host.innerHTML=d.relationship_tests.map(x=>'<article class="dt24-test"><b>'+x.question+'</b><span>'+x.status.replaceAll('-',' ')+'</span><p><strong>Next evidence:</strong> '+x.next_test+'</p></article>').join('');
+ put('dt24Limits',d.release_gates.interpretation_rule);
+}).catch(e=>{put('dt24Status','REGISTER UNAVAILABLE');put('dt24Summary','The relationship model could not be validated: '+e.message);});
+})();
+</script>
+
 </body></html>
 
 <!-- DT-GIZA-12 · Leaflet fullscreen control-stack correction -->
