@@ -25,14 +25,28 @@
     "units": "metres",
     "target_analysis_crs": "EPSG:32636",
     "target_display_crs": "EPSG:4326",
-    "transformation_status": "blocked-no-independent-common-control",
+    "transformation_status": "blocked-parameters-and-checkpoints-not-recovered",
     "verified_common_control_points": [],
     "transformation_parameters": null,
     "independent_checkpoint_count": 0,
     "rms_residual_m": null,
     "positional_uncertainty_m": null,
-    "release_rule": "Do not transform or overlay ARCE Sphinx horizontal coordinates on GPMP, UTM or WGS84 layers until at least three well-distributed, independently identified common horizontal control points support a documented transformation and separate checkpoints quantify residual error. Prefer more than three controls and report outliers.",
-    "warning": "The E500/N3000 origin description is not, by itself, a coordinate tie to a modern survey monument. Magnetic-north orientation is not interchangeable with modern grid north."
+    "release_rule": "A 1991 combined Sphinx/Giza computer model is documented in Lehner (1992), which states that the team found correspondence between the Sphinx local grid, GPMP grid and the 1:5,000 map. Do not claim to have reproduced that transformation until the original model/DXF or primary control records are recovered, numeric transformation parameters are independently checked, and separate checkpoints quantify residual error. Prefer more than three well-distributed controls and report outliers.",
+    "warning": "The E500/N3000 origin description is not, by itself, a coordinate tie to a modern survey monument. Magnetic-north orientation is not interchangeable with modern grid north.",
+    "historical_correspondence": {
+      "status": "documented-in-published-1992-account",
+      "source": "Mark Lehner, Documentation of the Sphinx, in The First International Symposium on the Great Sphinx (1992), pp. 65–66.",
+      "source_url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_sphinx_1992.pdf#page=12",
+      "reported_work": "In 1991, a DXF of Giza Plateau topography and architecture was merged with the Sphinx database. The account states that the team found correspondence between the Sphinx local grid, the GPMP grid and the 1:5,000 map grid; the combined model contained about 2.3 million faces.",
+      "what_this_establishes": "A historical grid correspondence and combined digital model existed.",
+      "what_it_does_not_establish": "The published narrative does not provide the numeric transformation parameters, a machine-readable list of shared horizontal control coordinates, independent checkpoint residuals or the original combined model file.",
+      "research_priority": "Locate the 1991 DXF/model, grid correspondence notes, control-coordinate schedules and source map registration records."
+    },
+    "origin_source_variation": {
+      "lehner_1992": "3.5 m in front of the Sphinx south forepaw on the approximate east–west centre axis of the Sphinx Temple.",
+      "arce_retrospective": "3.64 m in front of the right front toe of the right paw.",
+      "interpretation": "Retain the 3.5 m wording in the original survey description and record the later 3.64 m retrospective wording separately. Do not silently average them."
+    }
   },
   "vertical_reference": {
     "name": "ARCE Sphinx local arbitrary vertical datum",
@@ -40,7 +54,9 @@
     "conversion_offset_m": 9.331,
     "conversion_status": "published-approximate-tie",
     "uncertainty": "The source does not state a formal uncertainty for the vertical tie or the water-level measurements.",
-    "warning": "Keep original local values. The converted values are approximate and must not be treated as precision levelling."
+    "warning": "Keep original local values. The converted values are approximate and must not be treated as precision levelling.",
+    "datum_history": "A cement marker east of the Sphinx near Nazlet e-Samman was assigned the local +10 m datum; vertical control was transferred by differential levelling to masonry nails in the Sphinx floor. Cole (1925) sea-level values were transferred from survey pins at the corners of Khufu's pyramid. Lehner reports that adding 9.331 m gives approximate elevation above mean sea level.",
+    "datum_source_url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_sphinx_1992.pdf#page=12"
   },
   "historical_water_table_profile": {
     "dataset": "./arce-sphinx-water-table-profile.json",
