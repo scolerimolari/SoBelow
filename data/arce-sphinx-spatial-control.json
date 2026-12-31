@@ -1,0 +1,105 @@
+{
+  "dataset_id": "SOBELOW-ARCE-SPHINX-SPATIAL-CONTROL-2026-12-31",
+  "version": "1.0.0",
+  "purpose": "Keep the ARCE Sphinx Project local survey grid, its vertical datum, the historical water-table profile and geological drawing provenance explicit until a defensible transformation can be established.",
+  "source": {
+    "archive": "ARCE Sphinx Project 1979–1983",
+    "archive_url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+    "archive_description": "https://aeraweb.org/arce-sphinx-project-1979-1983-archive/",
+    "licence": "CC BY 4.0",
+    "attribution": "Mark Lehner (2017), ARCE Sphinx Project 1979–1983 Archive, Open Context."
+  },
+  "horizontal_reference": {
+    "name": "ARCE Sphinx local grid",
+    "origin_grid_coordinate": {
+      "easting": 500,
+      "northing": 3000,
+      "label": "E500/N3000"
+    },
+    "origin_description": "Arbitrary grid origin described as 3.5 m in front of the Sphinx south forepaw, near the east–west centre axis of the Sphinx Temple.",
+    "orientation": "Magnetic north as read on 20 February 1978 and retained in 1979 photogrammetric work.",
+    "axis_direction": {
+      "northing": "Grid values decrease towards the north and increase towards the south.",
+      "easting": "Grid values decrease towards the east and increase towards the west."
+    },
+    "units": "metres",
+    "target_analysis_crs": "EPSG:32636",
+    "target_display_crs": "EPSG:4326",
+    "transformation_status": "blocked-no-independent-common-control",
+    "verified_common_control_points": [],
+    "transformation_parameters": null,
+    "independent_checkpoint_count": 0,
+    "rms_residual_m": null,
+    "positional_uncertainty_m": null,
+    "release_rule": "Do not transform or overlay ARCE Sphinx horizontal coordinates on GPMP, UTM or WGS84 layers until at least three well-distributed, independently identified common horizontal control points support a documented transformation and separate checkpoints quantify residual error. Prefer more than three controls and report outliers.",
+    "warning": "The E500/N3000 origin description is not, by itself, a coordinate tie to a modern survey monument. Magnetic-north orientation is not interchangeable with modern grid north."
+  },
+  "vertical_reference": {
+    "name": "ARCE Sphinx local arbitrary vertical datum",
+    "published_conversion": "Add 9.331 m to local elevations for an approximate elevation above mean sea level.",
+    "conversion_offset_m": 9.331,
+    "conversion_status": "published-approximate-tie",
+    "uncertainty": "The source does not state a formal uncertainty for the vertical tie or the water-level measurements.",
+    "warning": "Keep original local values. The converted values are approximate and must not be treated as precision levelling."
+  },
+  "historical_water_table_profile": {
+    "dataset": "./arce-sphinx-water-table-profile.json",
+    "drawing_id": "d-gen-040",
+    "drawing_title": "Figure 1.8. East-west profile across Sphinx site illustrating the water table",
+    "measurement_period": "1981–1982",
+    "drawing_year": 1983,
+    "original_asset": "./arce-sphinx-recovered/d-gen-040.tif",
+    "horizontal_status": "relative-profile-chainage-only-not-georeferenced",
+    "plottable_chainage_points": ["WT-01", "WT-02", "WT-03"],
+    "water_level_observations_without_known_chainage": ["WT-06"],
+    "surface_only_points_without_water_level": ["WT-04", "WT-05"],
+    "interpolation_allowed": false,
+    "interpretation": "Plot only explicitly dimensioned chainage points. Keep WT-06 as an unpositioned observation because the distance from WT-05 to WT-06 is known but the preceding WT-04 to WT-05 gap is not. Do not draw a continuous water-table surface."
+  },
+  "geological_map": {
+    "drawing_id": "d-gen-047",
+    "title": "ARCE Sphinx Project geological map",
+    "source_url": "https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52",
+    "archive_record": "https://zenodo.org/records/1442408",
+    "source_status": "archive-item-identified-original-not-present-in-current-repository",
+    "ingested": false,
+    "georeferenced": false,
+    "map_crs": "unknown",
+    "map_scale": "not yet verified from original drawing",
+    "next_action": "Retrieve and checksum the original d-gen-047 drawing; inspect its legend, grid annotations, scale, orientation and any shared control features before digitising geology."
+  },
+  "control_point_register": {
+    "status": "no-independent-common-points-verified",
+    "records": [],
+    "required_fields": [
+      "control_id",
+      "feature_description",
+      "arce_easting_m",
+      "arce_northing_m",
+      "modern_easting_m",
+      "modern_northing_m",
+      "modern_crs",
+      "source_document",
+      "source_page_or_feature_id",
+      "identification_confidence",
+      "measurement_uncertainty_m",
+      "independent_check"
+    ],
+    "minimum_release_checks": [
+      "Control features are physically identical and stable across both surveys.",
+      "Coordinates are transcribed from primary survey records, not estimated from a web map.",
+      "Controls are well distributed around the mapped area rather than clustered.",
+      "At least one independent checkpoint is withheld from transformation fitting.",
+      "Transformation type, parameters, residuals and limitations are published.",
+      "The transformation does not silently conflate magnetic north with grid north."
+    ]
+  },
+  "provenance_and_limits": [
+    "The Sphinx local grid is separate from the GPMP survey framework and EPSG:32636.",
+    "The water-table profile is a schematic east–west section with relative distances, not a georeferenced plan.",
+    "The 9.331 m vertical conversion is approximate; measurement uncertainty is unstated.",
+    "The d-gen-047 geological drawing is identified by archive reference but is not currently ingested into the repository.",
+    "The existing 55 modern ERI, SSR and GPR acquisition paths remain in their published UTM framework; their own endpoint/length QA remains in force.",
+    "No crossing, map proximity or groundwater match demonstrates an engineered underground system."
+  ]
+}
