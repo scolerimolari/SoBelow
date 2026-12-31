@@ -128,5 +128,18 @@
     "The d-gen-047 geological drawing is identified by archive reference but is not currently ingested into the repository.",
     "The existing 55 modern ERI, SSR and GPR acquisition paths remain in their published UTM framework; their own endpoint/length QA remains in force.",
     "No crossing, map proximity or groundwater match demonstrates an engineered underground system."
-  ]
+  ],
+  "archive_geospatial_data": {
+    "status": "published-georeferencing-work-documented-not-yet-ingested",
+    "archive_gis_work": "The 2016–2018 ARCE archive project defined 89 contexts, sites, areas, sub-areas, removals and features, then georeferenced project maps and digitised the boundaries in GIS for publication alongside Open Context records.",
+    "gis_lead": "Rebekah Miracle, AERA GIS Director, working with Mark Lehner and the archive team.",
+    "source_report": "AERAGRAM 18.2 (Fall 2017), Exploring the Sphinx Archive at Open Context.",
+    "source_url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram18_2.pdf#page=28",
+    "open_context_project": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+    "api_documentation": "https://opencontext.org/about/services",
+    "geojson_query_pattern": "https://opencontext.org/query/.json?proj=141e814a-ba2d-4560-879f-80f1afb019e9&response=geo-record&rows=1000",
+    "geojson_status": "not-yet-retrieved-or-validated-in-SoBelow",
+    "interpretation_limit": "Published GIS boundaries are valuable spatial context but are not automatically independent survey control points. Their source map registration, coordinate reference, transformation method, accuracy and control-point provenance must be inspected before they are used to transform the ARCE local grid.",
+    "next_action": "Retrieve the project's GeoJSON-LD records and metadata; inventory feature geometries and coordinate reference; identify which boundaries derive from which original plans; recover the GIS registration report or control schedule; compare with the 1991 merged model and GPMP control data."
+  }
 }
