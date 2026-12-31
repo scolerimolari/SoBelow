@@ -891,6 +891,42 @@ a{color:#8db8d9}
    <p class="dt27-note">A catalogue match is only a lead. The original report and block schedule will not be marked recovered until the actual files are obtained and checked.</p>
    <p class="dt27-links"><a href="https://aeraweb.org/arce-sphinx-project-1979-1983-archive/" target="_blank" rel="noopener noreferrer">AERA archive overview</a> · <a href="https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Annual-Reports/2016-2017/AR-2016-2017-Giza-Plateau-Mapping.pdf" target="_blank" rel="noopener noreferrer">Lehner’s published account</a></p>
   </section>
+  <section id="dt28TempleDrawings" class="dt28-temple" aria-live="polite">
+   <div class="dt28-head"><b>DT–GIZA–28 · ORIGINAL TEMPLE DRAWINGS</b><span id="dt28Status">RECOVERY CHECK PENDING</span></div>
+   <p id="dt28Summary">Recovering selected field drawings from the ARCE archive. These are source documents, not registered GIS layers.</p>
+   <div class="dt28-grid">
+    <figure><a href="./data/arce-sphinx-recovered/d-st-001-preview.jpg" target="_blank" rel="noopener noreferrer"><img src="./data/arce-sphinx-recovered/d-st-001-preview.jpg" alt="ARCE Sphinx Temple field drawing d-st-001" loading="lazy"></a><figcaption>Sphinx Temple · d-st-001</figcaption></figure>
+    <figure><a href="./data/arce-sphinx-recovered/d-st-006-preview.jpg" target="_blank" rel="noopener noreferrer"><img src="./data/arce-sphinx-recovered/d-st-006-preview.jpg" alt="ARCE Sphinx Temple north colonnade drawing d-st-006" loading="lazy"></a><figcaption>Sphinx Temple · d-st-006</figcaption></figure>
+    <figure><a href="./data/arce-sphinx-recovered/d-st-010-preview.jpg" target="_blank" rel="noopener noreferrer"><img src="./data/arce-sphinx-recovered/d-st-010-preview.jpg" alt="ARCE Sphinx Temple north colonnade drawing d-st-010" loading="lazy"></a><figcaption>Sphinx Temple · d-st-010</figcaption></figure>
+    <figure><a href="./data/arce-sphinx-recovered/d-st-014-preview.jpg" target="_blank" rel="noopener noreferrer"><img src="./data/arce-sphinx-recovered/d-st-014-preview.jpg" alt="ARCE Sphinx Temple north colonnade masonry drawing d-st-014" loading="lazy"></a><figcaption>Sphinx Temple · d-st-014</figcaption></figure>
+    <figure><a href="./data/arce-sphinx-recovered/d-kvt-006-preview.jpg" target="_blank" rel="noopener noreferrer"><img src="./data/arce-sphinx-recovered/d-kvt-006-preview.jpg" alt="ARCE Khafre Valley Temple numbered masonry plan d-kvt-006" loading="lazy"></a><figcaption>Khafre Valley Temple · d-kvt-006</figcaption></figure>
+    <figure><a href="./data/arce-sphinx-recovered/d-kvt-007-preview.jpg" target="_blank" rel="noopener noreferrer"><img src="./data/arce-sphinx-recovered/d-kvt-007-preview.jpg" alt="ARCE Khafre Valley Temple masonry plan d-kvt-007" loading="lazy"></a><figcaption>Khafre Valley Temple · d-kvt-007</figcaption></figure>
+   </div>
+   <p class="dt28-originals"><b>Original TIFF scans:</b> <a href="./data/arce-sphinx-recovered/d-st-014.tif" target="_blank" rel="noopener noreferrer">Sphinx Temple d-st-014</a> · <a href="./data/arce-sphinx-recovered/d-kvt-006.tif" target="_blank" rel="noopener noreferrer">Khafre Valley Temple d-kvt-006</a> · <a href="./data/arce-sphinx-recovered/d-kvt-007.tif" target="_blank" rel="noopener noreferrer">Khafre Valley Temple d-kvt-007</a></p>
+   <details><summary>What these drawings can and cannot tell us</summary><p>These selected sheets preserve local masonry observations and numbered temple plans. They are not a substitute for the complete 1:100 master plans or the missing Aigner block-by-block schedule. They can support comparisons of wall layout, block boundaries and field observations, but they do not prove the geological source of any individual block. No local-grid coordinates have been transformed or overlaid.</p></details>
+  </section>
+  <style id="dt28-temple-style">
+  .dt28-temple{margin:12px 0;padding:12px;border:1px solid #5c4a2c;border-radius:10px;background:#0c121b}
+  .dt28-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#e4c77e;font-size:11px;letter-spacing:.05em}
+  .dt28-head span{font-size:9px;color:#c4b58e;text-align:right}
+  .dt28-temple p{font-size:12px;line-height:1.5;color:#c9bea5}
+  .dt28-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dt28-grid figure{margin:0;min-width:0;background:#101b28;border:1px solid #3e5267;border-radius:6px;overflow:hidden}
+  .dt28-grid img{display:block;width:100%;height:125px;object-fit:contain;background:#e5dfd1}
+  .dt28-grid figcaption{padding:6px;color:#e3c77e;font-size:10px}
+  .dt28-originals{border-top:1px solid #51442c;padding-top:8px}
+  .dt28-temple a{color:#dfbd72}
+  @media(min-width:700px){.dt28-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dt28-grid img{height:160px}}
+  </style>
+  <script id="dt28-temple-loader">
+  (()=>{const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  fetch('./data/sphinx-temple-drawing-recovery-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Temple drawing audit HTTP '+r.status);return r.json();}).then(d=>{
+   if(d.status!=='selected-temple-drawings-verified')throw Error('Drawing recovery checks did not pass');
+   put('dt28Status','3 ORIGINAL SCANS VERIFIED · 6 PREVIEWS');
+   put('dt28Summary','The archive recovery check passed: '+d.original_tiff_count+' original TIFF scans match their archive checksums, with '+d.browser_preview_count+' mobile-friendly previews. The selected drawings are a sample, not the complete temple archive.');
+  }).catch(e=>{put('dt28Status','RECOVERY CHECK UNAVAILABLE');put('dt28Summary','Drawing recovery status could not be verified: '+e.message);});
+  })();
+  </script>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
   <div class="sc-legend"><span><i class="sc-key"></i>Water level</span><span><i class="sc-key surface"></i>Ground/surface elevation</span></div>
