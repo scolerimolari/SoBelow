@@ -263,7 +263,10 @@ def main():
     now = datetime.now(timezone.utc).isoformat()
     summary = {"checked_utc": now, "deposits_total": 7, "record_pages_individually_checked": sum(bool(x.get("record_title")) for x in deposits),
                "file_manifests_downloaded": manifest_ok, "crosswalk_manifests_parsed": crosswalk_ok,
-               "crosswalk_file_entries": len(inventory), "unique_media_items": unique_media_count,\n               "archive_total_bytes": sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits),\n               "archive_total_gb_decimal": round(sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits) / 1e9, 3),\n               "archive_total_gib": round(sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits) / (1024 ** 3), 3),
+               "crosswalk_file_entries": len(inventory), "unique_media_items": unique_media_count,
+               "archive_total_bytes": sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits),
+               "archive_total_gb_decimal": round(sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits) / 1e9, 3),
+               "archive_total_gib": round(sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits) / (1024 ** 3), 3),
                "file_record_kind_counts": dict(counts), "unique_media_kind_counts": unique_kind_counts,
                "file_variant_counts": variant_counts, "extension_counts": dict(ext_counts),
                "source_binary_files_downloaded": sum(1 for x in downloaded_assets if x.get("asset_type") == "original" and x.get("status") == "downloaded"),
