@@ -55,7 +55,7 @@ for path in FILES:
             errors.append("index.html: Stage 5 is missing from the mobile section navigator")
         if "link.rel='noopener noreferrer'" not in source:
             errors.append("index.html: Stage 5 source links must set noopener noreferrer")
-        for token in ('id="sobelow-sphinx-control-loader"', 'id="scWaterChart"', 'TRANSFORM BLOCKED', 'IDENTIFIED · NOT INGESTED'):
+        for token in ('id="sobelow-sphinx-control-loader"', 'id="scWaterChart"', 'TRANSFORM BLOCKED', 'SOURCE RECOVERED · NOT MAPPED'):
             if token not in source:
                 errors.append(f"index.html: Sphinx spatial control viewer missing expected element/text: {token}")
         for token in ('data-dt4="electrical"', 'data-dt4="hydraulic"', 'data-dt4="chemical"', 'data-dt4="materials"'):
@@ -268,6 +268,13 @@ try:
     geology = control["geological_map"]
     if geology.get("drawing_id") != "d-gen-047" or geology.get("ingested") is not False:
         errors.append("ARCE spatial control: d-gen-047 must remain identified but not ingested until the original is present")
+    if geology.get("asset_site_path") != "./data/arce-sphinx-recovered/d-gen-047.tif":
+        errors.append("ARCE spatial control: recovered d-gen-047 asset path is missing or changed")
+    if not (ROOT / "data" / "arce-sphinx-recovered" / "d-gen-047.tif").is_file():
+        errors.append("ARCE spatial control: build did not recover the original d-gen-047 geological drawing")
+    recovery_script = (ROOT / "scripts" / "recover_arce_archive.py").read_text(encoding="utf-8")
+    if '"101-drawing-d-gen-047": "original"' not in recovery_script:
+        errors.append("ARCE spatial control: archive recovery must request the original d-gen-047 drawing")
     if control["historical_water_table_profile"].get("interpolation_allowed") is not False:
         errors.append("ARCE spatial control: historical water profile must not be interpolated")
     profile = json.loads((ROOT / "data" / "arce-sphinx-water-table-profile.json").read_text(encoding="utf-8"))
