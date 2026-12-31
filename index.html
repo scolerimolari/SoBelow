@@ -635,6 +635,21 @@ a{color:#8db8d9}
   <div class="dt-cg-tablewrap"><table><thead><tr><th>Profile</th><th>Method</th><th>Start E / N (m)</th><th>End E / N (m)</th><th>Reported length</th><th>Reported depth</th></tr></thead><tbody id="dtCgRows"><tr><td colspan="6">Loading source geometry…</td></tr></tbody></table></div>
   <p class="dt-cg-note">This is a unified 2D acquisition-geometry model, not a fused 3D subsurface model. No raw readings, inversion cells or anomaly volumes are fabricated. A reported depth is metadata, not a measured depth coordinate for the line. ERI1 is flagged provisional because its published endpoint transcription is malformed. <a href="./data/giza-combined-survey-geometry.json" target="_blank" rel="noopener noreferrer">Open the machine-readable model (JSON)</a>.</p>
  </section>
+ <section id="dtFindingsPlain" aria-label="What the Giza surveys actually found">
+  <h3>What did the surveys actually find?</h3>
+  <p class="dt-fp-intro">The survey teams were investigating groundwater and the layers of rock and sediment beneath the plateau. Here are the paper's findings in everyday language.</p>
+  <div class="dt-fp-callout"><b>The main takeaway</b><span>The researchers found a layered landscape, with groundwater levels varying across the site. The three survey methods often agreed on the water table. That is useful evidence about Giza's geology and water — it is not evidence of an ancient power system.</span></div>
+  <label for="dtFpPlace">Choose an area</label>
+  <select id="dtFpPlace"><option value="">Loading published findings…</option></select>
+  <article id="dtFpDetail" aria-live="polite"><p>Loading the paper's interpreted results…</p></article>
+  <details class="dt-fp-explain"><summary>What do the three survey methods do?</summary>
+   <div><b>Electrical resistivity (ERI)</b><p>Measures how easily electricity passes through the ground. Water, clay and different rocks can all change the result.</p></div>
+   <div><b>Seismic refraction (SSR)</b><p>Uses sound waves to estimate the properties and boundaries of underground layers.</p></div>
+   <div><b>Ground radar (GPR)</b><p>Sends radar pulses into shallow ground. Wet or conductive layers can weaken the signal, limiting how deep it can see.</p></div>
+  </details>
+  <p class="dt-fp-caveat">Important: the numbers below are groundwater <b>elevations</b> reported by the paper, not depths beneath your feet. The underlying readings and full computer models are available from the paper's authors on request. These are interpretations of surveys carried out in 2016, not live groundwater measurements.</p>
+  <p class="dt-fp-source">Source: Sharafeldin et al. (2019), <a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza</a>.</p>
+ </section>
  <div id="dtSpatialResults" aria-live="polite">Calculating spatial comparisons…</div>
  <div class="dt-spatial-method"><b>Important limitation:</b> geological boundaries and fault traces are approximate manual digitisation from a published map, transformed into UTM coordinates. Positional accuracy has not been independently validated. A geometric crossing is only a map relationship, not proof of underground continuity, electrical conduction or causation. The 2019 paper's acquisition tables provide line endpoints, not measured anomaly results or full inversion sections.</div>
  <div class="dt-spatial-sources"><b>Sources</b><ul><li>Sharafeldin et al. (2019), Tables 1–3: ERI, SSR and GPR acquisition endpoints.</li><li>Sharafeldin et al. (2019), Figure 2: geological map used for approximate manual digitisation.</li><li>Observed and inferred fault traces remain separately labelled.</li></ul><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Open original research paper</a></div>
@@ -2063,6 +2078,43 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
   render();sel.addEventListener('change',render);meth.addEventListener('change',render);return true;
  }
  let n=0;const timer=setInterval(()=>{if(init()||++n>100){clearInterval(timer);if(!surveys.length)status.textContent='Survey/monument geometry did not initialise. Reload the page.';}},100);
+})();
+</script>
+
+<style id="dt-findings-plain-css">
+#dtFindingsPlain{margin:14px 0;padding:14px;border:1px solid #a9853d;border-radius:8px;background:#101a26;color:#e4dbc8}
+#dtFindingsPlain h3{margin:0 0 7px;color:#dfc276;font:700 20px Georgia,serif}
+#dtFindingsPlain .dt-fp-intro,#dtFindingsPlain .dt-fp-caveat,#dtFindingsPlain .dt-fp-source{font-size:12px;line-height:1.55;color:#c9bea5}
+#dtFindingsPlain .dt-fp-callout{display:grid;gap:5px;padding:11px;margin:10px 0;border-left:3px solid #dfc276;background:#18283a;font-size:13px;line-height:1.5}
+#dtFindingsPlain .dt-fp-callout b{color:#dfc276}
+#dtFindingsPlain label{display:block;margin:12px 0 5px;color:#dfc276;font-size:12px;font-weight:700}
+#dtFindingsPlain select{width:100%;padding:11px;border-radius:5px;border:1px solid #a9853d;background:#e7d8b2;color:#302719;font-size:14px}
+#dtFindingsPlain #dtFpDetail{margin-top:10px;padding:12px;border:1px solid #52657a;border-radius:6px;background:#142235}
+#dtFindingsPlain #dtFpDetail h4{margin:0 0 7px;color:#f0d58d;font-size:16px}
+#dtFindingsPlain #dtFpDetail p{font-size:13px;line-height:1.55;margin:6px 0}
+#dtFindingsPlain #dtFpDetail .dt-fp-meta{font-size:11px;color:#c9bea5}
+#dtFindingsPlain .dt-fp-explain{margin-top:12px;border:1px solid #52657a;border-radius:6px;padding:9px 11px}
+#dtFindingsPlain .dt-fp-explain summary{color:#dfc276;font-size:13px;font-weight:700;cursor:pointer}
+#dtFindingsPlain .dt-fp-explain div{margin-top:10px}
+#dtFindingsPlain .dt-fp-explain b{font-size:12px;color:#f0d58d}
+#dtFindingsPlain .dt-fp-explain p{margin:3px 0;font-size:12px;line-height:1.5;color:#c9bea5}
+#dtFindingsPlain .dt-fp-caveat{padding:9px;background:#211e18;border-left:3px solid #b98b48}
+#dtFindingsPlain a{color:#dfc276}
+</style>
+<script id="dt-findings-plain-loader">
+(()=>{
+ const root=document.getElementById('dtFindingsPlain');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const select=root.querySelector('#dtFpPlace'),detail=root.querySelector('#dtFpDetail');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let data;
+ function render(){
+  const f=data.findings.find(x=>x.id===select.value);if(!f)return;
+  detail.innerHTML='<h4>'+esc(f.place)+'</h4><p>'+esc(f.plain_language)+'</p><p><b>Reported groundwater elevation:</b> '+esc(f.elevation_m)+' m</p><p class="dt-fp-meta"><b>Survey profiles:</b> '+(f.profiles.length?f.profiles.map(esc).join(' · '):'The paper describes a broader area interpretation.')+'</p><p><b>How strong is this finding?</b> '+esc(f.confidence)+'</p><p><b>Keep in mind:</b> '+esc(f.caveat)+'</p>';
+ }
+ fetch('./data/giza-geophysics-findings-2019.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{
+  if(!d||!Array.isArray(d.findings)||!d.findings.length)throw new Error('Invalid findings file');
+  data=d;select.innerHTML=d.findings.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.place)+'</option>').join('');render();select.addEventListener('change',render);
+ }).catch(e=>{select.innerHTML='<option>Published findings unavailable</option>';detail.textContent='Could not load the findings record: '+e.message;});
 })();
 </script>
 </body></html>
