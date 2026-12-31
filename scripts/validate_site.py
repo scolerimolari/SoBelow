@@ -143,13 +143,13 @@ try:
         p = feature.get('properties', {})
         required = {'endpoint_chord_m', 'geometry_qa_status', 'geometry_usable_for_proximity'}
         if not required.issubset(p):
-            errors.append(f'Survey geometry: {p.get(\"id\")} missing QA properties')
+            errors.append(f"Survey geometry: {p.get('id')} missing QA properties")
             continue
         chord = ((p['end_easting_m'] - p['start_easting_m']) ** 2 + (p['end_northing_m'] - p['start_northing_m']) ** 2) ** 0.5
         impossible = chord > float(p['reported_length_m']) + 2
         malformed = 'malformed' in str(p.get('quality_note', '')).lower()
         if bool(p['geometry_usable_for_proximity']) != (not impossible and not malformed):
-            errors.append(f'Survey geometry: {p.get(\"id\")} QA flag disagrees with endpoint/length check')
+            errors.append(f"Survey geometry: {p.get('id')} QA flag disagrees with endpoint/length check")
     held = sum(1 for f in features if not f['properties']['geometry_usable_for_proximity'])
     if held != audit.get('summary', {}).get('held_out_count'):
         errors.append('Survey QA report: held-out count does not match geometry features')
