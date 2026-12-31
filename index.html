@@ -2010,6 +2010,61 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
 .dt-spatial-count{font-size:11px;color:#b9ad94}.dt-spatial-method{padding:12px;margin-top:10px;background:#101a26;border-left:4px solid #c6a45b;color:#d7ccb5;font-size:12px;line-height:1.5}.dt-spatial-sources{padding:12px;margin-top:10px;background:#e7d8b2;color:#493a26;border:1px solid #b18e4c;border-radius:6px;font-size:12px}.dt-spatial-sources ul{padding-left:18px}.dt-spatial-sources li{margin:5px 0}.dt-spatial-sources a{color:#174a78!important;font-weight:700}
 @media(max-width:600px){.dt-spatial-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-spatial-controls{flex-direction:column}}
 </style>
+
+<style id="dt-monument-proximity-css">
+#dtMonumentProximity{margin:12px 0;padding:13px;border:1px solid #a9853d;border-radius:8px;background:#101a26;color:#d9cfb8}
+#dtMonumentProximity h3{margin:0 0 6px;color:#dfc276;font:700 19px Georgia,serif}
+#dtMonumentProximity p{font-size:12px;line-height:1.5;color:#c9bea5}
+#dtMonumentProximity .dt-mp-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,1fr);gap:7px;margin:10px 0}
+#dtMonumentProximity select{width:100%;min-width:0;padding:10px;background:#e7d8b2;color:#302719;border:1px solid #a9853d;border-radius:5px}
+#dtMonumentProximity .dt-mp-results{overflow:auto;border:1px solid #8d713f;border-radius:6px}
+#dtMonumentProximity table{width:100%;min-width:440px;border-collapse:collapse;background:#e7d8b2;color:#302719;font-size:12px}
+#dtMonumentProximity th{background:#174a78;color:#f2e5c5;text-align:left}
+#dtMonumentProximity th,#dtMonumentProximity td{padding:8px;border-bottom:1px solid #c4ad7e}
+#dtMonumentProximity .dt-mp-status{color:#dfc276;font-size:11px;margin:8px 0}
+@media(max-width:600px){#dtMonumentProximity .dt-mp-controls{grid-template-columns:1fr}}
+</style>
+<script id="dt-monument-proximity-script">
+(()=>{
+ const panel=document.getElementById('dtCombinedGeometryPanel');if(!panel||document.getElementById('dtMonumentProximity'))return;
+ const box=document.createElement('section');box.id='dtMonumentProximity';box.innerHTML='<h3>Monument ↔ survey proximity</h3><p>Compare published ERI, seismic-refraction and GPR acquisition paths with the approximate monument geometry digitised from the AERA overview plan. Distances are calculated from the mapped line to the mapped polygon/centreline in EPSG:32636.</p><div class="dt-mp-controls"><select id="dtMpMonument" aria-label="Choose monument"></select><select id="dtMpMethod" aria-label="Filter survey method"><option value="all">All methods</option><option>ERI</option><option>SSR</option><option>GPR</option></select></div><div id="dtMpStatus" class="dt-mp-status">Waiting for spatial layers…</div><div class="dt-mp-results"><table><thead><tr><th>Survey path</th><th>Method</th><th>Map distance</th><th>Relationship</th></tr></thead><tbody id="dtMpRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div><p>Interpretation gate: proximity is acquisition coverage only. It does not indicate an anomaly, underground connection, construction relationship or confirmation of any energy mechanism. Monument geometries are approximate plan digitisation; survey paths are published endpoints. ERI1 remains provisional.</p>';
+ const note=panel.querySelector('.dt-cg-note');(note||panel).insertAdjacentElement('afterend',box);
+ const sel=box.querySelector('#dtMpMonument'),meth=box.querySelector('#dtMpMethod'),rows=box.querySelector('#dtMpRows'),status=box.querySelector('#dtMpStatus');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const d2=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy));};
+ const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const cross=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<=0&&orient(c,d,a)*orient(c,d,b)<=0;
+ const inside=(p,poly)=>{let v=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))v=!v;}return v;};
+ const distance=(line,shape,kind)=>{
+  let best=Infinity,hit=false;
+  const edges=kind==='causeway'?shape.slice(1).map((p,i)=>[shape[i],p]):shape.map((p,i)=>[p,shape[(i+1)%shape.length]]);
+  const segs=line.slice(1).map((p,i)=>[line[i],p]);
+  if(kind!=='causeway'&&(inside(line[0],shape)||inside(line[line.length-1],shape)))hit=true;
+  for(const [a,b] of segs)for(const [c,d] of edges){
+   if(cross(a,b,c,d)){hit=true;best=0;}
+   best=Math.min(best,d2(a,c,d),d2(b,c,d),d2(c,a,b),d2(d,a,b));
+  }
+  return {m:hit?0:best,hit};
+ };
+ let monuments=[],surveys=[];
+ function render(){
+  const f=monuments.find(x=>x.id===sel.value);if(!f)return;
+  const m=meth.value,shape=f.points;
+  const list=surveys.filter(s=>m==='all'||s.tech===m).map(s=>{const q=distance([[s.startE,s.startN],[s.endE,s.endN]],shape,f.kind);return {...s,dist:q.m,hit:q.hit};}).sort((a,b)=>a.dist-b.dist);
+  rows.innerHTML=list.slice(0,18).map(s=>'<tr><td><b>'+esc(s.id)+'</b>'+(s.qa?'<br><small>'+esc(s.qa)+'</small>':'')+'</td><td>'+s.tech+'</td><td>'+s.dist.toFixed(1)+' m</td><td>'+(s.hit?'Mapped intersection':'Nearest mapped approach')+'</td></tr>').join('')||'<tr><td colspan="4">No profiles.</td></tr>';
+  const counts=['ERI','SSR','GPR'].map(t=>t+': '+list.filter(s=>s.tech===t).length).join(' · ');
+  status.textContent='Nearest 18 paths shown · '+counts+' · '+f.name+' · approximate geometry';
+ }
+ function init(){
+  monuments=(window.__sobelowArchaeologyFeatures||[]).filter(f=>['pyramid','temple','causeway','subsidiary'].includes(f.kind));
+  surveys=window.__sobelowSurveyUTM||[];
+  if(!monuments.length||!surveys.length)return false;
+  sel.innerHTML=monuments.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join('');
+  render();sel.addEventListener('change',render);meth.addEventListener('change',render);return true;
+ }
+ let n=0;const timer=setInterval(()=>{if(init()||++n>100){clearInterval(timer);if(!surveys.length)status.textContent='Survey/monument geometry did not initialise. Reload the page.';}},100);
+})();
+</script>
 </body></html>
 
 <!-- DT-GIZA-12 · Leaflet fullscreen control-stack correction -->
