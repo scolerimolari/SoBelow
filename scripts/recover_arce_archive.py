@@ -177,6 +177,61 @@ def main():
             if error is None:
                 metadata_ok += 1
 
+    # Download a small, explicitly selected set of original survey assets and map previews.
+    selected_assets = {
+        "101-drawing-d-gen-040": "original",
+        "101-drawing-d-gen-047": "original",
+        "101-drawing-d-gen-006": "original",
+        "101-drawing-d-gen-034": "preview",
+        "101-drawing-d-gen-036": "preview",
+        "101-drawing-d-gen-027": "preview"
+    }
+    downloaded_assets = []
+    recovered_dir = DATA / "arce-sphinx-recovered"
+    recovered_dir.mkdir(parents=True, exist_ok=True)
+    for item in targets:
+        slug = item.get("media_stem", "")
+        if slug not in selected_assets:
+            continue
+        metadata = item.get("open_context_metadata") or {}
+        wanted_type = "oc-gen:fullfile" if selected_assets[slug] == "original" else "oc-gen:preview"
+        media_file = next((v for v in metadata.get("oc-gen:has-files", []) if v.get("type") == wanted_type), None)
+        if not media_file or not media_file.get("id"):
+            downloaded_assets.append({"filename": item["filename"], "status": "missing-file-link", "asset_type": selected_assets[slug]})
+            continue
+        url = media_file["id"]
+        ext = ".tif" if wanted_type == "oc-gen:fullfile" else ".jpg"
+        output_name = slug.replace("101-drawing-", "") + ("" if wanted_type == "oc-gen:fullfile" else "-preview") + ext
+        output_path = recovered_dir / output_name
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
+            md5 = hashlib.md5()
+            sha256 = hashlib.sha256()
+            byte_count = 0
+            with urllib.request.urlopen(req, timeout=120) as response, output_path.open("wb") as dest:
+                while True:
+                    chunk = response.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    dest.write(chunk)
+                    md5.update(chunk)
+                    sha256.update(chunk)
+                    byte_count += len(chunk)
+            expected = item.get("checksum", "")
+            expected_md5 = expected.split(":", 1)[1] if expected.startswith("md5:") else None
+            checksum_ok = (md5.hexdigest() == expected_md5) if wanted_type == "oc-gen:fullfile" and expected_md5 else None
+            record = {"filename": output_name, "status": "downloaded" if checksum_ok is not False else "checksum-mismatch",
+                      "asset_type": selected_assets[slug], "source_url": url, "bytes": byte_count,
+                      "md5": md5.hexdigest(), "sha256": sha256.hexdigest(),
+                      "expected_md5": expected_md5, "checksum_verified": checksum_ok,
+                      "site_path": "./data/arce-sphinx-recovered/" + output_name}
+            downloaded_assets.append(record)
+            item["downloaded_asset_path"] = record["site_path"]
+            item["download_status"] = record["status"]
+        except Exception as exc:
+            downloaded_assets.append({"filename": output_name, "status": "download-failed",
+                                      "asset_type": selected_assets[slug], "source_url": url,
+                                      "error": type(exc).__name__ + ": " + str(exc)[:300]})
     counts = Counter(x["kind"] for x in inventory)
     unique_keys = {(x["kind"], x["media_stem"]) for x in inventory}
     unique_kind_counts = dict(Counter(kind for kind, stem in unique_keys))
@@ -209,7 +264,9 @@ def main():
                "crosswalk_file_entries": len(inventory), "unique_media_items": unique_media_count,
                "file_record_kind_counts": dict(counts), "unique_media_kind_counts": unique_kind_counts,
                "file_variant_counts": variant_counts, "extension_counts": dict(ext_counts),
-               "source_binary_files_downloaded": 0, "source_files_ingested": 0,
+               "source_binary_files_downloaded": sum(1 for x in downloaded_assets if x.get("asset_type") == "original" and x.get("status") == "downloaded"),
+               "preview_files_downloaded": sum(1 for x in downloaded_assets if x.get("asset_type") == "preview" and x.get("status") == "downloaded"),
+               "source_files_ingested": sum(1 for x in downloaded_assets if x.get("asset_type") == "original" and x.get("status") == "downloaded"),
                "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
                "published_archive_count_comparison": {"AERA_2017_report_slides": 3857,
                    "AERA_2017_report_black_and_white_photographs": 1740, "AERA_2017_report_total_photographic_items": 5597,
@@ -225,7 +282,7 @@ def main():
                                     + ", ".join(f'{k}: {v}' for k, v in Counter(x["kind"] for x in inventory if x["part"] == result["part"]).items()))
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OUTPUT_PATH.write_text(json.dumps({
-        "generated_utc": now, "summary": summary, "deposits": deposits,
+        "generated_utc": now, "summary": summary, "deposits": deposits, "downloaded_assets": downloaded_assets,
         "spatial_reference": {
             "horizontal_system": "Local ARCE Sphinx survey grid; no EPSG code assigned in the archive documentation.",
             "origin": "Intersection of grid lines N3000 and E500, defined at an arbitrary point 3.5 m in front of the Sphinx south forepaw, near the east-west centre axis of the Sphinx Temple.",
@@ -240,6 +297,9 @@ def main():
             "description": "The archive explicitly lists a profile of the Sphinx area with water-table measurements taken during 1981-1982. Lehner's 1991 dissertation lists Figure 1.8 as an east-west profile across the Sphinx site illustrating the water table measured from indicated points.",
             "vertical_datum_note": "The dissertation figure caption says elevations use an arbitrary datum and instructs adding 9.331 m for approximate elevation above sea level.",
             "raw_point_values_extracted": False,
+            "profile_drawing_id": "101-drawing-d-gen-040",
+            "profile_media_uri": "https://opencontext.org/media/554c2a1d-b690-46ee-b6c2-932b93b85c81",
+            "profile_asset_path": "./data/arce-sphinx-recovered/d-gen-040.tif",
             "current_monitoring": False,
             "source_url": "https://artiraq.org/static/opencontext/giza-sphinx/full/Archaeology-of-an-Image.pdf"
         }
@@ -249,7 +309,7 @@ def main():
     RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for targeted survey PDFs and general drawings; hits are leads, not verified subject identifications.",
                                         "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
                                         "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
-                                        "candidates": candidates}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                                        "candidates": candidates, "downloaded_assets": downloaded_assets}, ensure_ascii=False, indent=2 + "\n", encoding="utf-8")
     print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records; %d unique media (%s); Open Context metadata %d/%d unique drawings/documents; no binary media downloaded." %
           (manifest_ok, crosswalk_ok, len(inventory), unique_media_count, unique_kind_counts, metadata_ok, len(targets)))
 
