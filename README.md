@@ -25,7 +25,7 @@ The two faces inform one another, but a model result does not become evidence me
 - Horizontal registration: blocked. No independent shared control points or transformation parameters are currently verified.
 - Vertical tie: the published +9.331 m conversion is approximate; source measurement uncertainty is not stated.
 - Historical water profile: three labelled water-level observations have known relative chainage and are plotted as individual points. A fourth water-level observation is retained but not plotted because its cumulative chainage is unknown. No interpolation is applied.
-- Geological drawing d-gen-047: archive item identified, but its original file is not present in the current repository and has not been digitised or mapped.
+- Geological drawing d-gen-047: the original is selected for recovery into the GitHub Pages build output; it is not committed as a binary repository file and has not yet been georeferenced, digitised or mapped.
 - Modern geophysical geometry: all 55 published acquisition paths remain in their UTM framework. The existing endpoint/length quality screen holds 20 paths out of proximity analysis; the remaining 35 are provisional, not survey-grade verified.
 
 ## Evidence and uncertainty
