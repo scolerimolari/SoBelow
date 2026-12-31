@@ -1,0 +1,126 @@
+{
+  "dataset_id": "SOBELOW-GIZA-GEOPHYSICS-FINDINGS-2019",
+  "version": "1.0.0",
+  "title": "Published groundwater interpretations from the Giza integrated geophysical survey",
+  "source": {
+    "citation": "Sharafeldin, S. M. et al. (2019), Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza, Egypt, Geoscientific Instrumentation, Methods and Data Systems, 8, 29–43.",
+    "doi": "10.5194/gi-8-29-2019",
+    "url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html",
+    "data_availability": "The paper states that the data used are available from the corresponding author upon request."
+  },
+  "interpretation_note": "These are the authors' published interpretations, not raw instrument readings. Groundwater elevations are elevations relative to the study's vertical reference, not depths below local ground level.",
+  "survey_methods": {
+    "ERI": "Electrical resistivity imaging: estimates how strongly underground materials resist electrical current. Water and clay can both affect the result.",
+    "SSR": "Shallow seismic refraction: uses sound-wave travel times to estimate underground layer properties.",
+    "GPR": "Ground-penetrating radar: sends radar pulses into shallow ground; signal can weaken strongly in wet or conductive material."
+  },
+  "findings": [
+    {
+      "id": "GZ-F01",
+      "place": "Nazlet El-Samman",
+      "plain_language": "The survey interpretation placed groundwater around 16–17 m elevation. Nearby monitoring wells reportedly showed a similar level.",
+      "elevation_m": "16–17",
+      "profiles": [
+        "SSR-3",
+        "SSR-4",
+        "GPR-2"
+      ],
+      "confidence": "Cross-checked against nearby monitoring wells, as described by the authors.",
+      "caveat": "This is the suburban area east of the core plateau; the authors discuss it as a possible source of recharge toward the Sphinx area."
+    },
+    {
+      "id": "GZ-F02",
+      "place": "Great Sphinx and Sphinx Temple",
+      "plain_language": "Three survey methods were combined to map wet and saturated layers. The interpreted groundwater level was about 15.5–15.8 m elevation.",
+      "elevation_m": "15.5–15.8",
+      "profiles": [
+        "ERI-1",
+        "SSR-13",
+        "GPR-9"
+      ],
+      "confidence": "The authors report agreement between the three methods.",
+      "caveat": "The result concerns groundwater and the local rock layers, not an engineered feature."
+    },
+    {
+      "id": "GZ-F03",
+      "place": "Khafre Valley Temple and central mastaba field",
+      "plain_language": "The combined surveys mapped the water-bearing layer at about 15 m elevation. One electrical-resistivity contrast was interpreted as a change in rock/clay/gypsum composition.",
+      "elevation_m": "~15",
+      "profiles": [
+        "ERI-2",
+        "SSR-5",
+        "SSR-6",
+        "SSR-7",
+        "SSR-8",
+        "SSR-14",
+        "GPR-3",
+        "GPR-4",
+        "GPR-5",
+        "GPR-10",
+        "GPR-11"
+      ],
+      "confidence": "The authors compare multiple methods; they note the resistive boundary was not traced on SSR-14.",
+      "caveat": "Different methods respond to different properties, so a contrast in one method is not automatically a separate structure."
+    },
+    {
+      "id": "GZ-F04",
+      "place": "Queen Khentkawes tomb",
+      "plain_language": "The authors interpreted groundwater at roughly 14.8–15.2 m elevation, with the three methods supporting a three-layer picture.",
+      "elevation_m": "14.8–15.2",
+      "profiles": [
+        "ERI-3",
+        "SSR-15",
+        "GPR-11"
+      ],
+      "confidence": "Integrated interpretation across the three survey methods.",
+      "caveat": "The published result is an interpreted groundwater level, not a raw measurement at every point."
+    },
+    {
+      "id": "GZ-F05",
+      "place": "Menkaure Valley Temple",
+      "plain_language": "The interpreted groundwater level was about 16 m elevation. The radar survey did not show the water table because its recording window was too short.",
+      "elevation_m": "~16",
+      "profiles": [
+        "ERI-4",
+        "SSR-16",
+        "GPR-12"
+      ],
+      "confidence": "Electrical and seismic interpretations were used; radar did not image the water table in this profile.",
+      "caveat": "This is a useful example of why missing radar visibility must not be treated as proof that a feature is absent."
+    },
+    {
+      "id": "GZ-F06",
+      "place": "Menkaure causeway",
+      "plain_language": "The authors interpreted a high, perched groundwater level around 43 m elevation and noted a compacted surface layer along the causeway.",
+      "elevation_m": "~43",
+      "profiles": [
+        "ERI-7",
+        "SSR-19",
+        "GPR-15"
+      ],
+      "confidence": "The paper reports an integrated interpretation; the electrical profile is specifically discussed.",
+      "caveat": "A perched water table is a local body of groundwater held above the main groundwater level by less-permeable layers."
+    },
+    {
+      "id": "GZ-F07",
+      "place": "Menkaure Queen pyramids and quarry",
+      "plain_language": "The authors suggested a perched groundwater level around 45–48 m elevation in this higher ground.",
+      "elevation_m": "45–48",
+      "profiles": [],
+      "confidence": "The paper describes a correlation among survey interpretations in the higher-relief area.",
+      "caveat": "Treat this as the authors' interpretation, not a directly measured water depth beneath each monument."
+    }
+  ],
+  "sitewide_model": {
+    "surface_layer": "Sand and gravel, typically interpreted as about 3–6 m thick.",
+    "middle_layer": "Sandy/marly limestone with wet or saturated zones; interpreted thickness about 8 m to more than 30 m.",
+    "deeper_layer": "Limestone/dolomite interpreted from seismic velocity and electrical resistivity; radar often could not define it below the water table.",
+    "water_table_elevation_m": "about 14.5–17 across much of the area; higher perched levels reported in elevated western/southwestern ground."
+  },
+  "limitations": [
+    "The paper's underlying data are available from the corresponding author upon request; the website does not contain raw readings or full inversion grids.",
+    "The published elevations are not depths below local ground level.",
+    "The authors' 2016 survey interpretations should not be treated as a current groundwater monitoring update.",
+    "These results address groundwater, near-surface layering and site hazards. They do not test ancient energy generation or engineered electrical pathways."
+  ]
+}
