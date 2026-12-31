@@ -316,6 +316,22 @@ a{color:#8db8d9}
 #dt4FeasibilityBench .dt4-bench-warning{padding:9px;background:#211e18;border-left:3px solid #b98b48}
 @media(max-width:560px){#dt4FeasibilityBench .dt4-bench-grid{grid-template-columns:1fr}}
 </style>
+<style id="sobelow-sphinx-control-css">
+#sphinxControlRegister{margin:14px 0;padding:13px;border:1px solid #a9853d;border-radius:8px;background:#101a26}
+#sphinxControlRegister h3{margin:0 0 7px;color:#dfc276;font:700 19px Georgia,serif}
+#sphinxControlRegister p{font-size:12px;line-height:1.55;color:#c9bea5}
+#sphinxControlRegister .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sphinxControlRegister .sc-cell{padding:11px;border:1px solid #78643e;border-radius:6px;background:#0c1420;min-width:0}
+#sphinxControlRegister .sc-cell b{display:block;color:#dfc276;font-size:12px;margin-bottom:5px}
+#sphinxControlRegister .sc-status{display:inline-block;padding:4px 7px;border:1px solid #a9853d;border-radius:4px;color:#f0d28b;font-size:10px;font-weight:800;letter-spacing:.04em}
+#sphinxControlRegister .sc-chart{overflow-x:auto;background:#080b10;border:1px solid #78643e;border-radius:7px;padding:5px}
+#sphinxControlRegister svg{display:block;width:100%;min-width:320px;height:auto}
+#sphinxControlRegister .sc-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#c9bea5;margin:8px 0}
+#sphinxControlRegister .sc-key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#dfbd72}
+#sphinxControlRegister .sc-key.surface{background:#74a8ee}
+#sphinxControlRegister .sc-unlocated{margin-top:9px;padding:10px;border-left:3px solid #c6a45b;background:#182333}
+@media(max-width:650px){#sphinxControlRegister .sc-grid{grid-template-columns:1fr}}
+</style>
 </head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -817,6 +833,63 @@ a{color:#8db8d9}
  <div class="dt5-gates"><h3>Release gates before a dataset reaches the live map</h3>
   <div class="dt5-gate-grid"><div><b>01 · Provenance</b><span>Source and licence verified; original preserved.</span></div><div><b>02 · Spatial reference</b><span>CRS and transformations explicit; no silent shifts.</span></div><div><b>03 · Independent check</b><span>Control points withheld from fitting; residuals reported.</span></div><div><b>04 · Scientific review</b><span>Observed, interpreted and inferred features separated.</span></div></div>
  </div>
+ 
+ <section id="sphinxControlRegister" aria-labelledby="sphinxControlHeading">
+  <h3 id="sphinxControlHeading">ARCE Sphinx grid · control &amp; historical water profile</h3>
+  <p>This is a separate local survey system. We have the published grid description and a recovered historical profile, but not the independent shared control points needed to place it accurately on the modern Giza map.</p>
+  <div class="sc-grid">
+   <div class="sc-cell"><b>Horizontal grid</b><span id="scHorizontalStatus" class="sc-status">Loading register…</span><p id="scHorizontalText">Checking the source register.</p></div>
+   <div class="sc-cell"><b>Vertical datum</b><span id="scVerticalStatus" class="sc-status">Loading register…</span><p id="scVerticalText">Checking the published elevation tie.</p></div>
+   <div class="sc-cell"><b>Control points</b><span id="scControlStatus" class="sc-status">Loading register…</span><p id="scControlText">Checking independently verified shared controls.</p></div>
+   <div class="sc-cell"><b>Geological drawing d-gen-047</b><span id="scGeologyStatus" class="sc-status">Loading register…</span><p id="scGeologyText">Checking original drawing availability.</p><a href="https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52" target="_blank" rel="noopener noreferrer">Open archive drawing record</a></div>
+  </div>
+  <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
+  <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
+  <div class="sc-legend"><span><i class="sc-key"></i>Water level</span><span><i class="sc-key surface"></i>Ground/surface elevation</span></div>
+  <div class="sc-chart"><svg id="scWaterChart" viewBox="0 0 680 285" role="img" aria-label="Scatter plot of transcribed Sphinx profile surface elevations and water levels against known relative chainage"></svg></div>
+  <div id="scUnlocated" class="sc-unlocated" aria-live="polite">Loading observations without a known chainage…</div>
+  <p id="scWaterCaveat">The original drawing is a schematic cross-section, not a georeferenced plan. The vertical tie is approximate and the source gives no formal measurement uncertainty.</p>
+  <p><a href="./data/arce-sphinx-spatial-control.json" target="_blank" rel="noopener noreferrer">Open full spatial control register</a> · <a href="./data/arce-sphinx-water-table-profile.json" target="_blank" rel="noopener noreferrer">Open transcribed profile data</a></p>
+ </section>
+ <script id="sobelow-sphinx-control-loader">
+ (()=>{
+  const $=id=>document.getElementById(id),svgNS='http://www.w3.org/2000/svg';
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+  const el=(tag,attrs,parent)=>{const e=document.createElementNS(svgNS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,String(v)));parent.appendChild(e);return e;};
+  function chart(profile){
+   const svg=$('scWaterChart');if(!svg)return;svg.replaceChildren();
+   const W=680,H=285,L=55,R=18,T=16,B=42,xMax=400,yMin=0,yMax=50;
+   const X=x=>L+(x/xMax)*(W-L-R),Y=y=>T+(yMax-y)/(yMax-yMin)*(H-T-B);
+   [0,10,20,30,40,50].forEach(v=>{el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#394d61','stroke-width':1},svg);const t=el('text',{x:L-9,y:Y(v)+4,'text-anchor':'end',fill:'#c9bea5','font-size':11},svg);t.textContent=String(v);});
+   [0,100,200,300,400].forEach(v=>{el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#263747','stroke-width':1},svg);const t=el('text',{x:X(v),y:H-17,'text-anchor':'middle',fill:'#c9bea5','font-size':11},svg);t.textContent=String(v);});
+   const yl=el('text',{x:14,y:145,transform:'rotate(-90 14 145)','text-anchor':'middle',fill:'#dfbd72','font-size':11},svg);yl.textContent='Approx. elevation above sea level (m)';
+   const xl=el('text',{x:(L+W-R)/2,y:H-2,'text-anchor':'middle',fill:'#dfbd72','font-size':11},svg);xl.textContent='Relative profile chainage (m)';
+   profile.measurements.filter(m=>m.chainage_from_profile_start_m!==null).forEach(m=>{
+    const x=X(m.chainage_from_profile_start_m);
+    if(m.surface_elevation_approx_masl!==null){el('circle',{cx:x,cy:Y(m.surface_elevation_approx_masl),r:5,fill:'#74a8ee',stroke:'#080b10','stroke-width':2},svg);}
+    if(m.water_level_approx_masl!==null){el('circle',{cx:x,cy:Y(m.water_level_approx_masl),r:6,fill:'#dfbd72',stroke:'#080b10','stroke-width':2},svg);const t=el('text',{x:x+8,y:Y(m.water_level_approx_masl)-9,fill:'#f1d99d','font-size':10},svg);t.textContent=m.point_id;}
+   });
+   const note=el('text',{x:W-R,y:T+11,'text-anchor':'end',fill:'#b9ad94','font-size':10},svg);note.textContent='No interpolation · labelled points only';
+  }
+  Promise.all([
+   fetch('./data/arce-sphinx-spatial-control.json').then(r=>{if(!r.ok)throw Error('Control register HTTP '+r.status);return r.json();}),
+   fetch('./data/arce-sphinx-water-table-profile.json').then(r=>{if(!r.ok)throw Error('Water profile HTTP '+r.status);return r.json();})
+  ]).then(([d,p])=>{
+   set('scHorizontalStatus','TRANSFORM BLOCKED');
+   set('scHorizontalText',d.horizontal_reference.name+' · origin '+d.horizontal_reference.origin_grid_coordinate.label+'. '+d.horizontal_reference.orientation+'. '+d.horizontal_reference.axis_direction.northing+' '+d.horizontal_reference.axis_direction.easting);
+   set('scVerticalStatus','APPROXIMATE +9.331 m');
+   set('scVerticalText',d.vertical_reference.uncertainty+' Original local values remain preserved.');
+   set('scControlStatus',d.control_point_register.records.length+' VERIFIED SHARED POINTS');
+   set('scControlText','No independent common control points have been verified. No horizontal transformation is published.');
+   set('scGeologyStatus',d.geological_map.ingested?'INGESTED':'IDENTIFIED · NOT INGESTED');
+   set('scGeologyText','Drawing '+d.geological_map.drawing_id+' is identified, but its original file is not in this repository. '+d.geological_map.next_action);
+   chart(p);
+   const unlocated=p.measurements.filter(m=>m.water_level_approx_masl!==null&&m.chainage_from_profile_start_m===null);
+   set('scUnlocated',unlocated.length?'Not plotted because chainage is unknown: '+unlocated.map(m=>m.point_id+' · '+m.location+' · '+m.water_level_approx_masl.toFixed(2)+' m approximate elevation above sea level').join('; '):'No water-level observations without chainage.');
+  }).catch(e=>{set('scHorizontalStatus','REGISTER UNAVAILABLE');set('scHorizontalText',e.message);set('scWaterCaveat','Could not load the spatial control or water-profile data.');});
+ })();
+ </script>
+
  <p class="note dt5-warning"><b>Current boundary:</b> the existing 55 survey paths are transcribed published acquisition geometry. The app does not yet contain the full raw ERI, seismic or GPR datasets; the AERA laser point cloud; or a complete authoritative GPMP GIS. Stage 5 makes those gaps visible rather than filling them with guessed data.</p>
 </section>
 
