@@ -59,11 +59,63 @@
       "url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
       "year": 2017,
       "spatial_reference": "Separate local Sphinx grid: arbitrary origin, oriented to magnetic north in 1978; local vertical datum with published +9.331 m tie to mean sea level",
-      "availability": "Public Open Context archive; machine-readable JSON view and data-download/API routes; CC BY 4.0",
-      "status": "archive-identified-not-ingested",
+      "availability": "Open Context project record plus seven linked Zenodo media deposits; archive file manifests are published and downloadable",
+      "status": "archive-files-identified-not-ingested",
       "in_app": false,
-      "limitations": "The archive includes 1:50 Sphinx master plans/elevations, 1:100 temple maps, 1:200 topographic/geological maps, 1:20 and 1:10 masonry sections, photographs and 1981–82 water-table measurements. Its Sphinx grid is not the GPMP grid or a ready-made UTM layer: the origin is arbitrary, orientation was magnetic north in 1978, and vertical datum is local. Preserve source grid and establish independent control before georeferencing.",
-      "next_step": "Use the Open Context JSON/API and downloadable tables to inventory drawings, structural-geology maps, stratigraphic profiles and water-table records. Record each item's scale and local-grid coordinates; identify common control points before any transformation."
+      "limitations": "The archive record confirms 1:50 Sphinx master plans/elevations, 1:100 temple maps, 1:200 topographic/geological maps, 1:20 and 1:10 masonry sections, 5,000 slides, 2,716 black-and-white photographs, and an 1981–82 water-table profile. Seven Zenodo deposits hold aggregated media files, each with a zenodo-oc-files.json crosswalk to Open Context media records. The archive is not yet ingested into SoBelow. Its Sphinx grid is local: origin at arbitrary E500/N3000, 3.5 m in front of the south forepaw, oriented to magnetic north as read on 20 February 1978. Local elevations convert to the stated mean-sea-level tie by adding 9.331 m. No UTM transformation is yet established.",
+      "next_step": "Download and inspect the seven Zenodo crosswalk manifests first. Identify geological/topographic sheets and the 1981–82 water-table profile, record source-grid coordinates and scale, then establish shared control points before georeferencing. Do not use the project-area bounding polygon as survey control.",
+      "archive_parts": [
+        {
+          "part": 1,
+          "doi": "10.5281/zenodo.1255128",
+          "url": "https://zenodo.org/records/1255128",
+          "label": "Aggregated media files (1)"
+        },
+        {
+          "part": 2,
+          "doi": "10.5281/zenodo.1256271",
+          "url": "https://zenodo.org/records/1256271",
+          "label": "Aggregated media files (2)"
+        },
+        {
+          "part": 3,
+          "doi": "10.5281/zenodo.1257999",
+          "url": "https://zenodo.org/records/1257999",
+          "label": "Aggregated media files (3)"
+        },
+        {
+          "part": 4,
+          "doi": "10.5281/zenodo.1439449",
+          "url": "https://zenodo.org/records/1439449",
+          "label": "Aggregated media files (4)"
+        },
+        {
+          "part": 5,
+          "doi": "10.5281/zenodo.1441587",
+          "url": "https://zenodo.org/records/1441587",
+          "label": "Aggregated media files (5)"
+        },
+        {
+          "part": 6,
+          "doi": "10.5281/zenodo.1442408",
+          "url": "https://zenodo.org/records/1442408",
+          "label": "Aggregated media files (6)"
+        },
+        {
+          "part": 7,
+          "doi": "10.5281/zenodo.1297086",
+          "url": "https://zenodo.org/records/1297086",
+          "label": "Aggregated media files (7)"
+        }
+      ],
+      "coordinate_control": {
+        "grid_name": "Local Sphinx grid",
+        "origin_description": "Arbitrary intersection E500/N3000, 3.5 m in front of the Sphinx south forepaw, near the east-west centre axis of the Sphinx Temple",
+        "orientation": "Magnetic north as read 20 February 1978; retained in 1979 photogrammetric work",
+        "coordinate_direction": "Grid values decrease to the north and east and increase to the south and west",
+        "vertical_datum": "Local Sphinx arbitrary datum; add 9.331 m to stated Sphinx elevation values for the published mean-sea-level tie",
+        "horizontal_transform": "Not yet established; requires independent shared control points"
+      }
     },
     {
       "id": "DT-DATA-005",
