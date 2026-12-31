@@ -387,6 +387,22 @@ except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-24 relationship model missing or invalid: {exc}")
 
 
+
+try:
+    acquisition = json.loads((ROOT / "data" / "sphinx-primary-source-acquisition-audit.json").read_text(encoding="utf-8"))
+    if acquisition.get("status") != "metadata-screened-primary-report-not-recovered":
+        errors.append("DT-GIZA-27 primary-source audit status is invalid")
+    target = acquisition.get("target", {})
+    if target.get("title") != "An Attempt to Trace Core Blocks of the Sphinx Temple at Giza Based on Sedimentary and Architectural Stratification":
+        errors.append("DT-GIZA-27 Aigner 1980 report target title is missing")
+    if target.get("binary_report_recovered") is not False or target.get("numbered_block_schedule_recovered") is not False:
+        errors.append("DT-GIZA-27 must not claim the original report or block schedule recovered without verified files")
+    if acquisition.get("screening", {}).get("matches_are_leads_not_verified_report_copies") is not True:
+        errors.append("DT-GIZA-27 archive metadata matches must remain unverified leads")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-27 primary-source acquisition audit missing or invalid: {exc}")
+
+
 try:
     core = json.loads((ROOT / "data" / "sphinx-core-block-provenance.json").read_text(encoding="utf-8"))
     core_audit = json.loads((ROOT / "data" / "sphinx-core-block-provenance-audit.json").read_text(encoding="utf-8"))
