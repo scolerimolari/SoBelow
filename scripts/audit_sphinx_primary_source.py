@@ -11,7 +11,7 @@ if not SOURCE.is_file():
     raise SystemExit("ARCE research index missing; archive recovery must run first.")
 index = json.loads(SOURCE.read_text(encoding="utf-8"))
 candidates = index.get("candidates", [])
-documents = [x for x in candidates if x.get("kind") == "document"]
+documents = index.get("document_metadata_records") or [x for x in candidates if x.get("kind") == "document"]
 exact_title = []
 related = []
 for item in documents:
