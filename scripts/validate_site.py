@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [ROOT / "index.html", ROOT / "drumm-giza.html"]
 CATALOG = ROOT / "data" / "giza-data-catalog.json"
 REQUIRED_IDS = {
-    "index.html": ["surveyAtlas", "coupledLab", "predictionBench", "spatialIntelligence", "stage4Mechanisms", "dataAcquisition"],
+    "index.html": ["surveyAtlas", "coupledLab", "predictionBench", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition"],
     "drumm-giza.html": ["nodeInspector", "stormSimulator", "materialFlow", "modelBoundary"],
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
@@ -125,6 +125,44 @@ else:
     except (json.JSONDecodeError, OSError, AttributeError) as exc:
         errors.append(f"Giza catalogue: cannot parse source register: {exc}")
 
+# Cross-check survey geometry, QA report, source crosswalk and Phase 4 constraints.
+try:
+    geometry = json.loads((ROOT / 'data' / 'giza-combined-survey-geometry.json').read_text(encoding='utf-8'))
+    audit = json.loads((ROOT / 'data' / 'giza-spatial-quality-audit.json').read_text(encoding='utf-8'))
+    findings = json.loads((ROOT / 'data' / 'giza-geophysics-findings-2019.json').read_text(encoding='utf-8'))
+    features = geometry.get('features', [])
+    if len(features) != 55:
+        errors.append(f'Survey geometry: expected 55 profiles, found {len(features)}')
+    counts = {m: sum(1 for f in features if f.get('properties', {}).get('method') == m) for m in ('ERI', 'SSR', 'GPR')}
+    if counts != {'ERI': 10, 'SSR': 26, 'GPR': 19}:
+        errors.append(f'Survey geometry: unexpected method counts {counts}')
+    ids = {f.get('properties', {}).get('id') for f in features}
+    if len(ids) != len(features):
+        errors.append('Survey geometry: duplicate profile IDs')
+    for feature in features:
+        p = feature.get('properties', {})
+        required = {'endpoint_chord_m', 'geometry_qa_status', 'geometry_usable_for_proximity'}
+        if not required.issubset(p):
+            errors.append(f'Survey geometry: {p.get(\"id\")} missing QA properties')
+            continue
+        chord = ((p['end_easting_m'] - p['start_easting_m']) ** 2 + (p['end_northing_m'] - p['start_northing_m']) ** 2) ** 0.5
+        impossible = chord > float(p['reported_length_m']) + 2
+        malformed = 'malformed' in str(p.get('quality_note', '')).lower()
+        if bool(p['geometry_usable_for_proximity']) != (not impossible and not malformed):
+            errors.append(f'Survey geometry: {p.get(\"id\")} QA flag disagrees with endpoint/length check')
+    held = sum(1 for f in features if not f['properties']['geometry_usable_for_proximity'])
+    if held != audit.get('summary', {}).get('held_out_count'):
+        errors.append('Survey QA report: held-out count does not match geometry features')
+    for finding in findings.get('findings', []):
+        for profile_id in finding.get('survey_geometry_ids', []):
+            if profile_id not in ids:
+                errors.append(f'Findings crosswalk: unknown survey profile {profile_id}')
+    constraints = json.loads((ROOT / 'data' / 'giza-site-constraints.json').read_text(encoding='utf-8'))
+    if not constraints.get('resistivity_ohm_m', {}).get('aquifer'):
+        errors.append('Site constraints: aquifer resistivity baseline missing')
+    print(f'Checked survey geometry: {len(features)} profiles; {len(features)-held} provisional, {held} held out')
+except (json.JSONDecodeError, OSError, KeyError, TypeError, ValueError) as exc:
+    errors.append(f'Scientific data integrity check failed: {exc}')
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
