@@ -327,6 +327,20 @@ try:
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"ARCE registration audit missing or invalid: {exc}")
 
+try:
+    hydro = json.loads((ROOT / "data" / "arce-sphinx-hydro-audit.json").read_text(encoding="utf-8"))
+    if hydro.get("interpolation_performed") is not False or hydro.get("georeferencing_performed") is not False:
+        errors.append("DT-GIZA-22 hydro audit: interpolation and georeferencing must remain off")
+    if hydro.get("status") != "checks-passed-with-source-limitations":
+        errors.append("DT-GIZA-22 hydro audit: source checks require review")
+    if hydro.get("water_level_observations") != 4 or hydro.get("source_locations") != 6:
+        errors.append("DT-GIZA-22 hydro audit: expected four water observations across six source locations")
+    if not hydro.get("interpretation") or not hydro.get("release_policy"):
+        errors.append("DT-GIZA-22 hydro audit: interpretation limits and release policy are required")
+    print(f"Checked DT-GIZA-22 hydro evidence: {hydro.get('water_level_observations', 0)} water observations; no interpolation or georeferencing")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-22 hydro audit missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
