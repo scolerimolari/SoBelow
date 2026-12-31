@@ -70,8 +70,8 @@
           "doi": "10.5281/zenodo.1255128",
           "url": "https://zenodo.org/records/1255128",
           "label": "Aggregated media files (1)",
-          "audit_status": "record-page-checked-file-list-not-fully-extracted",
-          "observed_content": "The indexed record extract shows a TIFF colour photograph and associated JPEG colour-photo derivatives. The full file manifest and zenodo-oc-files.json crosswalk have not been retrieved.",
+          "audit_status": "record-not-individually-verified",
+          "observed_content": "Record identified in the ARCE archive deposit list; a file-level listing was not independently retrieved in this phase.",
           "evidence_url": "https://zenodo.org/records/1255128"
         },
         {
@@ -140,11 +140,11 @@
       "archive_audit_summary": {
         "checked_on": "2026-12-31",
         "deposits_total": 7,
-        "record_pages_individually_checked": 3,
+        "record_pages_individually_checked": 2,
         "file_manifests_downloaded": 0,
         "crosswalk_manifests_parsed": 0,
         "source_files_ingested": 0,
-        "note": "Search-indexed record-page content identified file examples for deposits 1, 2 and 4. Direct file-manifest extraction was not achieved in this pass. Do not infer that any deposit contains the 1981–82 water-table profile or geological maps until its crosswalk is inspected."
+        "note": "Search-indexed record-page content identified file examples for deposits 2 and 4. Direct file-manifest extraction was not achieved in this pass. Do not infer that any deposit contains the 1981–82 water-table profile or geological maps until its crosswalk is inspected."
       }
     },
     {
