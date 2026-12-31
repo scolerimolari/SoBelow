@@ -875,12 +875,13 @@ a{color:#8db8d9}
    <details><summary>What does this model establish?</summary><p id="dt24Limits">The register separates what the source plan shows from relationships that still need block-level, quarry-face and stratigraphic evidence. It is not a registered map or proof of continuity.</p></details>
   </div>
   <div id="dt25CoreBlockPanel" class="dt25-core" aria-live="polite">
-   <div class="dt25-head"><b>DT–GIZA–25 · TEMPLE BLOCK PROVENANCE</b><span id="dt25Status">EVIDENCE CHECK PENDING</span></div>
+   <div class="dt25-head"><b>DT–GIZA–25/26 · TEMPLE BLOCK PROVENANCE</b><span id="dt25Status">EVIDENCE CHECK PENDING</span></div>
    <p id="dt25Intro">What can the published stone-by-stone study tell us about where the temple blocks came from?</p>
+   <p id="dt25Scope" class="dt25-scope">Count scope and geological bed-numbering checks pending.</p>
    <div class="dt25-metrics"><div><b id="dt25BlockCount">—</b><span>Blocks reported</span></div><div><b id="dt25TypeCount">—</b><span>Stone types</span></div><div><b id="dt25PredictionCount">—</b><span>Testable predictions</span></div></div>
    <div id="dt25TypeCards" class="dt25-types"></div>
    <details><summary>What is the strongest evidence?</summary><p id="dt25Strongest">The published report describes a repeated three-layer Type A block with a yellow marl band, sometimes continuous across adjacent blocks. This is a useful geological clue, but not a unique quarry fingerprint on its own.</p></details>
-   <details><summary>What remains uncertain?</summary><ul id="dt25Limits"><li>The original 173-block field log and block-by-block plans have not yet been recovered into this project.</li><li>Types B and D are proposed to come from quarries near Khentkawes, not necessarily the Sphinx ditch.</li><li>Types E and G have tentative assignments; Type C is complicated by possible rebuilding.</li></ul></details>
+   <details><summary>What remains uncertain?</summary><ul id="dt25Limits"><li>The original Aigner 1980 report, numbered block schedule and block-by-block plans have not yet been recovered into this project.</li><li>Types B and D are proposed to come from quarries near Khentkawes, not necessarily the Sphinx ditch.</li><li>Types E and G have tentative assignments; Type C is complicated by possible rebuilding.</li></ul></details>
    <p class="dt25-source"><b>Source:</b> Mark Lehner, Giza Plateau Mapping Project, Oriental Institute Annual Report 2016–17, pp. 100–105. <a href="https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Annual-Reports/2016-2017/AR-2016-2017-Giza-Plateau-Mapping.pdf" target="_blank" rel="noopener noreferrer">Read the published report</a> · <a href="https://arce.org/project/sphinx-mapping-digital-database/" target="_blank" rel="noopener noreferrer">ARCE archive overview</a>.</p>
   </div>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
@@ -2401,7 +2402,8 @@ const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.classNam
 fetch('./data/sphinx-core-block-provenance.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Core-block register HTTP '+r.status);return r.json();}).then(d=>fetch('./data/sphinx-core-block-provenance-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Core-block audit HTTP '+r.status);return r.json();}).then(a=>({d,a}))).then(({d,a})=>{
  if(a.status!=='core-block-evidence-register-validated')throw Error('Audit status not passed');
  put('dt25Status','PUBLISHED EVIDENCE · PRIMARY LOGS PENDING');
- put('dt25Intro','The published study reports 173 numbered blocks, classified A–G using stone qualities and fossils. This register summarises the published assignments; it is not the original field log.');
+ put('dt25Intro','The published study reports 173 numbered blocks in the Sphinx Temple core-block study, classified A–G using stone qualities and fossils. Lehner later remapped both temples, but does not state a combined total.');
+ put('dt25Scope','Important: the 173 is not a two-temple total. The original Aigner 1980 report is cited as held by AERA but has not yet been recovered. This study uses Aigner’s bed numbering; Gauri’s later numbering is different and must not be mixed without a crosswalk.');
  put('dt25BlockCount',d.archive.reported_block_count);put('dt25TypeCount',d.types.length);put('dt25PredictionCount',d.falsifiable_predictions.length);
  const host=document.getElementById('dt25TypeCards');
  if(host){host.replaceChildren();d.types.forEach(x=>{const card=make('article','dt25-type');card.append(make('b','', 'Type '+x.type));card.append(make('small','',x.frequency));card.append(make('p','',x.published_assignment));card.append(make('p','', 'Evidence clue: '+x.marker));card.append(make('p','', 'Confidence: '+x.confidence));host.append(card);});}
