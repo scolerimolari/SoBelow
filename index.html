@@ -847,7 +847,11 @@ a{color:#8db8d9}
     const q=r.archive_audit_summary,counts=q.unique_media_kind_counts||{};
     parts.append(node('p','dt5-next',q.record_pages_individually_checked+'/'+q.deposits_total+' deposits checked · '+q.file_manifests_downloaded+' manifests · '+q.crosswalk_manifests_parsed+' crosswalks recovered'));
     parts.append(node('p','dt5-next',(q.crosswalk_file_entries||0).toLocaleString()+' file records · '+(q.unique_media_items||0).toLocaleString()+' unique items · '+(counts.photograph||0).toLocaleString()+' photos · '+(counts.drawing||0)+' drawings · '+(counts.document||0)+' documents'));
-    parts.append(node('p','dt5-next','Open Context document metadata: '+(q.open_context_item_metadata_retrieved||0)+'/'+(q.open_context_item_metadata_attempted||0)+' retrieved. Original media files not yet downloaded or ingested.'));
+    parts.append(node('p','dt5-next','Open Context item metadata: '+(q.open_context_item_metadata_retrieved||0)+'/'+(q.open_context_item_metadata_attempted||0)+' retrieved · '+(q.source_binary_files_downloaded||0)+' original files ingested · '+(q.preview_files_downloaded||0)+' previews downloaded. Remaining archive media is not bulk-downloaded.'));
+    parts.append(node('p','dt5-next','Important: ARCE drawings use a local Sphinx grid, not UTM. The local vertical datum needs +9.331 m for an approximate sea-level tie. Do not overlay it directly on the current UTM survey layer.'));
+    const keyDrawings=node('p','dt5-next','Priority drawings: ');
+    [['Water-table profile d-gen-040','https://opencontext.org/media/554c2a1d-b690-46ee-b6c2-932b93b85c81'],['Geological map d-gen-047','https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52'],['North elevation d-gen-006','https://opencontext.org/media/efec05fe-e741-4156-9450-d06d6a3e86dc']].forEach((v,i)=>{if(i)keyDrawings.append(document.createTextNode(' · '));const a=node('a','',v[0]);a.href=v[1];a.target='_blank';a.rel='noopener noreferrer';keyDrawings.append(a);});
+    parts.append(keyDrawings);
     const resources=node('p','dt5-next','Research files: ');
     [['File inventory','./data/arce-sphinx-file-inventory.json'],['Document index','./data/arce-sphinx-research-index.json'],['Full audit and survey datums','./data/arce-sphinx-archive-audit.json']].forEach((v,i)=>{if(i)resources.append(document.createTextNode(' · '));const a=node('a','',v[0]);a.href=v[1];a.target='_blank';a.rel='noopener noreferrer';resources.append(a);});
     parts.append(resources);
