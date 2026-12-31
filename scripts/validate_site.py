@@ -396,6 +396,16 @@ try:
         errors.append("DT-GIZA-25 must contain all seven published block types")
     if core.get("archive", {}).get("reported_block_count") != 173:
         errors.append("DT-GIZA-25 reported block count must be 173")
+    count_scope = core.get("archive", {}).get("count_scope", {})
+    if "Sphinx Temple" not in count_scope.get("applies_to", "") or "not mean" not in count_scope.get("does_not_mean", ""):
+        errors.append("DT-GIZA-26: 173-block count must be scoped to the Sphinx Temple study only")
+    if "no combined count" not in count_scope.get("later_mapping", "").lower():
+        errors.append("DT-GIZA-26: later two-temple remapping must not be assigned an invented total")
+    numbering = core.get("archive", {}).get("bed_numbering_warning", {})
+    if numbering.get("status") != "two-numbering-systems-must-not-be-mixed":
+        errors.append("DT-GIZA-26: Aigner/Gauri bed numbering distinction missing")
+    if core.get("archive", {}).get("primary_report_status") != "cited-as-report-on-file-at-AERA; not recovered in this project":
+        errors.append("DT-GIZA-26: Aigner 1980 report recovery status must remain explicit")
     if core.get("archive", {}).get("block_level_original_dataset_recovered") is not False:
         errors.append("DT-GIZA-25 must not claim recovery of the original block-level dataset")
     guards = core.get("guardrails", {})
