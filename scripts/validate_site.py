@@ -314,6 +314,19 @@ try:
 except (json.JSONDecodeError, OSError, KeyError, TypeError) as exc:
     errors.append(f"ARCE Sphinx spatial control validation failed: {exc}")
 
+try:
+    registration = json.loads((ROOT / "data" / "arce-sphinx-registration-audit.json").read_text(encoding="utf-8"))
+    if registration.get("transformation_performed") is not False:
+        errors.append("ARCE registration audit: readiness audit must not perform a coordinate transform")
+    if registration.get("status") == "ready-for-independent-fit":
+        if registration.get("fit_controls", 0) < 3 or registration.get("independent_checkpoints", 0) < 1:
+            errors.append("ARCE registration audit: ready status requires three fit controls and one independent checkpoint")
+    if registration.get("status") == "blocked-no-defensible-transform" and not registration.get("blockers"):
+        errors.append("ARCE registration audit: blocked status must explain its blockers")
+    print(f"Checked DT-GIZA-21 registration gate: {registration.get('valid_shared_controls', 0)} controls, {registration.get('independent_checkpoints', 0)} checkpoints, {registration.get('status')}")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"ARCE registration audit missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
