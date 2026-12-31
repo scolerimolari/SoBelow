@@ -437,9 +437,16 @@ def main():
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     INVENTORY_PATH.write_text(json.dumps({"generated_utc": now, "project_uri": "http://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
                                          "license": "https://creativecommons.org/licenses/by/4.0/", "files": inventory}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for all archive documents and twelve selected drawings; hits are leads, not verified subject identifications.",
+    document_metadata_records = [{
+        "part": x["part"], "filename": x["filename"], "kind": x["kind"],
+        "open_context_uri": x.get("open_context_uri"),
+        "open_context_metadata_status": x.get("open_context_metadata_status"),
+        "search_text": x.get("open_context_search_text", "")[:12000]
+    } for x in targets if x["kind"] == "document" and x.get("open_context_metadata_status") == "retrieved"]
+    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Full metadata text search across every recovered archive document; targeted metadata for selected drawings; keyword hits remain leads, not verified subject identifications.",
                                         "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
                                         "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
+                                        "document_metadata_records": document_metadata_records,
                                         "candidates": candidates, "downloaded_assets": downloaded_assets}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records; %d unique media (%s); Open Context metadata %d/%d targeted records; selected original drawings and previews retrieved." %
           (manifest_ok, crosswalk_ok, len(inventory), unique_media_count, unique_kind_counts, metadata_ok, len(targets)))
