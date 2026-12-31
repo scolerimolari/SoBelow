@@ -300,6 +300,22 @@ a{color:#8db8d9}
 #dtCombinedGeometryPanel .dt-cg-status{font-size:11px;color:#dfc276}
 @media(max-width:600px){#dtCombinedGeometryPanel .dt-cg-controls{flex-direction:column}}
 </style>
+<style id="dt4-feasibility-bench-css">
+#dt4FeasibilityBench{margin:14px 0;padding:14px;border:1px solid #a9853d;border-radius:9px;background:#101a26;color:#e7ddc8}
+#dt4FeasibilityBench h3{margin:0 0 7px;color:#dfc276;font:700 19px Georgia,serif}
+#dt4FeasibilityBench p{font-size:12px;line-height:1.55;color:#c9bea5}
+#dt4FeasibilityBench .dt4-site-context{padding:10px;margin:10px 0;background:#18283a;border-left:3px solid #dfc276;font-size:12px;line-height:1.5}
+#dt4FeasibilityBench .dt4-bench-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#dt4FeasibilityBench button{background:#14253a;color:#e9e0ce;border:1px solid #78643e;border-radius:6px;padding:8px 10px;font:inherit;font-size:12px}
+#dt4FeasibilityBench button[aria-pressed=true]{background:#174a78;border-color:#dfc276;color:#f4dfaa}
+#dt4FeasibilityBench .dt4-bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#dt4FeasibilityBench label{display:block;font-size:11px;color:#dfc276;font-weight:700}
+#dt4FeasibilityBench input,#dt4FeasibilityBench select{width:100%;margin-top:4px;padding:9px;border-radius:5px;border:1px solid #a9853d;background:#e7d8b2;color:#302719;font:inherit}
+#dt4FeasibilityBench .dt4-bench-result{margin-top:10px;padding:11px;border:1px solid #52657a;border-radius:7px;background:#142235;font-size:13px;line-height:1.55}
+#dt4FeasibilityBench .dt4-bench-result b{color:#f0d58d}
+#dt4FeasibilityBench .dt4-bench-warning{padding:9px;background:#211e18;border-left:3px solid #b98b48}
+@media(max-width:560px){#dt4FeasibilityBench .dt4-bench-grid{grid-template-columns:1fr}}
+</style>
 </head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -679,6 +695,19 @@ a{color:#8db8d9}
    <button type="button" data-dt4="materials" aria-pressed="false">Stone &amp; materials</button>
   </div>
   <div id="dt4Inspector" aria-live="polite"></div>
+  <div id="dt4FeasibilityBench" class="dt4-bench">
+ <h3>Site-grounded feasibility bench</h3>
+ <p>Use published Giza material ranges as starting points, then change the assumptions. These calculations test physical plausibility; they do not show that a process existed at Giza.</p>
+ <div id="dt4SiteContext" class="dt4-site-context">Loading the published site conditions…</div>
+ <div class="dt4-bench-tabs" role="group" aria-label="Choose a calculation">
+  <button type="button" data-dt4-bench="electrical" aria-pressed="true">Electrical</button>
+  <button type="button" data-dt4-bench="hydraulic" aria-pressed="false">Water power</button>
+  <button type="button" data-dt4-bench="chemical" aria-pressed="false">Chemical mass</button>
+  <button type="button" data-dt4-bench="materials" aria-pressed="false">Stone work</button>
+ </div>
+ <div id="dt4BenchPanel" aria-live="polite"></div>
+ <p class="dt4-bench-warning"><b>Interpretation rule:</b> only the resistivity ranges come from the 2019 Giza study. Lengths, areas, voltage, flow, force, time and material quantities are scenario assumptions unless a source is attached. Groundwater elevation is not hydraulic head. No ancient device is assumed.</p>
+</div>
   <div class="dt4-gate"><b>Evidence gate for any positive conclusion</b><br>Require (1) a specific physical signature, (2) secure archaeological context and dating, (3) a spatial relationship predicted in advance, (4) independent measurement by more than one method, (5) a viable energy/material/waste balance, and (6) a competing natural or conventional explanation that fits the data less well. If one of these is missing, report the gap rather than upgrading the claim.</div>
   <div class="dt4-cell">
    <h3>Cross-disciplinary research sequence</h3>
@@ -699,6 +728,52 @@ a{color:#8db8d9}
   </p>
  </div>
 </section>
+<script id="dt4-feasibility-bench-engine">
+(()=>{
+ const root=document.getElementById('dt4FeasibilityBench');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const panel=root.querySelector('#dt4BenchPanel'),context=root.querySelector('#dt4SiteContext'),tabs=[...root.querySelectorAll('[data-dt4-bench]')];
+ let site=null,mode='electrical';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const num=id=>{const v=Number(root.querySelector('#'+id)?.value);return Number.isFinite(v)?v:0;};
+ const fmt=(v,u='')=>Number.isFinite(v)?(Math.abs(v)>=1000?v.toLocaleString('en-GB',{maximumFractionDigits:2}):v.toLocaleString('en-GB',{maximumFractionDigits:4}))+(u?' '+u:''):'—';
+ const field=(id,label,value,step='any',min='0')=>'<label>'+label+'<input id="'+id+'" type="number" min="'+min+'" step="'+step+'" value="'+value+'"></label>';
+ function render(){
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dt4Bench===mode)));
+  if(mode==='electrical'){
+   panel.innerHTML='<div class="dt4-bench-grid"><label>Published material baseline<select id="eMaterial"><option value="aquifer">Aquifer · 40–80 Ω·m</option><option value="saturated">Deeper saturated layer · 50–100 Ω·m</option></select></label>'+field('eLength','Assumed path length (m)',10,'0.1','0.01')+field('eArea','Assumed cross-section (m²)',1,'0.01','0.0001')+field('eVoltage','Assumed applied voltage (V)',100,'1','0')+field('eTime','Pulse duration (seconds)',1,'0.01','0')+'</div><div class="dt4-bench-result" id="eResult"></div><p>Calculation: resistance = resistivity × length ÷ cross-section. Current and heat loss are then estimated using Ohm’s law. This treats the selected bulk resistivity as uniform, which real rock is not.</p>';
+  }else if(mode==='hydraulic'){
+   panel.innerHTML='<div class="dt4-bench-grid">'+field('hHead','Measured hydraulic head difference (m)',1,'0.1','0')+field('hFlow','Flow rate (litres/second)',1,'0.1','0')+field('hTime','Operating time (hours)',1,'0.1','0')+field('hEff','Assumed efficiency (%)',50,'1','0')+'</div><div class="dt4-bench-result" id="hResult"></div><p>Calculation: water power = density × gravity × flow × head. Head means the measured energy-height difference between source and outlet — it is not the published groundwater elevation.</p>';
+  }else if(mode==='chemical'){
+   panel.innerHTML='<div class="dt4-bench-grid">'+field('cInput','Total input mass (kg)',100,'0.1','0.001')+field('cProduct','Recovered product mass (kg)',96,'0.1','0')+field('cByproduct','Measured by-products (kg)',2,'0.1','0')+field('cResidue','Measured residue / waste (kg)',1,'0.1','0')+'</div><div class="dt4-bench-result" id="cResult"></div><p>This is a mass-accounting check only. It does not identify a reaction or show that a chemical process took place. A real test needs identified materials, reaction products, dates and contamination controls.</p>';
+  }else{
+   panel.innerHTML='<div class="dt4-bench-grid">'+field('mForce','Applied force (kN)',10,'0.1','0')+field('mDistance','Tool travel / displacement (m)',0.5,'0.01','0')+field('mTime','Working time (seconds)',60,'1','0.1')+field('mVolume','Material removed (m³)',0.01,'0.001','0.000001')+'</div><div class="dt4-bench-result" id="mResult"></div><p>Calculation: work = force × distance. This is a simplified mechanical-work estimate; real stone removal also depends on fracture, tool geometry, abrasion, efficiency and waste.</p>';
+  }
+  panel.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));
+  calculate();
+ }
+ function calculate(){
+  if(mode==='electrical'){
+   const type=panel.querySelector('#eMaterial')?.value||'aquifer';
+   const r=type==='aquifer'?site?.resistivity_ohm_m?.aquifer:site?.resistivity_ohm_m?.deeper_saturated;
+   const rho=r?(r.min+r.max)/2:60,L=num('eLength'),A=num('eArea'),V=num('eVoltage'),t=num('eTime');
+   const R=A>0?rho*L/A:NaN,I=R>0?V/R:NaN,P=R>0?V*V/R:NaN,E=P*t;
+   const el=panel.querySelector('#eResult');if(el)el.innerHTML='<b>Scenario result</b><br>Assumed bulk resistivity: '+fmt(rho,'Ω·m')+'<br>Estimated resistance: '+fmt(R,'Ω')+'<br>Current: '+fmt(I,'A')+'<br>Power dissipated: '+fmt(P,'W')+'<br>Energy over the pulse: '+fmt(E,'J')+'<br><small>This is a uniform-material calculation, not a measured Giza circuit. Real conductivity varies with moisture, clay, fractures, direction and contact resistance.</small>';
+  }else if(mode==='hydraulic'){
+   const H=num('hHead'),Q=num('hFlow')/1000,t=num('hTime')*3600,eff=num('hEff')/100;
+   const P=1000*9.80665*Q*H,E=P*t*eff;
+   const el=panel.querySelector('#hResult');if(el)el.innerHTML='<b>Scenario result</b><br>Hydraulic power before losses: '+fmt(P,'W')+'<br>Useful power at assumed efficiency: '+fmt(P*eff,'W')+'<br>Useful energy over operating time: '+fmt(E/1000,'kJ')+' ('+fmt(E/3600000,'kWh')+')<br><small>Head and flow must be measured at a real inlet/outlet. Groundwater elevation alone cannot supply either value.</small>';
+  }else if(mode==='chemical'){
+   const input=num('cInput'),output=num('cProduct')+num('cByproduct')+num('cResidue'),closure=input>0?100*output/input:NaN,diff=input-output;
+   const el=panel.querySelector('#cResult');if(el)el.innerHTML='<b>Scenario result</b><br>Mass accounted for: '+fmt(output,'kg')+' of '+fmt(input,'kg')+'<br>Mass closure: '+fmt(closure,'%')+'<br>Unaccounted mass: '+fmt(diff,'kg')+'<br><small>A closure near 100% is a bookkeeping check, not proof of a reaction. Include gases, water, deposits and sampling losses in a real balance.</small>';
+  }else{
+   const F=num('mForce')*1000,d=num('mDistance'),t=num('mTime'),v=num('mVolume'),W=F*d,P=t>0?W/t:NaN,specific=v>0?W/3600000/v:NaN;
+   const el=panel.querySelector('#mResult');if(el)el.innerHTML='<b>Scenario result</b><br>Mechanical work: '+fmt(W/1000,'kJ')+'<br>Average power: '+fmt(P,'W')+'<br>Work per removed volume: '+fmt(specific,'kWh/m³')+'<br><small>All inputs are assumptions until measured against a documented tool, workpiece and removal volume.</small>';
+  }
+ }
+ tabs.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.dt4Bench;render();}));
+ fetch('./data/giza-site-constraints.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{site=d;context.innerHTML='<b>Published site baseline · Sharafeldin et al. (2019)</b><br>Aquifer resistivity: '+esc(d.resistivity_ohm_m.aquifer.min)+'–'+esc(d.resistivity_ohm_m.aquifer.max)+' Ω·m. Deeper saturated layer: '+esc(d.resistivity_ohm_m.deeper_saturated.min)+'–'+esc(d.resistivity_ohm_m.deeper_saturated.max)+' Ω·m. The study also interprets three broad layers and groundwater elevations around 14.5–17 m across much of the area. These are 2016 survey interpretations, not current monitoring data. <a href="./data/giza-site-constraints.json" target="_blank" rel="noopener noreferrer">View source values</a>.';render();}).catch(e=>{context.textContent='Published site baseline could not be loaded: '+e.message;render();});
+})();
+</script>
 <script id="sobelow-stage4-mechanism-engine">
 (function(){
  const host=document.getElementById('stage4Mechanisms');if(!host)return;
@@ -719,7 +794,7 @@ a{color:#8db8d9}
  <div class="eyebrow">DEEP TIME · STAGE 5</div>
  <h2>Giza data acquisition &amp; verification</h2>
  <p class="sub">Move from promising references to traceable, testable source data. This is an acquisition ledger, not a claim that every archive has been downloaded. Each record states what is actually available, what is already in SoBelow, what remains missing and the next practical step.</p>
- <div class="dt5-stats"><div><b>9</b><span>catalogued source records</span></div><div><b>2</b><span>existing derived references in app</span></div><div><b>0</b><span>raw survey packages claimed as imported</span></div><div><b>2</b><span>coordinate reference roles defined</span></div></div>
+ <div class="dt5-stats"><div><b>11</b><span>catalogued source records</span></div><div><b>2</b><span>existing derived references in app</span></div><div><b>0</b><span>raw survey packages claimed as imported</span></div><div><b>2</b><span>coordinate reference roles defined</span></div></div>
  <div class="dt5-controls">
   <label class="dt5-search-label" for="dt5Search">Find a dataset or source</label>
   <input id="dt5Search" type="search" placeholder="Try: Sphinx, laser scan, geology, ERI…" autocomplete="off">
@@ -753,7 +828,7 @@ a{color:#8db8d9}
  const buttons=[...document.querySelectorAll('[data-dt5-filter]')];
  let records=[],filter='all';
  const statusLabel={'partially-in-app':'Partly represented in app','request-or-locate-data':'Access route to establish','download-route-identified':'Public download route identified','archive-identified-not-ingested':'Archive identified · not ingested','report-only':'Published report only','digitised-reference-only':'Approximate digitised reference','reference-only':'Methods reference only'};
- const priority=new Set(['DT-DATA-001','DT-DATA-002','DT-DATA-003','DT-DATA-006','DT-DATA-007','DT-DATA-008']);
+ const priority=new Set(['DT-DATA-001','DT-DATA-002','DT-DATA-003','DT-DATA-006','DT-DATA-007','DT-DATA-008','DT-DATA-010','DT-DATA-011']);
  function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function render(){
   const q=search.value.trim().toLowerCase();
