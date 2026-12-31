@@ -17,7 +17,7 @@ targets = [
     {"id": "d-st-010", "temple": "Sphinx Temple", "role": "north colonnade masonry exposure", "filename": "d-st-010-preview.jpg", "kind": "preview"},
     {"id": "d-st-014", "temple": "Sphinx Temple", "role": "north colonnade masonry plan/exposure drawing", "filename": "d-st-014.tif", "kind": "original"},
     {"id": "d-st-014-preview", "temple": "Sphinx Temple", "role": "mobile preview of d-st-014", "filename": "d-st-014-preview.jpg", "kind": "preview"},
-    {"id": "d-kvt-006", "temple": "Khafre Valley Temple", "role": "temple plan with numbered masonry units", "filename": "d-kvt-006.tif", "kind": "original"},
+    {"id": "d-kvt-006", "temple": "Khafre Valley Temple", "role": "temple plan showing stone boundaries and labelled level values", "filename": "d-kvt-006.tif", "kind": "original"},
     {"id": "d-kvt-006-preview", "temple": "Khafre Valley Temple", "role": "mobile preview of d-kvt-006", "filename": "d-kvt-006-preview.jpg", "kind": "preview"},
     {"id": "d-kvt-007", "temple": "Khafre Valley Temple", "role": "temple plan with numbered masonry units", "filename": "d-kvt-007.tif", "kind": "original"},
     {"id": "d-kvt-007-preview", "temple": "Khafre Valley Temple", "role": "mobile preview of d-kvt-007", "filename": "d-kvt-007-preview.jpg", "kind": "preview"}
