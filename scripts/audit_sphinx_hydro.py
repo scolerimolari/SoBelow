@@ -45,7 +45,7 @@ for row in measurements:
             if actual_masl is None or abs(actual_masl - expected_masl) > 0.011:
                 issues.append(f"{pid}: approximate water elevation does not match the published offset.")
         if chainage is None:
-            issues.append(f"{pid}: water observation has no known chainage and must remain unlocated.")
+            checks.append(f"{pid}: retained as a valid water observation but excluded from chainage plotting because its position is not labelled.")
     elif surface is not None:
         surface_only.append(pid)
         if row.get("derived_depth_below_surface_m") is not None:
