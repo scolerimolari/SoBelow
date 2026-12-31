@@ -27,7 +27,7 @@ spatial=data.get("spatial_data_status",{})
 for key in ("original_block_map_recovered","original_block_schedule_recovered","individual_block_coordinates_available","quarry_face_registered_to_modern_survey","spatial_overlay_performed"):
     if spatial.get(key) is not False: errors.append(f"Spatial limitation {key} must remain false.")
 if errors:
-    print("\\n".join(errors)); raise SystemExit(1)
+    print("\n".join(errors)); raise SystemExit(1)
 report={
  "dataset_id":"SOBELOW-DT-GIZA-25-AUDIT","version":"1.0.0",
  "status":"core-block-evidence-register-validated",
@@ -38,5 +38,5 @@ report={
  "spatial_overlay_performed":False,
  "issues":[]
 }
-(ROOT/"data"/"sphinx-core-block-provenance-audit.json").write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+(ROOT/"data"/"sphinx-core-block-provenance-audit.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 print("DT-GIZA-25 validated: 173 reported blocks; A-G synthesis; primary block logs not yet recovered.")
