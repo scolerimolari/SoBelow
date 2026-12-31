@@ -827,15 +827,15 @@ a{color:#8db8d9}
  if(!host||!search)return;
  const buttons=[...document.querySelectorAll('[data-dt5-filter]')];
  let records=[],filter='all';
- const statusLabel={'partially-in-app':'Partly represented in app','request-or-locate-data':'Access route to establish','download-route-identified':'Public download route identified','archive-identified-not-ingested':'Archive identified · not ingested','report-only':'Published report only','digitised-reference-only':'Approximate digitised reference','reference-only':'Methods reference only'};
+ const statusLabel={'partially-in-app':'Partly represented in app','request-or-locate-data':'Access route to establish','download-route-identified':'Public download route identified','archive-identified-not-ingested':'Archive identified · not ingested','archive-files-identified-not-ingested':'Archive files located · not ingested','report-only':'Published report only','digitised-reference-only':'Approximate digitised reference','reference-only':'Methods reference only'};
  const priority=new Set(['DT-DATA-001','DT-DATA-002','DT-DATA-003','DT-DATA-006','DT-DATA-007','DT-DATA-008','DT-DATA-010','DT-DATA-011','DT-DATA-012']);
  function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function render(){
   const q=search.value.trim().toLowerCase();
   const shown=records.filter(r=>{
-   const hay=[r.id,r.title,r.theme,r.kind,r.source,r.limitations,r.next_step].join(' ').toLowerCase();
+   const hay=[r.id,r.title,r.theme,r.kind,r.source,r.limitations,r.next_step,(r.archive_parts||[]).map(x=>x.label+' '+x.doi).join(' ')].join(' ').toLowerCase();
    const match=!q||hay.includes(q);
-   const pass=filter==='all'||(filter==='priority'&&priority.has(r.id))||(filter==='available'&&['download-route-identified','archive-identified-not-ingested','report-only'].includes(r.status))||(filter==='inapp'&&r.in_app);
+   const pass=filter==='all'||(filter==='priority'&&priority.has(r.id))||(filter==='available'&&['download-route-identified','archive-identified-not-ingested','archive-files-identified-not-ingested','report-only'].includes(r.status))||(filter==='inapp'&&r.in_app);
    return match&&pass;
   });
   host.replaceChildren();
@@ -843,7 +843,7 @@ a{color:#8db8d9}
   shown.forEach(r=>{
    const card=node('article','dt5-record'),meta=node('div','dt5-meta',r.id+' · '+r.theme+' · '+r.year),title=node('h3','',r.title),badge=node('span','dt5-status',statusLabel[r.status]||r.status),kind=node('p','',r.kind),source=node('p','',r.source),limit=node('p','',r.limitations),next=node('p','dt5-next','Next: '+r.next_step),link=node('a','', 'Open source record');
    link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';
-   card.append(meta,title,badge,kind,source,limit,next,link);host.append(card);
+   card.append(meta,title,badge,kind,source,limit,next,link);if(Array.isArray(r.archive_parts)&&r.archive_parts.length){const parts=node('div','dt5-archive-parts');parts.append(node('strong','','Archive file deposits:'));const list=node('ul','','');r.archive_parts.forEach(x=>{const li=node('li','',''),a=node('a','',x.label+' · DOI '+x.doi);a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);});parts.append(list);card.append(parts);}host.append(card);
   });
  }
  buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.dt5Filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
