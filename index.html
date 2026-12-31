@@ -748,7 +748,7 @@ a{color:#8db8d9}
   }else{
    panel.innerHTML='<div class="dt4-bench-grid">'+field('mForce','Applied force (kN)',10,'0.1','0')+field('mDistance','Tool travel / displacement (m)',0.5,'0.01','0')+field('mTime','Working time (seconds)',60,'1','0.1')+field('mVolume','Material removed (m³)',0.01,'0.001','0.000001')+'</div><div class="dt4-bench-result" id="mResult"></div><p>Calculation: work = force × distance. This is a simplified mechanical-work estimate; real stone removal also depends on fracture, tool geometry, abrasion, efficiency and waste.</p>';
   }
-  panel.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));
+  panel.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',calculate);el.addEventListener('change',calculate);});
   calculate();
  }
  function calculate(){
@@ -759,7 +759,7 @@ a{color:#8db8d9}
    const R=A>0?rho*L/A:NaN,I=R>0?V/R:NaN,P=R>0?V*V/R:NaN,E=P*t;
    const el=panel.querySelector('#eResult');if(el)el.innerHTML='<b>Scenario result</b><br>Assumed bulk resistivity: '+fmt(rho,'Ω·m')+'<br>Estimated resistance: '+fmt(R,'Ω')+'<br>Current: '+fmt(I,'A')+'<br>Power dissipated: '+fmt(P,'W')+'<br>Energy over the pulse: '+fmt(E,'J')+'<br><small>This is a uniform-material calculation, not a measured Giza circuit. Real conductivity varies with moisture, clay, fractures, direction and contact resistance.</small>';
   }else if(mode==='hydraulic'){
-   const H=num('hHead'),Q=num('hFlow')/1000,t=num('hTime')*3600,eff=num('hEff')/100;
+   const H=num('hHead'),Q=num('hFlow')/1000,t=num('hTime')*3600,eff=Math.max(0,Math.min(1,num('hEff')/100));
    const P=1000*9.80665*Q*H,E=P*t*eff;
    const el=panel.querySelector('#hResult');if(el)el.innerHTML='<b>Scenario result</b><br>Hydraulic power before losses: '+fmt(P,'W')+'<br>Useful power at assumed efficiency: '+fmt(P*eff,'W')+'<br>Useful energy over operating time: '+fmt(E/1000,'kJ')+' ('+fmt(E/3600000,'kWh')+')<br><small>Head and flow must be measured at a real inlet/outlet. Groundwater elevation alone cannot supply either value.</small>';
   }else if(mode==='chemical'){
