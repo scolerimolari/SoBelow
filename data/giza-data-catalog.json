@@ -231,11 +231,11 @@
       "url": "https://aeraweb.org/arce-sphinx-project-1979-1983-archive/",
       "year": 1982,
       "spatial_reference": "Separate ARCE Sphinx local grid; local vertical datum with published +9.331 m tie to mean sea level. Do not merge with GPMP/UTM without common control.",
-      "availability": "Original d-gen-040 TIFF (Figure 1.8) identified and selected for recovery from Open Context; local vertical datum and metadata confirmed.",
-      "status": "profile-original-drawing-recovered-values-not-transcribed",
+      "availability": "Original d-gen-040 TIFF recovered from Zenodo-linked Open Context archive; MD5 checksum verified; four water-level readings transcribed into data/arce-sphinx-water-table-profile.json.",
+      "status": "digitised-reference-only",
       "in_app": false,
-      "limitations": "The 1983 d-gen-040 drawing is an east-west profile showing water-table measurements from indicated points. It uses the local Sphinx arbitrary vertical datum; add 9.331 m for an approximate sea-level tie. Raw point values and station positions have not yet been digitised. The map's horizontal position in Open Context is an inferred point for the media item, not georeferencing control for the drawing.",
-      "next_step": "Digitise each water-table point from the recovered original d-gen-040 TIFF. Record station position, local elevation, point label and uncertainty; apply the +9.331 m vertical tie; preserve local horizontal grid coordinates until shared survey controls establish a transformation."
+      "limitations": "The four water-level readings are transcribed from the 1983 Figure 1.8 drawing of measurements made during 1981–82. The local vertical datum requires +9.331 m for approximate mean-sea-level elevations. Measurement uncertainty is not stated. Horizontal positions are relative profile distances, not georeferenced UTM coordinates. Two additional drill/excavation points show surface elevations but no water-level reading.",
+      "next_step": "Establish control points to transform the local Sphinx grid into EPSG:32636; compare the historic profile with the 2016 geophysical interpretation without treating them as a continuous time series."
     },
     {
       "id": "DT-DATA-011",
