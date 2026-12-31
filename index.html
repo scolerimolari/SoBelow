@@ -850,6 +850,12 @@ a{color:#8db8d9}
    <div class="sc-cell"><b>Control points</b><span id="scControlStatus" class="sc-status">Loading register…</span><p id="scControlText">Checking independently verified shared controls.</p></div>
    <div class="sc-cell"><b>Geological drawing d-gen-047</b><span id="scGeologyStatus" class="sc-status">Loading register…</span><p id="scGeologyText">Checking original drawing availability.</p><a href="https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52" target="_blank" rel="noopener noreferrer">Open archive drawing record</a> · <a href="./data/arce-sphinx-recovered/d-gen-047.tif" target="_blank" rel="noopener noreferrer">Open recovered original TIFF</a> · <a href="https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_sphinx_1992.pdf#page=12" target="_blank" rel="noopener noreferrer">Read 1992 survey account</a></div>
   </div>
+  <div id="dt22HydroPanel" class="dt22-hydro" role="status" aria-live="polite">
+   <div class="dt22-hydro-head"><b>DT–GIZA–22 · HYDROGEOLOGICAL EVIDENCE AUDIT</b><span id="dt22Status">AUDIT LOADING</span></div>
+   <div class="dt22-hydro-metrics"><div><b id="dt22Water">—</b><span>Labelled water observations</span></div><div><b id="dt22Chainage">—</b><span>Known profile positions</span></div><div><b id="dt22Overlap">—</b><span>Broad range comparison</span></div></div>
+   <p id="dt22Summary">Checking the transcription, arithmetic and limits of the historical drawing.</p>
+   <details><summary>What does this comparison actually tell us?</summary><p id="dt22Interpretation">Loading interpretation limits…</p></details>
+  </div>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
   <div class="sc-legend"><span><i class="sc-key"></i>Water level</span><span><i class="sc-key surface"></i>Ground/surface elevation</span></div>
@@ -2519,5 +2525,29 @@ fetch('./data/arce-sphinx-registration-audit.json',{cache:'no-store'}).then(r=>{
  put('dt21Profiles',d.survey_geometry?.total_profiles??'—');
  const list=$('dt21Blockers');if(list){list.replaceChildren();(d.blockers||[]).forEach(v=>{const li=document.createElement('li');li.textContent=v;list.appendChild(li);});if(!d.blockers?.length){const li=document.createElement('li');li.textContent='Minimum registration inputs are present; transformation fitting and residual review are the next separate step.';list.appendChild(li);}}
 }).catch(e=>{put('dt21Status','AUDIT UNAVAILABLE');put('dt21Summary','Registration readiness could not be checked: '+e.message);});
+})();
+</script>
+
+<style id="dt22-hydro-styles">
+#sphinxControlRegister .dt22-hydro{margin:12px 0;padding:12px;border:1px solid #526b7c;border-radius:11px;background:linear-gradient(145deg,#0d1924,#17140e);font-size:12px;line-height:1.5}
+#sphinxControlRegister .dt22-hydro-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#dfbd72;font-size:11px;letter-spacing:.035em}
+#sphinxControlRegister .dt22-hydro-head span{border:1px solid #53788b;border-radius:99px;padding:3px 8px;color:#9fc9dc}
+#sphinxControlRegister .dt22-hydro-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#sphinxControlRegister .dt22-hydro-metrics>div{padding:9px;background:#080f18;border:1px solid #394d61;border-radius:8px;min-width:0}
+#sphinxControlRegister .dt22-hydro-metrics b{display:block;font-size:19px;color:#dfbd72}
+#sphinxControlRegister .dt22-hydro-metrics span{display:block;color:#a5b5a2;font-size:10px}
+#sphinxControlRegister .dt22-hydro details{margin-top:7px}
+#sphinxControlRegister .dt22-hydro summary{color:#9fc9dc;cursor:pointer}
+@media(max-width:480px){#sphinxControlRegister .dt22-hydro{padding:9px}#sphinxControlRegister .dt22-hydro-metrics{gap:5px}#sphinxControlRegister .dt22-hydro-metrics>div{padding:7px}#sphinxControlRegister .dt22-hydro-metrics b{font-size:17px}}
+</style>
+<script id="dt22-hydro-loader">
+(()=>{const $=id=>document.getElementById(id);const put=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+fetch('./data/arce-sphinx-hydro-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Hydro audit HTTP '+r.status);return r.json();}).then(d=>{
+ put('dt22Status',d.status==='checks-passed-with-source-limitations'?'SOURCE CHECKS PASSED':'REVIEW REQUIRED');
+ put('dt22Water',d.water_level_observations??'—');put('dt22Chainage',d.known_chainage_count??'—');
+ put('dt22Overlap',d.broad_numeric_range_overlap===true?'YES · BROAD':d.broad_numeric_range_overlap===false?'NO':'N/A');
+ put('dt22Summary','Six source locations checked. Four have labelled water levels; '+(d.unlocated_water_observations||[]).length+' water observation(s) remain without a known position. No values were interpolated.');
+ put('dt22Interpretation',d.interpretation||'No interpretation supplied.');
+}).catch(e=>{put('dt22Status','AUDIT UNAVAILABLE');put('dt22Summary','Hydrogeological checks could not be loaded: '+e.message);});
 })();
 </script>
