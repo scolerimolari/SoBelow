@@ -16,6 +16,18 @@ The two faces inform one another, but a model result does not become evidence me
 3. **Spatial intelligence:** the 55 published ERI, shallow seismic-refraction and GPR acquisition paths are compared with manually digitised geology and fault traces. These crossings are approximate map relationships, not subsurface discoveries.
 4. **Mechanism feasibility:** electrical, hydraulic, chemical and materials hypotheses each have explicit predictions, discriminating tests, failure criteria and conventional/natural alternatives.
 
+5. **Sphinx spatial reconstruction:** the ARCE local grid, approximate vertical datum, recovered 1981–82 water-table profile and geological drawing provenance are recorded separately. The historical profile is plotted only against explicitly dimensioned relative chainage; the Sphinx grid is not transformed into UTM until independent shared controls and checkpoints are verified.
+
+## Current spatial reconstruction status
+
+- ARCE Sphinx local origin: E500/N3000, described relative to the Sphinx south forepaw and temple axis.
+- Orientation: magnetic north as read on 20 February 1978; do not treat this as modern grid north.
+- Horizontal registration: blocked. No independent shared control points or transformation parameters are currently verified.
+- Vertical tie: the published +9.331 m conversion is approximate; source measurement uncertainty is not stated.
+- Historical water profile: three labelled water-level observations have known relative chainage and are plotted as individual points. A fourth water-level observation is retained but not plotted because its cumulative chainage is unknown. No interpolation is applied.
+- Geological drawing d-gen-047: archive item identified, but its original file is not present in the current repository and has not been digitised or mapped.
+- Modern geophysical geometry: all 55 published acquisition paths remain in their UTM framework. The existing endpoint/length quality screen holds 20 paths out of proximity analysis; the remaining 35 are provisional, not survey-grade verified.
+
 ## Evidence and uncertainty
 
 The 2019 Giza geophysical paper reports 10 electrical resistivity imaging profiles, 26 shallow seismic-refraction profiles and 19 ground-penetrating radar profiles. Its primary focus is shallow groundwater and geotechnical hazard. The acquisition endpoints do not provide the full inversion sections or prove an engineered electrical, chemical or hydraulic system.
