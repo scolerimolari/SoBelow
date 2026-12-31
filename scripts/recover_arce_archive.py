@@ -237,6 +237,41 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         downloaded_assets = list(pool.map(download_selected, download_targets))
 
+    # Retrieve the published Open Context project geospatial records as a separate,
+    # provenance-preserving dataset. These are not assumed to be survey control.
+    gis_url = ("https://opencontext.org/query/.json?type=subjects"
+               "&proj=141e814a-ba2d-4560-879f-80f1afb019e9"
+               "&response=geo-record&rows=1000")
+    gis_path = DATA / "arce-sphinx-gis-records.geojson"
+    gis_audit = {"status": "not-retrieved", "query_url": gis_url,
+                 "feature_count": 0, "geometry_types": {},
+                 "note": "Open Context GIS records are contextual geometry, not automatically independent survey control."}
+    try:
+        gis_data, gis_raw = request_json(gis_url, OC_UA)
+        gis_features = gis_data.get("features", []) if isinstance(gis_data, dict) else []
+        if isinstance(gis_features, list) and gis_features:
+            geometry_types = Counter(
+                (f.get("geometry") or {}).get("type", "no-geometry")
+                for f in gis_features if isinstance(f, dict)
+            )
+            gis_path.write_bytes(gis_raw)
+            gis_audit.update({
+                "status": "retrieved",
+                "feature_count": len(gis_features),
+                "geometry_types": dict(geometry_types),
+                "bytes": len(gis_raw),
+                "output_path": "./data/arce-sphinx-gis-records.geojson",
+                "licence": "CC BY 4.0; verify record-level attribution and terms before reuse"
+            })
+        else:
+            gis_audit.update({"status": "retrieved-no-feature-collection",
+                              "response_keys": sorted(gis_data.keys()) if isinstance(gis_data, dict) else [],
+                              "bytes": len(gis_raw)})
+    except Exception as exc:
+        gis_audit.update({"status": "unavailable",
+                          "error": type(exc).__name__ + ": " + str(exc)[:300]})
+
+
     counts = Counter(x["kind"] for x in inventory)
     unique_keys = {(x["kind"], x["media_stem"]) for x in inventory}
     unique_kind_counts = dict(Counter(kind for kind, stem in unique_keys))
@@ -278,6 +313,7 @@ def main():
                "water_table_readings_transcribed": 4,
                "profile_asset_checksum_verified": next((x.get("checksum_verified") for x in downloaded_assets if x.get("filename") == "d-gen-040.tif"), False),
                "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
+               "open_context_gis": gis_audit,
                "published_archive_count_comparison": {"AERA_2017_report_slides": 3857,
                    "AERA_2017_report_black_and_white_photographs": 1740, "AERA_2017_report_total_photographic_items": 5597,
                    "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),
@@ -296,6 +332,7 @@ def main():
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OUTPUT_PATH.write_text(json.dumps({
         "generated_utc": now, "summary": summary, "deposits": deposits, "downloaded_assets": downloaded_assets,
+        "open_context_gis": gis_audit,
         "spatial_reference": {
             "horizontal_system": "Local ARCE Sphinx survey grid; no EPSG code assigned in the archive documentation.",
             "origin": "Intersection of grid lines N3000 and E500, defined at an arbitrary point 3.5 m in front of the Sphinx south forepaw, near the east-west centre axis of the Sphinx Temple.",
