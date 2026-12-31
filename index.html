@@ -884,6 +884,13 @@ a{color:#8db8d9}
    <details><summary>What remains uncertain?</summary><ul id="dt25Limits"><li>The original Aigner 1980 report, numbered block schedule and block-by-block plans have not yet been recovered into this project.</li><li>Types B and D are proposed to come from quarries near Khentkawes, not necessarily the Sphinx ditch.</li><li>Types E and G have tentative assignments; Type C is complicated by possible rebuilding.</li></ul></details>
    <p class="dt25-source"><b>Source:</b> Mark Lehner, Giza Plateau Mapping Project, Oriental Institute Annual Report 2016–17, pp. 100–105. <a href="https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Annual-Reports/2016-2017/AR-2016-2017-Giza-Plateau-Mapping.pdf" target="_blank" rel="noopener noreferrer">Read the published report</a> · <a href="https://arce.org/project/sphinx-mapping-digital-database/" target="_blank" rel="noopener noreferrer">ARCE archive overview</a>.</p>
   </div>
+  <section id="dt27PrimarySource" class="dt27-primary" aria-live="polite">
+   <div class="dt27-head"><b>DT–GIZA–27 · ORIGINAL SOURCE RECOVERY</b><span id="dt27Status">SCREENING PENDING</span></div>
+   <p id="dt27Summary">Searching the recovered ARCE archive catalogue for Thomas Aigner’s 1980 report and the original numbered temple-block records.</p>
+   <div class="dt27-counts"><div><b id="dt27Docs">—</b><span>Documents screened</span></div><div><b id="dt27Exact">—</b><span>Exact-title leads</span></div><div><b id="dt27Related">—</b><span>Related leads</span></div></div>
+   <p class="dt27-note">A catalogue match is only a lead. The original report and block schedule will not be marked recovered until the actual files are obtained and checked.</p>
+   <p class="dt27-links"><a href="https://aeraweb.org/arce-sphinx-project-1979-1983-archive/" target="_blank" rel="noopener noreferrer">AERA archive overview</a> · <a href="https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/Publications/Annual-Reports/2016-2017/AR-2016-2017-Giza-Plateau-Mapping.pdf" target="_blank" rel="noopener noreferrer">Lehner’s published account</a></p>
+  </section>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
   <div class="sc-legend"><span><i class="sc-key"></i>Water level</span><span><i class="sc-key surface"></i>Ground/surface elevation</span></div>
@@ -2411,6 +2418,33 @@ fetch('./data/sphinx-core-block-provenance.json',{cache:'no-store'}).then(r=>{if
 })();
 </script>
 
+
+<style id="dt27-primary-style">
+.dt27-primary{margin:12px 0;padding:12px;border:1px solid #a9853d;border-radius:10px;background:linear-gradient(145deg,#101923,#17140e);color:#e7ddc8}
+.dt27-head{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#dfbd72;font-size:11px;letter-spacing:.04em}
+.dt27-head span{border:1px solid #9a762e;border-radius:99px;padding:3px 8px}
+.dt27-primary p{font-size:12px;line-height:1.5;color:#c9bea5}
+.dt27-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.dt27-counts div{padding:9px;background:#14253a;border:1px solid #4b6d87;border-radius:6px}
+.dt27-counts b{display:block;color:#dfc276;font:700 20px Georgia,serif}
+.dt27-counts span{display:block;color:#c8bea5;font-size:10px;line-height:1.4}
+.dt27-note{border-left:2px solid #dfbd72;padding-left:9px}
+.dt27-links{font-size:10px;border-top:1px solid #65502d;padding-top:8px}
+.dt27-primary a{color:#dfbd72}
+@media(max-width:650px){.dt27-counts div{padding:7px}.dt27-counts b{font-size:18px}}
+</style>
+<script id="dt27-primary-loader">
+(()=>{const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+fetch('./data/sphinx-primary-source-acquisition-audit.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Primary-source audit HTTP '+r.status);return r.json();}).then(d=>{
+ if(d.status!=='metadata-screened-primary-report-not-recovered')throw Error('Audit status not passed');
+ put('dt27Status','METADATA SCREENED · REPORT NOT RECOVERED');
+ put('dt27Docs',d.screening.document_candidates_screened);
+ put('dt27Exact',d.screening.exact_title_candidates.length);
+ put('dt27Related',d.screening.related_aigner_core_block_candidates.length);
+ put('dt27Summary','The archive catalogue has been screened for Aigner’s 1980 report. '+d.screening.exact_title_candidates.length+' exact-title lead(s) and '+d.screening.related_aigner_core_block_candidates.length+' related lead(s) were identified. These are not verified copies; the original report and numbered block schedule remain unrecovered.');
+}).catch(e=>{put('dt27Status','SCREENING UNAVAILABLE');put('dt27Summary','The primary-source audit could not be loaded: '+e.message);});
+})();
+</script>
 </body></html>
 
 <!-- DT-GIZA-12 · Leaflet fullscreen control-stack correction -->
