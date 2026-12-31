@@ -389,6 +389,24 @@ except (json.JSONDecodeError, OSError, TypeError) as exc:
 
 
 try:
+    temple_drawings = json.loads((ROOT / "data" / "sphinx-temple-drawing-recovery-audit.json").read_text(encoding="utf-8"))
+    if temple_drawings.get("status") != "selected-temple-drawings-verified":
+        errors.append("DT-GIZA-28 temple drawing recovery audit did not pass")
+    if temple_drawings.get("original_tiff_count") != 3 or temple_drawings.get("browser_preview_count") != 3:
+        errors.append("DT-GIZA-28 requires three checksum-verified original temple drawings and three browser previews")
+    records = {x.get("id"): x for x in temple_drawings.get("records", [])}
+    for drawing_id in ("d-st-014", "d-kvt-006", "d-kvt-007"):
+        if records.get(drawing_id, {}).get("checksum_verified") is not True:
+            errors.append(f"DT-GIZA-28 {drawing_id}: original TIFF checksum is not verified")
+    for drawing_id in ("d-st-001", "d-st-006", "d-st-010"):
+        if records.get(drawing_id, {}).get("status") != "downloaded":
+            errors.append(f"DT-GIZA-28 {drawing_id}: browser preview is missing")
+    print(f"Checked DT-GIZA-28 temple drawings: {temple_drawings.get('original_tiff_count', 0)} verified originals, {temple_drawings.get('browser_preview_count', 0)} previews")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-28 temple drawing recovery audit missing or invalid: {exc}")
+
+
+try:
     acquisition = json.loads((ROOT / "data" / "sphinx-primary-source-acquisition-audit.json").read_text(encoding="utf-8"))
     if acquisition.get("status") != "metadata-screened-primary-report-not-recovered":
         errors.append("DT-GIZA-27 primary-source audit status is invalid")
