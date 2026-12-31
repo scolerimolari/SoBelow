@@ -2011,3 +2011,59 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
  button?.addEventListener('click',()=>{setTimeout(refresh,180);setTimeout(refresh,520);});
 })();
 </script>
+
+
+<style id="sobelow-integrated-gis-v1">
+#surveyAtlas .sobelow-integrated-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 10px;margin:0 0 7px;border:1px solid #a9853d;border-radius:7px;background:#101a26;color:#c9bea5;font-size:11px}
+#surveyAtlas .sobelow-integrated-status strong{color:#dfc276}
+#surveyAtlas .sobelow-layer-switches button[data-geolayer="integrated"]{background:linear-gradient(180deg,#1b4f79,#123858)!important;border-color:#d0ad5f!important;color:#fff0c8!important;font-weight:800}
+#surveyAtlas .sobelow-layer-switches button[data-geolayer="integrated"][aria-pressed="false"]{opacity:.7;background:#111720!important;color:#b9ad94!important}
+</style>
+<script id="sobelow-integrated-gis-v1">
+(()=>{
+ const panel=document.querySelector('#surveyAtlas .sobelow-geography');
+ if(!panel||panel.dataset.integratedGisV1)return;
+ panel.dataset.integratedGisV1='1';
+ const row=panel.querySelector('.sobelow-layer-switches');
+ if(!row)return;
+ const note=document.createElement('div');
+ note.className='sobelow-integrated-status';
+ note.innerHTML='<strong>INTEGRATED GIS</strong><span>Monuments + ERI (10) + seismic refraction (26) + GPR (19) + mapped geology + fault traces. Select any feature for source and confidence notes.</span>';
+ row.insertAdjacentElement('afterend',note);
+ const btn=document.createElement('button');
+ btn.type='button';btn.dataset.geolayer='integrated';btn.setAttribute('aria-pressed','true');
+ btn.textContent='All spatial layers · ON';
+ row.insertBefore(btn,row.firstChild);
+ const keys=['archaeology','surveys','geology','faults'];
+ const get=()=>window.__sobelowGeoOverlays;
+ const sync=()=>{
+  const map=window.__sobelowGeoMap,groups=get();
+  if(!map||!groups)return false;
+  const all=keys.every(k=>map.hasLayer(groups[k]));
+  btn.setAttribute('aria-pressed',String(all));
+  btn.textContent=all?'All spatial layers · ON':'All spatial layers · OFF';
+  keys.forEach(k=>{const b=row.querySelector('[data-geolayer="'+k+'"]');if(b)b.setAttribute('aria-pressed',String(map.hasLayer(groups[k])));});
+  return true;
+ };
+ let tries=0;
+ const wait=setInterval(()=>{
+  const map=window.__sobelowGeoMap,groups=get();
+  if(map&&groups){
+   clearInterval(wait);
+   // One coordinated view: all four source groups are visible together.
+   keys.forEach(k=>{if(!map.hasLayer(groups[k]))groups[k].addTo(map);});
+   sync();
+   btn.addEventListener('click',()=>{
+    const on=!keys.every(k=>map.hasLayer(groups[k]));
+    keys.forEach(k=>{if(on){if(!map.hasLayer(groups[k]))groups[k].addTo(map);}else if(map.hasLayer(groups[k]))map.removeLayer(groups[k]);});
+    sync();
+   });
+   keys.forEach(k=>{const b=row.querySelector('[data-geolayer="'+k+'"]');b?.addEventListener('click',()=>setTimeout(sync,0));});
+   const legend=panel.querySelector('.sobelow-map-legend');
+   if(legend)legend.textContent='Integrated view: monument reference geometry (approximate), 55 published surface transects (ERI 10 / SSR 26 / GPR 19), manually traced geology and interpretive fault traces. These are surface/map geometries, not proven underground connections. Base map © OpenStreetMap contributors.';
+  }
+  if(++tries>120)clearInterval(wait);
+ },100);
+})();
+</script>
+
