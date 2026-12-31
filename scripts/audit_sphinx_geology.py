@@ -93,7 +93,7 @@ report = {
     "generated_utc": datetime.now(timezone.utc).isoformat(),
     "status": "source-and-preview-verified" if not issues else "review-required",
     "drawing_id": "d-gen-047",
-    "title": "ARCE Sphinx Project geological map",
+    "title": "SPHINX: GEOLOGIC MAP OF ROCK UNITS",
     "source": "Mark Lehner, ARCE Sphinx Project 1979–1983 Archive, Open Context; CC BY 4.0.",
     "source_url": "https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52",
     "original_asset": original,
@@ -101,7 +101,18 @@ report = {
     "tiff_metadata": metadata,
     "map_scale": "not yet verified from original drawing",
     "map_crs": "unknown",
-    "legend_review": "manual visual review required; no geological units or contacts have been inferred by this audit",
+    "legend_review": "visually transcribed from the published Open Context preview; confirm fine detail against the checksum-verified original TIFF",
+    "visually_identified_legend": [
+        {"label": "Member I", "symbol": "solid grey fill", "status": "visible-on-preview"},
+        {"label": "Member II", "symbol": "stippled fill", "status": "visible-on-preview"},
+        {"label": "Member III", "symbol": "vertical-line pattern", "status": "visible-on-preview"},
+        {"label": "Sand", "symbol": "dotted fill", "status": "visible-on-preview"},
+        {"label": "Construction", "symbol": "unfilled outline", "status": "visible-on-preview"}
+    ],
+    "map_features_visible": ["Sphinx plan", "modern road", "mudbrick wall", "mudbrick temple", "sand deposits or sanded areas"],
+    "scale_bar": {"labelled_range_m": [0, 50], "status": "visible-on-preview"},
+    "orientation_marker": {"present": True, "cardinal_direction_verified": False},
+    "interpretive_limit": "The map is a plan of mapped rock-unit distribution around the Sphinx enclosure. The preview does not establish geological age, absolute elevation, subsurface continuity, or any artificial underground structure."
     "georeferencing_performed": False,
     "digitisation_performed": False,
     "status_note": "A verified image is not a registered map. Read the original legend, scale, orientation, grid annotations and control features before tracing geological boundaries.",
