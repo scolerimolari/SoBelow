@@ -841,7 +841,7 @@ a{color:#8db8d9}
    <div class="sc-cell"><b>Horizontal grid</b><span id="scHorizontalStatus" class="sc-status">Loading register…</span><p id="scHorizontalText">Checking the source register.</p></div>
    <div class="sc-cell"><b>Vertical datum</b><span id="scVerticalStatus" class="sc-status">Loading register…</span><p id="scVerticalText">Checking the published elevation tie.</p></div>
    <div class="sc-cell"><b>Control points</b><span id="scControlStatus" class="sc-status">Loading register…</span><p id="scControlText">Checking independently verified shared controls.</p></div>
-   <div class="sc-cell"><b>Geological drawing d-gen-047</b><span id="scGeologyStatus" class="sc-status">Loading register…</span><p id="scGeologyText">Checking original drawing availability.</p><a href="https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52" target="_blank" rel="noopener noreferrer">Open archive drawing record</a></div>
+   <div class="sc-cell"><b>Geological drawing d-gen-047</b><span id="scGeologyStatus" class="sc-status">Loading register…</span><p id="scGeologyText">Checking original drawing availability.</p><a href="https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52" target="_blank" rel="noopener noreferrer">Open archive drawing record</a> · <a href="./data/arce-sphinx-recovered/d-gen-047.tif" target="_blank" rel="noopener noreferrer">Open recovered original TIFF</a></div>
   </div>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
@@ -881,8 +881,8 @@ a{color:#8db8d9}
    set('scVerticalText',d.vertical_reference.uncertainty+' Original local values remain preserved.');
    set('scControlStatus',d.control_point_register.records.length+' VERIFIED SHARED POINTS');
    set('scControlText','No independent common control points have been verified. No horizontal transformation is published.');
-   set('scGeologyStatus',d.geological_map.ingested?'INGESTED':'IDENTIFIED · NOT INGESTED');
-   set('scGeologyText','Drawing '+d.geological_map.drawing_id+' is identified, but its original file is not in this repository. '+d.geological_map.next_action);
+   set('scGeologyStatus',d.geological_map.ingested?'GIS LAYER INGESTED':'SOURCE RECOVERED · NOT MAPPED');
+   set('scGeologyText','Drawing '+d.geological_map.drawing_id+' original is recovered into the build output but is not yet georeferenced or digitised. '+d.geological_map.next_action);
    chart(p);
    const unlocated=p.measurements.filter(m=>m.water_level_approx_masl!==null&&m.chainage_from_profile_start_m===null);
    set('scUnlocated',unlocated.length?'Not plotted because chainage is unknown: '+unlocated.map(m=>m.point_id+' · '+m.location+' · '+m.water_level_approx_masl.toFixed(2)+' m approximate elevation above sea level').join('; '):'No water-level observations without chainage.');
