@@ -125,7 +125,8 @@ def main():
                         inventory.append({
                             "part": part["part"], "record_id": recid, "filename": filename,
                             "kind": classify(filename), "media_stem": re.sub(r"^(fz|pz)---", "", Path(filename).stem),
-                            "file_variant": "full" if filename.startswith("fz---") else "preview" if filename.startswith("pz---") else "unspecified",\n                            "checksum": cf.get("checksum"),
+                            "file_variant": "full" if filename.startswith("fz---") else "preview" if filename.startswith("pz---") else "unspecified",
+                            "checksum": cf.get("checksum"),
                             "size_bytes": zf.get("size_bytes"), "zenodo_download_url": zf.get("download_url"),
                             "zenodo_preview_url": zf.get("preview_url"),
                             "open_context_uri": cf.get("dc-terms:isPartOf"),
@@ -206,9 +207,10 @@ def main():
                                          "license": "https://creativecommons.org/licenses/by/4.0/", "files": inventory}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for all drawings and documents; hits are leads, not verified subject identifications.",
                                         "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
+                                        "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
                                         "candidates": candidates}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records (%s); Open Context item metadata %d/%d; no binary media downloaded." %
-          (manifest_ok, crosswalk_ok, len(inventory), dict(counts), metadata_ok, len(targets)))
+    print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records; %d unique media (%s); Open Context metadata %d/%d unique drawings/documents; no binary media downloaded." %
+          (manifest_ok, crosswalk_ok, len(inventory), unique_media_count, unique_kind_counts, metadata_ok, len(targets)))
 
 if __name__ == "__main__":
     main()
