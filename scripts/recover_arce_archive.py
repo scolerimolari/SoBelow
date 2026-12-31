@@ -124,7 +124,8 @@ def main():
                         filename = cf.get("filename") or zf.get("key") or "unknown"
                         inventory.append({
                             "part": part["part"], "record_id": recid, "filename": filename,
-                            "kind": classify(filename), "media_stem": re.sub(r"^(fz|pz)---", "", Path(filename).stem),\n                            "file_variant": "full" if filename.startswith("fz---") else "preview" if filename.startswith("pz---") else "unspecified",\n                            "checksum": cf.get("checksum"),
+                            "kind": classify(filename), "media_stem": re.sub(r"^(fz|pz)---", "", Path(filename).stem),
+                            "file_variant": "full" if filename.startswith("fz---") else "preview" if filename.startswith("pz---") else "unspecified",\n                            "checksum": cf.get("checksum"),
                             "size_bytes": zf.get("size_bytes"), "zenodo_download_url": zf.get("download_url"),
                             "zenodo_preview_url": zf.get("preview_url"),
                             "open_context_uri": cf.get("dc-terms:isPartOf"),
@@ -139,9 +140,14 @@ def main():
         time.sleep(0.2)
 
     # Retrieve individual Open Context metadata for all drawings and documents, not binary media.
-    targets = [x for x in inventory if x["kind"] in ("drawing", "document")]
+    # Full and preview files share one Open Context media URI. Fetch metadata once per unique item.
+    targets_by_uri = {}
+    for x in inventory:
+        if x["kind"] in ("drawing", "document") and x.get("open_context_uri"):
+            targets_by_uri.setdefault(x["open_context_uri"], x)
+    targets = list(targets_by_uri.values())
     metadata_ok = 0
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=24) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
             _, error = future.result()
@@ -149,6 +155,14 @@ def main():
                 metadata_ok += 1
 
     counts = Counter(x["kind"] for x in inventory)
+    unique_keys = {(x["kind"], x["media_stem"]) for x in inventory}
+    unique_kind_counts = dict(Counter(kind for kind, stem in unique_keys))
+    unique_media_count = len(unique_keys)
+    variant_counts = dict(Counter(x["file_variant"] for x in inventory))
+    metadata_by_uri = {x["open_context_uri"]: x.get("open_context_metadata_status", "not-attempted") for x in targets}
+    for x in inventory:
+        if x.get("open_context_uri") in metadata_by_uri:
+            x["open_context_metadata_status"] = metadata_by_uri[x["open_context_uri"]]
     ext_counts = Counter(Path(x["filename"]).suffix.lower() for x in inventory)
     part_summaries = []
     for p in range(1, 8):
@@ -169,10 +183,17 @@ def main():
     now = datetime.now(timezone.utc).isoformat()
     summary = {"checked_utc": now, "deposits_total": 7, "record_pages_individually_checked": sum(bool(x.get("record_title")) for x in deposits),
                "file_manifests_downloaded": manifest_ok, "crosswalk_manifests_parsed": crosswalk_ok,
-               "crosswalk_file_entries": len(inventory), "source_binary_files_downloaded": 0,
+               "crosswalk_file_entries": len(inventory), "unique_media_items": unique_media_count,
+               "file_record_kind_counts": dict(counts), "unique_media_kind_counts": unique_kind_counts,
+               "file_variant_counts": variant_counts, "extension_counts": dict(ext_counts),
+               "source_binary_files_downloaded": 0, "source_files_ingested": 0,
                "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
-               "source_files_ingested": 0, "kind_counts": dict(counts), "extension_counts": dict(ext_counts),
-               "note": "File-level counts come from the files array inside each Open Context crosswalk. Item JSON metadata was requested for every drawing and document. No binary source photographs, drawings or PDFs were downloaded or ingested."}
+               "published_archive_count_comparison": {"AERA_2017_report_slides": 3857,
+                   "AERA_2017_report_black_and_white_photographs": 1740, "AERA_2017_report_total_photographic_items": 5597,
+                   "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),
+                   "difference_from_AERA_2017_report": unique_kind_counts.get("photograph", 0) - 5597,
+                   "note": "Published archive headline totals vary. Inventory unique counts deduplicate full and preview variants and should not be assumed to match every earlier published count."},
+               "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique drawing/document media URI. No binary source photographs, drawings or PDFs were downloaded or ingested."}
     sphinx["archive_audit_summary"] = summary
     for result in deposits:
         part = next(p for p in sphinx["archive_parts"] if p["part"] == result["part"])
