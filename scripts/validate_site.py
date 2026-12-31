@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [ROOT / "index.html", ROOT / "drumm-giza.html"]
 CATALOG = ROOT / "data" / "giza-data-catalog.json"
 REQUIRED_IDS = {
-    "index.html": ["surveyAtlas", "coupledLab", "predictionBench", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition"],
+    "index.html": ["surveyAtlas", "coupledLab", "predictionBench", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition", "sphinxControlRegister"],
     "drumm-giza.html": ["nodeInspector", "stormSimulator", "materialFlow", "modelBoundary"],
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
@@ -40,7 +40,7 @@ for path in FILES:
     if path.name == "index.html":
         main_start = source.find("<main")
         main_end = source.find("</main>", main_start)
-        for section_id in ("surveyAtlas", "spatialIntelligence", "stage4Mechanisms", "dataAcquisition"):
+        for section_id in ("surveyAtlas", "spatialIntelligence", "stage4Mechanisms", "dataAcquisition", "sphinxControlRegister"):
             position = source.find(f'id="{section_id}"')
             if main_start < 0 or main_end < 0 or not (main_start < position < main_end):
                 errors.append(f"index.html: {section_id} must be inside the scrollable main workspace")
@@ -55,6 +55,9 @@ for path in FILES:
             errors.append("index.html: Stage 5 is missing from the mobile section navigator")
         if "link.rel='noopener noreferrer'" not in source:
             errors.append("index.html: Stage 5 source links must set noopener noreferrer")
+        for token in ('id="sobelow-sphinx-control-loader"', 'id="scWaterChart"', 'TRANSFORM BLOCKED', 'IDENTIFIED · NOT INGESTED'):
+            if token not in source:
+                errors.append(f"index.html: Sphinx spatial control viewer missing expected element/text: {token}")
         for token in ('data-dt4="electrical"', 'data-dt4="hydraulic"', 'data-dt4="chemical"', 'data-dt4="materials"'):
             if token not in source:
                 errors.append(f"index.html: Stage 4 mechanism control missing: {token}")
@@ -243,6 +246,43 @@ try:
     print(f'Checked survey geometry: {len(features)} profiles; {len(features)-held} provisional, {held} held out')
 except (json.JSONDecodeError, OSError, KeyError, TypeError, ValueError) as exc:
     errors.append(f'Scientific data integrity check failed: {exc}')
+# ARCE Sphinx local-grid control register: fail closed until verified controls exist.
+try:
+    control_path = ROOT / "data" / "arce-sphinx-spatial-control.json"
+    control = json.loads(control_path.read_text(encoding="utf-8"))
+    horizontal = control["horizontal_reference"]
+    vertical = control["vertical_reference"]
+    points = control["control_point_register"]["records"]
+    if horizontal.get("origin_grid_coordinate") != {"easting": 500, "northing": 3000, "label": "E500/N3000"}:
+        errors.append("ARCE spatial control: published E500/N3000 origin reference changed or missing")
+    if horizontal.get("transformation_status") != "blocked-no-independent-common-control":
+        errors.append("ARCE spatial control: horizontal transformation must remain blocked without verified shared controls")
+    if points:
+        errors.append("ARCE spatial control: do not claim verified shared controls until each is independently sourced and reviewed")
+    if horizontal.get("transformation_parameters") is not None:
+        errors.append("ARCE spatial control: transformation parameters must remain null until control review")
+    if horizontal.get("rms_residual_m") is not None or horizontal.get("positional_uncertainty_m") is not None:
+        errors.append("ARCE spatial control: residual/uncertainty values must not be invented")
+    if vertical.get("conversion_offset_m") != 9.331 or vertical.get("conversion_status") != "published-approximate-tie":
+        errors.append("ARCE spatial control: published +9.331 m approximate vertical tie must be preserved")
+    geology = control["geological_map"]
+    if geology.get("drawing_id") != "d-gen-047" or geology.get("ingested") is not False:
+        errors.append("ARCE spatial control: d-gen-047 must remain identified but not ingested until the original is present")
+    if control["historical_water_table_profile"].get("interpolation_allowed") is not False:
+        errors.append("ARCE spatial control: historical water profile must not be interpolated")
+    profile = json.loads((ROOT / "data" / "arce-sphinx-water-table-profile.json").read_text(encoding="utf-8"))
+    measurements = profile.get("measurements", [])
+    plotted = control["historical_water_table_profile"].get("plottable_chainage_points", [])
+    observed = [m["point_id"] for m in measurements if m.get("water_level_approx_masl") is not None and m.get("chainage_from_profile_start_m") is not None]
+    if set(plotted) != set(observed):
+        errors.append("ARCE spatial control: plotted water-level points must exactly match source-labelled points with known chainage")
+    unlocated = [m["point_id"] for m in measurements if m.get("water_level_approx_masl") is not None and m.get("chainage_from_profile_start_m") is None]
+    if set(control["historical_water_table_profile"].get("water_level_observations_without_known_chainage", [])) != set(unlocated):
+        errors.append("ARCE spatial control: unlocated water observations must remain explicitly unplotted")
+    print(f"Checked ARCE Sphinx spatial control: {len(points)} verified shared points; horizontal transform blocked; {len(plotted)} plotted chainage observations")
+except (json.JSONDecodeError, OSError, KeyError, TypeError) as exc:
+    errors.append(f"ARCE Sphinx spatial control validation failed: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
