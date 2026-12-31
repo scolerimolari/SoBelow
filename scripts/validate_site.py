@@ -105,7 +105,7 @@ else:
             errors.append("Giza catalogue: no source records found")
         seen = set()
         allowed = {"partially-in-app", "request-or-locate-data", "download-route-identified",
-                   "archive-identified-not-ingested", "report-only", "digitised-reference-only", "reference-only"}
+                   "archive-identified-not-ingested", "archive-files-identified-not-ingested", "report-only", "digitised-reference-only", "reference-only"}
         required_fields = {"id", "title", "theme", "kind", "source", "url", "year",
                            "spatial_reference", "availability", "status", "in_app",
                            "limitations", "next_step"}
