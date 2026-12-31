@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "updated_utc": "2026-12-30",
+  "updated_utc": "2026-12-31",
   "canonical_analysis_crs": "EPSG:32636",
   "display_crs": "EPSG:4326",
   "policy": "Preserve source coordinates and CRS. Reproject only through a documented transformation. Never promote a figure trace or approximate map pin to survey-grade geometry.",
@@ -139,6 +139,36 @@
       "in_app": false,
       "limitations": "AERA describes location, attribute and topology requirements and integration of excavation records. The page does not expose the complete geodatabase.",
       "next_step": "Use the published data-model principles to structure SoBelow records; request access to releasable feature layers and metadata."
+    },
+    {
+      "id": "DT-DATA-010",
+      "title": "ARCE Sphinx Project 1981–82 water-table profile",
+      "theme": "Groundwater and historical baseline",
+      "kind": "Historical water-table measurements and Sphinx-area survey archive",
+      "source": "ARCE Sphinx Project archive via Open Context; archive described by AERA",
+      "url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+      "year": 1982,
+      "spatial_reference": "Separate ARCE Sphinx local grid; local vertical datum with published +9.331 m tie to mean sea level. Do not merge with GPMP/UTM without common control.",
+      "availability": "Public archive identified; individual measurement series not yet extracted into SoBelow",
+      "status": "archive-identified-not-ingested",
+      "in_app": false,
+      "limitations": "AERA lists a Sphinx-area profile with water-table measurements from 1981–82. The series, exact measurement positions, original datum notes and uncertainty have not yet been transcribed or independently georeferenced in this app.",
+      "next_step": "Retrieve the archived profile and field notes; extract dates, values, locations and datum; preserve original Sphinx-grid coordinates and quantify the tie to modern control before comparing with the 2016 survey."
+    },
+    {
+      "id": "DT-DATA-011",
+      "title": "AERA Return to Sphinx Viewing Project — GPR near the Sphinx (2018–2019)",
+      "theme": "Geophysics and archaeology",
+      "kind": "Independent GPR survey report and interpretation",
+      "source": "AERA / AERAGRAM 25.1–2 (published 2024)",
+      "url": "https://aeraweb.org/wp-content/uploads/2026/05/AERAgram25_1-2.pdf#page=19",
+      "year": 2024,
+      "spatial_reference": "Report plan and survey ropes; raw coordinate reference and transect control not established from report alone",
+      "availability": "Public report; underlying radargrams and depth slices not yet obtained",
+      "status": "report-only",
+      "in_app": false,
+      "limitations": "The report discusses possible buried block courses near the Sphinx, but the authors state direct observation is still needed to confirm the interpretation. It is not raw GPR data and does not establish a hidden structure by itself.",
+      "next_step": "Request original radargrams, depth slices, antenna details, velocity model, processing sequence, survey-rope coordinates and ground-truth constraints; compare only after registration and uncertainty assessment."
     }
   ]
 }

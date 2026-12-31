@@ -1,0 +1,781 @@
+{
+  "dataset_id": "SOBELOW-GIZA-SURVEY-GEOMETRY-QA-2026-12-31",
+  "version": "1.0.0",
+  "source": {
+    "citation": "Sharafeldin et al. (2019), Tables 1–3",
+    "url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html"
+  },
+  "method": "Calculate the straight-line endpoint distance in EPSG:32636. A straight-line chord cannot exceed the actual length of the same transect. A 2 m tolerance allows for integer-coordinate rounding. Failing this necessary condition means hold the profile out of proximity analysis. Passing does not prove the transcription is correct.",
+  "summary": {
+    "total_profiles": 55,
+    "method_counts": {
+      "ERI": 10,
+      "SSR": 26,
+      "GPR": 19
+    },
+    "held_out_count": 20,
+    "provisional_eligible_count": 35,
+    "impossible_chord_count": 19,
+    "malformed_source_count": 1
+  },
+  "held_out_profiles": [
+    {
+      "id": "ERI1",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 109.46,
+      "difference_m": -10.54,
+      "difference_pct": -8.79,
+      "usable_for_proximity": false,
+      "reason": "Malformed source transcription"
+    },
+    {
+      "id": "SSR1",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 76.38,
+      "difference_m": 21.38,
+      "difference_pct": 38.87,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR2",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 90.51,
+      "difference_m": 35.51,
+      "difference_pct": 64.56,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR3",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 68.12,
+      "difference_m": 13.12,
+      "difference_pct": 23.85,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR4",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 66.37,
+      "difference_m": 11.37,
+      "difference_pct": 20.67,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR1",
+      "method": "GPR",
+      "reported_length_m": 182,
+      "endpoint_chord_m": 253.14,
+      "difference_m": 71.14,
+      "difference_pct": 39.09,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR2",
+      "method": "GPR",
+      "reported_length_m": 193,
+      "endpoint_chord_m": 236.17,
+      "difference_m": 43.17,
+      "difference_pct": 22.37,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR3",
+      "method": "GPR",
+      "reported_length_m": 140,
+      "endpoint_chord_m": 143.01,
+      "difference_m": 3.01,
+      "difference_pct": 2.15,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR6",
+      "method": "GPR",
+      "reported_length_m": 91,
+      "endpoint_chord_m": 93.19,
+      "difference_m": 2.19,
+      "difference_pct": 2.41,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR9",
+      "method": "GPR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 122.59,
+      "difference_m": 2.59,
+      "difference_pct": 2.16,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR10",
+      "method": "GPR",
+      "reported_length_m": 116,
+      "endpoint_chord_m": 126.89,
+      "difference_m": 10.89,
+      "difference_pct": 9.39,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR11",
+      "method": "GPR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 123.89,
+      "difference_m": 3.89,
+      "difference_pct": 3.24,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR12",
+      "method": "GPR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 127.06,
+      "difference_m": 7.06,
+      "difference_pct": 5.88,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR13",
+      "method": "GPR",
+      "reported_length_m": 200,
+      "endpoint_chord_m": 212.93,
+      "difference_m": 12.93,
+      "difference_pct": 6.46,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR14",
+      "method": "GPR",
+      "reported_length_m": 131,
+      "endpoint_chord_m": 142.14,
+      "difference_m": 11.14,
+      "difference_pct": 8.51,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR15",
+      "method": "GPR",
+      "reported_length_m": 118,
+      "endpoint_chord_m": 125.6,
+      "difference_m": 7.6,
+      "difference_pct": 6.44,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR16",
+      "method": "GPR",
+      "reported_length_m": 125,
+      "endpoint_chord_m": 138.52,
+      "difference_m": 13.52,
+      "difference_pct": 10.82,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR17",
+      "method": "GPR",
+      "reported_length_m": 123,
+      "endpoint_chord_m": 132.1,
+      "difference_m": 9.1,
+      "difference_pct": 7.4,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR18",
+      "method": "GPR",
+      "reported_length_m": 146,
+      "endpoint_chord_m": 155.93,
+      "difference_m": 9.93,
+      "difference_pct": 6.8,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR19",
+      "method": "GPR",
+      "reported_length_m": 162,
+      "endpoint_chord_m": 229.9,
+      "difference_m": 67.9,
+      "difference_pct": 41.91,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "ERI1",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 109.46,
+      "difference_m": -10.54,
+      "difference_pct": -8.79,
+      "usable_for_proximity": false,
+      "reason": "Malformed source transcription"
+    },
+    {
+      "id": "ERI2",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.42,
+      "difference_m": -5.58,
+      "difference_pct": -4.65,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI3",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 115.97,
+      "difference_m": -4.03,
+      "difference_pct": -3.35,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI4",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 116.36,
+      "difference_m": -3.64,
+      "difference_pct": -3.03,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI5",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 115.43,
+      "difference_m": -4.57,
+      "difference_pct": -3.81,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI6",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.76,
+      "difference_m": -5.24,
+      "difference_pct": -4.37,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI7",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 119.85,
+      "difference_m": -0.15,
+      "difference_pct": -0.12,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI8",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 119.27,
+      "difference_m": -0.73,
+      "difference_pct": -0.61,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI9",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 111.97,
+      "difference_m": -8.03,
+      "difference_pct": -6.69,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "ERI10",
+      "method": "ERI",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.48,
+      "difference_m": -5.52,
+      "difference_pct": -4.6,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR1",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 76.38,
+      "difference_m": 21.38,
+      "difference_pct": 38.87,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR2",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 90.51,
+      "difference_m": 35.51,
+      "difference_pct": 64.56,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR3",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 68.12,
+      "difference_m": 13.12,
+      "difference_pct": 23.85,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR4",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 66.37,
+      "difference_m": 11.37,
+      "difference_pct": 20.67,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "SSR5",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 48.8,
+      "difference_m": -6.2,
+      "difference_pct": -11.28,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR6",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 44.55,
+      "difference_m": -10.45,
+      "difference_pct": -18.99,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR7",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 41.76,
+      "difference_m": -13.24,
+      "difference_pct": -24.07,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR8",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 42.43,
+      "difference_m": -12.57,
+      "difference_pct": -22.86,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR9",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 37.22,
+      "difference_m": -17.78,
+      "difference_pct": -32.34,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR10",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 34.06,
+      "difference_m": -20.94,
+      "difference_pct": -38.07,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR11",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 33.14,
+      "difference_m": -21.86,
+      "difference_pct": -39.75,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR12",
+      "method": "SSR",
+      "reported_length_m": 55,
+      "endpoint_chord_m": 31.06,
+      "difference_m": -23.94,
+      "difference_pct": -43.52,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR13",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 113.36,
+      "difference_m": -6.64,
+      "difference_pct": -5.54,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR14",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 119.36,
+      "difference_m": -0.64,
+      "difference_pct": -0.53,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR15",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 117.18,
+      "difference_m": -2.82,
+      "difference_pct": -2.35,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR16",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 119.04,
+      "difference_m": -0.96,
+      "difference_pct": -0.8,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR17",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.07,
+      "difference_m": -5.93,
+      "difference_pct": -4.94,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR18",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.93,
+      "difference_m": -5.07,
+      "difference_pct": -4.22,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR19",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 84.05,
+      "difference_m": -35.95,
+      "difference_pct": -29.96,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR20",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 108.17,
+      "difference_m": -11.83,
+      "difference_pct": -9.86,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR21",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 111.83,
+      "difference_m": -8.17,
+      "difference_pct": -6.81,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR22",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.77,
+      "difference_m": -5.23,
+      "difference_pct": -4.36,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR23",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 115.12,
+      "difference_m": -4.88,
+      "difference_pct": -4.07,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR24",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.4,
+      "difference_m": -5.6,
+      "difference_pct": -4.66,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR25",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114.16,
+      "difference_m": -5.84,
+      "difference_pct": -4.86,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "SSR26",
+      "method": "SSR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 114,
+      "difference_m": -6,
+      "difference_pct": -5,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "GPR1",
+      "method": "GPR",
+      "reported_length_m": 182,
+      "endpoint_chord_m": 253.14,
+      "difference_m": 71.14,
+      "difference_pct": 39.09,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR2",
+      "method": "GPR",
+      "reported_length_m": 193,
+      "endpoint_chord_m": 236.17,
+      "difference_m": 43.17,
+      "difference_pct": 22.37,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR3",
+      "method": "GPR",
+      "reported_length_m": 140,
+      "endpoint_chord_m": 143.01,
+      "difference_m": 3.01,
+      "difference_pct": 2.15,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR4",
+      "method": "GPR",
+      "reported_length_m": 58,
+      "endpoint_chord_m": 51.66,
+      "difference_m": -6.34,
+      "difference_pct": -10.93,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "GPR5",
+      "method": "GPR",
+      "reported_length_m": 146,
+      "endpoint_chord_m": 115.43,
+      "difference_m": -30.57,
+      "difference_pct": -20.94,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "GPR6",
+      "method": "GPR",
+      "reported_length_m": 91,
+      "endpoint_chord_m": 93.19,
+      "difference_m": 2.19,
+      "difference_pct": 2.41,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR7",
+      "method": "GPR",
+      "reported_length_m": 38,
+      "endpoint_chord_m": 36.06,
+      "difference_m": -1.94,
+      "difference_pct": -5.12,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "GPR8",
+      "method": "GPR",
+      "reported_length_m": 57,
+      "endpoint_chord_m": 45.1,
+      "difference_m": -11.9,
+      "difference_pct": -20.88,
+      "usable_for_proximity": true,
+      "reason": "No basic length contradiction detected"
+    },
+    {
+      "id": "GPR9",
+      "method": "GPR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 122.59,
+      "difference_m": 2.59,
+      "difference_pct": 2.16,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR10",
+      "method": "GPR",
+      "reported_length_m": 116,
+      "endpoint_chord_m": 126.89,
+      "difference_m": 10.89,
+      "difference_pct": 9.39,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR11",
+      "method": "GPR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 123.89,
+      "difference_m": 3.89,
+      "difference_pct": 3.24,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR12",
+      "method": "GPR",
+      "reported_length_m": 120,
+      "endpoint_chord_m": 127.06,
+      "difference_m": 7.06,
+      "difference_pct": 5.88,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR13",
+      "method": "GPR",
+      "reported_length_m": 200,
+      "endpoint_chord_m": 212.93,
+      "difference_m": 12.93,
+      "difference_pct": 6.46,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR14",
+      "method": "GPR",
+      "reported_length_m": 131,
+      "endpoint_chord_m": 142.14,
+      "difference_m": 11.14,
+      "difference_pct": 8.51,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR15",
+      "method": "GPR",
+      "reported_length_m": 118,
+      "endpoint_chord_m": 125.6,
+      "difference_m": 7.6,
+      "difference_pct": 6.44,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR16",
+      "method": "GPR",
+      "reported_length_m": 125,
+      "endpoint_chord_m": 138.52,
+      "difference_m": 13.52,
+      "difference_pct": 10.82,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR17",
+      "method": "GPR",
+      "reported_length_m": 123,
+      "endpoint_chord_m": 132.1,
+      "difference_m": 9.1,
+      "difference_pct": 7.4,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR18",
+      "method": "GPR",
+      "reported_length_m": 146,
+      "endpoint_chord_m": 155.93,
+      "difference_m": 9.93,
+      "difference_pct": 6.8,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    },
+    {
+      "id": "GPR19",
+      "method": "GPR",
+      "reported_length_m": 162,
+      "endpoint_chord_m": 229.9,
+      "difference_m": 67.9,
+      "difference_pct": 41.91,
+      "usable_for_proximity": false,
+      "reason": "Endpoint chord longer than reported profile length"
+    }
+  ],
+  "limitations": [
+    "This is a plausibility check, not independent confirmation of source coordinates.",
+    "A passing profile is provisional; source endpoint and location still require verification.",
+    "Raw readings, full inversion models and acquisition logs are not included.",
+    "Approximate monument footprints are not survey-grade geometry."
+  ]
+}
