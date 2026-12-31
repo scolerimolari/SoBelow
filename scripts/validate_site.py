@@ -48,6 +48,8 @@ for path in FILES:
             errors.append("index.html: Stage 4 heading is not discoverable by the mobile section navigator")
         if source.find('sobelow-black-gold-blue-theme') > source.find('</head>'):
             errors.append("index.html: shared theme styles must remain in the document head")
+        if 'id="dt4-feasibility-bench-engine"' not in source or 'data-dt4-bench="electrical"' not in source:
+            errors.append("index.html: Stage 4 site-grounded calculation bench is missing")
         if "dataAcquisition:'Data acquisition'" not in source:
             errors.append("index.html: Stage 5 is missing from the mobile section navigator")
         if "link.rel='noopener noreferrer'" not in source:
@@ -121,6 +123,11 @@ else:
                 errors.append(f"Giza catalogue: source URL must use HTTPS for {record['id']}")
             if record["in_app"] and record["status"] not in {"partially-in-app", "digitised-reference-only"}:
                 errors.append(f"Giza catalogue: in-app flag/status conflict for {record['id']}")
+        if len(records) != 12:
+            errors.append(f"Giza catalogue: expected 12 source records, found {len(records)}")
+        for source_id in ("DT-DATA-010", "DT-DATA-011", "DT-DATA-012"):
+            if source_id not in seen:
+                errors.append(f"Giza catalogue: missing independent source record {source_id}")
         print(f"Checked Giza catalogue: {len(records)} source records")
     except (json.JSONDecodeError, OSError, AttributeError) as exc:
         errors.append(f"Giza catalogue: cannot parse source register: {exc}")
