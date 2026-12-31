@@ -1,0 +1,131 @@
+{
+  "id": "DT-DATA-010-WT",
+  "title": "ARCE Sphinx Project 1981–82 water-table profile",
+  "source": {
+    "drawing_id": "101-drawing-d-gen-040",
+    "title": "Figure 1.8. East-west profile across Sphinx site illustrating the water table",
+    "creator": "Mark Lehner",
+    "drawing_year": 1983,
+    "measurement_period": "1981–1982",
+    "open_context_uri": "https://opencontext.org/media/554c2a1d-b690-46ee-b6c2-932b93b85c81",
+    "zenodo_record": "https://zenodo.org/records/1442408",
+    "original_asset_path": "./data/arce-sphinx-recovered/d-gen-040.tif",
+    "original_asset_bytes": 38224690,
+    "original_asset_dimensions_px": [
+      5381,
+      1749
+    ],
+    "original_asset_color_mode": "CMYK",
+    "original_asset_md5": "f34368a52f69b04fc737acc339a9ffbd",
+    "original_asset_sha256": "e06864683d066d02c12996a0c50a24983bb0198b6a34fe758539bbbf0760cba3",
+    "checksum_verified_against_zenodo_manifest": true,
+    "license": "CC BY 4.0",
+    "required_attribution": "Mark Lehner (2017), Drawing d-gen-040, ARCE Sphinx Project 1979–1983 Archive, Open Context."
+  },
+  "coordinate_reference": {
+    "profile_orientation": "East–west, as described in the source caption.",
+    "horizontal_reference": "Relative distances printed on the profile. No full horizontal station coordinates or EPSG reference are supplied on this drawing.",
+    "vertical_datum": "Sphinx Project local arbitrary datum.",
+    "vertical_conversion": "Add 9.331 m to local elevations for an approximate elevation above mean sea level.",
+    "conversion_offset_m": 9.331,
+    "uncertainty": "The drawing does not state measurement uncertainty. The mean-sea-level tie is explicitly approximate.",
+    "georeferencing_warning": "Do not place this profile directly into EPSG:32636 or WGS84. The horizontal Sphinx grid requires independent control points and a verified transformation."
+  },
+  "units": "metres",
+  "transcription_method": "Numeric labels transcribed from the checksum-verified original TIFF. No interpolation or smoothing applied. Approximate mean-sea-level values are calculated by adding 9.331 m.",
+  "measurements": [
+    {
+      "point_id": "WT-01",
+      "location": "Causeway Shaft",
+      "surface_elevation_local_m": 38.12,
+      "surface_elevation_approx_masl": 47.45,
+      "water_level_local_m": 6.05,
+      "water_level_approx_masl": 15.38,
+      "derived_depth_below_surface_m": 32.07,
+      "distance_from_previous_m": null,
+      "chainage_from_profile_start_m": 0,
+      "value_status": "transcribed-from-drawing"
+    },
+    {
+      "point_id": "WT-02",
+      "location": "Sphinx Passage",
+      "surface_elevation_local_m": 10.82,
+      "surface_elevation_approx_masl": 20.15,
+      "water_level_local_m": 6.04,
+      "water_level_approx_masl": 15.37,
+      "derived_depth_below_surface_m": 4.78,
+      "distance_from_previous_m": 200,
+      "chainage_from_profile_start_m": 200,
+      "value_status": "transcribed-from-drawing"
+    },
+    {
+      "point_id": "WT-03",
+      "location": "SRI 1978 Drill",
+      "surface_elevation_local_m": 7.9,
+      "surface_elevation_approx_masl": 17.23,
+      "water_level_local_m": 6.04,
+      "water_level_approx_masl": 15.37,
+      "derived_depth_below_surface_m": 1.86,
+      "distance_from_previous_m": 100,
+      "chainage_from_profile_start_m": 300,
+      "value_status": "transcribed-from-drawing"
+    },
+    {
+      "point_id": "WT-04",
+      "location": "1980 Excavation",
+      "surface_elevation_local_m": 10,
+      "surface_elevation_approx_masl": 19.33,
+      "water_level_local_m": null,
+      "water_level_approx_masl": null,
+      "derived_depth_below_surface_m": null,
+      "distance_from_previous_m": 90,
+      "chainage_from_profile_start_m": 390,
+      "value_status": "surface-elevation-only-no-water-level-labelled"
+    },
+    {
+      "point_id": "WT-05",
+      "location": "1980 Core Drill",
+      "surface_elevation_local_m": 10.39,
+      "surface_elevation_approx_masl": 19.72,
+      "water_level_local_m": null,
+      "water_level_approx_masl": null,
+      "derived_depth_below_surface_m": null,
+      "distance_from_previous_m": null,
+      "chainage_from_profile_start_m": null,
+      "value_status": "surface-elevation-only-no-water-level-labelled",
+      "note": "The drawing gives a 135 m segment from this point to the 1978 Excavation, but does not label the spacing from the 1980 Excavation to this core drill."
+    },
+    {
+      "point_id": "WT-06",
+      "location": "1978 Excavation",
+      "surface_elevation_local_m": 9,
+      "surface_elevation_approx_masl": 18.33,
+      "water_level_local_m": 6.75,
+      "water_level_approx_masl": 16.08,
+      "derived_depth_below_surface_m": 2.25,
+      "distance_from_previous_m": 135,
+      "chainage_from_profile_start_m": null,
+      "value_status": "transcribed-from-drawing",
+      "note": "Distance is labelled from the preceding 1980 Core Drill; cumulative chainage is unknown because the gap between the two 1980 points is not dimensioned."
+    }
+  ],
+  "comparison": {
+    "later_geophysical_interpretation": {
+      "survey_period": "2016",
+      "publication_year": 2019,
+      "general_groundwater_elevation_range_approx_masl": [
+        14.5,
+        17
+      ],
+      "interpretation": "Broadly overlaps the four historical water-level elevations after the local datum conversion.",
+      "caution": "Different dates, methods, locations and interpretation. This is a broad consistency check, not a time series and not evidence that the water table remained unchanged."
+    }
+  },
+  "interpretation_limits": [
+    "Only four water-level values are labelled on this profile.",
+    "The 1980 Excavation and 1980 Core Drill have surface elevations shown but no water-level values labelled.",
+    "The drawing is a schematic cross-section, not a georeferenced plan or a complete borehole log.",
+    "The derived depth below surface is calculated by subtracting the labelled water-level elevation from the labelled surface elevation.",
+    "No evidence of an artificial underground network or ancient energy system is established by this water-table profile."
+  ]
+}
