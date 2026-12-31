@@ -167,6 +167,8 @@ try:
     constraints = json.loads((ROOT / 'data' / 'giza-site-constraints.json').read_text(encoding='utf-8'))
     if not constraints.get('resistivity_ohm_m', {}).get('aquifer'):
         errors.append('Site constraints: aquifer resistivity baseline missing')
+    if len(constraints.get('historical_geophysics', [])) < 2:
+        errors.append('Site constraints: 1977–78 SRI historical evidence missing')
     print(f'Checked survey geometry: {len(features)} profiles; {len(features)-held} provisional, {held} held out')
 except (json.JSONDecodeError, OSError, KeyError, TypeError, ValueError) as exc:
     errors.append(f'Scientific data integrity check failed: {exc}')
