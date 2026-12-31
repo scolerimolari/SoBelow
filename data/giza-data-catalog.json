@@ -146,10 +146,10 @@
       "theme": "Groundwater and historical baseline",
       "kind": "Historical water-table measurements and Sphinx-area survey archive",
       "source": "ARCE Sphinx Project archive via Open Context; archive described by AERA",
-      "url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+      "url": "https://aeraweb.org/arce-sphinx-project-1979-1983-archive/",
       "year": 1982,
       "spatial_reference": "Separate ARCE Sphinx local grid; local vertical datum with published +9.331 m tie to mean sea level. Do not merge with GPMP/UTM without common control.",
-      "availability": "Public archive identified; individual measurement series not yet extracted into SoBelow",
+      "availability": "Public Open Context archive identified by AERA; dataset DOI 10.6078/M7CZ356B; individual measurement series not yet extracted into SoBelow",
       "status": "archive-identified-not-ingested",
       "in_app": false,
       "limitations": "AERA lists a Sphinx-area profile with water-table measurements from 1981–82. The series, exact measurement positions, original datum notes and uncertainty have not yet been transcribed or independently georeferenced in this app.",
@@ -169,6 +169,21 @@
       "in_app": false,
       "limitations": "The report discusses possible buried block courses near the Sphinx, but the authors state direct observation is still needed to confirm the interpretation. It is not raw GPR data and does not establish a hidden structure by itself.",
       "next_step": "Request original radargrams, depth slices, antenna details, velocity model, processing sequence, survey-rope coordinates and ground-truth constraints; compare only after registration and uncertainty assessment."
+    },
+    {
+      "id": "DT-DATA-012",
+      "title": "SRI International resistivity and acoustic survey at the Sphinx (1977–78)",
+      "theme": "Historical geophysics and natural-cavity baseline",
+      "kind": "Electrical-resistivity mapping, acoustic sounding, boreholes and borescope checks",
+      "source": "Lehner (1991), section 2.6.2 and figure 2.5; Vickers (1981); Dolphin et al. (1977); Lambert Dolphin's 1978 project notes",
+      "url": "https://gizamedia.rc.fas.harvard.edu/documents/lehner_diss_1991.pdf",
+      "year": 1978,
+      "spatial_reference": "Sphinx sanctuary local survey grid; 1978 detailed survey used a 1 m² electrode-spacing grid. Coordinate registration to modern Giza control is not yet completed.",
+      "availability": "Published dissertation and project-leader notes; original field logs and printouts reported unavailable",
+      "status": "report-only",
+      "in_app": false,
+      "limitations": "The 1977 preliminary work used eight resistivity traverses. The 1978 follow-up mapped resistivity contours and used acoustic checks, five boreholes and borescope inspection. Lehner reports that drilled anomalies were natural limestone cavities and that no significant cavities were found; one acoustic blind spot beneath the south masonry box was not drilled. The original logs/printouts have not been located. This is not proof of a tunnel or engineered system.",
+      "next_step": "Digitise the published resistivity-contour figure only with its original grid and scale; locate Vickers (1981) and Dolphin et al. (1977); preserve the unresolved anomaly as unresolved and compare with later surveys only after spatial registration."
     }
   ]
 }
