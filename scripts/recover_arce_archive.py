@@ -1,136 +1,193 @@
 #!/usr/bin/env python3
-"""Recover ARCE Sphinx Zenodo manifests and Open Context crosswalks.
-
-Downloads only small JSON metadata/crosswalk files. It does not download archive
-photographs, drawings or other binary media. Outputs are generated at build time.
-"""
+"""Recover Zenodo manifests, parse Open Context crosswalks, and index archive media."""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-import hashlib
-import json
-import time
-import urllib.error
-import urllib.request
+from urllib.parse import urlparse
+import hashlib, json, os, re, time, urllib.error, urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG_PATH = ROOT / "data" / "giza-data-catalog.json"
-OUTPUT_PATH = ROOT / "data" / "arce-sphinx-archive-audit.json"
-USER_AGENT = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
-TIMEOUT = 45
+DATA = ROOT / "data"
+CATALOG_PATH = DATA / "giza-data-catalog.json"
+OUTPUT_PATH = DATA / "arce-sphinx-archive-audit.json"
+INVENTORY_PATH = DATA / "arce-sphinx-file-inventory.json"
+RESEARCH_PATH = DATA / "arce-sphinx-research-index.json"
+TIMEOUT = 35
+ZENODO_UA = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
+OC_UA = "oc-api-client"
 
-def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+def request_json(url, agent=ZENODO_UA):
+    req = urllib.request.Request(url, headers={"User-Agent": agent, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
         raw = response.read()
-        return json.loads(raw.decode("utf-8")), raw
+    return json.loads(raw.decode("utf-8-sig")), raw
 
-def safe_text(value):
-    if value is None:
-        return ""
-    if isinstance(value, (str, int, float, bool)):
-        return str(value)
-    return json.dumps(value, ensure_ascii=False)
+def flatten_text(value, out):
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if not str(k).startswith("@"):
+                flatten_text(v, out)
+    elif isinstance(value, list):
+        for v in value:
+            flatten_text(v, out)
+    elif isinstance(value, (str, int, float)):
+        out.append(str(value))
+
+def classify(name):
+    n = name.lower()
+    if "digital-document" in n or n.endswith(".pdf"):
+        return "document"
+    if "drawing" in n:
+        return "drawing"
+    if "photo" in n or n.endswith((".jpg", ".jpeg", ".tif", ".tiff")):
+        return "photograph"
+    return "other"
+
+def fetch_oc(item):
+    uri = item.get("open_context_uri")
+    if not uri:
+        return item["filename"], {"status": "no-open-context-uri"}
+    url = uri.rstrip("/") + ".json"
+    try:
+        data, raw = request_json(url, OC_UA)
+        strings = []
+        flatten_text(data, strings)
+        text = " | ".join(strings)
+        item["open_context_api_url"] = url
+        item["open_context_metadata_status"] = "retrieved"
+        item["open_context_metadata_bytes"] = len(raw)
+        item["open_context_search_text"] = text[:12000]
+        item["open_context_metadata"] = data
+        return item["filename"], None
+    except Exception as exc:
+        item["open_context_api_url"] = url
+        item["open_context_metadata_status"] = "failed"
+        item["open_context_error"] = type(exc).__name__ + ": " + str(exc)[:300]
+        return item["filename"], item["open_context_error"]
 
 def main():
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     sphinx = next(r for r in catalog["records"] if r["id"] == "DT-DATA-004")
-    results = []
-    manifests_ok = crosswalks_ok = 0
-
+    deposits, inventory = [], []
+    manifest_ok = crosswalk_ok = 0
     for part in sphinx["archive_parts"]:
         recid = part["doi"].rsplit(".", 1)[-1]
-        item = {
-            "part": part["part"], "record_id": recid, "doi": part["doi"],
-            "record_url": part["url"], "manifest_status": "not-retrieved",
-            "files": [], "crosswalk_status": "not-found",
-            "crosswalk_filename": None, "crosswalk_entry_count": None,
-            "crosswalk_summary": [], "error": None
-        }
+        audit = {"part": part["part"], "record_id": recid, "doi": part["doi"], "record_url": part["url"],
+                 "manifest_status": "not-retrieved", "crosswalk_status": "not-found", "files": [],
+                 "crosswalk_filename": None, "crosswalk_sha256": None, "crosswalk_bytes": None, "error": None}
         try:
-            record, _ = get_json(f"https://zenodo.org/api/records/{recid}")
-            metadata = record.get("metadata", {})
-            item["record_title"] = metadata.get("title")
-            item["publication_date"] = metadata.get("publication_date")
-            item["license"] = (metadata.get("license") or {}).get("id") if isinstance(metadata.get("license"), dict) else metadata.get("license")
-            item["access_right"] = metadata.get("access_right")
-            files = record.get("files") or []
-            item["manifest_status"] = "retrieved"
-            manifests_ok += 1
-            for f in files:
-                links = f.get("links") or {}
-                item["files"].append({
-                    "key": f.get("key"),
-                    "size_bytes": f.get("size"),
-                    "checksum": f.get("checksum"),
-                    "mimetype": f.get("type") or f.get("mimetype"),
-                    "download_url": links.get("download") or links.get("self"),
-                    "preview_url": links.get("preview")
-                })
-            cross = next((f for f in files if (f.get("key") or "").lower().endswith("zenodo-oc-files.json")), None)
+            record, _ = request_json("https://zenodo.org/api/records/" + recid)
+            meta = record.get("metadata", {})
+            audit["record_title"] = meta.get("title")
+            audit["publication_date"] = meta.get("publication_date")
+            audit["license"] = (meta.get("license") or {}).get("id") if isinstance(meta.get("license"), dict) else meta.get("license")
+            audit["access_right"] = meta.get("access_right")
+            zen_files = record.get("files") or []
+            audit["manifest_status"] = "retrieved"
+            manifest_ok += 1
+            by_checksum = {}
+            for zf in zen_files:
+                links = zf.get("links") or {}
+                entry = {"key": zf.get("key"), "size_bytes": zf.get("size"), "checksum": zf.get("checksum"),
+                         "mimetype": zf.get("type") or zf.get("mimetype"),
+                         "download_url": links.get("download") or links.get("self"), "preview_url": links.get("preview")}
+                audit["files"].append(entry)
+                if entry["checksum"]:
+                    by_checksum[entry["checksum"]] = entry
+            cross = next((x for x in zen_files if (x.get("key") or "").lower().endswith("zenodo-oc-files.json")), None)
             if cross:
                 links = cross.get("links") or {}
                 url = links.get("download") or links.get("self")
-                if url:
-                    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-                    with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
-                        raw = response.read()
-                    parsed = json.loads(raw.decode("utf-8-sig"))
-                    item["crosswalk_status"] = "retrieved-and-parsed"
-                    item["crosswalk_filename"] = cross.get("key")
-                    item["crosswalk_bytes"] = len(raw)
-                    item["crosswalk_sha256"] = hashlib.sha256(raw).hexdigest()
-                    item["crosswalk_entry_count"] = len(parsed) if isinstance(parsed, (list, dict)) else None
-                    if isinstance(parsed, list):
-                        rows = parsed
-                    elif isinstance(parsed, dict):
-                        rows = next((v for v in parsed.values() if isinstance(v, list)), [])
-                    else:
-                        rows = []
-                    # Preserve the crosswalk itself; summarise likely fields without assuming schema.
-                    item["crosswalk_summary"] = [
-                        {str(k): safe_text(v)[:500] for k, v in row.items()}
-                        for row in rows[:100] if isinstance(row, dict)
-                    ]
-                    item["crosswalk_full"] = parsed
-                    crosswalks_ok += 1
+                if not url:
+                    audit["crosswalk_status"] = "listed-without-download-link"
                 else:
-                    item["crosswalk_status"] = "listed-without-download-link"
+                    raw_req = urllib.request.Request(url, headers={"User-Agent": ZENODO_UA, "Accept": "application/json"})
+                    with urllib.request.urlopen(raw_req, timeout=TIMEOUT) as response:
+                        raw = response.read()
+                    cw = json.loads(raw.decode("utf-8-sig"))
+                    if not isinstance(cw, dict) or not isinstance(cw.get("files"), list):
+                        raise ValueError("Crosswalk does not contain expected files array")
+                    audit["crosswalk_status"] = "retrieved-and-parsed"
+                    audit["crosswalk_filename"] = cross.get("key")
+                    audit["crosswalk_bytes"] = len(raw)
+                    audit["crosswalk_sha256"] = hashlib.sha256(raw).hexdigest()
+                    audit["crosswalk_entry_count"] = len(cw["files"])
+                    audit["open_context_project_uri"] = cw.get("dc-terms:isPartOf")
+                    audit["archive_license"] = cw.get("dc-terms:license")
+                    audit["archive_partition_size_bytes"] = cw.get("size")
+                    audit["categories"] = cw.get("category", [])
+                    audit["creators"] = cw.get("dc-terms:creator", [])
+                    crosswalk_ok += 1
+                    for cf in cw["files"]:
+                        zf = by_checksum.get(cf.get("checksum"), {})
+                        filename = cf.get("filename") or zf.get("key") or "unknown"
+                        inventory.append({
+                            "part": part["part"], "record_id": recid, "filename": filename,
+                            "kind": classify(filename), "checksum": cf.get("checksum"),
+                            "size_bytes": zf.get("size_bytes"), "zenodo_download_url": zf.get("download_url"),
+                            "zenodo_preview_url": zf.get("preview_url"),
+                            "open_context_uri": cf.get("dc-terms:isPartOf"),
+                            "open_context_types": cf.get("type", []),
+                            "manifest_checksum_match": bool(zf)
+                        })
             else:
-                item["crosswalk_status"] = "not-listed-in-record-manifest"
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as exc:
-            item["error"] = f"{type(exc).__name__}: {exc}"
-        results.append(item)
-        time.sleep(0.25)
+                audit["crosswalk_status"] = "not-listed-in-record-manifest"
+        except Exception as exc:
+            audit["error"] = type(exc).__name__ + ": " + str(exc)[:500]
+        deposits.append(audit)
+        time.sleep(0.2)
 
-    total_files = sum(len(x["files"]) for x in results)
-    catalog["updated_utc"] = datetime.now(timezone.utc).date().isoformat()
-    sphinx["archive_audit_summary"] = {
-        "checked_utc": datetime.now(timezone.utc).isoformat(),
-        "deposits_total": len(results),
-        "record_pages_individually_checked": sum(1 for x in results if x.get("record_title")),
-        "file_manifests_downloaded": manifests_ok,
-        "crosswalk_manifests_parsed": crosswalks_ok,
-        "listed_file_count": total_files,
-        "source_files_ingested": 0,
-        "note": "Zenodo record manifests and Open Context crosswalk JSON are retrieved by the build audit. Binary photographs, drawings and survey files are not downloaded or treated as ingested. A crosswalk is metadata linking archive media to Open Context records; it is not itself the source image or measurement."
-    }
-    for result in results:
+    # Retrieve individual Open Context metadata for all drawings and documents, not binary media.
+    targets = [x for x in inventory if x["kind"] in ("drawing", "document")]
+    metadata_ok = 0
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures = [pool.submit(fetch_oc, x) for x in targets]
+        for future in as_completed(futures):
+            _, error = future.result()
+            if error is None:
+                metadata_ok += 1
+
+    counts = Counter(x["kind"] for x in inventory)
+    ext_counts = Counter(Path(x["filename"]).suffix.lower() for x in inventory)
+    part_summaries = []
+    for p in range(1, 8):
+        rows = [x for x in inventory if x["part"] == p]
+        part_summaries.append({"part": p, "file_count": len(rows), "kind_counts": dict(Counter(x["kind"] for x in rows)),
+                               "extensions": dict(Counter(Path(x["filename"]).suffix.lower() for x in rows))})
+    keywords = ("water table", "water-table", "groundwater", "geolog", "topograph", "survey", "profile", "section", "plan", "elevation", "map", "level", "datum")
+    candidates = []
+    for x in targets:
+        text = x.get("open_context_search_text", "").lower()
+        hits = [k for k in keywords if k in text or k in x["filename"].lower()]
+        if hits:
+            candidates.append({"part": x["part"], "filename": x["filename"], "kind": x["kind"],
+                               "checksum": x["checksum"], "open_context_uri": x["open_context_uri"],
+                               "open_context_metadata_status": x.get("open_context_metadata_status"),
+                               "keyword_hits": hits, "search_text": x.get("open_context_search_text", "")[:6000],
+                               "open_context_metadata": x.get("open_context_metadata")})
+    now = datetime.now(timezone.utc).isoformat()
+    summary = {"checked_utc": now, "deposits_total": 7, "record_pages_individually_checked": sum(bool(x.get("record_title")) for x in deposits),
+               "file_manifests_downloaded": manifest_ok, "crosswalk_manifests_parsed": crosswalk_ok,
+               "crosswalk_file_entries": len(inventory), "source_binary_files_downloaded": 0,
+               "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
+               "source_files_ingested": 0, "kind_counts": dict(counts), "extension_counts": dict(ext_counts),
+               "note": "File-level counts come from the files array inside each Open Context crosswalk. Item JSON metadata was requested for every drawing and document. No binary source photographs, drawings or PDFs were downloaded or ingested."}
+    sphinx["archive_audit_summary"] = summary
+    for result in deposits:
         part = next(p for p in sphinx["archive_parts"] if p["part"] == result["part"])
         part["audit_status"] = result["manifest_status"] + "; " + result["crosswalk_status"]
-        part["observed_content"] = (
-            f'{result.get("record_title") or "Zenodo record"}: {len(result["files"])} files listed; '
-            f'crosswalk {result["crosswalk_status"]}. '
-            + (f'Crosswalk entries: {result["crosswalk_entry_count"]}.' if result["crosswalk_entry_count"] is not None else "")
-            + (f' Retrieval note: {result["error"]}' if result.get("error") else "")
-        )
+        part["observed_content"] = (f'{result.get("record_title") or "Zenodo record"}: {result.get("crosswalk_entry_count", 0)} crosswalk file records; '
+                                    + ", ".join(f'{k}: {v}' for k, v in Counter(x["kind"] for x in inventory if x["part"] == result["part"]).items()))
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    OUTPUT_PATH.write_text(json.dumps({
-        "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "purpose": "ARCE Sphinx archive manifest and Open Context crosswalk recovery",
-        "binary_source_files_downloaded": 0,
-        "deposits": results
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"ARCE archive audit: {manifests_ok}/7 record manifests; {crosswalks_ok}/7 crosswalks; {total_files} listed files; 0 binary source files downloaded.")
+    OUTPUT_PATH.write_text(json.dumps({"generated_utc": now, "summary": summary, "deposits": deposits}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    INVENTORY_PATH.write_text(json.dumps({"generated_utc": now, "project_uri": "http://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+                                         "license": "https://creativecommons.org/licenses/by/4.0/", "files": inventory}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    RESEARCH_PATH.write_text(json.dumps({"generated_utc": now, "method": "Keyword triage of Open Context JSON metadata for all drawings and documents; hits are leads, not verified subject identifications.",
+                                        "metadata_records_retrieved": metadata_ok, "metadata_records_attempted": len(targets),
+                                        "candidates": candidates}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records (%s); Open Context item metadata %d/%d; no binary media downloaded." %
+          (manifest_ok, crosswalk_ok, len(inventory), dict(counts), metadata_ok, len(targets)))
 
 if __name__ == "__main__":
     main()
