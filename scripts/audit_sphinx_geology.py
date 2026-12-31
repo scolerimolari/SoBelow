@@ -112,7 +112,7 @@ report = {
     "map_features_visible": ["Sphinx plan", "modern road", "mudbrick wall", "mudbrick temple", "sand deposits or sanded areas"],
     "scale_bar": {"labelled_range_m": [0, 50], "status": "visible-on-preview"},
     "orientation_marker": {"present": True, "cardinal_direction_verified": False},
-    "interpretive_limit": "The map is a plan of mapped rock-unit distribution around the Sphinx enclosure. The preview does not establish geological age, absolute elevation, subsurface continuity, or any artificial underground structure."
+    "interpretive_limit": "The map is a plan of mapped rock-unit distribution around the Sphinx enclosure. The preview does not establish geological age, absolute elevation, subsurface continuity, or any artificial underground structure.",
     "georeferencing_performed": False,
     "digitisation_performed": False,
     "status_note": "A verified image is not a registered map. Read the original legend, scale, orientation, grid annotations and control features before tracing geological boundaries.",
