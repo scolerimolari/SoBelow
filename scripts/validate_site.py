@@ -358,6 +358,13 @@ try:
         errors.append("DT-GIZA-23 geological map: do not georeference or digitise before independent map control")
     if geology.get("map_crs") != "unknown" or geology.get("map_scale") != "not yet verified from original drawing":
         errors.append("DT-GIZA-23 geological map: unknown CRS and unverified scale must remain explicit")
+    labels = {x.get("label") for x in geology.get("visually_identified_legend", [])}
+    if labels != {"Member I", "Member II", "Member III", "Sand", "Construction"}:
+        errors.append("DT-GIZA-23 geological map: source legend transcription is incomplete")
+    if (geology.get("scale_bar") or {}).get("labelled_range_m") != [0, 50]:
+        errors.append("DT-GIZA-23 geological map: 0–50 m scale bar transcription is missing")
+    if (geology.get("orientation_marker") or {}).get("cardinal_direction_verified") is not False:
+        errors.append("DT-GIZA-23 geological map: orientation marker must not be assigned a cardinal direction without confirmation")
     print(f"Checked DT-GIZA-23 geological source: {dimensions.get('width_px')} × {dimensions.get('height_px')} px; registration remains unassigned")
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-23 geological map audit missing or invalid: {exc}")
