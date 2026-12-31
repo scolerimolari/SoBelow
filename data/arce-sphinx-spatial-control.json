@@ -50,9 +50,18 @@
     "drawing_year": 1983,
     "original_asset": "./arce-sphinx-recovered/d-gen-040.tif",
     "horizontal_status": "relative-profile-chainage-only-not-georeferenced",
-    "plottable_chainage_points": ["WT-01", "WT-02", "WT-03"],
-    "water_level_observations_without_known_chainage": ["WT-06"],
-    "surface_only_points_without_water_level": ["WT-04", "WT-05"],
+    "plottable_chainage_points": [
+      "WT-01",
+      "WT-02",
+      "WT-03"
+    ],
+    "water_level_observations_without_known_chainage": [
+      "WT-06"
+    ],
+    "surface_only_points_without_water_level": [
+      "WT-04",
+      "WT-05"
+    ],
     "interpolation_allowed": false,
     "interpretation": "Plot only explicitly dimensioned chainage points. Keep WT-06 as an unpositioned observation because the distance from WT-05 to WT-06 is known but the preceding WT-04 to WT-05 gap is not. Do not draw a continuous water-table surface."
   },
@@ -61,12 +70,14 @@
     "title": "ARCE Sphinx Project geological map",
     "source_url": "https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52",
     "archive_record": "https://zenodo.org/records/1442408",
-    "source_status": "archive-item-identified-original-not-present-in-current-repository",
+    "source_status": "original-selected-for-build-recovery-not-yet-georeferenced",
     "ingested": false,
     "georeferenced": false,
     "map_crs": "unknown",
     "map_scale": "not yet verified from original drawing",
-    "next_action": "Retrieve and checksum the original d-gen-047 drawing; inspect its legend, grid annotations, scale, orientation and any shared control features before digitising geology."
+    "next_action": "Inspect the recovered original drawing and its legend, grid annotations, scale, orientation and shared control features. Digitise only after registration checks; do not treat the downloaded image as a GIS layer.",
+    "asset_recovered_by_build": true,
+    "asset_site_path": "./data/arce-sphinx-recovered/d-gen-047.tif"
   },
   "control_point_register": {
     "status": "no-independent-common-points-verified",
