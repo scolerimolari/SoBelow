@@ -397,9 +397,9 @@ try:
     if core.get("archive", {}).get("reported_block_count") != 173:
         errors.append("DT-GIZA-25 reported block count must be 173")
     count_scope = core.get("archive", {}).get("count_scope", {})
-    if "Sphinx Temple" not in count_scope.get("applies_to", "") or "not mean" not in count_scope.get("does_not_mean", ""):
+    if "Sphinx Temple" not in count_scope.get("applies_to", "") or "combined count" not in count_scope.get("does_not_mean", ""):
         errors.append("DT-GIZA-26: 173-block count must be scoped to the Sphinx Temple study only")
-    if "no combined count" not in count_scope.get("later_mapping", "").lower():
+    if "does not provide a total" not in count_scope.get("later_mapping", "").lower():
         errors.append("DT-GIZA-26: later two-temple remapping must not be assigned an invented total")
     numbering = core.get("archive", {}).get("bed_numbering_warning", {})
     if numbering.get("status") != "two-numbering-systems-must-not-be-mixed":
