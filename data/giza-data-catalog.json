@@ -59,11 +59,11 @@
       "url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
       "year": 2017,
       "spatial_reference": "Separate local Sphinx grid: arbitrary origin, oriented to magnetic north in 1978; local vertical datum with published +9.331 m tie to mean sea level",
-      "availability": "Open Context project record plus seven linked Zenodo media deposits; archive file manifests are published and downloadable",
-      "status": "archive-files-identified-not-ingested",
+      "availability": "All seven Zenodo manifests and Open Context crosswalks recovered and parsed; full file-level inventory created; selected original drawings and preview assets retrieved into SoBelow.",
+      "status": "archive-inventory-recovered-selected-assets-ingested",
       "in_app": false,
-      "limitations": "The archive record confirms 1:50 Sphinx master plans/elevations, 1:100 temple maps, 1:200 topographic/geological maps, 1:20 and 1:10 masonry sections, 5,000 slides, 2,716 black-and-white photographs, and an 1981–82 water-table profile. Seven Zenodo deposits hold aggregated media files, each with a zenodo-oc-files.json crosswalk to Open Context media records. The archive is not yet ingested into SoBelow. Its Sphinx grid is local: origin at arbitrary E500/N3000, 3.5 m in front of the south forepaw, oriented to magnetic north as read on 20 February 1978. Local elevations convert to the stated mean-sea-level tie by adding 9.331 m. No UTM transformation is yet established.",
-      "next_step": "Download and inspect the seven Zenodo crosswalk manifests first. Identify geological/topographic sheets and the 1981–82 water-table profile, record source-grid coordinates and scale, then establish shared control points before georeferencing. Do not use the project-area bounding polygon as survey control.",
+      "limitations": "The seven deposits contain 12,003 file records representing 6,048 unique media items. Full/preview copies are deduplicated by source stem. The archive is approximately 211.7 GB, so only targeted items are downloaded. Current inventory identifies 5,604 unique photographs, 354 unique drawings and 90 unique documents; AERA's published counts differ slightly (2017 report: 5,597 photographs and 364 maps/drawings). Raw water-table points have not yet been transcribed. The local Sphinx grid is not EPSG:32636 and requires independent control points before overlay.",
+      "next_step": "Digitise the 1981–82 water-table profile d-gen-040; inspect geological map d-gen-047 and geological survey drawing d-gen-027; establish common control points before transforming the local Sphinx grid into UTM.",
       "archive_parts": [
         {
           "part": 1,
@@ -231,11 +231,11 @@
       "url": "https://aeraweb.org/arce-sphinx-project-1979-1983-archive/",
       "year": 1982,
       "spatial_reference": "Separate ARCE Sphinx local grid; local vertical datum with published +9.331 m tie to mean sea level. Do not merge with GPMP/UTM without common control.",
-      "availability": "Public Open Context archive identified by AERA; dataset DOI 10.6078/M7CZ356B; individual measurement series not yet extracted into SoBelow",
-      "status": "archive-identified-not-ingested",
+      "availability": "Original d-gen-040 TIFF (Figure 1.8) identified and selected for recovery from Open Context; local vertical datum and metadata confirmed.",
+      "status": "profile-original-drawing-recovered-values-not-transcribed",
       "in_app": false,
-      "limitations": "AERA lists a Sphinx-area profile with water-table measurements from 1981–82. The series, exact measurement positions, original datum notes and uncertainty have not yet been transcribed or independently georeferenced in this app.",
-      "next_step": "Retrieve the archived profile and field notes; extract dates, values, locations and datum; preserve original Sphinx-grid coordinates and quantify the tie to modern control before comparing with the 2016 survey."
+      "limitations": "The 1983 d-gen-040 drawing is an east-west profile showing water-table measurements from indicated points. It uses the local Sphinx arbitrary vertical datum; add 9.331 m for an approximate sea-level tie. Raw point values and station positions have not yet been digitised. The map's horizontal position in Open Context is an inferred point for the media item, not georeferencing control for the drawing.",
+      "next_step": "Digitise each water-table point from the recovered original d-gen-040 TIFF. Record station position, local elevation, point label and uncertainty; apply the +9.331 m vertical tie; preserve local horizontal grid coordinates until shared survey controls establish a transformation."
     },
     {
       "id": "DT-DATA-011",
