@@ -22,6 +22,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Recover ARCE Sphinx Zenodo manifests and Open Context crosswalks
         run: python3 scripts/recover_arce_archive.py
+      - name: Audit ARCE-to-Giza spatial registration readiness
+        run: python3 scripts/audit_sphinx_registration.py
       - name: Validate pages and inline JavaScript
         run: python3 scripts/validate_site.py
       - name: Configure Pages
