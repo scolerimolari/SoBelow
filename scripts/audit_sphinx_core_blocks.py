@@ -13,9 +13,9 @@ if {x.get("type") for x in types}!={"A","B","C","D","E","F","G"}:
 if data.get("archive",{}).get("reported_block_count")!=173:
     errors.append("Reported 173-block count missing.")
 scope=data.get("archive",{}).get("count_scope",{})
-if "Sphinx Temple" not in scope.get("applies_to","") or "not mean" not in scope.get("does_not_mean",""):
+if "Sphinx Temple" not in scope.get("applies_to","") or "combined count" not in scope.get("does_not_mean",""):
     errors.append("The 173-block count must be scoped to the Sphinx Temple study, not both temples.")
-if "no combined count" not in scope.get("later_mapping","").lower():
+if "does not provide a total" not in scope.get("later_mapping","").lower():
     errors.append("The later two-temple remapping must not be assigned an invented combined count.")
 numbering=data.get("archive",{}).get("bed_numbering_warning",{})
 if numbering.get("status")!="two-numbering-systems-must-not-be-mixed" or "crosswalk" not in numbering.get("rule","").lower():
