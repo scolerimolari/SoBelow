@@ -13,7 +13,7 @@ CATALOG_PATH = DATA / "giza-data-catalog.json"
 OUTPUT_PATH = DATA / "arce-sphinx-archive-audit.json"
 INVENTORY_PATH = DATA / "arce-sphinx-file-inventory.json"
 RESEARCH_PATH = DATA / "arce-sphinx-research-index.json"
-TIMEOUT = 35
+TIMEOUT = 15
 ZENODO_UA = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
 OC_UA = "oc-api-client"
 
@@ -141,7 +141,7 @@ def main():
     # Retrieve individual Open Context metadata for all drawings and documents, not binary media.
     targets = [x for x in inventory if x["kind"] in ("drawing", "document")]
     metadata_ok = 0
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
             _, error = future.result()
