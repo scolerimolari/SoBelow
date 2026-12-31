@@ -177,7 +177,7 @@ def main():
             if error is None:
                 metadata_ok += 1
 
-    # Download a small, explicitly selected set of original survey assets and map previews.
+    # Download selected originals and preview derivatives in parallel; never bulk-download the archive.
     selected_assets = {
         "101-drawing-d-gen-040": "original",
         "101-drawing-d-gen-047": "original",
@@ -186,29 +186,27 @@ def main():
         "101-drawing-d-gen-036": "preview",
         "101-drawing-d-gen-027": "preview"
     }
-    downloaded_assets = []
     recovered_dir = DATA / "arce-sphinx-recovered"
     recovered_dir.mkdir(parents=True, exist_ok=True)
-    for item in targets:
+
+    def download_selected(item):
         slug = item.get("media_stem", "")
-        if slug not in selected_assets:
-            continue
+        asset_type = selected_assets[slug]
         metadata = item.get("open_context_metadata") or {}
-        wanted_type = "oc-gen:fullfile" if selected_assets[slug] == "original" else "oc-gen:preview"
+        wanted_type = "oc-gen:fullfile" if asset_type == "original" else "oc-gen:preview"
         media_file = next((v for v in metadata.get("oc-gen:has-files", []) if v.get("type") == wanted_type), None)
         if not media_file or not media_file.get("id"):
-            downloaded_assets.append({"filename": item["filename"], "status": "missing-file-link", "asset_type": selected_assets[slug]})
-            continue
+            return {"filename": item["filename"], "status": "missing-file-link", "asset_type": asset_type}
         url = media_file["id"]
-        ext = ".tif" if wanted_type == "oc-gen:fullfile" else ".jpg"
-        output_name = slug.replace("101-drawing-", "") + ("" if wanted_type == "oc-gen:fullfile" else "-preview") + ext
+        ext = ".tif" if asset_type == "original" else ".jpg"
+        output_name = slug.replace("101-drawing-", "") + ("" if asset_type == "original" else "-preview") + ext
         output_path = recovered_dir / output_name
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
             md5 = hashlib.md5()
             sha256 = hashlib.sha256()
             byte_count = 0
-            with urllib.request.urlopen(req, timeout=120) as response, output_path.open("wb") as dest:
+            with urllib.request.urlopen(req, timeout=45) as response, output_path.open("wb") as dest:
                 while True:
                     chunk = response.read(1024 * 1024)
                     if not chunk:
@@ -219,19 +217,23 @@ def main():
                     byte_count += len(chunk)
             expected = item.get("checksum", "")
             expected_md5 = expected.split(":", 1)[1] if expected.startswith("md5:") else None
-            checksum_ok = (md5.hexdigest() == expected_md5) if wanted_type == "oc-gen:fullfile" and expected_md5 else None
+            checksum_ok = (md5.hexdigest() == expected_md5) if asset_type == "original" and expected_md5 else None
             record = {"filename": output_name, "status": "downloaded" if checksum_ok is not False else "checksum-mismatch",
-                      "asset_type": selected_assets[slug], "source_url": url, "bytes": byte_count,
+                      "asset_type": asset_type, "source_url": url, "bytes": byte_count,
                       "md5": md5.hexdigest(), "sha256": sha256.hexdigest(),
                       "expected_md5": expected_md5, "checksum_verified": checksum_ok,
                       "site_path": "./data/arce-sphinx-recovered/" + output_name}
-            downloaded_assets.append(record)
             item["downloaded_asset_path"] = record["site_path"]
             item["download_status"] = record["status"]
+            return record
         except Exception as exc:
-            downloaded_assets.append({"filename": output_name, "status": "download-failed",
-                                      "asset_type": selected_assets[slug], "source_url": url,
-                                      "error": type(exc).__name__ + ": " + str(exc)[:300]})
+            return {"filename": output_name, "status": "download-failed", "asset_type": asset_type,
+                    "source_url": url, "error": type(exc).__name__ + ": " + str(exc)[:300]}
+
+    download_targets = [x for x in targets if x.get("media_stem") in selected_assets]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        downloaded_assets = list(pool.map(download_selected, download_targets))
+
     counts = Counter(x["kind"] for x in inventory)
     unique_keys = {(x["kind"], x["media_stem"]) for x in inventory}
     unique_kind_counts = dict(Counter(kind for kind, stem in unique_keys))
@@ -261,7 +263,7 @@ def main():
     now = datetime.now(timezone.utc).isoformat()
     summary = {"checked_utc": now, "deposits_total": 7, "record_pages_individually_checked": sum(bool(x.get("record_title")) for x in deposits),
                "file_manifests_downloaded": manifest_ok, "crosswalk_manifests_parsed": crosswalk_ok,
-               "crosswalk_file_entries": len(inventory), "unique_media_items": unique_media_count,
+               "crosswalk_file_entries": len(inventory), "unique_media_items": unique_media_count,\n               "archive_total_bytes": sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits),\n               "archive_total_gb_decimal": round(sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits) / 1e9, 3),\n               "archive_total_gib": round(sum(int(x.get("archive_partition_size_bytes") or 0) for x in deposits) / (1024 ** 3), 3),
                "file_record_kind_counts": dict(counts), "unique_media_kind_counts": unique_kind_counts,
                "file_variant_counts": variant_counts, "extension_counts": dict(ext_counts),
                "source_binary_files_downloaded": sum(1 for x in downloaded_assets if x.get("asset_type") == "original" and x.get("status") == "downloaded"),
@@ -270,7 +272,7 @@ def main():
                "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
                "published_archive_count_comparison": {"AERA_2017_report_slides": 3857,
                    "AERA_2017_report_black_and_white_photographs": 1740, "AERA_2017_report_total_photographic_items": 5597,
-                   "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),
+                   "inventory_unique_photographic_items": unique_kind_counts.get("photograph", 0),\n                   "AERA_published_maps_and_drawings": 364,\n                   "inventory_unique_drawings": unique_kind_counts.get("drawing", 0),\n                   "difference_from_AERA_published_drawings": unique_kind_counts.get("drawing", 0) - 364,
                    "difference_from_AERA_2017_report": unique_kind_counts.get("photograph", 0) - 5597,
                    "note": "Published archive headline totals vary. Inventory unique counts deduplicate full and preview variants and should not be assumed to match every earlier published count."},
                "note": "File-level counts come from the files array inside each Open Context crosswalk. Unique media counts deduplicate full-resolution and preview copies by shared source stem. Item JSON metadata was requested once per unique survey-PDF and general-drawing URI; all other drawing/document media remain fully inventoried by filename and checksum but are not queried in this targeted recovery pass. Only the explicitly selected original drawings and preview derivatives listed in downloaded_assets are downloaded; the rest of the archive is not bulk-downloaded. Raw water-table point values are not yet transcribed."}
