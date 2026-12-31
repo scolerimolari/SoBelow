@@ -863,6 +863,7 @@ a{color:#8db8d9}
     <img id="dt23Preview" src="./data/arce-sphinx-recovered/d-gen-047-preview.jpg" alt="Archive preview of ARCE Sphinx Project geological map drawing d-gen-047" loading="lazy" />
    </a>
    <div class="dt23-geology-links"><a href="./data/arce-sphinx-recovered/d-gen-047.tif" target="_blank" rel="noopener noreferrer">Open original TIFF scan</a><span id="dt23Dimensions">Image dimensions pending</span></div>
+   <div class="dt23-legend"><b>Legend read from the published preview</b><div><i class="dt23-swatch member1"></i>Member I <i class="dt23-swatch member2"></i>Member II <i class="dt23-swatch member3"></i>Member III</div><div><i class="dt23-swatch sand"></i>Sand <i class="dt23-swatch construction"></i>Construction</div><p>Scale bar shown: 0–50 metres. An orientation marker is present; its cardinal direction still needs confirmation against the original scan.</p></div>
    <p class="dt23-geology-caveat">This is the original source drawing, not a registered GIS layer. Geological boundaries have not been traced or moved onto the modern map. The printed legend, scale, orientation and grid references still need visual review.</p>
    <details><summary>What must be checked before mapping it?</summary><ul><li>Read the original legend and identify each geological unit.</li><li>Check the printed scale, north arrow and any grid annotations.</li><li>Find independently verified features shared with modern survey data.</li><li>Only then test registration and digitise geological boundaries.</li></ul></details>
   </div>
@@ -2581,3 +2582,15 @@ fetch('./data/arce-sphinx-geology-audit.json',{cache:'no-store'}).then(r=>{if(!r
 }).catch(e=>{put('dt23Status','AUDIT UNAVAILABLE');put('dt23Summary','The geological drawing audit could not be loaded: '+e.message);});
 })();
 </script>
+
+<style id="dt23-legend-styles">
+#sphinxControlRegister .dt23-legend{margin:9px 0;padding:9px;background:#0a1119;border:1px solid #394d61;border-radius:8px;color:#d8c17b;font-size:11px}
+#sphinxControlRegister .dt23-legend>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;color:#c4c9c0}
+#sphinxControlRegister .dt23-legend p{margin:7px 0 0;color:#a5b5a2;font-size:10px}
+#sphinxControlRegister .dt23-swatch{display:inline-block;width:13px;height:13px;border:1px solid #a5b5a2;vertical-align:middle}
+#sphinxControlRegister .dt23-swatch.member1{background:#888}
+#sphinxControlRegister .dt23-swatch.member2{background:repeating-linear-gradient(45deg,#b8b8b8 0 1px,#333 1px 3px)}
+#sphinxControlRegister .dt23-swatch.member3{background:repeating-linear-gradient(90deg,#aaa 0 1px,#333 1px 3px)}
+#sphinxControlRegister .dt23-swatch.sand{background:radial-gradient(#aaa 1px,transparent 1px);background-size:4px 4px}
+#sphinxControlRegister .dt23-swatch.construction{background:transparent}
+</style>
