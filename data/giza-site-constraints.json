@@ -98,5 +98,29 @@
   "limits": [
     "The paper states underlying data are available from the corresponding author upon request.",
     "No raw resistivity readings, inversion grids, seismic picks or GPR radargrams are included in this file."
+  ],
+  "historical_geophysics": [
+    {
+      "year": 1977,
+      "team": "SRI International with Ain Shams University",
+      "method": "Eight preliminary electrical-resistivity traverses",
+      "reported": "Several anomalies were reported; the preliminary interpretation was explicitly uncertain."
+    },
+    {
+      "year": 1978,
+      "team": "SRI International with Egyptian Antiquities Organization Science Section",
+      "method": "Detailed resistivity survey on a 1 m² electrode grid, resistivity contouring, acoustic sounding, five boreholes and borescope checks",
+      "reported": "Lehner's dissertation reports that anomalies checked by drilling proved to be natural limestone cavities and that no significant cavities were found. An acoustic blind spot beneath the large south-side masonry box remained untested."
+    }
+  ],
+  "historical_geophysics_sources": [
+    {
+      "citation": "Lehner, M. (1991), The Archaeology of an Image: The Great Sphinx of Giza, section 2.6.2, pp. 80–82; Figure 2.5.",
+      "url": "https://gizamedia.rc.fas.harvard.edu/documents/lehner_diss_1991.pdf"
+    },
+    {
+      "citation": "Dolphin, L. (project leader), Geophysical Studies around the Sphinx (1978), retrospective project notes; reports original logs/printouts could not be located.",
+      "url": "https://www.ldolphin.org/egypt/sphinx.html"
+    }
   ]
 }
