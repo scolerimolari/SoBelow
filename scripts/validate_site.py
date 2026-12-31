@@ -386,6 +386,25 @@ try:
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-24 relationship model missing or invalid: {exc}")
 
+
+try:
+    core = json.loads((ROOT / "data" / "sphinx-core-block-provenance.json").read_text(encoding="utf-8"))
+    core_audit = json.loads((ROOT / "data" / "sphinx-core-block-provenance-audit.json").read_text(encoding="utf-8"))
+    if core_audit.get("status") != "core-block-evidence-register-validated":
+        errors.append("DT-GIZA-25 core-block provenance audit did not pass")
+    if {x.get("type") for x in core.get("types", [])} != set("ABCDEFG"):
+        errors.append("DT-GIZA-25 must contain all seven published block types")
+    if core.get("archive", {}).get("reported_block_count") != 173:
+        errors.append("DT-GIZA-25 reported block count must be 173")
+    if core.get("archive", {}).get("block_level_original_dataset_recovered") is not False:
+        errors.append("DT-GIZA-25 must not claim recovery of the original block-level dataset")
+    guards = core.get("guardrails", {})
+    if any(guards.get(k) is not False for k in ("original_173_block_log_claimed_present", "unique_quarry_provenance_claimed", "all_blocks_assumed_local", "construction_sequence_proven", "map_georeferencing_performed")):
+        errors.append("DT-GIZA-25 provenance and spatial guardrails must remain closed")
+    print(f"Checked DT-GIZA-25: {core_audit.get('reported_blocks', 0)} reported blocks, {core_audit.get('block_types', 0)} types; original logs not recovered")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-25 core-block evidence missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
