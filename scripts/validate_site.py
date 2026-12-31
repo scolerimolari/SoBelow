@@ -262,6 +262,13 @@ try:
         errors.append("ARCE spatial control: published 1991 Sphinx/GPMP grid correspondence must be recorded")
     if not horizontal.get("origin_source_variation", {}).get("arce_retrospective"):
         errors.append("ARCE spatial control: differing 3.5 m / 3.64 m origin descriptions must remain explicit")
+    archive_gis = control.get("archive_geospatial_data", {})
+    if archive_gis.get("status") != "published-georeferencing-work-documented-not-yet-ingested":
+        errors.append("ARCE spatial control: published archive GIS route and its not-yet-ingested status must be recorded")
+    if "89 contexts" not in archive_gis.get("archive_gis_work", ""):
+        errors.append("ARCE spatial control: 2018 GIS archive work summary is missing")
+    if archive_gis.get("geojson_status") != "not-yet-retrieved-or-validated-in-SoBelow":
+        errors.append("ARCE spatial control: Open Context GeoJSON must not be presented as ingested before validation")
     if points:
         errors.append("ARCE spatial control: do not claim verified shared controls until each is independently sourced and reviewed")
     if horizontal.get("transformation_parameters") is not None:
