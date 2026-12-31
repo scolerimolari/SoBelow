@@ -879,8 +879,8 @@ a{color:#8db8d9}
    set('scHorizontalText',d.horizontal_reference.name+' · origin '+d.horizontal_reference.origin_grid_coordinate.label+'. '+d.horizontal_reference.orientation+'. '+d.horizontal_reference.axis_direction.northing+' '+d.horizontal_reference.axis_direction.easting+' A 1991 combined Sphinx/GPMP model is documented, but its numeric transformation and independent checks are not yet recovered.');
    set('scVerticalStatus','APPROXIMATE +9.331 m');
    set('scVerticalText',d.vertical_reference.datum_history+' '+d.vertical_reference.uncertainty+' Original local values remain preserved.');
-   set('scControlStatus',d.control_point_register.records.length+' VERIFIED SHARED POINTS');
-   set('scControlText','No independent common control points have been verified. No horizontal transformation is published.');
+   set('scControlStatus',d.control_point_register.records.length+' CONTROL COORDINATES TRANSCRIBED');
+   set('scControlText','The 1991 combined model proves that a historical grid correspondence was established. The original coordinate schedule and independent checkpoint residuals have not yet been recovered into SoBelow.');
    set('scGeologyStatus',d.geological_map.ingested?'GIS LAYER INGESTED':'SOURCE RECOVERED · NOT MAPPED');
    set('scGeologyText','Drawing '+d.geological_map.drawing_id+' original is recovered into the build output but is not yet georeferenced or digitised. '+d.geological_map.next_action);
    chart(p);
