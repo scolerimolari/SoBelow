@@ -1,0 +1,186 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-24-GEOLOGICAL-RELATIONSHIP-MODEL",
+  "version": "1.0.0",
+  "title": "Sphinx enclosure and temple geological relationship register",
+  "purpose": "A source-led relationship model linking the ARCE geological plan to archaeological features and the next tests required for quarry and temple-block provenance. This is a relationship register, not a registered spatial layer.",
+  "status": "non-spatial-evidence-register",
+  "source_map": {
+    "drawing_id": "d-gen-047",
+    "title": "SPHINX: GEOLOGIC MAP OF ROCK UNITS",
+    "archive_url": "https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52",
+    "archive_project": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9",
+    "preview_legend": [
+      "Member I",
+      "Member II",
+      "Member III",
+      "Sand",
+      "Construction"
+    ],
+    "map_scale_bar_m": [
+      0,
+      50
+    ],
+    "crs": "unknown",
+    "registration_status": "not-registered-to-modern-survey",
+    "orientation_status": "marker-visible-cardinal-direction-unverified"
+  },
+  "geological_units": [
+    {
+      "id": "MEMBER-I",
+      "label": "Member I",
+      "map_symbol": "solid grey fill",
+      "map_status": "visible-on-preview",
+      "geological_interpretation": "Mapped rock-unit label only; no age or detailed lithology assigned by this register."
+    },
+    {
+      "id": "MEMBER-II",
+      "label": "Member II",
+      "map_symbol": "stippled fill",
+      "map_status": "visible-on-preview",
+      "geological_interpretation": "Mapped rock-unit label only; no age or detailed lithology assigned by this register."
+    },
+    {
+      "id": "MEMBER-III",
+      "label": "Member III",
+      "map_symbol": "vertical-line pattern",
+      "map_status": "visible-on-preview",
+      "geological_interpretation": "Mapped rock-unit label only; no age or detailed lithology assigned by this register."
+    },
+    {
+      "id": "SAND",
+      "label": "Sand",
+      "map_symbol": "dotted fill",
+      "map_status": "visible-on-preview",
+      "geological_interpretation": "Surface sand/sanded area shown on plan; not a subsurface unit interpretation."
+    },
+    {
+      "id": "CONSTRUCTION",
+      "label": "Construction",
+      "map_symbol": "unfilled outline",
+      "map_status": "visible-on-preview",
+      "geological_interpretation": "Construction outline category on the plan; individual blocks and their stone provenance are not identified by this legend."
+    }
+  ],
+  "mapped_features": [
+    {
+      "id": "SPHINX-PLAN",
+      "label": "Sphinx plan",
+      "evidence_status": "visible-on-preview",
+      "spatial_status": "source-drawing-only"
+    },
+    {
+      "id": "MODERN-ROAD",
+      "label": "Modern road",
+      "evidence_status": "visible-on-preview",
+      "spatial_status": "source-drawing-only"
+    },
+    {
+      "id": "MUDBRICK-WALL",
+      "label": "Mudbrick wall",
+      "evidence_status": "visible-on-preview",
+      "spatial_status": "source-drawing-only"
+    },
+    {
+      "id": "MUDBRICK-TEMPLE",
+      "label": "Mudbrick temple",
+      "evidence_status": "visible-on-preview",
+      "spatial_status": "source-drawing-only"
+    },
+    {
+      "id": "SAND-AREAS",
+      "label": "Sand deposits or sanded areas",
+      "evidence_status": "visible-on-preview",
+      "spatial_status": "source-drawing-only"
+    }
+  ],
+  "relationship_tests": [
+    {
+      "id": "REL-01",
+      "question": "Where do Members I, II and III meet the exposed Sphinx enclosure bedrock?",
+      "current_evidence": "The three member labels and their mapped patterns are visible on d-gen-047.",
+      "status": "map-pattern-visible-boundaries-not-digitised",
+      "next_test": "Digitise contacts from the original scan only after map registration; compare with published enclosure sections and measured stratigraphic logs.",
+      "what_would_support": "Independent sections or measured logs place the same contacts at matching elevations and positions.",
+      "what_would_weaken": "Contacts cannot be reconciled between plan and sections, or boundaries are cartographic/generalised."
+    },
+    {
+      "id": "REL-02",
+      "question": "Does the mapped enclosure geology continue into the Sphinx Temple core blocks?",
+      "current_evidence": "The preview legend includes Construction, but does not identify individual temple blocks or their source beds.",
+      "status": "not-established",
+      "next_test": "Acquire the ARCE stone-by-stone temple block map, block IDs, lithology descriptions, quarry-face records and independent geological descriptions; match by documented fabric and stratigraphic position.",
+      "what_would_support": "A reproducible block-to-source match based on petrography, sedimentary structures and measured stratigraphic succession.",
+      "what_would_weaken": "Block lithology or bedding fabric is inconsistent with the proposed source bed, or provenance is non-unique."
+    },
+    {
+      "id": "REL-03",
+      "question": "Can quarry faces be linked to the Member I/II/III sequence?",
+      "current_evidence": "The geological plan is a map of rock-unit distribution; a quarry extraction sequence is not demonstrated by the preview alone.",
+      "status": "not-established",
+      "next_test": "Recover quarry plans, quarry-face sections, tool-mark/context records and measured contacts; compare them against the geological map and independent survey control.",
+      "what_would_support": "Quarry faces expose matching contacts and extraction surfaces with a documented physical sequence.",
+      "what_would_weaken": "The proposed quarry boundaries conflict with observed bedding, joints, weathering or archaeological stratigraphy."
+    },
+    {
+      "id": "REL-04",
+      "question": "Are construction blocks demonstrably derived from the immediately adjacent bedrock?",
+      "current_evidence": "The map distinguishes a Construction category but contains no verified block-by-block provenance in the preview.",
+      "status": "not-established",
+      "next_test": "Use block-scale petrography, fossil assemblages, microfacies, bedding orientation and quarry scars; record uncertainty and alternative source beds.",
+      "what_would_support": "Multiple independent geological signatures match a specific source bed and extraction context.",
+      "what_would_weaken": "The match relies only on visual colour/texture or several candidate source beds remain indistinguishable."
+    },
+    {
+      "id": "REL-05",
+      "question": "Can the geology be combined with modern ERI/SSR/GPR acquisition lines?",
+      "current_evidence": "Modern geophysical lines are in EPSG:32636; the ARCE Sphinx local grid has no recovered independent common controls.",
+      "status": "blocked-by-coordinate-registration",
+      "next_test": "Recover original 1991 combined model/DXF or primary control schedules and independent checkpoints before overlay.",
+      "what_would_support": "A documented transform with well-distributed controls, withheld checkpoints and reported residuals.",
+      "what_would_weaken": "Controls are estimated from web maps, clustered, unstable or fail independent residual checks."
+    },
+    {
+      "id": "REL-06",
+      "question": "Do groundwater observations explain weathering or alteration along mapped contacts?",
+      "current_evidence": "The 1981–82 profile is relative-chainage data with only three water readings at known chainage; no plan registration or continuous water surface exists.",
+      "status": "not-yet-spatially-comparable",
+      "next_test": "Recover dated, georeferenced groundwater levels and lithology/weathering logs with a verified common datum; retain the historical profile as a separate section.",
+      "what_would_support": "Repeated independent observations show a spatially and temporally consistent relation between water conditions and alteration.",
+      "what_would_weaken": "The relation disappears after accounting for elevation, drainage, lithology, conservation works or seasonal variation."
+    }
+  ],
+  "release_gates": {
+    "georeferencing_performed": false,
+    "digitisation_performed": false,
+    "coordinate_overlay_performed": false,
+    "individual_block_provenance_claimed": false,
+    "artificial_subsurface_structure_claimed": false,
+    "required_before_spatial_release": [
+      "Original scan verified",
+      "Map grid/scale/orientation resolved",
+      "At least three well-distributed shared fit controls",
+      "At least one independent withheld checkpoint",
+      "Transformation residuals and uncertainty published",
+      "Geological contacts digitised with source traceability"
+    ],
+    "interpretation_rule": "A plan-map coincidence is not proof of stratigraphic continuity, quarry provenance, engineered construction or an ancient energy system."
+  },
+  "sources": [
+    {
+      "label": "ARCE Sphinx Project archive",
+      "url": "https://aeraweb.org/arce-sphinx-project-1979-1983-archive/"
+    },
+    {
+      "label": "ARCE Sphinx Mapping Digital Database",
+      "url": "https://opencontext.org/projects/141e814a-ba2d-4560-879f-80f1afb019e9"
+    },
+    {
+      "label": "Lehner (1992), Documentation of the Sphinx",
+      "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_sphinx_1992.pdf#page=12"
+    },
+    {
+      "label": "Sharafeldin et al. (2019), geophysical acquisition geometry",
+      "url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html"
+    }
+  ]
+}
