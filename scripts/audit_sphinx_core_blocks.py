@@ -12,6 +12,18 @@ if {x.get("type") for x in types}!={"A","B","C","D","E","F","G"}:
     errors.append("Expected block types A through G.")
 if data.get("archive",{}).get("reported_block_count")!=173:
     errors.append("Reported 173-block count missing.")
+scope=data.get("archive",{}).get("count_scope",{})
+if "Sphinx Temple" not in scope.get("applies_to","") or "not mean" not in scope.get("does_not_mean",""):
+    errors.append("The 173-block count must be scoped to the Sphinx Temple study, not both temples.")
+if "no combined count" not in scope.get("later_mapping","").lower():
+    errors.append("The later two-temple remapping must not be assigned an invented combined count.")
+numbering=data.get("archive",{}).get("bed_numbering_warning",{})
+if numbering.get("status")!="two-numbering-systems-must-not-be-mixed" or "crosswalk" not in numbering.get("rule","").lower():
+    errors.append("Aigner/Gauri bed-numbering distinction and crosswalk requirement are mandatory.")
+if data.get("archive",{}).get("primary_report_status")!="cited-as-report-on-file-at-AERA; not recovered in this project":
+    errors.append("Aigner 1980 report must remain marked as cited but not recovered.")
+if not any(x.get("id")=="Q9" for x in data.get("important_qualifications",[])):
+    errors.append("The 2010 further-testing/documentation caveat must be preserved.")
 if data.get("archive",{}).get("block_level_original_dataset_recovered") is not False:
     errors.append("Do not claim original block-level dataset has been recovered.")
 for item in types:
@@ -32,6 +44,10 @@ report={
  "dataset_id":"SOBELOW-DT-GIZA-25-AUDIT","version":"1.0.0",
  "status":"core-block-evidence-register-validated",
  "reported_blocks":data["archive"]["reported_block_count"],
+ "reported_count_scope":"Sphinx Temple numbered core-block study only",
+ "two_temple_remapping_total":"not stated in published summary",
+ "bed_numbering_warning":"Aigner and Gauri systems must not be mixed",
+ "aigner_1980_report_recovered":False,
  "block_types":len(types),
  "falsifiable_predictions":len(data["falsifiable_predictions"]),
  "original_block_level_records_recovered":False,
@@ -39,4 +55,4 @@ report={
  "issues":[]
 }
 (ROOT/"data"/"sphinx-core-block-provenance-audit.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-print("DT-GIZA-25 validated: 173 reported blocks; A-G synthesis; primary block logs not yet recovered.")
+print("DT-GIZA-25/26 validated: 173 Sphinx Temple study blocks; later two-temple remapping count unstated; Aigner/Gauri numbering kept distinct; original report and block logs not recovered.")
