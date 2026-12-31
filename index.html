@@ -2109,7 +2109,7 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
  let data;
  function render(){
   const f=data.findings.find(x=>x.id===select.value);if(!f)return;
-  detail.innerHTML='<h4>'+esc(f.place)+'</h4><p>'+esc(f.plain_language)+'</p><p><b>Reported groundwater elevation:</b> '+esc(f.elevation_m)+' m</p><p class="dt-fp-meta"><b>Survey profiles:</b> '+(f.profiles.length?f.profiles.map(esc).join(' · '):'The paper describes a broader area interpretation.')+'</p><p><b>How strong is this finding?</b> '+esc(f.confidence)+'</p><p><b>Keep in mind:</b> '+esc(f.caveat)+'</p>';
+  detail.innerHTML='<h4>'+esc(f.place)+'</h4><p>'+esc(f.plain_language)+'</p><p><b>Reported groundwater elevation:</b> '+esc(f.elevation_m)+' m</p><p class="dt-fp-meta"><b>Paper profile labels:</b> '+(f.profiles.length?f.profiles.map(esc).join(' · '):'The paper describes a broader area interpretation.')+'</p><p class="dt-fp-meta"><b>Matching map IDs:</b> '+(f.survey_geometry_ids?.length?f.survey_geometry_ids.map(esc).join(' · '):'No individual mapped profile IDs listed.')+'</p><p><b>How strong is this finding?</b> '+esc(f.confidence)+'</p><p><b>Keep in mind:</b> '+esc(f.caveat)+'</p>';
  }
  fetch('./data/giza-geophysics-findings-2019.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{
   if(!d||!Array.isArray(d.findings)||!d.findings.length)throw new Error('Invalid findings file');
