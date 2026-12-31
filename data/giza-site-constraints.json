@@ -1,0 +1,102 @@
+{
+  "dataset_id": "SOBELOW-GIZA-SITE-CONSTRAINTS-2019",
+  "version": "1.0.0",
+  "source": {
+    "citation": "Sharafeldin, S. M. et al. (2019), Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza, Egypt, Geosci. Instrum. Method. Data Syst., 8, 29–43.",
+    "doi": "10.5194/gi-8-29-2019",
+    "url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html",
+    "survey_period": "2016",
+    "published": "2019"
+  },
+  "resistivity_ohm_m": {
+    "aquifer": {
+      "min": 40,
+      "max": 80,
+      "description": "Aquifer layer range reported by the authors."
+    },
+    "deeper_saturated": {
+      "min": 50,
+      "max": 100,
+      "description": "Deeper saturated layer range in the integrated interpretation."
+    },
+    "middle_layer_general": {
+      "min": 50,
+      "max": 200,
+      "description": "General second-layer range; local low values down to about 4 Ω·m where clay/gypsum increases."
+    },
+    "surface_layer": {
+      "min": 40,
+      "max": 1200,
+      "description": "Wide surface-layer range, with values exceeding 1,200 Ω·m in some parts."
+    }
+  },
+  "seismic_velocity_m_s": {
+    "surface": {
+      "min": 500,
+      "max": 1000
+    },
+    "middle": {
+      "min": 1200,
+      "max": 2500
+    },
+    "deeper": {
+      "min": 2800,
+      "max": 3800
+    },
+    "interpreted_water_table": {
+      "min": 1400,
+      "max": 1600
+    }
+  },
+  "interpreted_layers": [
+    {
+      "name": "Surface",
+      "materials": "Sand and gravel, with local hard limestone and marl exposure",
+      "thickness_m": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    {
+      "name": "Middle",
+      "materials": "Wet or saturated sandy and fractured marly limestone",
+      "thickness_m": {
+        "min": 8,
+        "max": null
+      },
+      "notes": "Reported thickness ranges from about 8 m to more than 30 m."
+    },
+    {
+      "name": "Deeper",
+      "materials": "Limestone and dolomite interpreted from seismic and resistivity results",
+      "thickness_m": {
+        "min": null,
+        "max": null
+      },
+      "notes": "GPR commonly could not define this layer below the water table because radar signals attenuated."
+    }
+  ],
+  "groundwater_elevation_m": {
+    "general_area": {
+      "min": 14.5,
+      "max": 17,
+      "meaning": "Elevation relative to study vertical reference; not depth below local ground."
+    },
+    "perched_high_ground": {
+      "min": 22,
+      "max": 45,
+      "meaning": "Interpreted perched groundwater in higher western/southwestern terrain."
+    }
+  },
+  "modelling_rules": [
+    "Bulk resistivity is a property of the sampled ground volume, not proof of a metal conductor or engineered route.",
+    "A uniform resistivity calculator is only a simplified scenario. Real ground is layered and varies with water, clay, gypsum, fractures, anisotropy and contact resistance.",
+    "Groundwater elevation is not hydraulic head. A hydraulic power calculation requires measured source/outlet head and flow.",
+    "All calculator inputs other than cited material ranges are assumptions until measured at the site.",
+    "These data describe 2016 survey interpretations, not current groundwater conditions."
+  ],
+  "limits": [
+    "The paper states underlying data are available from the corresponding author upon request.",
+    "No raw resistivity readings, inversion grids, seismic picks or GPR radargrams are included in this file."
+  ]
+}
