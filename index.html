@@ -281,6 +281,25 @@ a{color:#8db8d9}
 .dt5-warning{border-left:3px solid #d2b46b;padding:9px 11px;background:#111720}
 @media(max-width:700px){.dt5-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dt5-catalogue,.dt5-columns{grid-template-columns:1fr}.dt5-gate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dt5-filters button{flex:1 1 42%}}
 </style>
+
+<style id="dt-combined-geometry-css">
+#dtCombinedGeometryPanel{margin:12px 0;padding:13px;border:1px solid #a9853d;border-radius:8px;background:#101a26;color:#d9cfb8}
+#dtCombinedGeometryPanel h3{margin:0 0 6px;color:#dfc276;font:700 19px Georgia,serif}
+#dtCombinedGeometryPanel .dt-cg-summary{font-size:12px;line-height:1.5;color:#c9bea5}
+#dtCombinedGeometryPanel .dt-cg-counts{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#dtCombinedGeometryPanel .dt-cg-counts span{padding:7px 9px;border:1px solid #8d713f;border-radius:5px;background:#17283a;font-size:11px}
+#dtCombinedGeometryPanel .dt-cg-counts b{color:#dfc276}
+#dtCombinedGeometryPanel .dt-cg-controls{display:flex;gap:7px;margin:10px 0}
+#dtCombinedGeometryPanel input,#dtCombinedGeometryPanel select{min-width:0;padding:9px;background:#e7d8b2;color:#302719;border:1px solid #a9853d;border-radius:5px}
+#dtCombinedGeometryPanel input{flex:1}
+#dtCombinedGeometryPanel .dt-cg-tablewrap{overflow:auto;max-height:420px;border:1px solid #8d713f;border-radius:6px}
+#dtCombinedGeometryPanel table{width:100%;min-width:600px;border-collapse:collapse;background:#e7d8b2;color:#302719;font-size:11px}
+#dtCombinedGeometryPanel th{position:sticky;top:0;background:#174a78;color:#f2e5c5;text-align:left}
+#dtCombinedGeometryPanel th,#dtCombinedGeometryPanel td{padding:8px;border-bottom:1px solid #c4ad7e}
+#dtCombinedGeometryPanel .dt-cg-note{font-size:11px;line-height:1.5;color:#c9bea5;margin:9px 0 0}
+#dtCombinedGeometryPanel .dt-cg-status{font-size:11px;color:#dfc276}
+@media(max-width:600px){#dtCombinedGeometryPanel .dt-cg-controls{flex-direction:column}}
+</style>
 </head><body>
 <header class="workspace-head"><h1>DEEP TIME</h1><nav class="faces-nav" aria-label="Two research workspaces"><a href="./index.html" aria-current="page">01 · DEEP TIME</a><a href="./drumm-giza.html">02 · DRUMM MODELS</a></nav><details class="header-info"><summary>About</summary><div class="header-info-panel"><div class="eyebrow">SOBELOW · GIZA RESEARCH PLATFORM</div><p>Independent investigation of the Giza landscape: geology, geophysics, materials, chemistry, archaeology and connected natural processes.</p><div class="wall-note"><b>THE DIVIDING WALL:</b> Deep Time records independent observations and competing explanations. Drumm Models reconstructs a proposal. A model assumption never becomes evidence by being visualised.</div><p><span class="pill">Evidence first</span><span class="pill">Competing explanations</span><span class="pill">Testable predictions</span><a class="pill" href="./giza04-archive.html">GIZA–04 archive</a></p></div></details></header>
 <main><div class="grid"><section class="card wide" id="story"><div class="eyebrow">START HERE · A FIELD GUIDE FOR NON-SPECIALISTS</div><h2 style="font-size:25px">Could the landscape have acted like a machine?</h2>
@@ -607,6 +626,15 @@ a{color:#8db8d9}
   <p class="dt-finding-caveat">These findings concern shallow groundwater, lithology and geotechnical hazard. They do not report an ancient electrical system, energy generation, deliberate chemical processing or engineered conductive pathways.</p>
  </div>
  <div class="dt-spatial-controls"><input id="dtSpatialSearch" type="search" placeholder="Search profile, geology or fault…" aria-label="Search spatial comparisons"><select id="dtSpatialFilter" aria-label="Filter spatial comparisons"><option value="all">All profiles</option><option value="geology">Geology crossings</option><option value="fault">Fault crossings</option><option value="both">Both</option><option value="none">No mapped crossing</option></select></div>
+ <section id="dtCombinedGeometryPanel" aria-label="Combined survey geometry model">
+  <h3>Combined ERI · seismic refraction · GPR geometry</h3>
+  <p class="dt-cg-summary">All 55 published acquisition transects are held in one shared projected coordinate system (WGS 84 / UTM 36N, metres). Each line retains its original method, endpoints, reported length, reported depth, source and data-quality note.</p>
+  <div class="dt-cg-counts"><span><b>10</b> ERI</span><span><b>26</b> seismic refraction (SSR)</span><span><b>19</b> GPR</span><span><b>55</b> total paths</span></div>
+  <div class="dt-cg-controls"><input id="dtCgSearch" type="search" placeholder="Find profile ID or method…" aria-label="Search combined survey geometry"><select id="dtCgMethod" aria-label="Filter combined survey method"><option value="all">All methods</option><option value="ERI">ERI</option><option value="SSR">Seismic refraction (SSR)</option><option value="GPR">GPR</option></select></div>
+  <div id="dtCgStatus" class="dt-cg-status" aria-live="polite">Loading common-coordinate survey model…</div>
+  <div class="dt-cg-tablewrap"><table><thead><tr><th>Profile</th><th>Method</th><th>Start E / N (m)</th><th>End E / N (m)</th><th>Reported length</th><th>Reported depth</th></tr></thead><tbody id="dtCgRows"><tr><td colspan="6">Loading source geometry…</td></tr></tbody></table></div>
+  <p class="dt-cg-note">This is a unified 2D acquisition-geometry model, not a fused 3D subsurface model. No raw readings, inversion cells or anomaly volumes are fabricated. A reported depth is metadata, not a measured depth coordinate for the line. ERI1 is flagged provisional because its published endpoint transcription is malformed. <a href="./data/giza-combined-survey-geometry.json" target="_blank" rel="noopener noreferrer">Open the machine-readable model (JSON)</a>.</p>
+ </section>
  <div id="dtSpatialResults" aria-live="polite">Calculating spatial comparisons…</div>
  <div class="dt-spatial-method"><b>Important limitation:</b> geological boundaries and fault traces are approximate manual digitisation from a published map, transformed into UTM coordinates. Positional accuracy has not been independently validated. A geometric crossing is only a map relationship, not proof of underground continuity, electrical conduction or causation. The 2019 paper's acquisition tables provide line endpoints, not measured anomaly results or full inversion sections.</div>
  <div class="dt-spatial-sources"><b>Sources</b><ul><li>Sharafeldin et al. (2019), Tables 1–3: ERI, SSR and GPR acquisition endpoints.</li><li>Sharafeldin et al. (2019), Figure 2: geological map used for approximate manual digitisation.</li><li>Observed and inferred fault traces remain separately labelled.</li></ul><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Open original research paper</a></div>
@@ -726,6 +754,26 @@ a{color:#8db8d9}
   if(!data||!Array.isArray(data.records))throw new Error('Invalid source register');
   records=data.records;render();
  }).catch(()=>{host.replaceChildren(node('p','note','The source register could not be loaded. Check that data/giza-data-catalog.json is present in the deployed site.'));});
+})();
+</script>
+
+<script id="dt-combined-geometry-loader">
+(()=>{
+ const host=document.getElementById('dtCombinedGeometryPanel');if(!host||host.dataset.ready)return;host.dataset.ready='1';
+ const body=document.getElementById('dtCgRows'),status=document.getElementById('dtCgStatus'),search=document.getElementById('dtCgSearch'),method=document.getElementById('dtCgMethod');
+ const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let features=[];
+ function render(){
+  const q=search.value.trim().toLowerCase(),m=method.value;
+  const list=features.filter(f=>(m==='all'||f.properties.method===m)&&(!q||(f.id+' '+f.properties.method).toLowerCase().includes(q)));
+  body.innerHTML=list.length?list.map(f=>{const p=f.properties;return '<tr><td><b>'+esc(p.id)+'</b>'+(p.quality_note?'<br><small>QA: '+esc(p.quality_note)+'</small>':'')+'</td><td>'+esc(p.method)+'</td><td>'+esc(p.start_easting_m)+' / '+esc(p.start_northing_m)+'</td><td>'+esc(p.end_easting_m)+' / '+esc(p.end_northing_m)+'</td><td>'+esc(p.reported_length_m)+' m</td><td>'+esc(p.reported_investigation_depth)+'</td></tr>';}).join(''):'<tr><td colspan="6">No matching profiles.</td></tr>';
+  status.textContent='Showing '+list.length+' of '+features.length+' published acquisition paths · EPSG:32636 · metres';
+ }
+ search.addEventListener('input',render);method.addEventListener('change',render);
+ fetch('./data/giza-combined-survey-geometry.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{
+  if(!d||!Array.isArray(d.features)||d.features.length!==55)throw new Error('Survey model failed integrity check');
+  features=d.features;render();
+ }).catch(e=>{status.textContent='Survey model unavailable: '+e.message;body.innerHTML='<tr><td colspan="6">Could not load the common-coordinate geometry dataset.</td></tr>';});
 })();
 </script>
 </main><footer>DEEP TIME · GIZA–06 · Version 0.7 · Interactive geology and hypothesis layers</footer>
