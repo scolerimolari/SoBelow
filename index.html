@@ -2405,3 +2405,87 @@ footer{color:#aa9b7d!important;border-top:1px solid #826b3e}
 })();
 </script>
 
+
+<style id="sobelow-arce-gis-map-layer-dt20-css">
+/* DT-GIZA-20 · ARCE archive GIS contextual layer */
+#surveyAtlas .sphinx-gis-status{margin:7px 0;padding:8px 10px;border:1px solid #78643e;border-radius:8px;background:#101a26;color:#c9bea5;font-size:11px;line-height:1.45}
+#surveyAtlas .sphinx-gis-status b{color:#dfc276}
+#surveyAtlas [data-geolayer="sphinxArchive"]{border-color:#7c9bc1!important}
+#surveyAtlas [data-geolayer="sphinxArchive"][aria-pressed="true"]{background:#173c57!important;color:#f4dfad!important}
+#surveyAtlas [data-geolayer="sphinxArchive"]:disabled{opacity:.45;cursor:not-allowed}
+</style>
+
+<script id="sobelow-arce-gis-map-layer-dt20">
+(()=> {
+ const root=document.getElementById('surveyAtlas');
+ if(!root||root.dataset.arceGisDt20)return;
+ root.dataset.arceGisDt20='1';
+ const status=document.createElement('div');
+ status.className='sphinx-gis-status';
+ status.setAttribute('role','status');
+ status.setAttribute('aria-live','polite');
+ status.innerHTML='<b>ARCE SPHINX ARCHIVE GIS</b> · Checking the build-time archive export…';
+ const tools=root.querySelector('.sobelow-map-tools');
+ const row=root.querySelector('.sobelow-layer-switches');
+ if(!tools||!row)return;
+ tools.appendChild(status);
+ const button=document.createElement('button');
+ button.type='button';button.dataset.geolayer='sphinxArchive';
+ button.setAttribute('aria-pressed','false');
+ button.textContent='Sphinx archive · loading';
+ button.disabled=true;
+ row.appendChild(button);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const coordinatesAreGeographic=coords=>{
+  if(!Array.isArray(coords))return false;
+  if(typeof coords[0]==='number'){
+   return coords.length>=2&&Number.isFinite(coords[0])&&Number.isFinite(coords[1])&&Math.abs(coords[0])<=180&&Math.abs(coords[1])<=90;
+  }
+  return coords.length>0&&coords.every(coordinatesAreGeographic);
+ };
+ const describe=f=>{
+  const p=f.properties||{};
+  return String(p.label||p.name||p.title||p.subject||p.context||p.id||'ARCE archive feature');
+ };
+ let attempts=0;
+ const wait=setInterval(()=>{
+  const map=window.__sobelowGeoMap,L=window.L;
+  if(!map||!L){if(++attempts>100){clearInterval(wait);status.textContent='Map library did not initialise. Reload to retry.';}return;}
+  clearInterval(wait);
+  const layer=L.layerGroup();
+  window.__sobelowArceArchiveLayer=layer;
+  const sync=()=>{const on=map.hasLayer(layer);button.setAttribute('aria-pressed',String(on));button.textContent=on?'Sphinx archive · ON':'Sphinx archive · OFF';};
+  button.addEventListener('click',()=>{if(map.hasLayer(layer))map.removeLayer(layer);else layer.addTo(map);sync();});
+  fetch('./data/arce-sphinx-gis-records.geojson',{cache:'no-store'})
+   .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+   .then(data=>{
+    if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features))throw new Error('The archive export is not a GeoJSON FeatureCollection.');
+    const features=data.features.filter(f=>f&&f.type==='Feature'&&f.geometry&&coordinatesAreGeographic(f.geometry.coordinates));
+    const rejected=data.features.length-features.length;
+    if(!features.length){
+     button.textContent='Sphinx archive · not mapped';button.disabled=true;
+     status.innerHTML='<b>ARCE SPHINX ARCHIVE GIS</b> · '+data.features.length+' records retrieved, but none has verified longitude/latitude geometry suitable for this map. They remain unplotted; the historic local grid must not be silently transformed.';
+     return;
+    }
+    const safe={type:'FeatureCollection',features};
+    const geo=L.geoJSON(safe,{
+     style:()=>({color:'#74a8ee',weight:2,opacity:.9,fillColor:'#74a8ee',fillOpacity:.13,dashArray:'5 4'}),
+     pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:5,color:'#d8c17b',weight:2,fillColor:'#315b82',fillOpacity:.9}),
+     onEachFeature:(feature,leafletLayer)=>{
+      const p=feature.properties||{};
+      const title=esc(describe(feature));
+      const details=Object.entries(p).filter(([k,v])=>v!==null&&typeof v!=='object'&&String(v).length<300).slice(0,8).map(([k,v])=>'<div><b>'+esc(k)+'</b>: '+esc(v)+'</div>').join('');
+      leafletLayer.bindPopup('<strong>'+title+'</strong><div style="font-size:11px;line-height:1.45;margin-top:6px">'+details+'</div><p style="font-size:10px;color:#78643e">ARCE / Open Context archive record. Contextual geometry only; not independent survey control.</p>');
+     }
+    });
+    geo.addTo(layer);
+    button.disabled=false;sync();
+    status.innerHTML='<b>ARCE SPHINX ARCHIVE GIS</b> · '+features.length+' geographic records ready · '+rejected+' records withheld because their coordinates are absent or outside longitude/latitude bounds. Toggle the layer to view. Archive features are contextual references, not independent survey controls.';
+   })
+   .catch(error=>{
+    button.textContent='Sphinx archive · unavailable';button.disabled=true;
+    status.innerHTML='<b>ARCE SPHINX ARCHIVE GIS</b> · Build-time export unavailable ('+esc(error.message)+'). The historic Sphinx local grid remains separate from the modern Giza map.';
+   });
+ },100);
+})();
+</script>
