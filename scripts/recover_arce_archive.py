@@ -237,6 +237,41 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         downloaded_assets = list(pool.map(download_selected, download_targets))
 
+    # Also recover a lightweight preview of the original geological drawing for
+    # browser inspection. Keep the checksum-verified TIFF as the authoritative source.
+    geology_target = next((x for x in targets if x.get("media_stem") == "101-drawing-d-gen-047"), None)
+    if geology_target:
+        metadata = geology_target.get("open_context_metadata") or {}
+        preview_file = next((v for v in metadata.get("oc-gen:has-files", [])
+                             if v.get("type") == "oc-gen:preview"), None)
+        if preview_file and preview_file.get("id"):
+            preview_path = recovered_dir / "d-gen-047-preview.jpg"
+            try:
+                req = urllib.request.Request(preview_file["id"], headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
+                with urllib.request.urlopen(req, timeout=45) as response:
+                    preview_bytes = response.read()
+                if not preview_bytes.startswith(bytes.fromhex("ffd8ff")):
+                    raise ValueError("Open Context preview is not a JPEG image")
+                preview_path.write_bytes(preview_bytes)
+                downloaded_assets.append({
+                    "filename": preview_path.name, "status": "downloaded",
+                    "asset_type": "preview", "source_url": preview_file["id"],
+                    "bytes": len(preview_bytes), "sha256": hashlib.sha256(preview_bytes).hexdigest(),
+                    "site_path": "./data/arce-sphinx-recovered/d-gen-047-preview.jpg",
+                    "preview_of": "d-gen-047.tif"
+                })
+            except Exception as exc:
+                downloaded_assets.append({
+                    "filename": "d-gen-047-preview.jpg", "status": "download-failed",
+                    "asset_type": "preview", "source_url": preview_file["id"],
+                    "error": type(exc).__name__ + ": " + str(exc)[:300]
+                })
+        else:
+            downloaded_assets.append({
+                "filename": "d-gen-047-preview.jpg", "status": "missing-file-link",
+                "asset_type": "preview"
+            })
+
     # Retrieve the published Open Context project geospatial records as a separate,
     # provenance-preserving dataset. These are not assumed to be survey control.
     gis_url = ("https://opencontext.org/query/.json?type=subjects"
