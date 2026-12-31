@@ -132,8 +132,21 @@ else:
             errors.append("ARCE archive: duplicate or missing deposit part numbers")
         else:
             summary = sphinx.get("archive_audit_summary", {})
-            if summary.get("deposits_total") != 7 or summary.get("file_manifests_downloaded") != 0 or summary.get("crosswalk_manifests_parsed") != 0 or summary.get("source_files_ingested") != 0:
-                errors.append("ARCE archive: audit summary must accurately report current ingestion state")
+            manifests = summary.get("file_manifests_downloaded")
+            crosswalks = summary.get("crosswalk_manifests_parsed")
+            listed = summary.get("listed_file_count")
+            if summary.get("deposits_total") != 7:
+                errors.append("ARCE archive: audit must account for all seven deposits")
+            if not isinstance(manifests, int) or not 0 <= manifests <= 7:
+                errors.append("ARCE archive: invalid recovered manifest count")
+            if not isinstance(crosswalks, int) or not isinstance(manifests, int) or not 0 <= crosswalks <= manifests:
+                errors.append("ARCE archive: crosswalk count cannot exceed successfully retrieved manifests")
+            if not isinstance(listed, int) or listed < 0:
+                errors.append("ARCE archive: invalid listed-file count")
+            if summary.get("source_files_ingested") != 0:
+                errors.append("ARCE archive: do not count metadata/crosswalks as ingested source media")
+            if not (ROOT / "data" / "arce-sphinx-archive-audit.json").is_file():
+                errors.append("ARCE archive: generated manifest/crosswalk audit output is missing")
             for part in sphinx["archive_parts"]:
                 if not part.get("doi", "").startswith("10.5281/zenodo.") or not part.get("audit_status") or not part.get("evidence_url", "").startswith("https://"):
                     errors.append(f"ARCE archive: incomplete deposit audit metadata for part {part.get('part')}")
