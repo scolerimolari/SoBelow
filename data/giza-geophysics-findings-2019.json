@@ -26,7 +26,12 @@
         "GPR-2"
       ],
       "confidence": "Cross-checked against nearby monitoring wells, as described by the authors.",
-      "caveat": "This is the suburban area east of the core plateau; the authors discuss it as a possible source of recharge toward the Sphinx area."
+      "caveat": "This is the suburban area east of the core plateau; the authors discuss it as a possible source of recharge toward the Sphinx area.",
+      "survey_geometry_ids": [
+        "SSR3",
+        "SSR4",
+        "GPR2"
+      ]
     },
     {
       "id": "GZ-F02",
@@ -39,7 +44,12 @@
         "GPR-9"
       ],
       "confidence": "The authors report agreement between the three methods.",
-      "caveat": "The result concerns groundwater and the local rock layers, not an engineered feature."
+      "caveat": "The result concerns groundwater and the local rock layers, not an engineered feature.",
+      "survey_geometry_ids": [
+        "ERI1",
+        "SSR13",
+        "GPR9"
+      ]
     },
     {
       "id": "GZ-F03",
@@ -60,7 +70,20 @@
         "GPR-11"
       ],
       "confidence": "The authors compare multiple methods; they note the resistive boundary was not traced on SSR-14.",
-      "caveat": "Different methods respond to different properties, so a contrast in one method is not automatically a separate structure."
+      "caveat": "Different methods respond to different properties, so a contrast in one method is not automatically a separate structure.",
+      "survey_geometry_ids": [
+        "ERI2",
+        "SSR5",
+        "SSR6",
+        "SSR7",
+        "SSR8",
+        "SSR14",
+        "GPR3",
+        "GPR4",
+        "GPR5",
+        "GPR10",
+        "GPR11"
+      ]
     },
     {
       "id": "GZ-F04",
@@ -73,7 +96,12 @@
         "GPR-11"
       ],
       "confidence": "Integrated interpretation across the three survey methods.",
-      "caveat": "The published result is an interpreted groundwater level, not a raw measurement at every point."
+      "caveat": "The published result is an interpreted groundwater level, not a raw measurement at every point.",
+      "survey_geometry_ids": [
+        "ERI3",
+        "SSR15",
+        "GPR11"
+      ]
     },
     {
       "id": "GZ-F05",
@@ -86,7 +114,12 @@
         "GPR-12"
       ],
       "confidence": "Electrical and seismic interpretations were used; radar did not image the water table in this profile.",
-      "caveat": "This is a useful example of why missing radar visibility must not be treated as proof that a feature is absent."
+      "caveat": "This is a useful example of why missing radar visibility must not be treated as proof that a feature is absent.",
+      "survey_geometry_ids": [
+        "ERI4",
+        "SSR16",
+        "GPR12"
+      ]
     },
     {
       "id": "GZ-F06",
@@ -99,7 +132,12 @@
         "GPR-15"
       ],
       "confidence": "The paper reports an integrated interpretation; the electrical profile is specifically discussed.",
-      "caveat": "A perched water table is a local body of groundwater held above the main groundwater level by less-permeable layers."
+      "caveat": "A perched water table is a local body of groundwater held above the main groundwater level by less-permeable layers.",
+      "survey_geometry_ids": [
+        "ERI7",
+        "SSR19",
+        "GPR15"
+      ]
     },
     {
       "id": "GZ-F07",
@@ -108,7 +146,8 @@
       "elevation_m": "45–48",
       "profiles": [],
       "confidence": "The paper describes a correlation among survey interpretations in the higher-relief area.",
-      "caveat": "Treat this as the authors' interpretation, not a directly measured water depth beneath each monument."
+      "caveat": "Treat this as the authors' interpretation, not a directly measured water depth beneath each monument.",
+      "survey_geometry_ids": []
     }
   ],
   "sitewide_model": {
@@ -122,5 +161,10 @@
     "The published elevations are not depths below local ground level.",
     "The authors' 2016 survey interpretations should not be treated as a current groundwater monitoring update.",
     "These results address groundwater, near-surface layering and site hazards. They do not test ancient energy generation or engineered electrical pathways."
-  ]
+  ],
+  "profile_id_crosswalk": {
+    "explanation": "The paper prints profile labels with a hyphen (for example SSR-13); the combined survey geometry dataset stores the same IDs without a hyphen (SSR13). This field gives the exact IDs used by data/giza-combined-survey-geometry.json.",
+    "geometry_dataset": "data/giza-combined-survey-geometry.json",
+    "geometry_id_format": "ERI1, SSR13, GPR9"
+  }
 }
