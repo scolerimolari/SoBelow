@@ -22,10 +22,10 @@ The two faces inform one another, but a model result does not become evidence me
 
 - ARCE Sphinx local origin: E500/N3000, described relative to the Sphinx south forepaw and temple axis.
 - Orientation: magnetic north as read on 20 February 1978; do not treat this as modern grid north.
-- Horizontal registration: blocked. No independent shared control points or transformation parameters are currently verified.
-- Vertical tie: the published +9.331 m conversion is approximate; source measurement uncertainty is not stated.
+- Horizontal registration: a historical Sphinx/GPMP correspondence is documented in Lehner (1992), which describes a merged 1991 digital model. The numeric transformation, original combined model and independent checkpoint residuals have not yet been recovered, so SoBelow does not claim a reproducible transformation.
+- Vertical tie: the published +9.331 m conversion is approximate. Lehner describes a local cement datum transferred by differential levelling and a sea-level tie through survey pins at Khufu's pyramid corners; source measurement uncertainty is not stated.
 - Historical water profile: three labelled water-level observations have known relative chainage and are plotted as individual points. A fourth water-level observation is retained but not plotted because its cumulative chainage is unknown. No interpolation is applied.
-- Geological drawing d-gen-047: the original is selected for recovery into the GitHub Pages build output; it is not committed as a binary repository file and has not yet been georeferenced, digitised or mapped.
+- Geological drawing d-gen-047: the original is selected for recovery into the GitHub Pages build output; it is not committed as a binary repository file and has not yet been georeferenced, digitised or mapped. The 1992 account identifies the Sphinx geology as three principal natural-rock members (I–III).
 - Modern geophysical geometry: all 55 published acquisition paths remain in their UTM framework. The existing endpoint/length quality screen holds 20 paths out of proximity analysis; the remaining 35 are provisional, not survey-grade verified.
 
 ## Evidence and uncertainty
