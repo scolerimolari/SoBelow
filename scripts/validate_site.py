@@ -341,6 +341,27 @@ try:
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-22 hydro audit missing or invalid: {exc}")
 
+try:
+    geology = json.loads((ROOT / "data" / "arce-sphinx-geology-audit.json").read_text(encoding="utf-8"))
+    original = geology.get("original_asset") or {}
+    preview = geology.get("preview_asset") or {}
+    dimensions = geology.get("tiff_metadata") or {}
+    if geology.get("status") != "source-and-preview-verified":
+        errors.append("DT-GIZA-23 geological map: original source and browser preview must pass recovery checks")
+    if original.get("checksum_verified") is not True:
+        errors.append("DT-GIZA-23 geological map: original TIFF checksum must match the archive manifest")
+    if preview.get("status") != "downloaded":
+        errors.append("DT-GIZA-23 geological map: browser preview is missing")
+    if not dimensions.get("width_px") or not dimensions.get("height_px"):
+        errors.append("DT-GIZA-23 geological map: TIFF dimensions could not be verified")
+    if geology.get("georeferencing_performed") is not False or geology.get("digitisation_performed") is not False:
+        errors.append("DT-GIZA-23 geological map: do not georeference or digitise before independent map control")
+    if geology.get("map_crs") != "unknown" or geology.get("map_scale") != "not yet verified from original drawing":
+        errors.append("DT-GIZA-23 geological map: unknown CRS and unverified scale must remain explicit")
+    print(f"Checked DT-GIZA-23 geological source: {dimensions.get('width_px')} × {dimensions.get('height_px')} px; registration remains unassigned")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-23 geological map audit missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
