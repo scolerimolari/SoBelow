@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static integrity checks for the SoBelow GitHub Pages research app."""
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -154,6 +155,47 @@ else:
             for part in sphinx["archive_parts"]:
                 if not part.get("doi", "").startswith("10.5281/zenodo.") or not part.get("audit_status") or not part.get("evidence_url", "").startswith("https://"):
                     errors.append(f"ARCE archive: incomplete deposit audit metadata for part {part.get('part')}")
+        profile_data_path = ROOT / "data" / "arce-sphinx-water-table-profile.json"
+        profile_asset_path = ROOT / "data" / "arce-sphinx-recovered" / "d-gen-040.tif"
+        audit_path = ROOT / "data" / "arce-sphinx-archive-audit.json"
+        if not profile_data_path.is_file():
+            errors.append("ARCE archive: transcribed water-table profile dataset is missing")
+        else:
+            try:
+                profile_data = json.loads(profile_data_path.read_text(encoding="utf-8"))
+                readings = [m for m in profile_data.get("measurements", []) if m.get("water_level_local_m") is not None]
+                if len(readings) != 4:
+                    errors.append(f"ARCE archive: expected four transcribed water-level readings, found {len(readings)}")
+                offset = profile_data.get("coordinate_reference", {}).get("conversion_offset_m")
+                if offset != 9.331:
+                    errors.append("ARCE archive: water-table profile must preserve the documented +9.331 m datum conversion")
+                for reading in readings:
+                    expected = round(reading["water_level_local_m"] + offset, 2)
+                    if abs(reading.get("water_level_approx_masl", 0) - expected) > 0.01:
+                        errors.append(f"ARCE archive: invalid approximate sea-level conversion for {reading.get('point_id')}")
+            except Exception as exc:
+                errors.append(f"ARCE archive: water-table profile dataset is invalid: {exc}")
+        if not profile_asset_path.is_file():
+            errors.append("ARCE archive: original d-gen-040 TIFF is missing from the build")
+        elif profile_data_path.is_file():
+            try:
+                expected_md5 = json.loads(profile_data_path.read_text(encoding="utf-8"))["source"]["original_asset_md5"]
+                actual_md5 = hashlib.md5(profile_asset_path.read_bytes()).hexdigest()
+                if actual_md5 != expected_md5:
+                    errors.append("ARCE archive: d-gen-040 original TIFF checksum does not match the transcribed source record")
+            except Exception as exc:
+                errors.append(f"ARCE archive: unable to verify d-gen-040 checksum: {exc}")
+        if audit_path.is_file():
+            try:
+                audit_data = json.loads(audit_path.read_text(encoding="utf-8"))
+                if not audit_data.get("water_table_profile", {}).get("raw_point_values_extracted"):
+                    errors.append("ARCE archive: audit does not mark the four water-table readings as transcribed")
+                if audit_data.get("summary", {}).get("water_table_readings_transcribed") != 4:
+                    errors.append("ARCE archive: audit water-table reading count is incorrect")
+                if audit_data.get("summary", {}).get("profile_asset_checksum_verified") is not True:
+                    errors.append("ARCE archive: audit does not confirm the original profile checksum")
+            except Exception as exc:
+                errors.append(f"ARCE archive: generated audit JSON is invalid: {exc}")
         for source_id in ("DT-DATA-010", "DT-DATA-011", "DT-DATA-012"):
             if source_id not in seen:
                 errors.append(f"Giza catalogue: missing independent source record {source_id}")
