@@ -841,7 +841,7 @@ a{color:#8db8d9}
    <div class="sc-cell"><b>Horizontal grid</b><span id="scHorizontalStatus" class="sc-status">Loading register…</span><p id="scHorizontalText">Checking the source register.</p></div>
    <div class="sc-cell"><b>Vertical datum</b><span id="scVerticalStatus" class="sc-status">Loading register…</span><p id="scVerticalText">Checking the published elevation tie.</p></div>
    <div class="sc-cell"><b>Control points</b><span id="scControlStatus" class="sc-status">Loading register…</span><p id="scControlText">Checking independently verified shared controls.</p></div>
-   <div class="sc-cell"><b>Geological drawing d-gen-047</b><span id="scGeologyStatus" class="sc-status">Loading register…</span><p id="scGeologyText">Checking original drawing availability.</p><a href="https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52" target="_blank" rel="noopener noreferrer">Open archive drawing record</a> · <a href="./data/arce-sphinx-recovered/d-gen-047.tif" target="_blank" rel="noopener noreferrer">Open recovered original TIFF</a></div>
+   <div class="sc-cell"><b>Geological drawing d-gen-047</b><span id="scGeologyStatus" class="sc-status">Loading register…</span><p id="scGeologyText">Checking original drawing availability.</p><a href="https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52" target="_blank" rel="noopener noreferrer">Open archive drawing record</a> · <a href="./data/arce-sphinx-recovered/d-gen-047.tif" target="_blank" rel="noopener noreferrer">Open recovered original TIFF</a> · <a href="https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_sphinx_1992.pdf#page=12" target="_blank" rel="noopener noreferrer">Read 1992 survey account</a></div>
   </div>
   <h3 style="margin-top:16px">1981–82 water-table profile · source-labelled points only</h3>
   <p>Values are plotted against the relative distances printed on the original east–west drawing. Vertical values use the published approximate +9.331 m conversion. Points are not joined: no continuous water surface or unmeasured values are inferred.</p>
@@ -875,10 +875,10 @@ a{color:#8db8d9}
    fetch('./data/arce-sphinx-spatial-control.json').then(r=>{if(!r.ok)throw Error('Control register HTTP '+r.status);return r.json();}),
    fetch('./data/arce-sphinx-water-table-profile.json').then(r=>{if(!r.ok)throw Error('Water profile HTTP '+r.status);return r.json();})
   ]).then(([d,p])=>{
-   set('scHorizontalStatus','TRANSFORM BLOCKED');
-   set('scHorizontalText',d.horizontal_reference.name+' · origin '+d.horizontal_reference.origin_grid_coordinate.label+'. '+d.horizontal_reference.orientation+'. '+d.horizontal_reference.axis_direction.northing+' '+d.horizontal_reference.axis_direction.easting);
+   set('scHorizontalStatus','HISTORIC LINK · PARAMETERS NOT RECOVERED');
+   set('scHorizontalText',d.horizontal_reference.name+' · origin '+d.horizontal_reference.origin_grid_coordinate.label+'. '+d.horizontal_reference.orientation+'. '+d.horizontal_reference.axis_direction.northing+' '+d.horizontal_reference.axis_direction.easting+' A 1991 combined Sphinx/GPMP model is documented, but its numeric transformation and independent checks are not yet recovered.');
    set('scVerticalStatus','APPROXIMATE +9.331 m');
-   set('scVerticalText',d.vertical_reference.uncertainty+' Original local values remain preserved.');
+   set('scVerticalText',d.vertical_reference.datum_history+' '+d.vertical_reference.uncertainty+' Original local values remain preserved.');
    set('scControlStatus',d.control_point_register.records.length+' VERIFIED SHARED POINTS');
    set('scControlText','No independent common control points have been verified. No horizontal transformation is published.');
    set('scGeologyStatus',d.geological_map.ingested?'GIS LAYER INGESTED':'SOURCE RECOVERED · NOT MAPPED');
