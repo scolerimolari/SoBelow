@@ -369,6 +369,23 @@ try:
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-23 geological map audit missing or invalid: {exc}")
 
+
+try:
+    relationships = json.loads((ROOT / "data" / "sphinx-geological-relationships.json").read_text(encoding="utf-8"))
+    audit = json.loads((ROOT / "data" / "sphinx-geological-relationships-audit.json").read_text(encoding="utf-8"))
+    if audit.get("status") != "relationship-register-validated":
+        errors.append("DT-GIZA-24 relationship register audit did not pass")
+    if relationships.get("status") != "non-spatial-evidence-register":
+        errors.append("DT-GIZA-24 must remain a non-spatial evidence register")
+    if len(relationships.get("relationship_tests", [])) < 6:
+        errors.append("DT-GIZA-24 requires at least six falsifiable relationship tests")
+    gates = relationships.get("release_gates", {})
+    if any(gates.get(k) is not False for k in ("georeferencing_performed", "digitisation_performed", "coordinate_overlay_performed", "individual_block_provenance_claimed", "artificial_subsurface_structure_claimed")):
+        errors.append("DT-GIZA-24 spatial and provenance release gates must remain closed")
+    print(f"Checked DT-GIZA-24 relationship model: {audit.get('geological_categories', 0)} categories, {audit.get('testable_relationships', 0)} tests; no spatial overlay")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-24 relationship model missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
