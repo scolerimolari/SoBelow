@@ -167,7 +167,7 @@ def main():
         "101-drawing-d-gen-040", "101-drawing-d-gen-047", "101-drawing-d-gen-006",
         "101-drawing-d-gen-034", "101-drawing-d-gen-036", "101-drawing-d-gen-027",
         "101-drawing-d-st-001", "101-drawing-d-st-006", "101-drawing-d-st-010",
-        "101-drawing-d-st-014", "101-drawing-d-kvt-006", "101-drawing-d-kvt-007"
+        "101-drawing-d-st-014", "d-kvt-006", "d-kvt-007"
     }
     targets_by_uri = {}
     for x in inventory:
@@ -197,8 +197,8 @@ def main():
         "101-drawing-d-st-006": "preview",
         "101-drawing-d-st-010": "preview",
         "101-drawing-d-st-014": "original",
-        "101-drawing-d-kvt-006": "original",
-        "101-drawing-d-kvt-007": "original"
+        "d-kvt-006": "original",
+        "d-kvt-007": "original"
     }
     recovered_dir = DATA / "arce-sphinx-recovered"
     recovered_dir.mkdir(parents=True, exist_ok=True)
@@ -252,7 +252,7 @@ def main():
         downloaded_assets = list(pool.map(download_selected, download_targets))
 
     # For original temple TIFFs, also retrieve JPEG derivatives for mobile viewing.
-    original_temple_slugs = {"101-drawing-d-st-014", "101-drawing-d-kvt-006", "101-drawing-d-kvt-007"}
+    original_temple_slugs = {"101-drawing-d-st-014", "d-kvt-006", "d-kvt-007"}
     for item in download_targets:
         slug = item.get("media_stem", "")
         if slug not in original_temple_slugs:
