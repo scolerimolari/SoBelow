@@ -20,6 +20,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Restore verified ARCE drawing cache
+        uses: actions/cache@v4
+        with:
+          path: data/arce-sphinx-recovered
+          key: arce-sphinx-recovered-v1-${{ runner.os }}-${{ hashFiles('data/giza-data-catalog.json') }}
+          restore-keys: |
+            arce-sphinx-recovered-v1-${{ runner.os }}-
       - name: Recover ARCE Sphinx Zenodo manifests and Open Context crosswalks
         run: python3 scripts/recover_arce_archive.py
       - name: Audit DT-GIZA-27 primary-source acquisition leads
