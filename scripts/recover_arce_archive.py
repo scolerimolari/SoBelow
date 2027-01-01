@@ -13,7 +13,7 @@ CATALOG_PATH = DATA / "giza-data-catalog.json"
 OUTPUT_PATH = DATA / "arce-sphinx-archive-audit.json"
 INVENTORY_PATH = DATA / "arce-sphinx-file-inventory.json"
 RESEARCH_PATH = DATA / "arce-sphinx-research-index.json"
-TIMEOUT = 15
+TIMEOUT = 45
 ZENODO_UA = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
 OC_UA = "oc-api-client"
 
@@ -61,7 +61,7 @@ def fetch_oc(item):
             item["open_context_metadata_bytes"] = len(raw)
             item["open_context_search_text"] = text[:12000]
             item["open_context_metadata"] = data
-            time.sleep(0.25)
+            time.sleep(1.0)
             return item["filename"], None
         except urllib.error.HTTPError as exc:
             last_error = type(exc).__name__ + ": " + str(exc)[:300]
@@ -71,7 +71,7 @@ def fetch_oc(item):
                     delay = max(float(retry), 2 ** (attempt + 1) * 2) if retry else 2 ** (attempt + 1) * 2
                 except (TypeError, ValueError):
                     delay = 2 ** (attempt + 1) * 2
-                time.sleep(min(delay, 30))
+                time.sleep(min(delay, 60))
                 continue
             break
         except Exception as exc:
@@ -179,7 +179,7 @@ def main():
     targets = list(targets_by_uri.values())
     metadata_ok = 0
     metadata_failures = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=1) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
             filename, error = future.result()
