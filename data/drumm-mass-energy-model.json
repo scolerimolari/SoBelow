@@ -35,7 +35,7 @@
         "ammonia": 1,
         "carbon_dioxide": 0.9691
       },
-      "notes": "Idealised steam-methane reforming plus ammonia synthesis. Methane and water figures are stoichiometric minima; real reforming uses excess steam, fuel, heat, gas cleanup and losses. Nitrogen is separated from air in the modern benchmark; no ancient method is assumed.",
+      "notes": "Idealised steam-methane reforming plus water-gas shift and ammonia synthesis. Methane and water figures are stoichiometric minima; real plants use excess steam, fuel, heat, gas cleanup and losses. Nitrogen can be supplied by air added at secondary reforming (where oxygen reacts with residual gas) or by a separate air-separation route. This simplified net balance does not include the detailed air/oxygen balance; no ancient method is assumed.",
       "energy": {
         "reformer_reaction_heat_MJ_per_kg_product": 3.64,
         "ammonia_synthesis_reaction_heat_released_MJ_per_kg_product": 2.71,
@@ -123,7 +123,7 @@
     "100% reaction conversion and selectivity for theoretical balances; actual yields would be lower.",
     "Pure finished products are used as the calculation basis; solution concentration changes the water and transport balance.",
     "Catalysts are not consumed stoichiometrically but require supply, preparation, maintenance and replacement.",
-    "Air separation, compression, heating, cooling, pumping, storage, corrosion and purification require equipment and energy not included in simple reaction balances.",
+    "Air handling / nitrogen supply, oxygen consumption, compression, heating, cooling, pumping, storage, corrosion and purification require equipment and energy not included in simple net reaction balances.",
     "The methane purity and methane recovery sliders are illustrative sensitivity assumptions, not measurements from Saqqara.",
     "No ancient production quantity, operating hours, plant efficiency or energy source is known from the evidence assembled here."
   ],
