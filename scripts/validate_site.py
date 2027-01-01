@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [ROOT / "index.html", ROOT / "drumm-giza.html"]
 CATALOG = ROOT / "data" / "giza-data-catalog.json"
 REQUIRED_IDS = {
-    "index.html": ["surveyAtlas", "coupledLab", "predictionBench", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition", "sphinxControlRegister"],
+    "index.html": ["surveyAtlas", "coupledLab", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition", "sphinxControlRegister"],
     "drumm-giza.html": ["nodeInspector", "stormSimulator", "materialFlow", "modelBoundary"],
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
@@ -39,6 +39,9 @@ for path in FILES:
         errors.append(f"{path.name}: required application sections missing: {', '.join(required)}")
 
     if path.name == "index.html":
+        # predictionBench is deliberately created at runtime; verify its creator in JS rather than static markup.
+        if not re.search(r"bench\\.id\\s*=\\s*[\'\\\"]predictionBench[\'\\\"]", source):
+            errors.append("index.html: dynamic prediction bench creation is missing")
         main_start = source.find("<main")
         main_end = source.find("</main>", main_start)
         for section_id in ("surveyAtlas", "spatialIntelligence", "stage4Mechanisms", "dataAcquisition", "sphinxControlRegister"):
