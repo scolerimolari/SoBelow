@@ -567,4 +567,63 @@ ssToggles.forEach(([bid,gid,on,off])=>{const b=document.getElementById(bid),g=do
  document.querySelectorAll('.hotspot').forEach(el=>el.addEventListener('click',()=>{const p=document.getElementById('nodeInspector');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'});}));
 })();
 </script>
+
+<style id="dt31-complex-flow-style">
+#dt31Complex{border:1px solid #9a762e;background:linear-gradient(145deg,#111b25,#101710);border-radius:13px;padding:14px;margin:12px 0;color:#e9f0e7}
+#dt31Complex .dt31-intro{color:#a5b5a2;font-size:13px;line-height:1.55}
+#dt31Complex .dt31-status{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#dt31Complex .dt31-chip{font-size:10px;border:1px solid #78643e;border-radius:99px;padding:5px 8px;color:#dfbd72}
+#dt31Complex .dt31-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#dt31Complex .dt31-node{background:#0a1119;border:1px solid #536b7b;border-radius:10px;padding:11px;min-width:0;text-align:left;color:#e9f0e7}
+#dt31Complex .dt31-node strong{display:block;color:#dfbd72;font-size:13px;margin:4px 0}
+#dt31Complex .dt31-node small{display:block;color:#a5b5a2;font-size:10px;line-height:1.4}
+#dt31Complex .dt31-node[aria-pressed=true]{border:2px solid #dfbd72;background:#1a2a35}
+#dt31Complex .dt31-doc{border-color:#527b65}#dt31Complex .dt31-prop{border-color:#9a762e;border-style:dashed}
+#dt31Complex .dt31-arrow{text-align:center;color:#dfbd72;font-size:18px}
+#dt31Complex .dt31-panel{background:#080f18;border:1px solid #394d61;border-radius:10px;padding:12px;margin-top:10px}
+#dt31Complex .dt31-panel h3{margin:0 0 7px;color:#dfbd72}
+#dt31Complex .dt31-panel p,#dt31Complex .dt31-panel li{font-size:12px;line-height:1.5;color:#c9bea5}
+#dt31Complex .dt31-switch{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#dt31Complex button{touch-action:manipulation}
+#dt31Complex .dt31-switch button[aria-pressed=true]{border-color:#dfbd72;color:#dfbd72}
+#dt31Complex .dt31-branch{padding:9px;border-left:3px solid #74a8ee;background:#101923;margin:7px 0;font-size:12px;color:#c9bea5}
+#dt31Complex .dt31-warning{border-left:3px solid #e58c72;padding:9px 11px;background:#211713;color:#e9c4a8;font-size:11px;line-height:1.5}
+@media(max-width:650px){#dt31Complex{padding:10px}#dt31Complex .dt31-flow{grid-template-columns:1fr}#dt31Complex .dt31-arrow{transform:rotate(90deg)}#dt31Complex .dt31-node{min-height:68px}}
+</style>
+<script id="dt31-complex-flow">
+(()=> {
+ if(document.getElementById('dt31Complex'))return;
+ const main=document.querySelector('main');if(!main)return;
+ const root=document.createElement('section');root.id='dt31Complex';root.className='wide';
+ root.innerHTML='<div class="eyebrow">DT–GIZA–31 · WHOLE-COMPLEX PROCESS MAP</div><h2>How the proposed plants connect to monument production</h2><p class="dt31-intro">Follow the materials from source to process, then to the building site. Select a stage to see what goes in, what comes out and what evidence is actually available. This is a research model, not a claim that these plants existed.</p><div class="dt31-status"><span class="dt31-chip">GREEN · documented construction</span><span class="dt31-chip">GOLD · proposed chemical plant</span><span class="dt31-chip">DASHED · unverified transfer</span></div><div class="dt31-flow" id="dt31Flow"><div class="dt31-node dt31-doc" data-id="P1">01<strong>Quarry & source materials</strong><small>Stone, quarry waste and feedstocks</small></div><div class="dt31-node dt31-doc" data-id="P2">02<strong>Stone working & tools</strong><small>Shaping, dressing and tool supply</small></div><div class="dt31-node dt31-doc" data-id="P3">03<strong>Binder preparation</strong><small>Gypsum, heat, water and mortar</small></div><div class="dt31-node dt31-doc" data-id="P4">04<strong>Transport & assembly</strong><small>Blocks, binders, labour and hauling</small></div><div class="dt31-node dt31-prop" data-id="saqqara">A<strong>Saqqara · methane proposal</strong><small>Proposed gas extraction</small></div><div class="dt31-node dt31-prop" data-id="red">B<strong>Red Pyramid · ammonia proposal</strong><small>Hydrogen + nitrogen chemistry</small></div><div class="dt31-node dt31-prop" data-id="bent">C<strong>Bent Pyramid · alternative products</strong><small>Urea / bicarbonate / nitric acid</small></div><div class="dt31-node dt31-prop" data-id="great">D<strong>Great Pyramid · sulfuric acid</strong><small>Sulfur route not established</small></div><div class="dt31-node dt31-prop" data-id="central">E<strong>Menkaure · HCl proposal</strong><small>Chloride route not established</small></div></div><div class="dt31-panel" id="dt31Details" aria-live="polite"><h3>Select a process stage</h3><p>Choose any box above. The panel will show its inputs, transformation, outputs and evidence status.</p></div><div class="dt31-panel"><h3>Choose the Bent Pyramid branch</h3><div class="dt31-switch" id="dt31Branches"><button type="button" data-route="urea" aria-pressed="true">Urea</button><button type="button" data-route="bicarbonate" aria-pressed="false">Ammonium bicarbonate</button><button type="button" data-route="nitric" aria-pressed="false">Nitric acid</button><button type="button" data-route="none" aria-pressed="false">No product</button></div><div id="dt31BranchInfo" class="dt31-branch">Urea is one possible ammonia + carbon dioxide route. It is a separate scenario, not combined with the other options.</div></div><p class="dt31-warning">Critical distinction: the shared stone, tool, gypsum mortar and construction chain is archaeologically documented. The five chemical-plant roles and all inter-site chemical transfers are proposed or open questions. A mineral match alone does not demonstrate a plant.</p><p class="note">Source dataset: <code>data/drumm-complex-industrial-flow.json</code>. Scenario alternatives: <code>data/drumm-complex-production-model.json</code>. The model keeps material transfers separate from energy and water flows.</p>';
+ main.insertBefore(root,main.firstChild);
+ let data=null;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const detail=(n)=>{
+  const el=document.getElementById('dt31Details');if(!el)return;
+  if(!n){el.innerHTML='<h3>Record not found</h3>';return;}
+  const arr=(label,x)=>'<p><b>'+label+'</b></p><ul>'+((x||[]).map(v=>'<li>'+esc(v)+'</li>').join('')||'<li>Not specified</li>')+'</ul>';
+  el.innerHTML='<h3>'+esc(n.name||n.monument||n.id)+'</h3><p><b>Status:</b> '+esc(n.status)+'</p>'+arr('Inputs',n.inputs)+ (n.transformation?'<p><b>What happens:</b> '+esc(n.transformation)+'</p>':'')+arr('Outputs',n.outputs)+arr('Evidence / critical gaps',n.evidence||n.critical_gaps||[]);
+ };
+ fetch('./data/drumm-complex-industrial-flow.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(d=>{
+  data=d;
+  root.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{
+   root.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   const n=(d.shared_production_chain||[]).concat(d.proposed_plants||[]).find(x=>x.id===b.dataset.id);detail(n);
+  }));
+  const first=root.querySelector('[data-id="P1"]');first?.click();
+ }).catch(e=>{document.getElementById('dt31Details').innerHTML='<h3>Data not available</h3><p>'+esc(e.message)+'</p>';});
+ const branches={
+  urea:'Urea: ammonia reacts with carbon dioxide. This route requires a suitable synthesis process and is not evidence of ancient production.',
+  bicarbonate:'Ammonium bicarbonate: ammonia, carbon dioxide and water form a different product. Keep its inputs and residues separate from the urea route.',
+  nitric:'Nitric acid: ammonia oxidation is a distinct route requiring oxygen, catalysts and control of nitrogen-oxide gases. It is not a urea side-product.',
+  none:'No Bent product: disables the assumed ammonia-dependent downstream transfer. This is the neutral comparison case.'
+ };
+ root.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{
+  root.querySelectorAll('[data-route]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.getElementById('dt31BranchInfo').textContent=branches[b.dataset.route];
+ }));
+})();
+</script>
+
 </body></html>
