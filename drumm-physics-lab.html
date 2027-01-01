@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b10"><title>DEEP TIME · Drumm Physics Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#111a25;--line:#78643e;--gold:#d2b46b;--blue:#3976a5;--paper:#e7d8b2;--text:#eee7d5;--muted:#b8b09c;--red:#d88770}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#172d43,#080b10 65%);color:var(--text);font:15px system-ui,sans-serif}header,main{max-width:1120px;margin:auto;padding:16px}header{border-bottom:1px solid var(--line)}h1{font-size:clamp(24px,5vw,38px);margin:4px 0;color:var(--gold)}h2{font-size:19px;margin:0 0 10px}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:800}.sub,.muted,.note{color:var(--muted);line-height:1.5}.sub{max-width:850px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.card{background:linear-gradient(145deg,#151d28,#0d121a);border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.metric{background:#0c1420;border:1px solid #394d61;border-radius:9px;padding:10px}.metric b{display:block;color:var(--gold);font-size:clamp(18px,3vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric span{display:block;color:var(--muted);font-size:11px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.control{background:#0c1420;border:1px solid #394d61;border-radius:9px;padding:10px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:13px}.control output{color:var(--gold);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--gold);margin:10px 0 2px}button,a{background:#14253a;color:var(--text);border:1px solid #4b6d87;border-radius:8px;padding:9px 12px;font:inherit;text-decoration:none;cursor:pointer}button.active{border-color:var(--gold);color:var(--gold)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wide{grid-column:1/-1}canvas{width:100%;height:230px;background:#080d14;border:1px solid #394d61;border-radius:9px;display:block}.warning{border-left:3px solid var(--red);padding:9px 12px;background:#191513}.good{border-left:3px solid var(--gold);padding:9px 12px;background:#151a19}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid #394d61}th{color:var(--gold)}footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}@media(max-width:560px){header,main{padding:11px}.grid{grid-template-columns:1fr}.card{padding:11px}canvas{height:190px}}
+</style></head><body>
+<header><div class="eyebrow">SO BELOW · DEEP TIME · MODEL TRACK DT–GIZA–05</div><h1>DRUMM PHYSICS LAB</h1><p class="sub">A first-principles test of one narrow question: if a lightning-like current pulse couples into a resistive, capacitive ground network, how much energy reaches a nominated pathway, how much is lost, and how does that compare with an ordinary-ground route?</p><div class="row"><a href="./drumm-giza.html">← Back to Drumm Models</a><span class="note">Mobile-friendly · scenario model · no external libraries</span></div></header>
+<main>
+<section class="card"><div class="eyebrow">01 · SET THE EVENT</div><h2>Lightning pulse and source assumptions</h2><p class="note">The waveform is a simplified double-exponential pulse. These controls are illustrative scenario inputs, not a reconstruction of a specific ancient storm or a measured Giza strike.</p><div class="controls">
+<div class="control"><label for="peak">Peak current <output id="peakOut"></output></label><input id="peak" type="range" min="5000" max="100000" step="1000" value="30000"></div>
+<div class="control"><label for="rise">Rise time <output id="riseOut"></output></label><input id="rise" type="range" min="2" max="50" step="1" value="10"></div>
+<div class="control"><label for="tail">Decay time <output id="tailOut"></output></label><input id="tail" type="range" min="50" max="1000" step="10" value="350"></div>
+<div class="control"><label for="sourceR">Effective source resistance <output id="sourceROut"></output></label><input id="sourceR" type="range" min="10" max="2000" step="10" value="400"></div>
+</div><p class="note">The source resistance is an equivalent-circuit parameter, not a claim that a lightning channel is a fixed resistor. Real lightning has a complex, evolving channel and attachment geometry.</p></section>
+<section class="card"><div class="eyebrow">02 · COMPARE THE PATHS</div><h2>Proposed route versus natural ground</h2><p class="note">Both scenarios receive the same modelled pulse. Only the branch resistance and capacitance change. The branch energy is energy dissipated in that branch; it is not automatically chemical work or useful stored energy.</p><div class="controls">
+<div class="control"><label for="drummR">Proposed route resistance <output id="drummROut"></output></label><input id="drummR" type="range" min="100" max="10000000" step="100" value="100000"></div>
+<div class="control"><label for="naturalR">Natural-ground route resistance <output id="naturalROut"></output></label><input id="naturalR" type="range" min="100" max="10000000" step="100" value="1000000"></div>
+<div class="control"><label for="returnR">Shared return resistance <output id="returnROut"></output></label><input id="returnR" type="range" min="100" max="10000000" step="100" value="500000"></div>
+<div class="control"><label for="cap">Effective capacitance <output id="capOut"></output></label><input id="cap" type="range" min="1" max="10000" step="1" value="100"></div>
+</div><p class="note">Capacitance is an equivalent lumped value. A real monument/ground system would be distributed, frequency-dependent and geometry-dependent. No measured ancient capacitance is available here.</p></section>
+<section class="card wide"><div class="eyebrow">03 · LIVE MODEL OUTPUT</div><h2>Energy accounting</h2><div class="grid">
+<div class="metric"><span>PROPOSED ROUTE · BRANCH ENERGY</span><b id="dEnergy">—</b><span>Joules dissipated in nominated branch</span></div>
+<div class="metric"><span>NATURAL ROUTE · BRANCH ENERGY</span><b id="nEnergy">—</b><span>Joules dissipated in comparison branch</span></div>
+<div class="metric"><span>PROPOSED ROUTE · PEAK NODE VOLTAGE</span><b id="dVolt">—</b><span>Across the modelled branch</span></div>
+<div class="metric"><span>PROPOSED ROUTE · PEAK BRANCH CURRENT</span><b id="dCurrent">—</b><span>Instantaneous model maximum</span></div>
+<div class="metric"><span>PROPOSED ROUTE · STORED CAPACITOR ENERGY</span><b id="stored">—</b><span>At end of simulated pulse window</span></div>
+<div class="metric"><span>PROPOSED ROUTE · ENERGY BALANCE ERROR</span><b id="balance">—</b><span>Numerical closure check</span></div>
+</div><div class="row"><button id="reset">Reset example values</button><button id="download">Download model results (CSV)</button></div><p id="interpretation" class="good" aria-live="polite">Calculating…</p></section>
+<section class="card wide"><div class="eyebrow">04 · SEE THE TRANSIENT</div><h2>Node voltage through the pulse</h2><p class="note">The voltage is generated by the equivalent circuit: a time-varying Thevenin source, source resistance, branch resistance, return resistance and shunt capacitance.</p><canvas id="plot" width="1000" height="300" role="img" aria-label="Graph of modelled node voltage over time for proposed and natural routes"></canvas><div class="row note"><span>Gold: proposed route</span><span>Blue: natural-ground comparison</span><span>Horizontal axis: milliseconds</span></div></section>
+<section class="card wide"><div class="eyebrow">05 · WHAT THE MODEL ACTUALLY SOLVES</div><h2>Equivalent circuit and equations</h2>
+<p>The source voltage is derived from the assumed open-circuit pulse and source resistance. A node feeds three parallel elements: the nominated pathway resistance, the return resistance and a capacitance.</p>
+<p><b>Source pulse:</b> <code>Vₛ(t) = Iₚ Rₛ · k · [e⁻ᵗ/τᵈ − e⁻ᵗ/τʳ]</code>, with <code>k</code> chosen so the pulse peaks at the selected current.</p>
+<p><b>Node equation:</b> <code>C dV/dt = (Vₛ − V)/Rₛ − V/Rpath − V/Rreturn</code>.</p>
+<p><b>Energy accounting:</b> source input is integrated alongside source-resistor loss, pathway loss, return-path loss and change in capacitor energy. A small numerical mismatch is expected from the time-step integration.</p>
+<div class="warning note"><b>Important:</b> the model does not simulate plasma attachment, a real pyramid's distributed electromagnetic field, stone-joint breakdown, inductance, nonlinear arcing, electrode reactions or the chemistry of any proposed product. It also does not establish that lightning was deliberately intercepted at Giza. It is a transparent screening model, not a validated site reconstruction.</div></section>
+<section class="card wide"><div class="eyebrow">06 · NEXT EVIDENCE REQUIRED</div><h2>What would turn this into a Giza model?</h2><table><thead><tr><th>Missing input</th><th>Why it matters</th><th>Evidence needed</th></tr></thead><tbody>
+<tr><td>Stone and bedrock impedance</td><td>Controls current distribution and voltage rise.</td><td>Frequency-dependent conductivity, permittivity and dielectric loss on representative materials.</td></tr>
+<tr><td>Joint and fracture network</td><td>May dominate contact resistance and flashover.</td><td>Mapped geometry, moisture, infill and contact tests.</td></tr>
+<tr><td>Grounding geometry</td><td>Controls return current and ground-potential rise.</td><td>Surveyed geometry and defensible soil/rock electrical profiles.</td></tr>
+<tr><td>Lightning source statistics</td><td>Controls event energy and waveform.</td><td>Regional lightning climatology and physically bounded waveform families.</td></tr>
+<tr><td>Ancient operating claim</td><td>Feasibility alone does not demonstrate use.</td><td>Securely dated installation evidence, diagnostic residues and coherent process equipment.</td></tr>
+</tbody></table><p class="note">The next model revision should replace lumped illustrative resistances with layered, spatially constrained material properties from the Giza survey and laboratory measurements. Until then, use this lab to understand sensitivity, not to estimate ancient energy production.</p></section>
+</main><footer>DEEP TIME · DRUMM MODEL TRACK · VERSION 0.1 · ALL DEFAULT VALUES ARE ILLUSTRATIVE</footer>
+<script>
+const $=id=>document.getElementById(id), ids=['peak','rise','tail','sourceR','drummR','naturalR','returnR','cap'];let latest=[];
+const fmt=(x,u='')=>{if(!Number.isFinite(x))return '—';const a=Math.abs(x);return (a>=1e6?(x/1e6).toFixed(2)+' M':a>=1e3?(x/1e3).toFixed(2)+' k':x.toFixed(2))+u};
+function params(){return Object.fromEntries(ids.map(id=>[id,Number($(id).value)]))}
+function simulate(p,pathR){
+ const dt=1e-6,T=0.003,N=Math.round(T/dt),C=p.cap*1e-9,Rsrc=p.sourceR,Rret=p.returnR;
+ const tr=p.rise*1e-6,td=p.tail*1e-6,tPeak=tr*td/(td-tr)*Math.log(td/tr);
+ const raw=Math.exp(-tPeak/td)-Math.exp(-tPeak/tr),norm=1/raw;
+ let V=0,Esrc=0,EsrcLoss=0,Epath=0,Eret=0,maxV=0,maxI=0,curve=[];
+ const Gs=1/Rsrc,Gp=1/pathR,Gr=1/Rret;
+ for(let i=0;i<=N;i++){
+  const t=i*dt,shape=(Math.exp(-t/td)-Math.exp(-t/tr))*norm,Is=p.peak*shape,Vs=Is*Rsrc;
+  const Isrc=(Vs-V)/Rsrc,Ip=V/pathR,Ir=V/Rret;
+  if(i%10===0)curve.push([t*1000,V]);
+  maxV=Math.max(maxV,Math.abs(V));maxI=Math.max(maxI,Math.abs(Ip));
+  if(i<N){
+   const dV=(Isrc-Ip-Ir)/C, Vnext=V+dV*dt;
+   const Vmid=(V+Vnext)/2,Imid=(Vs-Vmid)/Rsrc,Ipmid=Vmid/pathR,IrMid=Vmid/Rret;
+   Esrc+=Vs*Imid*dt;EsrcLoss+=Imid*Imid*Rsrc*dt;Epath+=Ipmid*Ipmid*pathR*dt;Eret+=IrMid*IrMid*Rret*dt;V=Vnext;
+  }
+ }
+ const stored=.5*C*V*V,closure=Esrc-EsrcLoss-Epath-Eret-stored;
+ return {curve,Esrc,EsrcLoss,Epath,Eret,stored,closure,maxV,maxI};
+}
+function draw(a,b){
+ const c=$('plot'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ const max=Math.max(1,...a.curve.map(x=>x[1]),...b.curve.map(x=>x[1]));const left=65,right=20,top=18,bottom=42,pw=w-left-right,ph=h-top-bottom;
+ ctx.strokeStyle='#394d61';ctx.lineWidth=1;ctx.font='13px system-ui';ctx.fillStyle='#b8b09c';
+ for(let j=0;j<=4;j++){let y=top+ph*j/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(fmt(max*(1-j/4),'V'),5,y+4)}
+ for(let j=0;j<=6;j++){let x=left+pw*j/6;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ph);ctx.stroke();ctx.fillText((3*j/6).toFixed(1),x-8,h-14)}
+ function line(data,color){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;data.forEach((pt,i)=>{let x=left+pt[0]/3*pw,y=top+ph-(pt[1]/max)*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+ line(a.curve,'#d2b46b');line(b.curve,'#75a9d1');ctx.fillStyle='#b8b09c';ctx.fillText('Voltage (V)',left,13);ctx.fillText('Time (ms)',w/2-25,h-2);
+}
+function run(){
+ const p=params();$('peakOut').textContent=fmt(p.peak,' A');$('riseOut').textContent=p.rise+' µs';$('tailOut').textContent=p.tail+' µs';$('sourceROut').textContent=fmt(p.sourceR,' Ω');$('drummROut').textContent=fmt(p.drummR,' Ω');$('naturalROut').textContent=fmt(p.naturalR,' Ω');$('returnROut').textContent=fmt(p.returnR,' Ω');$('capOut').textContent=p.cap+' nF';
+ const d=simulate(p,p.drummR),n=simulate(p,p.naturalR);latest=[['time_ms','proposed_voltage_V','natural_voltage_V'],...d.curve.map((pt,i)=>[pt[0],pt[1],n.curve[i]?.[1]??0])];
+ $('dEnergy').textContent=fmt(d.Epath,' J');$('nEnergy').textContent=fmt(n.Epath,' J');$('dVolt').textContent=fmt(d.maxV,' V');$('dCurrent').textContent=fmt(d.maxI,' A');$('stored').textContent=fmt(d.stored,' J');$('balance').textContent=fmt(d.closure,' J');
+ draw(d,n);
+ const ratio=d.Epath/Math.max(n.Epath,1e-30),pct=100*Math.abs(d.closure)/Math.max(d.Esrc,1e-30);
+ $('interpretation').textContent='In this chosen equivalent circuit, the proposed branch dissipates '+ratio.toFixed(2)+'× the energy of the natural comparison branch. That is a consequence of the selected resistance and capacitance values, not evidence that the proposed route existed or delivered useful chemical energy. Energy-balance mismatch: '+pct.toFixed(3)+'% of source input.';
+}
+ids.forEach(id=>$(id).addEventListener('input',run));
+$('reset').onclick=()=>{const defaults={peak:30000,rise:10,tail:350,sourceR:400,drummR:100000,naturalR:1000000,returnR:500000,cap:100};Object.entries(defaults).forEach(([k,v])=>$(k).value=v);run()};
+$('download').onclick=()=>{const csv=latest.map(row=>row.join(',')).join('\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='drumm-physics-lab.csv';a.click();URL.revokeObjectURL(url)};
+run();
+</script></body></html>
