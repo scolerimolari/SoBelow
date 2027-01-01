@@ -460,7 +460,7 @@ def main():
           (manifest_ok, crosswalk_ok, len(inventory), unique_media_count, unique_kind_counts, metadata_ok, len(targets)))
     for failure in metadata_failures:
         print("OPEN_CONTEXT_METADATA_FAILURE: " + json.dumps(failure, ensure_ascii=False, sort_keys=True))
-    for slug in ("d-kvt-006", "d-kvt-007"):
+    for slug in ("101-drawing-d-kvt-006", "101-drawing-d-kvt-007"):
         matches = [x for x in downloaded_assets if x.get("filename", "").startswith(slug)]
         print("TEMPLE_DRAWING_RECOVERY: " + slug + " " + json.dumps(matches, ensure_ascii=False, sort_keys=True))
 
