@@ -68,7 +68,7 @@
       "coordinate_source": "Carlotto (2020), Journal of Scientific Exploration, Table 2",
       "source_url": "https://journalofscientificexploration.org/index.php/jse/article/download/1619/1075#page=8",
       "plant_status": "hypothesis_only",
-      "critical_gap": "No demonstrated chloride extraction at scale, defined HCl route, or diagnostic production residues."
+      "critical_gap": "No demonstrated chloride extraction at scale, defined HCl route, or diagnostic production residues established."
     }
   ],
   "candidate_transfers": [
@@ -98,7 +98,7 @@
     }
   ],
   "logistics_method": {
-    "straight_line_km": "Haversine distance between approximate monument reference points.",
+    "straight_line_km": "Straight-line Haversine distance between approximate monument reference points; a geometric lower bound, not a reconstructed route.",
     "minimum_loaded_trips": "ceil(required transported tonnes / payload tonnes).",
     "tonne_km": "required transported tonnes × user-entered route multiplier × straight-line km.",
     "transport_energy_MJ": "tonne-km × user-entered MJ per tonne-km.",
