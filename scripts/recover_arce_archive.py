@@ -4,7 +4,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlencode, urlparse, unquote
+from xml.etree import ElementTree as ET
 import hashlib, json, os, re, time, urllib.error, urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,32 +47,125 @@ def request_json_retry(url, agent=ZENODO_UA, attempts=4):
             time.sleep(min(2 ** (attempt + 1), 30))
     raise last_error
 
+def request_zenodo_oai_record(record_id):
+    """Build a file inventory from Zenodo's official OAI-PMH DCAT export."""
+    doi = "10.5281/zenodo." + str(record_id)
+    params = urlencode({
+        "verb": "GetRecord",
+        "identifier": "oai:zenodo.org:" + str(record_id),
+        "metadataPrefix": "dcat"
+    })
+    url = "https://zenodo.org/oai2d?" + params
+    req = urllib.request.Request(url, headers={
+        "User-Agent": ZENODO_UA,
+        "Accept": "application/xml"
+    })
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
+        raw = response.read()
+    root = ET.fromstring(raw)
+
+    def local_name(element):
+        return element.tag.rsplit("}", 1)[-1].split(":")[-1]
+
+    elements = list(root.iter())
+    errors = [x.text or "" for x in elements if local_name(x) == "error"]
+    if errors:
+        raise RuntimeError("Zenodo OAI-PMH: " + "; ".join(errors)[:300])
+
+    all_text = " ".join((x.text or "").strip() for x in elements)
+    if doi.lower() not in all_text.lower():
+        raise ValueError("OAI-PMH response did not contain the exact expected DOI " + doi)
+
+    metadata = next((x for x in elements if local_name(x) == "metadata"), None)
+    if metadata is None:
+        raise ValueError("OAI-PMH response contains no metadata element")
+
+    title = next(((x.text or "").strip() for x in metadata.iter()
+                  if local_name(x) == "title" and (x.text or "").strip()), None)
+    publication_date = next(((x.text or "").strip() for x in metadata.iter()
+                             if local_name(x) in ("issued", "publicationYear", "date")
+                             and (x.text or "").strip()), None)
+    files = []
+    for distribution in (x for x in metadata.iter() if local_name(x) == "Distribution"):
+        descendants = list(distribution.iter())
+        def value(names):
+            for node in descendants:
+                if local_name(node) in names:
+                    resource = next((v for k, v in node.attrib.items()
+                                     if k.rsplit("}", 1)[-1] == "resource"), None)
+                    candidate = resource or (node.text or "").strip()
+                    if candidate:
+                        return candidate
+            return None
+        file_title = value({"title", "name"})
+        download = value({"downloadURL", "downloadUrl"})
+        access = value({"accessURL", "accessUrl"})
+        file_url = download or access
+        if not file_url:
+            continue
+        key = file_title or unquote(urlparse(file_url).path.rsplit("/", 1)[-1])
+        if not key:
+            continue
+        size_text = value({"byteSize", "size"})
+        try:
+            size = int(size_text) if size_text else None
+        except (TypeError, ValueError):
+            size = None
+        media_type = value({"mediaType", "format"})
+        checksum = None
+        for node in descendants:
+            if local_name(node) in ("checksumValue", "checksum"):
+                checksum = (node.text or "").strip() or None
+                if checksum:
+                    break
+        files.append({
+            "key": key,
+            "size": size,
+            "checksum": checksum,
+            "type": media_type,
+            "links": {"download": file_url, "self": file_url}
+        })
+
+    if not files:
+        raise ValueError("OAI-PMH DCAT response contained no downloadable file distributions")
+    record = {
+        "_source": "zenodo-oai-pmh-dcat",
+        "doi": doi,
+        "metadata": {"title": title, "publication_date": publication_date},
+        "files": files
+    }
+    return record, raw
+
+
 def request_zenodo_record(record_id):
-    """Retrieve a record directly, then fall back to Zenodo's documented DOI search route."""
+    """Try REST record/search first, then the official OAI-PMH DCAT file inventory."""
     direct_url = "https://zenodo.org/api/records/" + str(record_id)
+    errors = []
     try:
         return request_json_retry(direct_url)
-    except urllib.error.HTTPError as direct_error:
-        if direct_error.code not in (500, 502, 503, 504):
-            raise
-        doi = "10.5281/zenodo." + str(record_id)
-        query = urlencode({"q": 'doi:"' + doi + '"', "size": 1})
-        search_url = "https://zenodo.org/api/records/?" + query
-        try:
-            results, raw = request_json_retry(search_url, attempts=3)
-            hits = (results.get("hits") or {}).get("hits") or []
-            record = next((hit for hit in hits
-                           if hit.get("doi") == doi
-                           or (hit.get("metadata") or {}).get("doi") == doi), None)
-            if record:
-                return record, raw
-            raise RuntimeError("DOI search returned no exact record match")
-        except Exception as fallback_error:
-            raise RuntimeError(
-                "Direct record endpoint failed (" + str(direct_error)[:180]
-                + "); DOI search fallback failed (" + type(fallback_error).__name__
-                + ": " + str(fallback_error)[:240] + ")"
-            ) from fallback_error
+    except Exception as direct_error:
+        errors.append("REST record: " + type(direct_error).__name__ + ": " + str(direct_error)[:180])
+
+    doi = "10.5281/zenodo." + str(record_id)
+    query = urlencode({"q": 'doi:"' + doi + '"', "size": 1})
+    search_url = "https://zenodo.org/api/records/?" + query
+    try:
+        results, raw = request_json_retry(search_url, attempts=3)
+        hits = (results.get("hits") or {}).get("hits") or []
+        record = next((hit for hit in hits
+                       if hit.get("doi") == doi
+                       or (hit.get("metadata") or {}).get("doi") == doi), None)
+        if record:
+            return record, raw
+        errors.append("REST DOI search: no exact DOI match")
+    except Exception as search_error:
+        errors.append("REST DOI search: " + type(search_error).__name__ + ": " + str(search_error)[:180])
+
+    try:
+        return request_zenodo_oai_record(record_id)
+    except Exception as oai_error:
+        errors.append("OAI-PMH DCAT: " + type(oai_error).__name__ + ": " + str(oai_error)[:240])
+        raise RuntimeError("; ".join(errors)) from oai_error
 
 def flatten_text(value, out):
     if isinstance(value, dict):
@@ -155,7 +249,9 @@ def main():
             zen_files = record.get("files") or []
             audit["manifest_status"] = "retrieved"
             manifest_ok += 1
+            audit["manifest_source"] = record.get("_source", "zenodo-rest-api")
             by_checksum = {}
+            by_key = {}
             for zf in zen_files:
                 links = zf.get("links") or {}
                 entry = {"key": zf.get("key"), "size_bytes": zf.get("size"), "checksum": zf.get("checksum"),
@@ -164,6 +260,8 @@ def main():
                 audit["files"].append(entry)
                 if entry["checksum"]:
                     by_checksum[entry["checksum"]] = entry
+                if entry["key"]:
+                    by_key[entry["key"]] = entry
             cross = next((x for x in zen_files if (x.get("key") or "").lower().endswith("zenodo-oc-files.json")), None)
             if cross:
                 links = cross.get("links") or {}
@@ -189,7 +287,7 @@ def main():
                     audit["creators"] = cw.get("dc-terms:creator", [])
                     crosswalk_ok += 1
                     for cf in cw["files"]:
-                        zf = by_checksum.get(cf.get("checksum"), {})
+                        zf = by_checksum.get(cf.get("checksum")) or by_key.get(cf.get("filename"), {})
                         filename = cf.get("filename") or zf.get("key") or "unknown"
                         inventory.append({
                             "part": part["part"], "record_id": recid, "filename": filename,
