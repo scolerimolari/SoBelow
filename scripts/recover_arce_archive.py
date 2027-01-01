@@ -178,12 +178,18 @@ def main():
             targets_by_uri.setdefault(x["open_context_uri"], x)
     targets = list(targets_by_uri.values())
     metadata_ok = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    metadata_failures = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
-            _, error = future.result()
+            filename, error = future.result()
             if error is None:
                 metadata_ok += 1
+            else:
+                failed_item = next((x for x in targets if x["filename"] == filename), {})
+                metadata_failures.append({"filename": filename, "media_stem": failed_item.get("media_stem"),
+                                          "part": failed_item.get("part"), "open_context_uri": failed_item.get("open_context_uri"),
+                                          "open_context_api_url": failed_item.get("open_context_api_url"), "error": error})
 
     # Download selected originals and preview derivatives in parallel; never bulk-download the archive.
     selected_assets = {
@@ -391,6 +397,7 @@ def main():
                "water_table_readings_transcribed": 4,
                "profile_asset_checksum_verified": next((x.get("checksum_verified") for x in downloaded_assets if x.get("filename") == "d-gen-040.tif"), False),
                "open_context_item_metadata_attempted": len(targets), "open_context_item_metadata_retrieved": metadata_ok,
+               "open_context_item_metadata_failures": metadata_failures,
                "open_context_gis": gis_audit,
                "published_archive_count_comparison": {"AERA_2017_report_slides": 3857,
                    "AERA_2017_report_black_and_white_photographs": 1740, "AERA_2017_report_total_photographic_items": 5597,
@@ -410,6 +417,7 @@ def main():
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OUTPUT_PATH.write_text(json.dumps({
         "generated_utc": now, "summary": summary, "deposits": deposits, "downloaded_assets": downloaded_assets,
+        "open_context_metadata_failures": metadata_failures,
         "open_context_gis": gis_audit,
         "spatial_reference": {
             "horizontal_system": "Local ARCE Sphinx survey grid; no EPSG code assigned in the archive documentation.",
@@ -448,8 +456,13 @@ def main():
                                         "unique_media_items": unique_media_count, "unique_media_kind_counts": unique_kind_counts,
                                         "document_metadata_records": document_metadata_records,
                                         "candidates": candidates, "downloaded_assets": downloaded_assets}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records; %d unique media (%s); Open Context metadata %d/%d targeted records; selected original drawings and previews retrieved." %
+    print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records; %d unique media (%s); Open Context metadata %d/%d targeted records." %
           (manifest_ok, crosswalk_ok, len(inventory), unique_media_count, unique_kind_counts, metadata_ok, len(targets)))
+    for failure in metadata_failures:
+        print("OPEN_CONTEXT_METADATA_FAILURE: " + json.dumps(failure, ensure_ascii=False, sort_keys=True))
+    for slug in ("d-kvt-006", "d-kvt-007"):
+        matches = [x for x in downloaded_assets if x.get("filename", "").startswith(slug)]
+        print("TEMPLE_DRAWING_RECOVERY: " + slug + " " + json.dumps(matches, ensure_ascii=False, sort_keys=True))
 
 if __name__ == "__main__":
     main()
