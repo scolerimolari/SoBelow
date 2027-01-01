@@ -215,18 +215,34 @@ def main():
         metadata = item.get("open_context_metadata") or {}
         wanted_type = "oc-gen:fullfile" if asset_type == "original" else "oc-gen:preview"
         media_file = next((v for v in metadata.get("oc-gen:has-files", []) if v.get("type") == wanted_type), None)
-        if not media_file or not media_file.get("id"):
-            return {"filename": item["filename"], "status": "missing-file-link", "asset_type": asset_type}
-        url = media_file["id"]
         ext = ".tif" if asset_type == "original" else ".jpg"
         output_name = slug.replace("101-drawing-", "") + ("" if asset_type == "original" else "-preview") + ext
         output_path = recovered_dir / output_name
+
+        # Open Context metadata is useful for descriptive crosswalks, but the
+        # Zenodo manifest is the authoritative file-level source of checksums
+        # and download links. Fall back to the manifest when OC is unavailable.
+        source_item = item
+        url = media_file.get("id") if media_file and media_file.get("id") else None
+        source_method = "open-context"
+        if asset_type == "original" and not url:
+            source_item = next((x for x in inventory
+                                if x.get("media_stem") == slug
+                                and x.get("file_variant") == "full"
+                                and x.get("zenodo_download_url")
+                                and x.get("checksum")), None)
+            if source_item:
+                url = source_item["zenodo_download_url"]
+                source_method = "zenodo-manifest-fallback"
+        if not url:
+            return {"filename": output_name, "status": "missing-file-link",
+                    "asset_type": asset_type, "source_method": source_method}
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
             md5 = hashlib.md5()
             sha256 = hashlib.sha256()
             byte_count = 0
-            with urllib.request.urlopen(req, timeout=45) as response, output_path.open("wb") as dest:
+            with urllib.request.urlopen(req, timeout=90) as response, output_path.open("wb") as dest:
                 while True:
                     chunk = response.read(1024 * 1024)
                     if not chunk:
@@ -235,11 +251,11 @@ def main():
                     md5.update(chunk)
                     sha256.update(chunk)
                     byte_count += len(chunk)
-            expected = item.get("checksum", "")
+            expected = source_item.get("checksum", "")
             expected_md5 = expected.split(":", 1)[1] if expected.startswith("md5:") else None
             checksum_ok = (md5.hexdigest() == expected_md5) if asset_type == "original" and expected_md5 else None
             record = {"filename": output_name, "status": "downloaded" if checksum_ok is not False else "checksum-mismatch",
-                      "asset_type": asset_type, "source_url": url, "bytes": byte_count,
+                      "asset_type": asset_type, "source_url": url, "source_method": source_method, "bytes": byte_count,
                       "md5": md5.hexdigest(), "sha256": sha256.hexdigest(),
                       "expected_md5": expected_md5, "checksum_verified": checksum_ok,
                       "metadata_declared_size_bytes": media_file.get("dcat:size"),
@@ -251,7 +267,7 @@ def main():
             return record
         except Exception as exc:
             return {"filename": output_name, "status": "download-failed", "asset_type": asset_type,
-                    "source_url": url, "error": type(exc).__name__ + ": " + str(exc)[:300]}
+                    "source_url": url, "source_method": source_method, "error": type(exc).__name__ + ": " + str(exc)[:300]}
 
     download_targets = [x for x in targets if x.get("media_stem") in selected_assets]
     with ThreadPoolExecutor(max_workers=8) as pool:
