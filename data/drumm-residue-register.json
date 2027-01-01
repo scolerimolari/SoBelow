@@ -1,0 +1,55 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-33-RESIDUE-REGISTER",
+  "version": "1.0.0",
+  "status": "predicted-residues-not-observed-evidence",
+  "purpose": "List co-products, waste and contamination signatures that the proposed industrial routes should leave behind.",
+  "streams": [
+    {
+      "process": "Ammonia synthesis",
+      "stream": "Water and unreacted feed gases",
+      "expected_signature": "Water-management features; nitrogen-bearing residues may be altered or mobile.",
+      "sampling": "Contextual sediment, sealed deposits, vessel surfaces and drainage.",
+      "alternative": "Natural groundwater chemistry, later activity and modern contamination."
+    },
+    {
+      "process": "Sulfuric-acid production",
+      "stream": "Sulfate-bearing residues and sulfur compounds",
+      "expected_signature": "Sulfate minerals, sulfur-bearing alteration and possible corrosion products.",
+      "sampling": "Protected masonry interfaces, sediment traps and securely dated deposits.",
+      "alternative": "Natural gypsum, evaporites, weathering and later craft activity."
+    },
+    {
+      "process": "Hydrochloric-acid route",
+      "stream": "Sodium sulfate co-product",
+      "expected_signature": "Potential sodium/sulfate-rich deposits or deliberately managed solid residue.",
+      "sampling": "Waste deposits, floors, drains and storage contexts.",
+      "alternative": "Natural salts, gypsum dissolution, burial processes and unrelated salt use."
+    },
+    {
+      "process": "Urea route",
+      "stream": "Reaction water and process impurities",
+      "expected_signature": "A residue pattern dependent on feed purity and process conditions; no unique marker assumed.",
+      "sampling": "Vessel residues and associated deposits with controls.",
+      "alternative": "Biological urea, animal/human activity and modern fertiliser contamination."
+    },
+    {
+      "process": "All proposed processes",
+      "stream": "Spent vessels, catalysts, scale, slag or repair debris",
+      "expected_signature": "Thermal / chemical alteration and repeated maintenance in a coherent installation.",
+      "sampling": "Micromorphology, mineralogy, trace elements and spatially linked contexts.",
+      "alternative": "Lime production, metallurgy, cooking, stone working or later reuse."
+    }
+  ],
+  "minimum_standard": [
+    "Residues must be sampled in secure archaeological context.",
+    "Use blanks, controls and independent laboratory replication.",
+    "Identify minerals and compounds with more than one analytical method where possible.",
+    "Date the context, not merely the material.",
+    "Absence is informative only where preservation and recovery probability are adequate."
+  ],
+  "do_not_claim": [
+    "A sulfate detection alone proves sulfuric-acid production.",
+    "A nitrogen compound alone proves ammonia synthesis.",
+    "A chemically altered stone surface alone proves industrial processing."
+  ]
+}

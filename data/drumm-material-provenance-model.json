@@ -1,0 +1,78 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-31-MATERIAL-PROVENANCE",
+  "version": "1.0.0",
+  "status": "research-register-not-confirmed-supply-chain",
+  "purpose": "Trace proposed materials from possible source to processing, transport, use and archaeological signature.",
+  "materials": [
+    {
+      "material": "Methane / natural gas",
+      "proposed_source": "Unidentified geological or biological source; no source assigned",
+      "proposed_role": "Feedstock in the proposed ammonia chain",
+      "expected_traces": [
+        "Gas capture or well-like features, sealed conduits or storage",
+        "Thermal alteration, combustion residues or associated equipment",
+        "Geochemical evidence matching a plausible source"
+      ],
+      "critical_gap": "No demonstrated ancient extraction source or connected gas-handling installation."
+    },
+    {
+      "material": "Nitrogen",
+      "proposed_source": "Atmosphere, if an effective separation/fixation process existed",
+      "proposed_role": "Ammonia feedstock",
+      "expected_traces": [
+        "Evidence of air handling or nitrogen fixation",
+        "Catalyst or reaction-vessel residues",
+        "Nitrogen isotope and residue patterns consistent with the proposed route"
+      ],
+      "critical_gap": "No identified ancient process capable of supplying the modelled nitrogen stream at scale."
+    },
+    {
+      "material": "Elemental sulfur",
+      "proposed_source": "Unspecified mineral or imported source",
+      "proposed_role": "Sulfuric-acid pathway",
+      "expected_traces": [
+        "Sulfur-bearing feedstock residues",
+        "Sulfur dioxide / sulfate alteration signatures",
+        "Furnace, vessel or gas-cleaning evidence"
+      ],
+      "critical_gap": "Source, scale and conversion technology remain unverified."
+    },
+    {
+      "material": "Sodium chloride",
+      "proposed_source": "Salt deposit, brine or trade supply; source not selected",
+      "proposed_role": "Hydrochloric-acid route input",
+      "expected_traces": [
+        "Salt handling or concentration features",
+        "Chloride-bearing residues in context",
+        "Sodium-sulfate co-product or disposal evidence"
+      ],
+      "critical_gap": "No contextualised process installation or residue assemblage confirms acid manufacture."
+    },
+    {
+      "material": "Water",
+      "proposed_source": "Nile, groundwater, rainfall capture or stored water; source unresolved",
+      "proposed_role": "Reaction input, cooling, washing and services",
+      "expected_traces": [
+        "Supply, storage and distribution infrastructure",
+        "Hydraulic gradients and water-quality signatures",
+        "Scale-appropriate drainage and maintenance evidence"
+      ],
+      "critical_gap": "A water source alone does not demonstrate industrial use."
+    }
+  ],
+  "chain_stages": [
+    "Source",
+    "Extraction / collection",
+    "Conditioning",
+    "Transport / storage",
+    "Conversion",
+    "Product use",
+    "Residue / disposal"
+  ],
+  "rules": [
+    "Do not assign a source merely because it is geographically plausible.",
+    "A material's presence is not proof of the proposed process.",
+    "Prefer sealed, dated, contextualised samples over loose or disturbed finds.",
+    "Record alternative explanations and contamination risks."
+  ]
+}

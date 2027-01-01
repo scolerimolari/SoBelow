@@ -1,0 +1,67 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-32-WATER-NETWORK",
+  "version": "1.0.0",
+  "status": "hypothesis-screen-no-ancient-network-claimed",
+  "purpose": "Map water requirements and possible supply pathways as testable engineering questions.",
+  "sources": [
+    {
+      "name": "Nile / palaeochannels",
+      "status": "candidate source, not assigned to a plant",
+      "questions": [
+        "What was the local channel position and flow during the relevant period?",
+        "Is there dated evidence for intake, lifting or conveyance?"
+      ]
+    },
+    {
+      "name": "Groundwater",
+      "status": "candidate source, aquifer conditions unresolved",
+      "questions": [
+        "What were palaeo-water-table levels and water chemistry?",
+        "Could the source sustain the proposed demand without implausible drawdown?"
+      ]
+    },
+    {
+      "name": "Rainfall capture / cisterns",
+      "status": "candidate source",
+      "questions": [
+        "What catchment area, storage volume and seasonal reliability are evidenced?",
+        "Are cisterns dated and functionally linked to the proposed activity?"
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "use": "Reaction feedwater",
+      "evidence_needed": "Vessels, treatment residues, water chemistry and scale-consistent supply."
+    },
+    {
+      "use": "Cooling / heat exchange",
+      "evidence_needed": "Heat-altered surfaces, circulation features, scale deposits or maintenance traces."
+    },
+    {
+      "use": "Washing / purification",
+      "evidence_needed": "Settling, filtration, drainage and chemically coherent residue sequences."
+    },
+    {
+      "use": "Domestic / ritual / construction",
+      "evidence_needed": "Keep as competing explanations; do not automatically classify as industrial."
+    }
+  ],
+  "network_tests": [
+    "Reconstruct period-specific water table and palaeochannels.",
+    "Estimate demand only after selecting a defined process and operating scenario.",
+    "Compare required flow with independently supported source yield and storage.",
+    "Test drainage, evaporation, contamination and seasonal constraints.",
+    "Look for dated, connected infrastructure rather than isolated water features."
+  ],
+  "calculator": {
+    "note": "Illustrative arithmetic only. User inputs are not archaeological measurements.",
+    "fields": [
+      "daily_water_m3",
+      "operating_days",
+      "available_supply_m3_day"
+    ],
+    "equation": "required_water_m3 = daily_water_m3 × operating_days",
+    "warning": "No default process demand or ancient supply capacity is asserted."
+  }
+}

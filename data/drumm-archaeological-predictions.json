@@ -1,0 +1,68 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-34-ARCHAEOLOGICAL-PREDICTIONS",
+  "version": "1.0.0",
+  "status": "falsifiable-prediction-register",
+  "purpose": "Turn each proposed process into observations that should exist if it operated at meaningful scale.",
+  "predictions": [
+    {
+      "hypothesis": "Large-scale gas capture and transfer",
+      "expected": [
+        "Source or extraction features",
+        "Sealed storage / transfer infrastructure",
+        "Material and chemical traces consistent along a connected route"
+      ],
+      "strong_counterevidence": [
+        "No viable source after targeted geological survey",
+        "No infrastructure in well-preserved, relevant contexts",
+        "Proposed route conflicts with terrain, chronology or engineering constraints"
+      ]
+    },
+    {
+      "hypothesis": "Ammonia production at Dahshur",
+      "expected": [
+        "Nitrogen and hydrogen feedstock handling",
+        "Reaction / separation equipment evidence",
+        "Coherent ammonia-related residues and scale-appropriate water / energy services"
+      ],
+      "strong_counterevidence": [
+        "No credible nitrogen-fixation pathway",
+        "No expected equipment or residue suite where preservation is good",
+        "Energy and material demand cannot be reconciled with available resources"
+      ]
+    },
+    {
+      "hypothesis": "Acid production at Giza",
+      "expected": [
+        "Sulfur or salt feedstock handling",
+        "Corrosion-resistant or replaceable process vessels",
+        "Distinctive co-products, waste management and connected drainage"
+      ],
+      "strong_counterevidence": [
+        "No feedstock source or process installation",
+        "Residues better explained by natural salts or known crafts",
+        "Required heat, materials and waste volumes are incompatible with the setting"
+      ]
+    },
+    {
+      "hypothesis": "Integrated industrial complex across sites",
+      "expected": [
+        "Chronological overlap between proposed installations",
+        "Transport / storage infrastructure linking sites",
+        "Material balances consistent across source, plant, product and waste"
+      ],
+      "strong_counterevidence": [
+        "Sites are not contemporaneous",
+        "No credible logistics corridor or storage evidence",
+        "Independent site evidence contradicts required mass flows"
+      ]
+    }
+  ],
+  "testing_protocol": [
+    "Define the hypothesis and predicted signature before sampling.",
+    "Specify where the signature should occur and how likely it is to survive.",
+    "Use independent controls and blind laboratory analysis where feasible.",
+    "Compare conventional explanations using the same evidence standard.",
+    "Publish negative results and uncertainty, not just supportive observations."
+  ],
+  "decision_rule": "A hypothesis gains support only when multiple independent predictions are met and competing explanations perform worse. A missing expected trace counts against it only when preservation, sampling coverage and detection limits make absence meaningful."
+}

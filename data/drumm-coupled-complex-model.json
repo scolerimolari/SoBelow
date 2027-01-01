@@ -1,0 +1,41 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-30-COUPLED-COMPLEX",
+  "version": "1.0.0",
+  "status": "scenario-integration-not-ancient-reconstruction",
+  "purpose": "Connect the existing reaction, production and regional logistics models without treating their proposed links as established.",
+  "linked_models": [
+    "DT-GIZA-09 mass and energy balances",
+    "DT-GIZA-10 whole-complex production simulator",
+    "DT-GIZA-29 regional logistics screen"
+  ],
+  "couplings": [
+    {
+      "from": "Saqqara",
+      "to": "Red Pyramid, Dahshur",
+      "stream": "methane-rich gas",
+      "dependency": "hypothetical gas source, capture, conditioning, storage and transport",
+      "test": "Identify a credible source and physical evidence for extraction, processing and transfer."
+    },
+    {
+      "from": "Red Pyramid, Dahshur",
+      "to": "Bent Pyramid, Dahshur",
+      "stream": "ammonia",
+      "dependency": "only applies to selected ammonia-dependent product scenarios",
+      "test": "Find chemical residues, equipment traces and a plausible route; distinguish ammonia from other nitrogen sources."
+    },
+    {
+      "from": "Great Pyramid, Giza",
+      "to": "Menkaure complex, Giza",
+      "stream": "sulfuric acid",
+      "dependency": "only applies to the modelled salt-to-HCl route",
+      "test": "Find independent evidence for sulfur feedstock, acid production, corrosion control and sodium-sulfate handling."
+    }
+  ],
+  "controls": [
+    "Final product targets are user-selected scenarios, not inferred production volumes.",
+    "Stoichiometric minima do not include real-world losses, purification, catalysts, heat or labour.",
+    "Straight-line distances are lower bounds, not ancient routes.",
+    "No plant location, pipeline or industrial use is established."
+  ],
+  "interpretation": "A coupled scenario is viable only if every upstream feedstock, conversion step, transfer, energy demand and residue pathway can be independently supported."
+}
