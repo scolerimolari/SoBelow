@@ -39,7 +39,7 @@
 <tr><td>Lightning source statistics</td><td>Controls event energy and waveform.</td><td>Regional lightning climatology and physically bounded waveform families.</td></tr>
 <tr><td>Ancient operating claim</td><td>Feasibility alone does not demonstrate use.</td><td>Securely dated installation evidence, diagnostic residues and coherent process equipment.</td></tr>
 </tbody></table><p class="note">The next model revision should replace lumped illustrative resistances with layered, spatially constrained material properties from the Giza survey and laboratory measurements. Until then, use this lab to understand sensitivity, not to estimate ancient energy production.</p></section>
-</main><footer>DEEP TIME · DRUMM MODEL TRACK · VERSION 0.2 · GROUND RESISTIVITY FROM PUBLISHED GIZA SURVEY; GEOMETRY ASSUMED</footer>
+</main><footer>DEEP TIME · DRUMM MODEL TRACK · VERSION 0.2.1 · IMPLICIT TRANSIENT SOLVER; GIZA GROUND RESISTIVITY RANGE; GEOMETRY ASSUMED</footer>
 <script>
 const $=id=>document.getElementById(id), ids=['peak','rise','tail','sourceR','drummR','returnR','cap','groundRho','groundLength','groundArea'];let latest=[];
 const fmt=(x,u='')=>{if(!Number.isFinite(x))return '—';const a=Math.abs(x);if(a>0&&a<0.01)return x.toExponential(2)+u;return (a>=1e6?(x/1e6).toFixed(2)+' M':a>=1e3?(x/1e3).toFixed(2)+' k':x.toFixed(2))+u};
@@ -56,7 +56,7 @@ function simulate(p,pathR){
   if(i%100===0)curve.push([t*1000,V]);
   maxV=Math.max(maxV,Math.abs(V));maxI=Math.max(maxI,Math.abs(Ip));
   if(i<N){
-   const dV=(Isrc-Ip-Ir)/C, Vnext=V+dV*dt;
+   const conductance=(1/Rsrc)+(1/pathR)+(1/Rret),Vnext=(V+(dt/C)*(Vs/Rsrc))/(1+(dt/C)*conductance);
    const Vmid=(V+Vnext)/2,Imid=(Vs-Vmid)/Rsrc,Ipmid=Vmid/pathR,IrMid=Vmid/Rret;
    Esrc+=Vs*Imid*dt;EsrcLoss+=Imid*Imid*Rsrc*dt;Epath+=Ipmid*Ipmid*pathR*dt;Eret+=IrMid*IrMid*Rret*dt;V=Vnext;
   }
