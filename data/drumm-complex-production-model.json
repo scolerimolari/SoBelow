@@ -1,0 +1,59 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-10-COMPLEX-PRODUCTION-SIMULATOR",
+  "version": "1.0.0",
+  "status": "scenario-model-not-archaeological-reconstruction",
+  "basis": "Linked theoretical stoichiometric balances from DT-GIZA-09. User-entered final product targets are scenarios, not inferred ancient production volumes or plant capacities.",
+  "dependencies": [
+    {
+      "from": "Saqqara · Step Pyramid",
+      "to": "Dahshur · Red Pyramid",
+      "material": "Methane-rich gas",
+      "status": "proposed transfer; unverified"
+    },
+    {
+      "from": "Dahshur · Red Pyramid",
+      "to": "Dahshur · Bent Pyramid",
+      "material": "Ammonia",
+      "status": "conditional on selected Bent route; unverified"
+    },
+    {
+      "from": "Giza · Great Pyramid",
+      "to": "Giza · Menkaure complex",
+      "material": "Sulfuric acid",
+      "status": "conditional on HCl salt route; unverified"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "urea",
+      "label": "Urea",
+      "group": "bent-product"
+    },
+    {
+      "id": "bicarbonate",
+      "label": "Ammonium bicarbonate",
+      "group": "bent-product"
+    },
+    {
+      "id": "nitric",
+      "label": "Nitric acid",
+      "group": "bent-product"
+    },
+    {
+      "id": "none",
+      "label": "No Bent product",
+      "group": "bent-product"
+    }
+  ],
+  "accounting": {
+    "internal_transfers_excluded_from_external_feedstock_total": true,
+    "assumptions": [
+      "100% conversion and selectivity; real yields are lower.",
+      "No ancient production target, plant capacity, operating hours or energy source is known.",
+      "Transport distance, transfer losses, storage, concentration and packaging are not modelled.",
+      "Ammonia-derived CO₂ is credited to the Bent route first; any shortfall is shown as external CO₂ demand.",
+      "The HCl route is NaCl + H₂SO₄ and produces sodium sulfate; other routes are excluded.",
+      "Bent alternatives are mutually exclusive and are never added together."
+    ]
+  }
+}
