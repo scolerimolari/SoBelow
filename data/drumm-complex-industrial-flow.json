@@ -168,7 +168,7 @@
         "Water",
         "Catalyst and corrosion-resistant gas/acid handling"
       ],
-      "transformation": "Conventional benchmark: oxidise sulfur-bearing feedstock to SO₂, then SO₃, then absorb SO₃ in water. Keep feedstocks distinct: hydrogen sulfide (H₂S) is a gas; metal sulfides are mineral compounds requiring extraction/roasting; elemental sulfur is a separate solid; sulfur dioxide (SO₂) is an intermediate gas. They require different sourcing, preparation, emissions controls and equipment. The actual ancient sulfur source and route remain unspecified.",
+      "transformation": "Conventional benchmark: oxidise sulfur-bearing feedstock to SO₂, then SO₃, then absorb SO₃ in water. Feedstock forms are not interchangeable: hydrogen sulfide (H₂S) is a gas; metal sulfides are mineral compounds requiring extraction/roasting; elemental sulfur is a separate solid; sulfur dioxide (SO₂) is an intermediate gas. They require different sourcing, preparation, emissions controls and equipment. The actual ancient sulfur source and route remain unspecified.",
       "outputs": [
         "Dilute sulfuric acid (proposed)",
         "Sulfate-bearing residues and off-gases"
