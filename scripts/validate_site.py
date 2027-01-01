@@ -17,7 +17,7 @@ REQUIRED_IDS = {
     "drumm-giza.html": ["nodeInspector", "stormSimulator", "materialFlow", "modelBoundary"],
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
-ID_RE = re.compile(r"""\bid\s*=\s*["']([^"']+)["']""", re.I)
+ID_RE = re.compile(r"""(?<![-\w:])\bid\s*=\s*["']([^"']+)["']""", re.I)
 HREF_RE = re.compile(r"""\bhref\s*=\s*["']#([^"']+)["']""", re.I)
 LINK_RE = re.compile(r"""\bhref\s*=\s*["']([^"']+)["']""", re.I)
 
