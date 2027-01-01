@@ -27,12 +27,13 @@ for path in FILES:
         errors.append(f"Missing required page: {path.name}")
         continue
     source = path.read_text(encoding="utf-8")
-    ids = ID_RE.findall(source)
+    markup = SCRIPT_RE.sub("", source)
+    ids = ID_RE.findall(markup)
     duplicates = sorted(key for key, count in Counter(ids).items() if count > 1)
     if duplicates:
         errors.append(f"{path.name}: duplicate HTML ids: {', '.join(duplicates)}")
 
-    missing = sorted(set(HREF_RE.findall(source)) - set(ids))
+    missing = sorted(set(HREF_RE.findall(markup)) - set(ids))
     required = sorted(set(REQUIRED_IDS.get(path.name, [])) - set(ids))
     if required:
         errors.append(f"{path.name}: required application sections missing: {', '.join(required)}")
@@ -65,7 +66,7 @@ for path in FILES:
     if re.search(r"""<a\b(?=[^>]*target=["']_blank["'])(?![^>]*rel=["'][^"']*noopener)[^>]*>""", source, re.I):
         errors.append(f"{path.name}: target=_blank link without rel=noopener")
 
-    for link in LINK_RE.findall(source):
+    for link in LINK_RE.findall(markup):
         if link.startswith(("#", "https://", "http://", "mailto:", "tel:", "data:")):
             continue
         relative = link.split("#", 1)[0].split("?", 1)[0]
