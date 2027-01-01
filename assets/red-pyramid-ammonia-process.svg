@@ -1,23 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
-<title id="t">Red Pyramid proposed ammonia process, reconstructed from Drumm's description</title><desc id="d">A conceptual process diagram showing methane steam reforming, gas cleanup, nitrogen supply, ammonia synthesis and aqueous absorption, with chemistry and unresolved engineering questions.</desc>
-<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#dfbd72" stroke-width="1.5"/></marker><style>text{font-family:system-ui,sans-serif;fill:#edf1e9}.head{font-size:23px;font-weight:700}.small{font-size:18px;fill:#b7c4bc}.tag{font-size:15px;font-weight:700;letter-spacing:1px}.box{fill:#142333;stroke:#dfbd72;stroke-width:2}.unc{fill:#30231e;stroke:#d98c78;stroke-width:2}.flow{stroke:#dfbd72;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
-<rect width="1200" height="700" rx="22" fill="#0b121b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">Red Pyramid ammonia process reconstruction with modern industrial benchmark</title><desc id="d">A conceptual sequence based on standard natural-gas ammonia production: primary steam reforming, secondary reforming with air, shift conversion and carbon dioxide removal, compression, ammonia synthesis, cooling and recycle.</desc>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#dfbd72" stroke-width="1.5"/></marker><style>text{font-family:system-ui,sans-serif;fill:#edf1e9}.head{font-size:22px;font-weight:700}.small{font-size:17px;fill:#b7c4bc}.tag{font-size:15px;font-weight:700;letter-spacing:1px}.box{fill:#142333;stroke:#dfbd72;stroke-width:2}.unc{fill:#30231e;stroke:#d98c78;stroke-width:2}.flow{stroke:#dfbd72;stroke-width:3;fill:none;marker-end:url(#a)}.gas{stroke:#82b6d8;stroke-width:3;fill:none;marker-end:url(#a);stroke-dasharray:8 5}</style></defs>
+<rect width="1200" height="760" rx="22" fill="#0b121b"/>
 <text x="42" y="48" class="tag" fill="#dfbd72">DEEP TIME · RED PYRAMID · RECONSTRUCTION</text>
-<text x="42" y="87" font-size="31" font-weight="700">Proposed ammonia route — process logic, not proof</text>
-<rect x="45" y="130" width="235" height="105" rx="12" class="box"/><text x="162" y="168" class="head" text-anchor="middle">Methane + water</text><text x="162" y="202" class="small" text-anchor="middle">CH₄ + H₂O</text>
-<rect x="340" y="130" width="235" height="105" rx="12" class="box"/><text x="457" y="168" class="head" text-anchor="middle">Steam reformer</text><text x="457" y="202" class="small" text-anchor="middle">heat + catalyst</text>
-<rect x="635" y="130" width="235" height="105" rx="12" class="box"/><text x="752" y="168" class="head" text-anchor="middle">Gas shift + cleanup</text><text x="752" y="202" class="small" text-anchor="middle">remove CO / CO₂</text>
-<rect x="930" y="130" width="225" height="105" rx="12" class="unc"/><text x="1042" y="168" class="head" text-anchor="middle">H₂-rich gas</text><text x="1042" y="202" class="small" text-anchor="middle">purity unknown</text>
-<path d="M280 182H335 M575 182H630 M870 182H925" class="flow"/>
-<text x="457" y="275" class="small" text-anchor="middle">CH₄ + H₂O ⇌ CO + 3H₂</text>
-<text x="752" y="305" class="small" text-anchor="middle">CO + H₂O ⇌ CO₂ + H₂</text>
-<rect x="80" y="370" width="265" height="100" rx="12" class="unc"/><text x="212" y="408" class="head" text-anchor="middle">Air / nitrogen</text><text x="212" y="442" class="small" text-anchor="middle">N₂ separation required?</text>
-<rect x="465" y="370" width="275" height="100" rx="12" class="box"/><text x="602" y="408" class="head" text-anchor="middle">Ammonia synthesis</text><text x="602" y="442" class="small" text-anchor="middle">catalyst · heat · pressure</text>
-<rect x="860" y="370" width="260" height="100" rx="12" class="box"/><text x="990" y="408" class="head" text-anchor="middle">Water absorption</text><text x="990" y="442" class="small" text-anchor="middle">aqueous ammonia</text>
-<path d="M1042 235V310H602V365 M345 420H460 M740 420H855" class="flow"/>
-<text x="602" y="520" class="head" text-anchor="middle">N₂ + 3H₂ ⇌ 2NH₃</text>
-<rect x="45" y="555" width="1110" height="105" rx="14" fill="#1c1b16" stroke="#d98c78" stroke-width="1.5"/>
-<text x="70" y="590" class="head" fill="#d98c78">Critical unresolved engineering questions</text>
-<text x="70" y="622" class="small">Air also brings oxygen: how is it removed or controlled? Where are heat, compression, gas purification, catalysts and residues?</text>
-<text x="70" y="647" class="small">Drumm's chamber assignments and operating conditions remain unverified; this is a modern chemistry benchmark redraw.</text>
+<text x="42" y="87" font-size="31" font-weight="700">Proposed ammonia route — compared with modern plant logic</text>
+<text x="55" y="132" class="tag" fill="#82b6d8">HYDROGEN-RICH GAS PRODUCTION</text>
+<rect x="45" y="165" width="205" height="108" rx="12" class="box"/><text x="147" y="202" class="head" text-anchor="middle">Methane + steam</text><text x="147" y="239" class="small" text-anchor="middle">CH₄ + H₂O</text>
+<rect x="305" y="165" width="205" height="108" rx="12" class="box"/><text x="407" y="202" class="head" text-anchor="middle">Primary reformer</text><text x="407" y="239" class="small" text-anchor="middle">high heat · catalyst</text>
+<rect x="565" y="165" width="205" height="108" rx="12" class="box"/><text x="667" y="202" class="head" text-anchor="middle">Secondary reformer</text><text x="667" y="239" class="small" text-anchor="middle">air added here</text>
+<rect x="825" y="165" width="330" height="108" rx="12" class="box"/><text x="990" y="202" class="head" text-anchor="middle">Shift + CO₂ removal</text><text x="990" y="239" class="small" text-anchor="middle">CO converted · CO₂ removed</text>
+<path d="M250 219H300 M510 219H560 M770 219H820" class="flow"/>
+<rect x="565" y="305" width="205" height="76" rx="10" class="unc"/><text x="667" y="337" class="head" text-anchor="middle">Air input</text><text x="667" y="363" class="small" text-anchor="middle">O₂ reacts · N₂ remains</text>
+<path d="M667 305V278" class="gas"/>
+<text x="147" y="310" class="small">CH₄ + H₂O ⇌ CO + 3H₂</text>
+<text x="407" y="310" class="small">2CH₄ + O₂ → 2CO + 4H₂</text>
+<text x="990" y="310" class="small" text-anchor="middle">CO + H₂O ⇌ CO₂ + H₂</text>
+<text x="55" y="440" class="tag" fill="#82b6d8">SYNTHESIS GAS CONDITIONING AND AMMONIA LOOP</text>
+<rect x="45" y="475" width="230" height="100" rx="12" class="unc"/><text x="160" y="512" class="head" text-anchor="middle">H₂ + N₂ mixture</text><text x="160" y="548" class="small" text-anchor="middle">ratio and purity matter</text>
+<rect x="345" y="475" width="190" height="100" rx="12" class="box"/><text x="440" y="512" class="head" text-anchor="middle">Compression</text><text x="440" y="548" class="small" text-anchor="middle">pressure equipment</text>
+<rect x="605" y="475" width="225" height="100" rx="12" class="box"/><text x="717" y="512" class="head" text-anchor="middle">Ammonia converter</text><text x="717" y="548" class="small" text-anchor="middle">catalyst · heat control</text>
+<rect x="900" y="475" width="255" height="100" rx="12" class="box"/><text x="1027" y="512" class="head" text-anchor="middle">Cool + separate</text><text x="1027" y="548" class="small" text-anchor="middle">NH₃ product · gas recycle</text>
+<path d="M990 273V420H160V470 M275 525H340 M535 525H600 M830 525H895" class="flow"/>
+<text x="717" y="620" class="head" text-anchor="middle">N₂ + 3H₂ ⇌ 2NH₃</text>
+<path d="M1027 575V650H440V580" class="gas"/><text x="735" y="682" class="small" text-anchor="middle">Unreacted N₂ / H₂ returned to the synthesis loop</text>
+<rect x="45" y="650" width="260" height="64" rx="10" class="unc"/><text x="175" y="676" class="small" text-anchor="middle">Modern benchmark only</text><text x="175" y="699" class="small" text-anchor="middle">not evidence of ancient plant</text>
 </svg>
