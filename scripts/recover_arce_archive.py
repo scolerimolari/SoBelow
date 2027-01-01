@@ -4,7 +4,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 import hashlib, json, os, re, time, urllib.error, urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +45,33 @@ def request_json_retry(url, agent=ZENODO_UA, attempts=4):
                 raise
             time.sleep(min(2 ** (attempt + 1), 30))
     raise last_error
+
+def request_zenodo_record(record_id):
+    """Retrieve a record directly, then fall back to Zenodo's documented DOI search route."""
+    direct_url = "https://zenodo.org/api/records/" + str(record_id)
+    try:
+        return request_json_retry(direct_url)
+    except urllib.error.HTTPError as direct_error:
+        if direct_error.code not in (500, 502, 503, 504):
+            raise
+        doi = "10.5281/zenodo." + str(record_id)
+        query = urlencode({"q": 'doi:"' + doi + '"', "size": 1})
+        search_url = "https://zenodo.org/api/records/?" + query
+        try:
+            results, raw = request_json_retry(search_url, attempts=3)
+            hits = (results.get("hits") or {}).get("hits") or []
+            record = next((hit for hit in hits
+                           if hit.get("doi") == doi
+                           or (hit.get("metadata") or {}).get("doi") == doi), None)
+            if record:
+                return record, raw
+            raise RuntimeError("DOI search returned no exact record match")
+        except Exception as fallback_error:
+            raise RuntimeError(
+                "Direct record endpoint failed (" + str(direct_error)[:180]
+                + "); DOI search fallback failed (" + type(fallback_error).__name__
+                + ": " + str(fallback_error)[:240] + ")"
+            ) from fallback_error
 
 def flatten_text(value, out):
     if isinstance(value, dict):
@@ -119,7 +146,7 @@ def main():
                  "manifest_status": "not-retrieved", "crosswalk_status": "not-found", "files": [],
                  "crosswalk_filename": None, "crosswalk_sha256": None, "crosswalk_bytes": None, "error": None}
         try:
-            record, _ = request_json_retry("https://zenodo.org/api/records/" + recid)
+            record, _ = request_zenodo_record(recid)
             meta = record.get("metadata", {})
             audit["record_title"] = meta.get("title")
             audit["publication_date"] = meta.get("publication_date")
