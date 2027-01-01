@@ -40,7 +40,7 @@ for path in FILES:
 
     if path.name == "index.html":
         # predictionBench is deliberately created at runtime; verify its creator in JS rather than static markup.
-        if not re.search(r"bench\\.id\\s*=\\s*[\'\\\"]predictionBench[\'\\\"]", source):
+        if not re.search(r"bench\.id\s*=\s*['\"]predictionBench['\"]", source):
             errors.append("index.html: dynamic prediction bench creation is missing")
         main_start = source.find("<main")
         main_end = source.find("</main>", main_start)
