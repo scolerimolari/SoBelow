@@ -237,6 +237,24 @@ def main():
         variant = "full" if asset_type == "original" else "preview"
         source_item = next((x for x in inventory
                             if x.get("media_stem") == slug and x.get("file_variant") == variant), None)
+        expected = source_item.get("checksum", "") if source_item else ""
+        expected_md5 = expected.split(":", 1)[1] if expected.startswith("md5:") else None
+        if output_path.is_file():
+            cached_bytes = output_path.read_bytes()
+            cached_md5 = hashlib.md5(cached_bytes).hexdigest()
+            cached_valid = (cached_md5 == expected_md5) if asset_type == "original" and expected_md5 else (
+                cached_bytes.startswith(bytes.fromhex("ffd8ff")) if asset_type == "preview" else False)
+            if cached_valid:
+                cached_sha256 = hashlib.sha256(cached_bytes).hexdigest()
+                item["downloaded_asset_path"] = "./data/arce-sphinx-recovered/" + output_name
+                item["download_status"] = "downloaded"
+                return {"filename": output_name, "status": "downloaded", "asset_type": asset_type,
+                        "source_method": "verified-actions-cache", "bytes": len(cached_bytes),
+                        "md5": cached_md5, "sha256": cached_sha256,
+                        "expected_md5": expected_md5,
+                        "checksum_verified": True if asset_type == "original" else None,
+                        "site_path": "./data/arce-sphinx-recovered/" + output_name}
+            output_path.unlink()
         url = media_file.get("id") if media_file and media_file.get("id") else None
         source_method = "open-context"
         if not url and source_item:
@@ -260,8 +278,6 @@ def main():
                     md5.update(chunk)
                     sha256.update(chunk)
                     byte_count += len(chunk)
-            expected = source_item.get("checksum", "")
-            expected_md5 = expected.split(":", 1)[1] if expected.startswith("md5:") else None
             checksum_ok = (md5.hexdigest() == expected_md5) if asset_type == "original" and expected_md5 else None
             record = {"filename": output_name, "status": "downloaded" if checksum_ok is not False else "checksum-mismatch",
                       "asset_type": asset_type, "source_url": url, "source_method": source_method, "bytes": byte_count,
