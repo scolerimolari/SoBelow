@@ -1,0 +1,132 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-29-REGIONAL-LOGISTICS-SCREEN",
+  "version": "1.0.0",
+  "status": "regional-distance-screen-not-ancient-route-reconstruction",
+  "purpose": "Connect the proposed Drumm plant roles at Saqqara, Dahshur and Giza to an explicitly editable logistics screen. Coordinates are approximate monument reference points; distances are geodesic straight-line lower bounds, not ancient roads, canals or actual transport routes.",
+  "coordinate_reference": {
+    "display": "WGS84 latitude/longitude",
+    "distance_method": "Haversine great-circle distance",
+    "distance_unit": "km",
+    "warning": "Point coordinates identify approximate monument centres or published corner/entrance references. They are not survey control points and do not establish the location of any proposed industrial plant."
+  },
+  "sites": [
+    {
+      "id": "saqqara_step",
+      "name": "Saqqara · Step Pyramid of Djoser",
+      "role": "Proposed methane extraction node (unverified)",
+      "latitude": 29.8711,
+      "longitude": 31.2167,
+      "coordinate_status": "approximate published monument coordinate",
+      "coordinate_source": "Frontiers in Microbiology (2023), archaeological site coordinates",
+      "source_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1167083/full",
+      "plant_status": "hypothesis_only",
+      "critical_gap": "No site-specific ancient methane reservoir, extraction infrastructure or production rate established."
+    },
+    {
+      "id": "dahshur_red",
+      "name": "Dahshur · Red Pyramid",
+      "role": "Proposed ammonia production node (unverified)",
+      "latitude": 29.808882,
+      "longitude": 31.206113,
+      "coordinate_status": "published pyramid reference coordinate",
+      "coordinate_source": "Carlotto (2020), Journal of Scientific Exploration, Table 2",
+      "source_url": "https://journalofscientificexploration.org/index.php/jse/article/download/1619/1075#page=8",
+      "plant_status": "hypothesis_only",
+      "critical_gap": "No ancient reformer, gas purification, pressure equipment, catalyst system or ammonia residues established."
+    },
+    {
+      "id": "dahshur_bent",
+      "name": "Dahshur · Bent Pyramid",
+      "role": "Proposed alternative downstream product node (unverified)",
+      "latitude": 29.790449,
+      "longitude": 31.209324,
+      "coordinate_status": "published pyramid reference coordinate",
+      "coordinate_source": "Carlotto (2020), Journal of Scientific Exploration, Table 2",
+      "source_url": "https://journalofscientificexploration.org/index.php/jse/article/download/1619/1075#page=8",
+      "plant_status": "hypothesis_only",
+      "critical_gap": "No product-specific plant evidence; urea, ammonium bicarbonate and nitric acid remain mutually exclusive alternatives."
+    },
+    {
+      "id": "giza_great",
+      "name": "Giza · Great Pyramid of Khufu",
+      "role": "Proposed sulfuric-acid production node (unverified)",
+      "latitude": 29.979067,
+      "longitude": 31.13404,
+      "coordinate_status": "published pyramid reference coordinate",
+      "coordinate_source": "Carlotto (2020), Journal of Scientific Exploration, Table 2",
+      "source_url": "https://journalofscientificexploration.org/index.php/jse/article/download/1619/1075#page=8",
+      "plant_status": "hypothesis_only",
+      "critical_gap": "No site-specific sulfur feedstock, defined ancient process route, acid-resistant plant or diagnostic residues established."
+    },
+    {
+      "id": "giza_menkaure",
+      "name": "Giza · Pyramid of Menkaure",
+      "role": "Proposed hydrochloric-acid production node (unverified)",
+      "latitude": 29.975811,
+      "longitude": 31.131242,
+      "coordinate_status": "published pyramid reference coordinate",
+      "coordinate_source": "Carlotto (2020), Journal of Scientific Exploration, Table 2",
+      "source_url": "https://journalofscientificexploration.org/index.php/jse/article/download/1619/1075#page=8",
+      "plant_status": "hypothesis_only",
+      "critical_gap": "No demonstrated chloride extraction at scale, defined HCl route, or diagnostic production residues."
+    }
+  ],
+  "candidate_transfers": [
+    {
+      "id": "L1",
+      "from": "saqqara_step",
+      "to": "dahshur_red",
+      "material": "Methane-rich gas",
+      "status": "proposed_unverified",
+      "dependency": "Only required if the Red Pyramid ammonia scenario depends on Saqqara methane."
+    },
+    {
+      "id": "L2",
+      "from": "dahshur_red",
+      "to": "dahshur_bent",
+      "material": "Ammonia",
+      "status": "proposed_unverified",
+      "dependency": "Only applies to Bent urea, ammonium bicarbonate or nitric-acid alternatives that use ammonia."
+    },
+    {
+      "id": "L3",
+      "from": "giza_great",
+      "to": "giza_menkaure",
+      "material": "Sulfuric acid",
+      "status": "open_question",
+      "dependency": "Only applies if Menkaure HCl is hypothesised via the salt + sulfuric acid route."
+    }
+  ],
+  "logistics_method": {
+    "straight_line_km": "Haversine distance between approximate monument reference points.",
+    "minimum_loaded_trips": "ceil(required transported tonnes / payload tonnes).",
+    "tonne_km": "required transported tonnes × user-entered route multiplier × straight-line km.",
+    "transport_energy_MJ": "tonne-km × user-entered MJ per tonne-km.",
+    "route_multiplier": "User-entered multiplier to explore detours, return legs and route inefficiency. It is not a reconstructed ancient route."
+  },
+  "limitations": [
+    "The locations are monument reference points, not proposed plant footprints.",
+    "Straight-line distance is a geometric lower bound and not a road, river, canal or ancient route.",
+    "No evidence in this model demonstrates that any proposed chemical material was produced or transferred.",
+    "Payload, route multiplier and transport energy intensity are user scenarios, not ancient measurements.",
+    "The model does not include loading, unloading, storage, packaging, leakage, spoilage, security, labour, seasonal access or animal feed.",
+    "A short distance does not establish feasibility; process chemistry, energy, water, containers, waste and archaeological residues remain independent tests."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Frontiers in Microbiology (2023), Saqqara/Djoser site coordinates",
+      "url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1167083/full"
+    },
+    {
+      "id": "S2",
+      "title": "Carlotto (2020), Journal of Scientific Exploration, Table 2: pyramid reference coordinates",
+      "url": "https://journalofscientificexploration.org/index.php/jse/article/download/1619/1075#page=8"
+    },
+    {
+      "id": "S3",
+      "title": "UCL dissertation appendices: measured pyramid corner coordinates at Saqqara and Dahshur",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/1448710/2/DICKINSON_APPENDICES._COMBINED.pdf#page=44"
+    }
+  ]
+}
