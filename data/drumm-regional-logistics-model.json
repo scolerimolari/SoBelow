@@ -5,7 +5,7 @@
   "purpose": "Connect the proposed Drumm plant roles at Saqqara, Dahshur and Giza to an explicitly editable logistics screen. Coordinates are approximate monument reference points; distances are geodesic straight-line lower bounds, not ancient roads, canals or actual transport routes.",
   "coordinate_reference": {
     "display": "WGS84 latitude/longitude",
-    "distance_method": "Haversine great-circle distance",
+    "distance_method": "Straight-line geodesic distance calculated using the Haversine great-circle formula",
     "distance_unit": "km",
     "warning": "Point coordinates identify approximate monument centres or published corner/entrance references. They are not survey control points and do not establish the location of any proposed industrial plant."
   },
