@@ -46,7 +46,7 @@
     }
   },
   "limitations": [
-    "No ancient route distances, road/river networks, vehicles, draft animals, payloads, speeds or fuel consumption are established by this model.",
+    "Ancient route distances, road/river networks, vehicles, draft animals, payloads, speeds and fuel consumption are not established by this model.",
     "Default distances, payload and transport intensity are editable illustrative placeholders, not archaeological estimates.",
     "One-way distance is used. Return journeys and empty legs are not included unless the user increases the distance or energy multiplier.",
     "Process water is a stoichiometric minimum only. Real plants may require substantial additional water for steam, cooling, washing and cleaning.",
