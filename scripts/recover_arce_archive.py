@@ -191,6 +191,18 @@ def main():
                                           "part": failed_item.get("part"), "open_context_uri": failed_item.get("open_context_uri"),
                                           "open_context_api_url": failed_item.get("open_context_api_url"), "error": error})
 
+    # Propagate one metadata response to every full/preview inventory variant sharing
+    # the same Open Context media URI. The URI-deduplicated metadata target is not
+    # necessarily the full-resolution inventory row.
+    metadata_by_uri = {x.get("open_context_uri"): x for x in targets if x.get("open_context_uri")}
+    for row in inventory:
+        metadata_row = metadata_by_uri.get(row.get("open_context_uri"))
+        if metadata_row:
+            for field in ("open_context_metadata_status", "open_context_error", "open_context_api_url",
+                          "open_context_metadata_bytes", "open_context_search_text", "open_context_metadata"):
+                if field in metadata_row:
+                    row[field] = metadata_row[field]
+
     # Download selected originals and preview derivatives in parallel; never bulk-download the archive.
     selected_assets = {
         "101-drawing-d-gen-040": "original",
@@ -222,17 +234,14 @@ def main():
         # Open Context metadata is useful for descriptive crosswalks, but the
         # Zenodo manifest is the authoritative file-level source of checksums
         # and download links. Fall back to the manifest when OC is unavailable.
-        source_item = item
+        variant = "full" if asset_type == "original" else "preview"
+        source_item = next((x for x in inventory
+                            if x.get("media_stem") == slug and x.get("file_variant") == variant), None)
         url = media_file.get("id") if media_file and media_file.get("id") else None
         source_method = "open-context"
-        if asset_type == "original" and not url:
-            source_item = next((x for x in inventory
-                                if x.get("media_stem") == slug
-                                and x.get("file_variant") == "full"
-                                and x.get("zenodo_download_url")
-                                and x.get("checksum")), None)
-            if source_item:
-                url = source_item["zenodo_download_url"]
+        if not url and source_item:
+            url = source_item.get("zenodo_download_url") if asset_type == "original" else source_item.get("zenodo_preview_url")
+            if url:
                 source_method = "zenodo-manifest-fallback"
         if not url:
             return {"filename": output_name, "status": "missing-file-link",
@@ -269,7 +278,18 @@ def main():
             return {"filename": output_name, "status": "download-failed", "asset_type": asset_type,
                     "source_url": url, "source_method": source_method, "error": type(exc).__name__ + ": " + str(exc)[:300]}
 
-    download_targets = [x for x in targets if x.get("media_stem") in selected_assets]
+    # Select the actual full/preview inventory rows, not the arbitrary first row
+    # chosen for URI-deduplicated metadata retrieval.
+    download_targets = []
+    for slug, asset_type in selected_assets.items():
+        variant = "full" if asset_type == "original" else "preview"
+        row = next((x for x in inventory
+                    if x.get("media_stem") == slug and x.get("file_variant") == variant), None)
+        if row:
+            download_targets.append(row)
+        else:
+            download_targets.append({"media_stem": slug, "file_variant": variant,
+                                     "kind": "drawing", "open_context_metadata_status": "inventory-row-missing"})
     with ThreadPoolExecutor(max_workers=8) as pool:
         downloaded_assets = list(pool.map(download_selected, download_targets))
 
