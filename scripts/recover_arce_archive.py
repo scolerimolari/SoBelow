@@ -23,6 +23,29 @@ def request_json(url, agent=ZENODO_UA):
         raw = response.read()
     return json.loads(raw.decode("utf-8-sig")), raw
 
+def request_json_retry(url, agent=ZENODO_UA, attempts=4):
+    """Retry transient archive API failures; preserve hard 4xx errors for diagnosis."""
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            return request_json(url, agent)
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in (408, 425, 429, 500, 502, 503, 504) or attempt == attempts - 1:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = max(float(retry_after), 2 ** (attempt + 1)) if retry_after else 2 ** (attempt + 1)
+            except (TypeError, ValueError):
+                delay = 2 ** (attempt + 1)
+            time.sleep(min(delay, 30))
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt == attempts - 1:
+                raise
+            time.sleep(min(2 ** (attempt + 1), 30))
+    raise last_error
+
 def flatten_text(value, out):
     if isinstance(value, dict):
         for k, v in value.items():
@@ -96,7 +119,7 @@ def main():
                  "manifest_status": "not-retrieved", "crosswalk_status": "not-found", "files": [],
                  "crosswalk_filename": None, "crosswalk_sha256": None, "crosswalk_bytes": None, "error": None}
         try:
-            record, _ = request_json("https://zenodo.org/api/records/" + recid)
+            record, _ = request_json_retry("https://zenodo.org/api/records/" + recid)
             meta = record.get("metadata", {})
             audit["record_title"] = meta.get("title")
             audit["publication_date"] = meta.get("publication_date")
@@ -157,7 +180,7 @@ def main():
         except Exception as exc:
             audit["error"] = type(exc).__name__ + ": " + str(exc)[:500]
         deposits.append(audit)
-        time.sleep(0.2)
+        time.sleep(1.0)
 
     # Recover metadata for every document plus the small set of drawings selected
     # for this build. Querying every drawing individually is slow and unnecessary
@@ -515,6 +538,13 @@ def main():
                                         "candidates": candidates, "downloaded_assets": downloaded_assets}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("ARCE archive recovery: %d/7 Zenodo manifests; %d/7 crosswalks; %d file records; %d unique media (%s); Open Context metadata %d/%d targeted records." %
           (manifest_ok, crosswalk_ok, len(inventory), unique_media_count, unique_kind_counts, metadata_ok, len(targets)))
+    for deposit in deposits:
+        if deposit.get("error"):
+            print("ZENODO_MANIFEST_FAILURE: " + json.dumps({
+                "part": deposit.get("part"), "record_id": deposit.get("record_id"),
+                "url": "https://zenodo.org/api/records/" + str(deposit.get("record_id")),
+                "error": deposit.get("error")
+            }, ensure_ascii=False, sort_keys=True))
     for failure in metadata_failures:
         print("OPEN_CONTEXT_METADATA_FAILURE: " + json.dumps(failure, ensure_ascii=False, sort_keys=True))
     for slug in ("101-drawing-d-kvt-006", "101-drawing-d-kvt-007"):
