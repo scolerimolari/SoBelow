@@ -1,0 +1,90 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-36-SAQQARA-HYDROCARBON-SOURCE-AUDIT",
+  "version": "1.0.0",
+  "status": "regional-geology-screen-no-ancient-source-demonstrated",
+  "title": "Saqqara hydrocarbon source audit",
+  "headline": "No site-specific ancient methane source is demonstrated at the Saqqara necropolis. Published site geology describes an Upper Eocene limestone plateau. Regional petroleum basins elsewhere in Egypt do not establish a reservoir or seep beneath this archaeological site.",
+  "site_context": {
+    "location": "Saqqara necropolis, southwest of Cairo, west bank of the Nile.",
+    "geology": "Upper Eocene carbonate rocks, including compact limestone and softer marly limestone in the Saqqara Member of the Maadi Formation.",
+    "limit": "Surface geology alone cannot rule out every deeper hydrocarbon occurrence, but it does not establish a mature source rock, reservoir, seal, migration path or accessible gas accumulation."
+  },
+  "findings": [
+    {
+      "claim": "The necropolis is situated on an Eocene limestone plateau.",
+      "status": "supported",
+      "meaning": "A recent archaeological geophysics study describes the local plateau and its carbonate geology.",
+      "limit": "This shallow site description is not a deep petroleum-system assessment.",
+      "source": "Nature / Heritage Science (2025), archaeological exploration via integrated shallow geophysical methods: case study from Saqqara.",
+      "url": "https://www.nature.com/articles/s40494-025-01605-1"
+    },
+    {
+      "claim": "Egypt has real petroleum systems in distinct sedimentary basins.",
+      "status": "supported_regionally",
+      "meaning": "Published studies describe Jurassic and Cretaceous source rocks, reservoirs and traps in named northern Western Desert basins.",
+      "limit": "Regional petroleum potential is not evidence of a reservoir, seep or ancient supply at Saqqara.",
+      "source": "GeoArabia (2003), Structural setting and tectonic evolution of the Bahariya Depression, Western Desert, Egypt.",
+      "url": "https://pubs.geoscienceworld.org/gpl/geoarabia/article/8/1/91/566877/Structural-setting-and-tectonic-evolution-of-the"
+    },
+    {
+      "claim": "The modern 'Saqqara Field' is in the Gulf of Suez, not at the Saqqara necropolis near Cairo.",
+      "status": "name_collision",
+      "meaning": "The 2025 petroleum study locates its field around 28°N, 33°E and describes a Nubian Sandstone reservoir discovered in 2003.",
+      "limit": "The shared name must not be used as evidence for a field beneath the archaeological plateau.",
+      "source": "Scientific Reports (2025), Petrophysical assessment of reservoir quality and recoverable reserves in fluviodeltaic Nubian sandstone Saqqara field, Gulf of Suez, Egypt.",
+      "url": "https://www.nature.com/articles/s41598-025-18424-w"
+    },
+    {
+      "claim": "No reviewed source demonstrates Old Kingdom methane seepage, extraction, storage or gas-transfer infrastructure at Saqqara.",
+      "status": "not_demonstrated",
+      "meaning": "The archaeological and operational evidence needed for the proposed upstream feedstock is absent from this source set.",
+      "limit": "This is a bounded review, not proof that methane can never occur at depth.",
+      "source": "Synthesis of the site geology and regional petroleum geology sources above.",
+      "url": "https://www.nature.com/articles/s40494-025-01605-1"
+    }
+  ],
+  "gaps": [
+    "Site-specific deep geological section showing source rock, reservoir, seal and migration route.",
+    "Replicated hydrocarbon geochemistry in securely dated ancient contexts, with modern contamination controls.",
+    "A dated seep or gas-bearing feature contemporaneous with the proposed Old Kingdom activity.",
+    "Evidence for gas collection, sealing, storage, ventilation, controlled outlets and maintenance.",
+    "A defensible flow-rate, purity and duration estimate sufficient for the proposed chemical demand.",
+    "A dated and physically credible transfer route to any downstream installation."
+  ],
+  "tests": [
+    {
+      "name": "Petroleum-system test",
+      "positive": "Independent data identify mature source rock, reservoir, seal and migration route beneath or immediately adjacent to Saqqara.",
+      "negative": "No suitable source/reservoir/seal combination or migration route is supported.",
+      "method": "Review deep borehole logs, seismic sections, stratigraphy, maturity data and structural mapping."
+    },
+    {
+      "name": "Ancient-context geochemistry",
+      "positive": "Replicated protected-context signatures consistent with thermogenic hydrocarbons, independently dated to the relevant period.",
+      "negative": "No signal above background, or signatures match modern contamination or unrelated organic matter.",
+      "method": "Sealed samples, field/lab blanks, duplicate labs and stable-isotope analysis where preservation allows."
+    },
+    {
+      "name": "Extraction archaeology",
+      "positive": "A coherent, securely dated assemblage of collection features, sealed conduits, storage and controlled outlets.",
+      "negative": "No infrastructure after adequate survey, or features are better explained by tomb, water, drainage or quarry functions.",
+      "method": "Context-led excavation review, geophysics, architectural phasing and independent dating."
+    },
+    {
+      "name": "Scale test",
+      "positive": "Plausible gas availability meets stoichiometric demand after losses and downtime.",
+      "negative": "Flow, purity, pressure or continuity requirements exceed plausible natural availability or handling capability.",
+      "method": "Publish lower, central and upper estimates including capture efficiency, composition, leakage and operating hours."
+    }
+  ],
+  "kill_criteria": [
+    "Do not use the Gulf of Suez Saqqara Field as evidence for the necropolis.",
+    "Reject the methane node if no credible local source-rock/reservoir/migration system is demonstrated.",
+    "Reject industrial supply if plausible natural flow cannot meet minimum feedstock demand.",
+    "Reject extraction interpretations if features are undated, later, or better explained conventionally.",
+    "Do not promote isolated hydrocarbon traces without contamination controls and independent replication."
+  ],
+  "decision": "UPSTREAM FEEDSTOCK UNVERIFIED — Saqqara methane must not be treated as an available input.",
+  "consequence": "All downstream ammonia, urea/ammonium bicarbonate and linked production scenarios remain conditional. Stoichiometric calculators are 'if supplied' scenarios, not historical reconstructions.",
+  "next_step": "Acquire site-specific deep geology and primary archaeological records before modelling a hypothetical extraction plant."
+}
