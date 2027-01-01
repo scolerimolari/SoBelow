@@ -1,0 +1,129 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-35-INTEGRATED-STRESS-TEST",
+  "version": "1.0.0",
+  "status": "scenario-audit-not-archaeological-reconstruction",
+  "purpose": "Stress-test the proposed multi-site chemical network against conservation of mass, energy completeness, water supply, chronology, logistics and archaeological detectability.",
+  "reference_scenario": {
+    "description": "Illustrative linked target: 1,000 kg urea at Bent Pyramid and 1,000 kg HCl at Menkaure, using the existing idealised routes. This is not an inferred ancient production target.",
+    "targets_kg": {
+      "urea": 1000,
+      "hcl": 1000
+    },
+    "derived": {
+      "ammonia_for_urea_kg": 567.2,
+      "co2_required_for_urea_kg": 732.9,
+      "co2_from_ammonia_kg": 549.8,
+      "external_co2_shortfall_kg": 183.1,
+      "methane_kg": 200.3,
+      "water_for_ammonia_kg": 450.4,
+      "nitrogen_kg": 466,
+      "sulfuric_acid_for_hcl_kg": 1343.4,
+      "elemental_sulfur_kg": 439.1,
+      "oxygen_for_sulfuric_acid_kg": 657.5,
+      "water_for_sulfuric_acid_kg": 246.8,
+      "sodium_chloride_kg": 1603.5,
+      "sodium_sulfate_byproduct_kg": 1946,
+      "urea_reaction_water_byproduct_kg": 300,
+      "external_feedstocks_approx_kg": 4246.8
+    },
+    "energy_screen": {
+      "ammonia_reformer_reaction_heat_MJ": 2064.6,
+      "ammonia_synthesis_heat_released_MJ": 1536.5,
+      "ammonia_net_standard_reaction_enthalpy_MJ": 527.5,
+      "missing_energy_routes": [
+        "Sulfuric-acid production route",
+        "Hydrochloric-acid generation / separation",
+        "CO2 capture or sourcing and conditioning",
+        "Nitrogen separation / fixation",
+        "Gas compression, pumping, heating, cooling and purification",
+        "Transport, storage, leak control and waste handling"
+      ],
+      "warning": "Reaction enthalpy is not total plant energy. Heat at different temperatures cannot be treated as freely interchangeable. The energy balance is incomplete for the integrated network."
+    }
+  },
+  "chronology": {
+    "warning": "Monument construction dates do not date hypothetical industrial installations. A single synchronous network spanning these nodes requires independent evidence that installations overlapped or were reused.",
+    "anchors": [
+      {
+        "site": "Saqqara · Djoser Step Pyramid",
+        "period": "Third Dynasty",
+        "approx_bce": "c. 2630–2611 BCE",
+        "source": "Metropolitan Museum of Art, Egypt in the Old Kingdom",
+        "url": "https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c"
+      },
+      {
+        "site": "Dahshur · Snefru pyramids (Bent and Red)",
+        "period": "Fourth Dynasty",
+        "approx_bce": "c. 2613–2589 BCE",
+        "source": "Egyptian Ministry of Tourism and Antiquities, Old Kingdom",
+        "url": "https://egymonuments.gov.eg/historical-periods/old-kingdom/"
+      },
+      {
+        "site": "Giza · Khufu Great Pyramid",
+        "period": "Fourth Dynasty",
+        "approx_bce": "c. 2551–2528 BCE",
+        "source": "Metropolitan Museum of Art, Egypt in the Old Kingdom",
+        "url": "https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c"
+      },
+      {
+        "site": "Giza · Menkaure Pyramid",
+        "period": "Fourth Dynasty",
+        "approx_bce": "c. 2532–2503 BCE",
+        "source": "Egyptian Ministry of Tourism and Antiquities, Old Kingdom",
+        "url": "https://egymonuments.gov.eg/historical-periods/old-kingdom/"
+      }
+    ]
+  },
+  "water": {
+    "established_context": "A former Nile channel (the Khufu branch) facilitated access to Giza during the pyramid-building period. This supports waterborne access at Giza; it does not demonstrate industrial process-water infrastructure or supply to Saqqara/Dahshur.",
+    "source": "Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE (2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+    "test": "For each proposed installation, estimate process, cooling, washing and domestic water separately; compare with period-specific source yield, storage, seasonal reliability, conveyance and drainage."
+  },
+  "material_and_energy_gaps": [
+    "No specific ancient methane source, extraction rate or gas-handling installation is demonstrated at Saqqara.",
+    "Nitrogen is abundant in air, but a usable nitrogen feedstock requires a credible separation/fixation pathway; no ancient process is identified in this model.",
+    "Elemental sulfur source and supply volume for the Great Pyramid route are unassigned.",
+    "The HCl route requires 1.6035 kg NaCl and 1.3434 kg H2SO4 per kg HCl and generates about 1.946 kg sodium sulfate per kg HCl.",
+    "The urea route requires an external CO2 supply when ammonia-derived CO2 is insufficient; the reference scenario needs about 183 kg additional CO2.",
+    "The current model's ammonia reaction-enthalpy entries cover only the idealised chemistry, not a plant's total energy demand.",
+    "The integrated model lacks measured plant capacities, process yields, operating hours, catalyst specifications, vessel materials and quantified logistics losses."
+  ],
+  "archaeology_tests": [
+    "Date every proposed installation independently; monument date is not plant date.",
+    "Find source-to-plant-to-waste spatial relationships, not isolated chemical detections.",
+    "Test expected co-products, including sodium sulfate for the modelled HCl route, while ruling out natural evaporites and later activities.",
+    "Use protected contexts, blanks, controls, multiple analytical methods and independent replication.",
+    "Record preservation, sampling coverage and detection limits before treating absence as counterevidence.",
+    "Compare the same evidence against known construction, quarrying, lime production, metallurgy, domestic and ritual activities."
+  ],
+  "evidence_rules": [
+    "A possible reaction is not evidence of an ancient process.",
+    "A material found at a site is not proof it was produced there.",
+    "A modern industrial route cannot be projected into antiquity without independent evidence for each required technology.",
+    "A single synchronous network must pass chronology as well as chemistry and logistics.",
+    "If the required feedstock, energy, water, equipment or residue signature cannot be accounted for, reduce confidence or reject that route."
+  ],
+  "sources": [
+    {
+      "title": "Metropolitan Museum of Art · Egypt in the Old Kingdom",
+      "url": "https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c",
+      "supports": "Third- and Fourth-Dynasty chronology and pyramid complex context."
+    },
+    {
+      "title": "Egyptian Ministry of Tourism and Antiquities · Old Kingdom",
+      "url": "https://egymonuments.gov.eg/historical-periods/old-kingdom/",
+      "supports": "Djoser, Snefru, Khufu and Menkaure historical sequence."
+    },
+    {
+      "title": "Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+      "supports": "Palaeochannel and harbour context at Giza."
+    },
+    {
+      "title": "DT-GIZA-09 · Mass and energy model",
+      "url": "./drumm-mass-energy.html",
+      "supports": "Idealised stoichiometric coefficients and ammonia reaction enthalpy."
+    }
+  ]
+}
