@@ -24,6 +24,8 @@ jobs:
         run: python3 scripts/recover_arce_archive.py
       - name: Audit DT-GIZA-27 primary-source acquisition leads
         run: python3 scripts/audit_sphinx_primary_source.py
+      - name: Audit DT-GIZA-06 geology model
+        run: python3 scripts/audit_drumm_geology.py
       - name: Audit DT-GIZA-28 temple drawing recovery
         run: python3 scripts/audit_sphinx_temple_drawings.py
       - name: Audit original Sphinx geological map recovery and TIFF integrity
