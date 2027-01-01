@@ -1,0 +1,194 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-05-ELECTRICAL-CONSTRAINTS",
+  "version": "1.0.0",
+  "status": "screening-model-input-register",
+  "title": "Drumm Physics Lab: Giza ground electrical constraints and model assumptions",
+  "source": {
+    "citation": "Sharafeldin, S. M. et al. (2019), Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza, Egypt, Geoscientific Instrumentation, Methods and Data Systems, 8, 29–43.",
+    "doi": "10.5194/gi-8-29-2019",
+    "url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html",
+    "survey_period": 2016,
+    "data_type": "Published integrated geophysical interpretations, not raw readings.",
+    "source_dataset": "data/giza-site-constraints.json"
+  },
+  "published_bulk_resistivity_ohm_m": {
+    "aquifer": {
+      "min": 40,
+      "max": 80,
+      "description": "Aquifer layer range reported by the authors."
+    },
+    "deeper_saturated": {
+      "min": 50,
+      "max": 100,
+      "description": "Deeper saturated layer range in the integrated interpretation."
+    },
+    "middle_layer_general": {
+      "min": 50,
+      "max": 200,
+      "description": "General second-layer range; local low values down to about 4 Ω·m where clay/gypsum increases."
+    },
+    "clay_gypsum_local_low": {
+      "approx": 4,
+      "description": "Local low resistivity associated with clay/gypsum-rich material; not a uniform sitewide value."
+    },
+    "surface_layer": {
+      "min": 40,
+      "max": 1200,
+      "description": "Wide surface-layer range; values exceed 1,200 Ω·m in some parts."
+    }
+  },
+  "app_presets": {
+    "aquifer_midpoint": {
+      "resistivity_ohm_m": 60,
+      "source_range": [
+        40,
+        80
+      ],
+      "status": "midpoint_of_published_range"
+    },
+    "deeper_saturated_midpoint": {
+      "resistivity_ohm_m": 75,
+      "source_range": [
+        50,
+        100
+      ],
+      "status": "midpoint_of_published_range"
+    },
+    "middle_layer_midpoint": {
+      "resistivity_ohm_m": 125,
+      "source_range": [
+        50,
+        200
+      ],
+      "status": "midpoint_of_published_range"
+    },
+    "clay_gypsum_low": {
+      "resistivity_ohm_m": 4,
+      "source_range": [
+        4,
+        4
+      ],
+      "status": "approximate_local_low"
+    },
+    "surface_illustrative": {
+      "resistivity_ohm_m": 500,
+      "source_range": [
+        40,
+        1200
+      ],
+      "status": "illustrative_value_inside_wide_published_range"
+    }
+  },
+  "electrical_model": {
+    "model_type": "lumped_linear_transient_thevenin_rc_screen",
+    "ground_branch_resistance_equation": "R = ρ × L / A",
+    "units": {
+      "resistivity": "ohm metre",
+      "length": "metre",
+      "cross_section": "square metre",
+      "resistance": "ohm",
+      "capacitance": "farad",
+      "current": "ampere",
+      "energy": "joule"
+    },
+    "solver": "implicit_euler",
+    "natural_ground_branch": {
+      "resistivity_source": "Published ranges above.",
+      "path_length_m": {
+        "default": 50,
+        "range": [
+          1,
+          200
+        ],
+        "status": "user_assumption"
+      },
+      "effective_cross_section_m2": {
+        "default": 5,
+        "range": [
+          0.1,
+          50
+        ],
+        "status": "user_assumption"
+      },
+      "resulting_resistance": "Calculated from selected resistivity and assumed geometry."
+    },
+    "proposed_masonry_branch": {
+      "resistance_ohm": {
+        "default": 100000,
+        "range": [
+          1000,
+          10000000
+        ],
+        "status": "illustrative_user_control"
+      },
+      "measured_value_available": false,
+      "warning": "No measured Giza monument or ancient masonry-route resistance is represented by this control."
+    },
+    "lightning_source": {
+      "waveform": "normalised double exponential current pulse",
+      "peak_current_a": {
+        "default": 30000,
+        "range": [
+          5000,
+          100000
+        ],
+        "status": "illustrative_scenario_input"
+      },
+      "rise_time_us": {
+        "default": 10,
+        "range": [
+          2,
+          50
+        ],
+        "status": "illustrative_scenario_input"
+      },
+      "decay_time_us": {
+        "default": 350,
+        "range": [
+          50,
+          1000
+        ],
+        "status": "illustrative_scenario_input"
+      },
+      "effective_source_resistance_ohm": {
+        "default": 400,
+        "range": [
+          100,
+          2000
+        ],
+        "status": "equivalent_circuit_assumption"
+      }
+    },
+    "capacitance_nf": {
+      "default": 100,
+      "range": [
+        100,
+        10000
+      ],
+      "status": "illustrative_lumped_assumption"
+    },
+    "return_resistance_ohm": {
+      "default": 500000,
+      "range": [
+        1000,
+        10000000
+      ],
+      "status": "illustrative_assumption"
+    }
+  },
+  "interpretation_limits": [
+    "The 2016 survey interpretations concern bulk ground resistivity and groundwater-related layering, not the conductivity of pyramid stone, casing, core masonry, granite, joints or an engineered conductor.",
+    "A bulk resistivity value is not a measured resistance; path length and effective cross-sectional area are required and remain assumed in this screening model.",
+    "The wide surface-layer range is spatially variable; the 500 Ω·m app preset is an illustrative point within that range, not a reported representative mean.",
+    "The model does not simulate plasma attachment, lightning channel evolution, inductance, distributed electromagnetic fields, nonlinear arcing, contact breakdown, electrode chemistry or chemical production.",
+    "Energy dissipated in a resistive branch is not equivalent to useful stored energy or chemical work.",
+    "The source paper says underlying survey data are available from the corresponding author on request; raw readings and inversion grids are not included in this repository dataset.",
+    "No archaeological evidence for deliberate lightning interception or an ancient electrical installation is established by this model."
+  ],
+  "next_measurements": [
+    "Obtain raw ERI readings and inversion grids from the 2016 Giza survey.",
+    "Obtain representative limestone, marl, granite and joint-fill electrical impedance measurements across relevant moisture and frequency ranges.",
+    "Acquire mapped joint, fracture, contact and grounding geometry before assigning path lengths or cross-sections.",
+    "Use measured site geometry and a distributed model before interpreting any structure-specific current concentration."
+  ]
+}
