@@ -9,13 +9,13 @@
 <div class="control"><label for="peak">Peak current <output id="peakOut"></output></label><input id="peak" type="range" min="5000" max="100000" step="1000" value="30000"></div>
 <div class="control"><label for="rise">Rise time <output id="riseOut"></output></label><input id="rise" type="range" min="2" max="50" step="1" value="10"></div>
 <div class="control"><label for="tail">Decay time <output id="tailOut"></output></label><input id="tail" type="range" min="50" max="1000" step="10" value="350"></div>
-<div class="control"><label for="sourceR">Effective source resistance <output id="sourceROut"></output></label><input id="sourceR" type="range" min="10" max="2000" step="10" value="400"></div>
+<div class="control"><label for="sourceR">Effective source resistance <output id="sourceROut"></output></label><input id="sourceR" type="range" min="100" max="2000" step="10" value="400"></div>
 </div><p class="note">The source resistance is an equivalent-circuit parameter, not a claim that a lightning channel is a fixed resistor. Real lightning has a complex, evolving channel and attachment geometry.</p></section>
 <section class="card"><div class="eyebrow">02 · COMPARE THE PATHS</div><h2>Proposed route versus natural ground</h2><p class="note">Both scenarios receive the same modelled pulse. Only the branch resistance and capacitance change. The branch energy is energy dissipated in that branch; it is not automatically chemical work or useful stored energy.</p><div class="controls">
-<div class="control"><label for="drummR">Proposed route resistance <output id="drummROut"></output></label><input id="drummR" type="range" min="100" max="10000000" step="100" value="100000"></div>
-<div class="control"><label for="naturalR">Natural-ground route resistance <output id="naturalROut"></output></label><input id="naturalR" type="range" min="100" max="10000000" step="100" value="1000000"></div>
-<div class="control"><label for="returnR">Shared return resistance <output id="returnROut"></output></label><input id="returnR" type="range" min="100" max="10000000" step="100" value="500000"></div>
-<div class="control"><label for="cap">Effective capacitance <output id="capOut"></output></label><input id="cap" type="range" min="1" max="10000" step="1" value="100"></div>
+<div class="control"><label for="drummR">Proposed route resistance <output id="drummROut"></output></label><input id="drummR" type="range" min="1000" max="10000000" step="1000" value="100000"></div>
+<div class="control"><label for="naturalR">Natural-ground route resistance <output id="naturalROut"></output></label><input id="naturalR" type="range" min="1000" max="10000000" step="1000" value="1000000"></div>
+<div class="control"><label for="returnR">Shared return resistance <output id="returnROut"></output></label><input id="returnR" type="range" min="1000" max="10000000" step="1000" value="500000"></div>
+<div class="control"><label for="cap">Effective capacitance <output id="capOut"></output></label><input id="cap" type="range" min="100" max="10000" step="10" value="100"></div>
 </div><p class="note">Capacitance is an equivalent lumped value. A real monument/ground system would be distributed, frequency-dependent and geometry-dependent. No measured ancient capacitance is available here.</p></section>
 <section class="card wide"><div class="eyebrow">03 · LIVE MODEL OUTPUT</div><h2>Energy accounting</h2><div class="grid">
 <div class="metric"><span>PROPOSED ROUTE · BRANCH ENERGY</span><b id="dEnergy">—</b><span>Joules dissipated in nominated branch</span></div>
@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id), ids=['peak','rise','tail','sourceR','dr
 const fmt=(x,u='')=>{if(!Number.isFinite(x))return '—';const a=Math.abs(x);if(a>0&&a<0.01)return x.toExponential(2)+u;return (a>=1e6?(x/1e6).toFixed(2)+' M':a>=1e3?(x/1e3).toFixed(2)+' k':x.toFixed(2))+u};
 function params(){return Object.fromEntries(ids.map(id=>[id,Number($(id).value)]))}
 function simulate(p,pathR){
- const dt=1e-6,T=0.003,N=Math.round(T/dt),C=p.cap*1e-9,Rsrc=p.sourceR,Rret=p.returnR;
+ const dt=0.1e-6,T=0.003,N=Math.round(T/dt),C=p.cap*1e-9,Rsrc=p.sourceR,Rret=p.returnR;
  const tr=p.rise*1e-6,td=p.tail*1e-6,tPeak=tr*td/(td-tr)*Math.log(td/tr);
  const raw=Math.exp(-tPeak/td)-Math.exp(-tPeak/tr),norm=1/raw;
  let V=0,Esrc=0,EsrcLoss=0,Epath=0,Eret=0,maxV=0,maxI=0,curve=[];
@@ -53,7 +53,7 @@ function simulate(p,pathR){
  for(let i=0;i<=N;i++){
   const t=i*dt,shape=(Math.exp(-t/td)-Math.exp(-t/tr))*norm,Is=p.peak*shape,Vs=Is*Rsrc;
   const Isrc=(Vs-V)/Rsrc,Ip=V/pathR,Ir=V/Rret;
-  if(i%10===0)curve.push([t*1000,V]);
+  if(i%100===0)curve.push([t*1000,V]);
   maxV=Math.max(maxV,Math.abs(V));maxI=Math.max(maxI,Math.abs(Ip));
   if(i<N){
    const dV=(Isrc-Ip-Ir)/C, Vnext=V+dV*dt;
