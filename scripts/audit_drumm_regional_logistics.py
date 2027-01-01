@@ -26,7 +26,7 @@ if 'straight-line' not in d.get('logistics_method',{}).get('straight_line_km',''
 if len(d.get('limitations',[]))<5: errors.append('Insufficient limitations')
 if len(d.get('sources',[]))<3: errors.append('Expected three coordinate-source leads')
 report={'dataset_id':'SOBELOW-DT-GIZA-29-REGIONAL-LOGISTICS-AUDIT','version':'1.0.0','status':'validated-scenario-screen' if not errors else 'review-required','site_count':len(sites),'candidate_transfer_count':len(edges),'all_plant_roles_hypothetical':all(s.get('plant_status')=='hypothesis_only' for s in sites),'distances_are_straight_line_lower_bounds':True,'ancient_routes_claimed':False,'transfers_archaeologically_verified':False,'issues':errors}
-(ROOT/'data'/'drumm-regional-logistics-audit.json').write_text(json.dumps(report,indent=2)+'\\n',encoding='utf-8')
+(ROOT/'data'/'drumm-regional-logistics-audit.json').write_text(json.dumps(report,indent=2)+chr(10),encoding='utf-8')
 if errors:
-    print('\\n'.join(errors)); raise SystemExit(1)
+    print(chr(10).join(errors)); raise SystemExit(1)
 print('DT-GIZA-29 validated: five sites, three unverified transfer links; no ancient routes asserted.')
