@@ -24,6 +24,8 @@ if 'unresolved' not in central.get('monument','').lower() and 'uncertain' not in
 mass=json.loads((ROOT/'data'/'drumm-mass-energy-model.json').read_text(encoding='utf-8'))
 hcl=next((x for x in mass.get('processes',[]) if x.get('id')=='hydrochloric'),{})
 if 'unresolved' not in hcl.get('site','').lower(): errors.append('mass model HCl site attribution is not marked unresolved')
+ammonia=next((x for x in mass.get('processes',[]) if x.get('id')=='ammonia'),{})
+if 'secondary reforming' not in ammonia.get('notes','').lower(): errors.append('ammonia model does not explain air/oxygen in secondary reforming')
 # Verify the explanatory redraws and chemistry are present and source-labelled.
 for rel in ['assets/deep-time-proposed-network.svg','assets/red-pyramid-ammonia-process.svg']:
     if not (ROOT/rel).is_file(): errors.append(f'missing process diagram: {rel}')
@@ -32,7 +34,7 @@ page=ROOT/'drumm-complex-flow.html'
 if not page.is_file(): errors.append('complex flow page missing')
 else:
     s=page.read_text(encoding='utf-8')
-    for token in ['id="mainChain"','id="siteSelect"','id="monumentTargets"','data-site="saqqara"','data-site="central"','rel="noopener noreferrer"','id="process-diagrams"','CH₄ + H₂O ⇌ CO + 3H₂','CO + H₂O ⇌ CO₂ + H₂','N₂ + 3H₂ ⇌ 2NH₃','deep-time-proposed-network.svg','red-pyramid-ammonia-process.svg']:
+    for token in ['id="mainChain"','id="siteSelect"','id="monumentTargets"','data-site="saqqara"','data-site="central"','rel="noopener noreferrer"','id="process-diagrams"','CH₄ + H₂O ⇌ CO + 3H₂','2CH₄ + O₂ → 2CO + 4H₂','CO + H₂O ⇌ CO₂ + H₂','N₂ + 3H₂ ⇌ 2NH₃','deep-time-proposed-network.svg','red-pyramid-ammonia-process.svg']:
         if token not in s: errors.append(f'page missing {token}')
 if errors:
     print('DT-GIZA-08 FAILED')
