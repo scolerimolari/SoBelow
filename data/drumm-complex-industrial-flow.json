@@ -1,0 +1,300 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-08-COMPLEX-INDUSTRIAL-FLOW",
+  "version": "1.0.0",
+  "status": "hypothesis-network-and-evidence-register",
+  "title": "Complex-wide industrial process and monument production network",
+  "purpose": "A connected map of Drumm's proposed five chemical plant roles alongside independently documented monument production activities. It distinguishes proposed material transfers from demonstrated archaeological production.",
+  "reading_key": {
+    "documented": "Archaeological or analytical evidence supports the activity/material at the stated site or period.",
+    "chemically_established": "The chemistry is established, but ancient use at Giza is not demonstrated.",
+    "proposed_unverified": "A role or transfer attributed to Drumm's model; site infrastructure and operation remain unverified.",
+    "open_question": "Essential feedstock, process route, scale, residue or transfer evidence is missing."
+  },
+  "shared_production_chain": [
+    {
+      "id": "P1",
+      "name": "Quarry and source materials",
+      "inputs": [
+        "Local limestone and bedrock",
+        "Imported fine limestone from Tura/Mokattam sources",
+        "Aswan granite for selected monuments"
+      ],
+      "outputs": [
+        "Rough and dressed stone blocks",
+        "Stone fragments and quarry waste"
+      ],
+      "status": "documented",
+      "evidence": [
+        "Giza quarry and monument studies",
+        "Khufu, Khafre and Menkaure construction archaeology"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Stone working and tool supply",
+      "inputs": [
+        "Copper tools and other stone-working tools",
+        "Dolerite pounders and abrasives",
+        "Water and lubricating mud where used"
+      ],
+      "outputs": [
+        "Shaped blocks and finished surfaces",
+        "Tool wear and metalworking residues"
+      ],
+      "status": "documented",
+      "evidence": [
+        "2024 Khufu harbour copper-contamination study",
+        "Experimental and archaeological stone-working studies"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Binder preparation",
+      "inputs": [
+        "Gypsum rock or gypsum-bearing material",
+        "Heat and fuel",
+        "Water and aggregate/sand where required"
+      ],
+      "outputs": [
+        "Gypsum plaster/mortar",
+        "Setting and repair material"
+      ],
+      "status": "documented",
+      "evidence": [
+        "Giza mortar analyses identify gypsum, anhydrite and calcite; 1986 and 1988 studies"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Transport and monument assembly",
+      "inputs": [
+        "Dressed blocks",
+        "Gypsum mortar/plaster",
+        "Labour, lifting/hauling systems and water"
+      ],
+      "outputs": [
+        "Pyramid core and casing",
+        "Temples, causeways, enclosure and finishing works"
+      ],
+      "status": "documented",
+      "evidence": [
+        "Giza settlement, quarry, harbour and monument archaeology"
+      ]
+    }
+  ],
+  "proposed_plants": [
+    {
+      "id": "saqqara",
+      "monument": "Saqqara · Step Pyramid complex",
+      "role": "Methane extraction",
+      "inputs": [
+        "Methane-bearing bedrock gas (proposed)",
+        "Access/extraction and gas-handling infrastructure",
+        "Energy and water"
+      ],
+      "transformation": "Extract, separate and condition a methane-rich gas stream.",
+      "outputs": [
+        "Methane-rich gas as a proposed intermediate",
+        "Produced water/associated gases (unknown)"
+      ],
+      "candidate_links": [
+        "red"
+      ],
+      "status": "proposed_unverified",
+      "critical_gaps": [
+        "No site-specific ancient methane reservoir or production rate established here.",
+        "No securely identified extraction, sealing, pipework or gas-storage system.",
+        "No demonstrated route or measured transfer from Saqqara to Dahshur."
+      ]
+    },
+    {
+      "id": "red",
+      "monument": "Dahshur · Red Pyramid complex",
+      "role": "Aqueous ammonia production",
+      "inputs": [
+        "Hydrogen-bearing feedstock (methane proposed upstream)",
+        "Water/steam",
+        "Atmospheric nitrogen",
+        "Air/oxygen",
+        "Catalyst, heat, gas purification and pressure equipment"
+      ],
+      "transformation": "Modern benchmark: make hydrogen-rich gas, purify it, combine hydrogen with nitrogen over a catalyst under elevated temperature and pressure, then absorb ammonia in water.",
+      "outputs": [
+        "Aqueous ammonia (proposed)",
+        "Carbon dioxide and process residues (route dependent)"
+      ],
+      "candidate_links": [
+        "bent"
+      ],
+      "status": "proposed_unverified",
+      "critical_gaps": [
+        "Ancient reformer, purifier, compressor, catalyst and heat source not identified.",
+        "Hydrogen:nitrogen supply and product concentration unknown.",
+        "No securely contextualised ammonia production residues identified in this model."
+      ]
+    },
+    {
+      "id": "bent",
+      "monument": "Dahshur · Bent Pyramid complex",
+      "role": "Alternative downstream product hypotheses",
+      "inputs": [
+        "Ammonia (if urea/ammonium bicarbonate route)",
+        "Carbon dioxide (for urea/ammonium bicarbonate) OR air/oxygen and water (for nitric acid)"
+      ],
+      "transformation": "Keep separate: Route A makes urea or ammonium bicarbonate from ammonia and carbon dioxide; Route B oxidises ammonia to nitrogen oxides and then nitric acid. These are not one combined process.",
+      "outputs": [
+        "Alternative A: urea or ammonium bicarbonate",
+        "Alternative B: nitric acid",
+        "Route-specific off-gases and residues"
+      ],
+      "candidate_links": [
+        "great",
+        "central"
+      ],
+      "status": "proposed_unverified",
+      "critical_gaps": [
+        "Which product is actually proposed for the Bent Pyramid must be resolved.",
+        "Each route needs different feedstocks, catalysts, equipment and diagnostic residues.",
+        "No product-specific plant evidence is established here."
+      ]
+    },
+    {
+      "id": "great",
+      "monument": "Giza · Great Pyramid complex",
+      "role": "Dilute sulfuric acid production",
+      "inputs": [
+        "Sulfur feedstock (H₂S, sulfide, elemental sulfur or SO₂; not interchangeable)",
+        "Oxygen/air",
+        "Water",
+        "Catalyst and corrosion-resistant gas/acid handling"
+      ],
+      "transformation": "A conventional benchmark oxidises sulfur-bearing feedstock to SO₂, then SO₃, then absorbs it in water. The actual sulfur source and route in the proposal remain unspecified.",
+      "outputs": [
+        "Dilute sulfuric acid (proposed)",
+        "Sulfate-bearing residues and off-gases"
+      ],
+      "candidate_links": [],
+      "status": "proposed_unverified",
+      "critical_gaps": [
+        "No site-specific sulfur feedstock, ancient gas flow or process route established.",
+        "Gypsum/sulfate in stone is not by itself proof of an acid plant.",
+        "No securely contextualised catalyst, acid-resistant plant or production residue demonstrated."
+      ]
+    },
+    {
+      "id": "central",
+      "monument": "Giza · Menkaure / central pyramid complex",
+      "role": "Hydrochloric acid production",
+      "inputs": [
+        "Chloride-bearing feedstock such as salt/brine (source unverified)",
+        "A defined HCl generation route and hydrogen source",
+        "Water and acid-resistant containment"
+      ],
+      "transformation": "Hydrogen chloride must be generated by a specified route, then dissolved in water. Candidate routes have different co-products and equipment.",
+      "outputs": [
+        "Hydrochloric acid solution (proposed)",
+        "Route-specific salts or off-gases"
+      ],
+      "candidate_links": [],
+      "status": "proposed_unverified",
+      "critical_gaps": [
+        "No demonstrated ancient chloride extraction at the required scale.",
+        "No defined reaction route, chlorine source or H₂ supply.",
+        "No diagnostic acid-production residue or corrosion pattern established."
+      ]
+    }
+  ],
+  "other_monuments": [
+    {
+      "name": "Khafre Pyramid, Valley Temple and causeway",
+      "relationship": "No separate chemical plant role assigned in the five-node Drumm sequence represented here. Included as a major consumer of stone, tools, binders and transport capacity in the documented construction network.",
+      "status": "documented_construction_context"
+    },
+    {
+      "name": "Sphinx and Sphinx Temple",
+      "relationship": "No separate chemical product role assigned in the five-node sequence. The Sphinx Temple core-block provenance and analysed gypsum-rich mortar belong in the construction/material stream, not proof of an acid plant.",
+      "status": "documented_construction_context"
+    }
+  ],
+  "network_edges": [
+    {
+      "from": "saqqara",
+      "to": "red",
+      "material": "Methane-rich gas",
+      "status": "proposed_unverified",
+      "note": "A necessary candidate feedstock/logistics link if the Red Pyramid ammonia route relies on Saqqara methane. No transfer evidence established."
+    },
+    {
+      "from": "red",
+      "to": "bent",
+      "material": "Ammonia",
+      "status": "proposed_unverified",
+      "note": "Candidate intermediate only for Bent product alternatives that require ammonia."
+    },
+    {
+      "from": "bent",
+      "to": "great",
+      "material": "Nitric acid or nitrogen-bearing chemistry",
+      "status": "proposed_unverified",
+      "note": "Not a confirmed transfer. Only relevant if a specific Bent nitric-acid route and a Great Pyramid downstream use are independently specified."
+    },
+    {
+      "from": "great",
+      "to": "central",
+      "material": "Sulfuric acid",
+      "status": "open_question",
+      "note": "Possible reagent dependency only if Menkaure HCl is hypothesised via salt plus sulfuric acid. The route is not specified and no transfer is evidenced."
+    },
+    {
+      "from": "shared",
+      "to": "all_monuments",
+      "material": "Stone, tools, gypsum mortar/plaster, transport and labour",
+      "status": "documented",
+      "note": "Shared construction supply chain supported by archaeological and material analyses; not a claim that one central chemical plant supplied every monument."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "Giza pyramid and Sphinx mortars include gypsum, anhydrite and calcite; gypsum is prominent in several samples.",
+      "tier": "documented_material_analysis",
+      "source": "Reller et al. (2011), Comparative Studies of Ancient Mortars from Giza and Nevali Çori; Regourd et al. (1988); 1986 XRD study.",
+      "url": "https://doi.org/10.1016/0008-8846(88)90124-X"
+    },
+    {
+      "id": "E2",
+      "claim": "Copper contamination in the Khufu harbour sediment records local metallurgical activity during the reigns of Khufu, Khafre and Menkaure.",
+      "tier": "documented_archaeological_geochemistry",
+      "source": "Ghoneim et al. (2024), The construction of the Giza pyramids chronicled by human copper contamination.",
+      "url": "https://doi.org/10.1130/G51965.1"
+    },
+    {
+      "id": "E3",
+      "claim": "The main Khufu backing/core masonry is natural limestone; published analysis distinguishes natural building stone from the proposed artificial-concrete hypothesis.",
+      "tier": "documented_material_analysis",
+      "source": "Hemeda & Sonbol (2020), Sustainability problems of the Giza pyramids.",
+      "url": "https://doi.org/10.1186/s40494-020-0356-9"
+    },
+    {
+      "id": "E4",
+      "claim": "A 2024 study of Khufu harbour sediments interprets copper contamination as evidence of metallurgical activity associated with construction.",
+      "tier": "documented_archaeological_geochemistry",
+      "source": "Geological Society of America, 2024.",
+      "url": "https://pubs.geoscienceworld.org/gsa/geology/article/52/10/774/645706/The-construction-of-the-Giza-pyramids-chronicled"
+    },
+    {
+      "id": "E5",
+      "claim": "The Drumm-assigned five plant roles and their cross-site transfers are model claims requiring independent evidence; chemistry alone does not establish ancient operation.",
+      "tier": "model_hypothesis",
+      "source": "Drumm material-flow model already present in SoBelow; hypotheses explicitly separated from the documented construction baseline.",
+      "url": "https://github.com/scolerimolari/SoBelow"
+    }
+  ],
+  "rules": [
+    "Do not infer a chemical plant from a mineral, residue or monument shape alone.",
+    "Do not connect two monuments with a material transfer unless the transfer is sourced or explicitly labelled a candidate hypothesis.",
+    "Do not combine alternative Bent Pyramid product routes into one flow.",
+    "Keep energy, material and water flows distinct.",
+    "Every industrial route must close input/output mass balance and identify waste, heat, equipment and storage."
+  ]
+}
