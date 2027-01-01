@@ -449,6 +449,26 @@ try:
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-25 core-block evidence missing or invalid: {exc}")
 
+# DT-GIZA-06: evidence-constrained geology model.
+try:
+    geology_model = json.loads((ROOT / "data" / "drumm-geology-model.json").read_text(encoding="utf-8"))
+    geology_audit = json.loads((ROOT / "data" / "drumm-geology-model-audit.json").read_text(encoding="utf-8"))
+    if geology_audit.get("status") != "geology-model-validated":
+        errors.append("DT-GIZA-06 geology model audit did not pass")
+    if len(geology_model.get("evidence", [])) < 4 or len(geology_model.get("layers", [])) != 3:
+        errors.append("DT-GIZA-06 evidence register or conceptual layers incomplete")
+    water = geology_model.get("water_profile", {})
+    if {x.get("id") for x in water.get("plottable_points", [])} != {"WT-01", "WT-02", "WT-03"}:
+        errors.append("DT-GIZA-06 only three chainage-known water observations may be plotted")
+    if water.get("unlocated_water_observation", {}).get("id") != "WT-06" or water.get("interpolation_performed") is not False:
+        errors.append("DT-GIZA-06 unlocated water observation/interpolation safeguards failed")
+    guards = geology_model.get("guardrails", {})
+    if any(guards.get(k) is not False for k in ("georeferencing_performed", "continuous_groundwater_surface_created", "unmeasured_layer_thicknesses_invented", "ancient_conductive_route_claimed", "artificial_subsurface_network_claimed", "3d_site_reconstruction_claimed")):
+        errors.append("DT-GIZA-06 spatial and interpretation guardrails must remain closed")
+    print(f"Checked DT-GIZA-06 geology model: {len(geology_model.get('evidence', []))} evidence records; no interpolation/georeferencing")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-06 geology model missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
