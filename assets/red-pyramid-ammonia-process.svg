@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">Red Pyramid proposed ammonia process, reconstructed from Drumm's description</title><desc id="d">A conceptual process diagram showing methane steam reforming, gas cleanup, nitrogen supply, ammonia synthesis and aqueous absorption, with chemistry and unresolved engineering questions.</desc>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#dfbd72" stroke-width="1.5"/></marker><style>text{font-family:system-ui,sans-serif;fill:#edf1e9}.head{font-size:23px;font-weight:700}.small{font-size:18px;fill:#b7c4bc}.tag{font-size:15px;font-weight:700;letter-spacing:1px}.box{fill:#142333;stroke:#dfbd72;stroke-width:2}.unc{fill:#30231e;stroke:#d98c78;stroke-width:2}.flow{stroke:#dfbd72;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1200" height="700" rx="22" fill="#0b121b"/>
+<text x="42" y="48" class="tag" fill="#dfbd72">DEEP TIME · RED PYRAMID · RECONSTRUCTION</text>
+<text x="42" y="87" font-size="31" font-weight="700">Proposed ammonia route — process logic, not proof</text>
+<rect x="45" y="130" width="235" height="105" rx="12" class="box"/><text x="162" y="168" class="head" text-anchor="middle">Methane + water</text><text x="162" y="202" class="small" text-anchor="middle">CH₄ + H₂O</text>
+<rect x="340" y="130" width="235" height="105" rx="12" class="box"/><text x="457" y="168" class="head" text-anchor="middle">Steam reformer</text><text x="457" y="202" class="small" text-anchor="middle">heat + catalyst</text>
+<rect x="635" y="130" width="235" height="105" rx="12" class="box"/><text x="752" y="168" class="head" text-anchor="middle">Gas shift + cleanup</text><text x="752" y="202" class="small" text-anchor="middle">remove CO / CO₂</text>
+<rect x="930" y="130" width="225" height="105" rx="12" class="unc"/><text x="1042" y="168" class="head" text-anchor="middle">H₂-rich gas</text><text x="1042" y="202" class="small" text-anchor="middle">purity unknown</text>
+<path d="M280 182H335 M575 182H630 M870 182H925" class="flow"/>
+<text x="457" y="275" class="small" text-anchor="middle">CH₄ + H₂O ⇌ CO + 3H₂</text>
+<text x="752" y="305" class="small" text-anchor="middle">CO + H₂O ⇌ CO₂ + H₂</text>
+<rect x="80" y="370" width="265" height="100" rx="12" class="unc"/><text x="212" y="408" class="head" text-anchor="middle">Air / nitrogen</text><text x="212" y="442" class="small" text-anchor="middle">N₂ separation required?</text>
+<rect x="465" y="370" width="275" height="100" rx="12" class="box"/><text x="602" y="408" class="head" text-anchor="middle">Ammonia synthesis</text><text x="602" y="442" class="small" text-anchor="middle">catalyst · heat · pressure</text>
+<rect x="860" y="370" width="260" height="100" rx="12" class="box"/><text x="990" y="408" class="head" text-anchor="middle">Water absorption</text><text x="990" y="442" class="small" text-anchor="middle">aqueous ammonia</text>
+<path d="M1042 235V310H602V365 M345 420H460 M740 420H855" class="flow"/>
+<text x="602" y="520" class="head" text-anchor="middle">N₂ + 3H₂ ⇌ 2NH₃</text>
+<rect x="45" y="555" width="1110" height="105" rx="14" fill="#1c1b16" stroke="#d98c78" stroke-width="1.5"/>
+<text x="70" y="590" class="head" fill="#d98c78">Critical unresolved engineering questions</text>
+<text x="70" y="622" class="small">Air also brings oxygen: how is it removed or controlled? Where are heat, compression, gas purification, catalysts and residues?</text>
+<text x="70" y="647" class="small">Drumm's chamber assignments and operating conditions remain unverified; this is a modern chemistry benchmark redraw.</text>
+</svg>
