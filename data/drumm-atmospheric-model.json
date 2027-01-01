@@ -1,0 +1,150 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-07-ATMOSPHERIC-NITROGEN",
+  "version": "1.0.0",
+  "status": "scenario-screening-model",
+  "title": "Lightning nitrogen, deposition and mineral interaction at Giza",
+  "purpose": "A layperson-friendly scenario calculator. It estimates possible nitrogen quantities only after the user supplies local storm, deposition and rainfall assumptions. It is not a Giza observation or an ancient-process reconstruction.",
+  "evidence": [
+    {
+      "id": "ATM-01",
+      "tier": "peer-reviewed-global-review",
+      "label": "Lightning makes nitrogen oxides",
+      "finding": "Lightning heats air enough to form nitric oxide, which rapidly reacts to form a mixture of nitrogen oxides (NOx).",
+      "source": "Pickering, Allen & Huntrieser (2026), JGR Atmospheres, DOI 10.1029/2026JD046484"
+    },
+    {
+      "id": "ATM-02",
+      "tier": "peer-reviewed-global-review",
+      "label": "Global production estimate",
+      "finding": "Best global estimate is 5 ± 2 Tg nitrogen per year; estimated production efficiency is 150–350 moles of NOx per flash. This is a global total, not a Giza rate.",
+      "source": "Pickering, Allen & Huntrieser (2026)"
+    },
+    {
+      "id": "ATM-03",
+      "tier": "laboratory-experiment",
+      "label": "Nitrogen compounds can oxidise pyrite",
+      "finding": "A 2024 spark-discharge experiment observed nitrogen oxides, nitrate/nitrite, dissolved iron and sulfate in pyrite experiments. Confined laboratory concentrations and conditions are not direct natural field rates.",
+      "source": "Long, Baidya & Stüeken (2024), Astrobiology, DOI 10.1089/ast.2024.0074"
+    },
+    {
+      "id": "ATM-04",
+      "tier": "giza-mineralogy-literature",
+      "label": "Giza stone is mainly carbonate",
+      "finding": "Published studies describe Giza/Mokattam limestone as mainly calcite, with variable dolomite, quartz, gypsum, iron oxides and other minor/opaque phases. Pyrite has not been established as an abundant target mineral in the specific Giza materials represented here.",
+      "source": "Klemm & Klemm; Giza monument mineralogical and conservation studies"
+    },
+    {
+      "id": "ATM-05",
+      "tier": "giza-geophysics",
+      "label": "Water and ground vary locally",
+      "finding": "Published Giza geophysics shows variable resistivity and groundwater-bearing layers. It does not provide a local lightning-nitrogen deposition measurement.",
+      "source": "Sharafeldin et al. (2019), DOI 10.5194/gi-8-29-2019"
+    }
+  ],
+  "published_parameters": {
+    "lightning_nox_production_efficiency_mol_per_flash": {
+      "min": 150,
+      "max": 350,
+      "central": 250,
+      "unit": "mol NOx per flash",
+      "scope": "global literature range; not site-specific"
+    },
+    "global_lightning_nitrogen_production_tg_n_per_year": {
+      "central": 5,
+      "uncertainty": 2,
+      "unit": "Tg N/year",
+      "scope": "global estimate"
+    }
+  },
+  "model_equations": {
+    "nox_moles": "local_source_footprint_flashes_per_year × NOx_moles_per_flash",
+    "nitrogen_kg": "NOx_moles × 0.0140067 kg N/mol",
+    "deposited_nitrogen_kg": "nitrogen_kg × assumed_fraction_deposited_in_target_area",
+    "nitrate_nitrogen_kg": "deposited_nitrogen_kg × assumed_fraction_as_nitrate",
+    "nitrate_equivalent_kg": "nitrate_nitrogen_kg × 62.0049 / 14.0067",
+    "rainwater_volume_m3": "area_ha × rainfall_mm × 10",
+    "illustrative_nitrate_mg_per_l": "nitrate_equivalent_kg × 1000 / rainwater_volume_m3",
+    "pyrite_stoichiometric_ceiling_kg": "(nitrate_nitrogen_kg / 0.0140067) × (5 / 14) × 119.98 / 1000",
+    "pyrite_ceiling_note": "Purely stoichiometric ceiling from one published nitrate-reduction reaction, assuming all nitrate reaches reactive pyrite and reacts. Not a predicted field yield; use only if pyrite is independently confirmed."
+  },
+  "scenario_defaults": {
+    "source_footprint_flashes_per_year": {
+      "value": 10,
+      "min": 0,
+      "max": 10000,
+      "step": 1,
+      "status": "illustrative user scenario; no Giza local annual flash count supplied"
+    },
+    "nox_moles_per_flash": {
+      "value": 250,
+      "min": 150,
+      "max": 350,
+      "step": 10,
+      "status": "published global range"
+    },
+    "deposition_fraction_percent": {
+      "value": 5,
+      "min": 0,
+      "max": 100,
+      "status": "illustrative user assumption; local deposition fraction unknown"
+    },
+    "nitrate_fraction_of_deposited_n_percent": {
+      "value": 70,
+      "min": 0,
+      "max": 100,
+      "status": "illustrative user assumption; remaining fraction includes nitrite/other N forms or losses"
+    },
+    "target_area_hectares": {
+      "value": 10,
+      "min": 0.1,
+      "max": 1000,
+      "status": "user-defined receiving area"
+    },
+    "annual_rainfall_mm": {
+      "value": 50,
+      "min": 0,
+      "max": 1000,
+      "status": "user-defined scenario; not a Giza climatology value"
+    }
+  },
+  "limitations": [
+    "No Giza-specific annual lightning-flash climatology has been loaded; flash count is a user scenario input.",
+    "NOx is produced mainly in the middle and upper troposphere. Transport, chemical conversion, dry deposition and wet deposition determine where nitrogen reaches the ground.",
+    "The deposition and nitrate fractions are explicit assumptions, not measured values.",
+    "Rainwater concentration is a simplified annual dilution calculation; it ignores event timing, runoff, evaporation, soil retention, microbial conversion and background nitrate.",
+    "The pyrite calculation is a stoichiometric ceiling, not a kinetic prediction. The laboratory experiment cannot be scaled directly to Giza.",
+    "Pyrite has not been verified as a relevant abundant mineral in the specific Giza samples considered. Do not infer pyrite from iron staining or iron oxides.",
+    "This model does not demonstrate ancient collection equipment, deliberate lightning interception, useful industrial nitrogen supply or an ancient chemical plant."
+  ],
+  "next_measurements": [
+    "Obtain a multi-year lightning flash-density dataset covering Giza and nearby storm footprints.",
+    "Use event-based precipitation chemistry to measure nitrate, nitrite, sulfate, ammonium and major ions.",
+    "Sample approved loose stone fragments, quarry material and soils for XRD, SEM-EDS and iron-sulfur mineral identification.",
+    "Map deposition and mineral chemistry against modern drainage, conservation treatments and pollution sources."
+  ],
+  "sources": [
+    {
+      "citation": "Pickering, K. E., Allen, D. J. & Huntrieser, H. (2026). The Role of Lightning in Atmospheric Chemistry. JGR: Atmospheres 131, e2026JD046484.",
+      "doi": "10.1029/2026JD046484",
+      "url": "https://doi.org/10.1029/2026JD046484"
+    },
+    {
+      "citation": "Long, A. L. S., Baidya, A. S. & Stüeken, E. E. (2024). Lightning-driven pyrite oxidation under Archean atmosphere conditions. Astrobiology.",
+      "doi": "10.1089/ast.2024.0074",
+      "url": "https://doi.org/10.1089/ast.2024.0074"
+    },
+    {
+      "citation": "Sharafeldin et al. (2019). Shallow geophysical techniques to investigate the groundwater table at the Great Pyramids of Giza, Egypt.",
+      "doi": "10.5194/gi-8-29-2019",
+      "url": "https://doi.org/10.5194/gi-8-29-2019"
+    },
+    {
+      "citation": "Klemm, R. & Klemm, D. The Stones of The Pyramids: Provenance of the Building Stones of the Old Kingdom Pyramids of Egypt.",
+      "url": "https://gizamedia.rc.fas.harvard.edu/documents/klemm-klemm_stones_gizeh.pdf"
+    },
+    {
+      "citation": "AERA, Geology of the Sphinx.",
+      "url": "https://aeraweb.org/geology-of-the-sphinx/"
+    }
+  ]
+}
