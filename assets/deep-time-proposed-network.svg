@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="t d">
+<title id="t">DEEP TIME proposed network and documented construction baseline</title><desc id="d">A conceptual map separating documented construction supply from Drumm's unverified chemical plant proposals and transfers.</desc>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#dfbd72" stroke-width="1.4"/></marker><style>text{font-family:system-ui,sans-serif;fill:#edf1e9}.small{font-size:17px;fill:#b7c4bc}.head{font-size:22px;font-weight:700}.tag{font-size:14px;font-weight:700;letter-spacing:1px}.node{fill:#142333;stroke:#d1a95d;stroke-width:2}.doc{fill:#183022;stroke:#8eb49a;stroke-width:2}.unknown{fill:#30231e;stroke:#d98c78;stroke-width:2}.edge{stroke:#dfbd72;stroke-width:3;fill:none;marker-end:url(#a);stroke-dasharray:9 7}.solid{stroke:#8eb49a;stroke-width:4;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1200" height="650" rx="22" fill="#0b121b"/>
+<text x="42" y="48" class="tag" fill="#dfbd72">DEEP TIME · CONCEPTUAL NETWORK</text>
+<text x="42" y="83" font-size="30" font-weight="700">Two evidence streams — do not confuse them</text>
+<rect x="42" y="120" width="1116" height="145" rx="16" fill="#102319" stroke="#8eb49a" stroke-width="2"/>
+<text x="68" y="155" class="tag" fill="#8eb49a">DOCUMENTED CONSTRUCTION BASELINE</text>
+<g class="doc"><rect x="70" y="178" width="220" height="62" rx="10"/><rect x="355" y="178" width="220" height="62" rx="10"/><rect x="640" y="178" width="220" height="62" rx="10"/><rect x="925" y="178" width="190" height="62" rx="10"/></g>
+<g class="head"><text x="180" y="216" text-anchor="middle">Quarry &amp; materials</text><text x="465" y="216" text-anchor="middle">Stone working</text><text x="750" y="216" text-anchor="middle">Mortar / plaster</text><text x="1020" y="216" text-anchor="middle">Monument build</text></g>
+<path d="M290 209H350 M575 209H635 M860 209H920" class="solid"/>
+<text x="68" y="300" class="tag" fill="#dfbd72">DRUMM'S PROPOSED INDUSTRIAL ROLES · NOT ESTABLISHED ARCHAEOLOGY</text>
+<g class="node"><rect x="42" y="330" width="205" height="105" rx="12"/><rect x="282" y="330" width="205" height="105" rx="12"/><rect x="522" y="330" width="205" height="105" rx="12"/><rect x="762" y="330" width="180" height="105" rx="12"/></g>
+<rect x="977" y="330" width="180" height="105" rx="12" class="unknown"/>
+<g class="head"><text x="144" y="368" text-anchor="middle">Saqqara</text><text x="384" y="368" text-anchor="middle">Red Pyramid</text><text x="624" y="368" text-anchor="middle">Bent Pyramid</text><text x="852" y="368" text-anchor="middle">Great Pyramid</text><text x="1067" y="368" text-anchor="middle">Central site?</text></g>
+<g class="small" text-anchor="middle"><text x="144" y="399">Methane source</text><text x="384" y="399">Ammonia</text><text x="624" y="399">Alternative products</text><text x="852" y="399">Sulfuric acid</text><text x="1067" y="399">HCl proposal</text></g>
+<path d="M247 382H277 M487 382H517 M727 382H757 M942 382H972" class="edge"/>
+<text x="265" y="365" class="small" text-anchor="middle">gas</text><text x="505" y="365" class="small" text-anchor="middle">NH₃?</text><text x="742" y="365" class="small" text-anchor="middle">route?</text><text x="960" y="365" class="small" text-anchor="middle">reagent?</text>
+<rect x="42" y="478" width="1116" height="128" rx="14" fill="#1c1b16" stroke="#d98c78" stroke-width="1.5"/>
+<text x="68" y="515" class="head" fill="#d98c78">What the dashed arrows mean</text>
+<text x="68" y="548" class="small">Candidate transfers only. No verified pipework, production, quantities or inter-site delivery are established.</text>
+<text x="68" y="578" class="small">The HCl site attribution is unresolved; the central-site label is intentionally provisional.</text>
+</svg>
