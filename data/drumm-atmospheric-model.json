@@ -65,7 +65,7 @@
     "rainwater_volume_m3": "area_ha × rainfall_mm × 10",
     "illustrative_nitrate_mg_per_l": "nitrate_equivalent_kg × 1000 / rainwater_volume_m3",
     "pyrite_stoichiometric_ceiling_kg": "(nitrate_nitrogen_kg / 0.0140067) × (5 / 14) × 119.98 / 1000",
-    "pyrite_ceiling_note": "Purely stoichiometric ceiling from one published nitrate-reduction reaction, assuming all nitrate reaches reactive pyrite and reacts. Not a predicted field yield; use only if pyrite is independently confirmed."
+    "pyrite_ceiling_note": "Purely stoichiometric ceiling from one published nitrate-reduction reaction, assuming all nitrate reaches reactive pyrite and reacts. not a predicted field yield; use only if pyrite is independently confirmed."
   },
   "scenario_defaults": {
     "source_footprint_flashes_per_year": {
