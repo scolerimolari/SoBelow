@@ -105,7 +105,7 @@
     },
     {
       "id": "hydrochloric",
-      "site": "Giza · Menkaure complex (proposed)",
+      "site": "Giza · central-site attribution unresolved (proposed)",
       "product": "Hydrochloric acid (HCl)",
       "equation": "2NaCl + H₂SO₄ → 2HCl + Na₂SO₄",
       "inputs_kg_per_kg_product": {
@@ -116,7 +116,7 @@
         "hydrochloric_acid": 1,
         "sodium_sulfate": 1.946
       },
-      "notes": "One candidate salt-plus-sulfuric-acid route, not the only possible HCl route. It creates a large sodium-sulfate co-product stream. No ancient process or transfer from the proposed Great Pyramid acid plant is demonstrated."
+      "notes": "One candidate salt-plus-sulfuric-acid route, not the only possible HCl route. It creates a large sodium-sulfate co-product stream. Drumm's site attribution is not sufficiently consistent to assign this process to Menkaure or another specific pyramid; no ancient process or transfer is demonstrated."
     }
   ],
   "assumptions": [
