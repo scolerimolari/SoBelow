@@ -13,10 +13,10 @@
 </div><p class="note">The source resistance is an equivalent-circuit parameter, not a claim that a lightning channel is a fixed resistor. Real lightning has a complex, evolving channel and attachment geometry.</p></section>
 <section class="card"><div class="eyebrow">02 · COMPARE THE PATHS</div><h2>Proposed route versus natural ground</h2><p class="note">Both scenarios receive the same modelled pulse. Only the branch resistance and capacitance change. The branch energy is energy dissipated in that branch; it is not automatically chemical work or useful stored energy.</p><div class="controls">
 <div class="control"><label for="drummR">Proposed route resistance <output id="drummROut"></output></label><input id="drummR" type="range" min="1000" max="10000000" step="1000" value="100000"></div>
-<div class="control"><label for="naturalR">Natural-ground route resistance <output id="naturalROut"></output></label><input id="naturalR" type="range" min="1000" max="10000000" step="1000" value="1000000"></div>
+<div class="control"><label for="groundPreset">Giza ground scenario</label><select id="groundPreset"><option value="60">Aquifer · 40–80 Ω·m (midpoint)</option><option value="75">Deeper saturated · 50–100 Ω·m (midpoint)</option><option value="125">Middle layer · 50–200 Ω·m (midpoint)</option><option value="4">Clay/gypsum local low · ~4 Ω·m</option><option value="500">Surface layer · illustrative 500 Ω·m</option></select><p class="note">Published 2016 survey interpretation; not a pyramid-stone value.</p></div><div class="control"><label for="groundRho">Ground resistivity <output id="groundRhoOut"></output></label><input id="groundRho" type="range" min="4" max="1200" step="1" value="60"></div><div class="control"><label for="groundLength">Assumed ground-path length <output id="groundLengthOut"></output></label><input id="groundLength" type="range" min="1" max="200" step="1" value="50"></div><div class="control"><label for="groundArea">Assumed effective cross-section <output id="groundAreaOut"></output></label><input id="groundArea" type="range" min="0.1" max="50" step="0.1" value="5"></div><div class="control"><label>Derived natural-ground resistance <output id="naturalROut"></output></label><p class="note">Calculated from R = ρ × length ÷ area.</p></div>
 <div class="control"><label for="returnR">Shared return resistance <output id="returnROut"></output></label><input id="returnR" type="range" min="1000" max="10000000" step="1000" value="500000"></div>
 <div class="control"><label for="cap">Effective capacitance <output id="capOut"></output></label><input id="cap" type="range" min="100" max="10000" step="10" value="100"></div>
-</div><p class="note">Capacitance is an equivalent lumped value. A real monument/ground system would be distributed, frequency-dependent and geometry-dependent. No measured ancient capacitance is available here.</p></section>
+</div><p class="note">The natural-ground branch uses a simple bulk-resistivity estimate, R = ρL/A. Resistivity ranges come from the 2016 Giza survey interpretation reported by Sharafeldin et al. (2019). Length and cross-section remain user assumptions. The survey did not measure the electrical resistance of a proposed ancient route.</p><p class="note"><a href="https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html" target="_blank" rel="noopener">Read the 2019 Giza geophysical study ↗</a> · <a href="./data/giza-site-constraints.json">Open the extracted site-constraint dataset ↗</a></p></section>
 <section class="card wide"><div class="eyebrow">03 · LIVE MODEL OUTPUT</div><h2>Energy accounting</h2><div class="grid">
 <div class="metric"><span>PROPOSED ROUTE · BRANCH ENERGY</span><b id="dEnergy">—</b><span>Joules dissipated in nominated branch</span></div>
 <div class="metric"><span>NATURAL ROUTE · BRANCH ENERGY</span><b id="nEnergy">—</b><span>Joules dissipated in comparison branch</span></div>
@@ -39,11 +39,11 @@
 <tr><td>Lightning source statistics</td><td>Controls event energy and waveform.</td><td>Regional lightning climatology and physically bounded waveform families.</td></tr>
 <tr><td>Ancient operating claim</td><td>Feasibility alone does not demonstrate use.</td><td>Securely dated installation evidence, diagnostic residues and coherent process equipment.</td></tr>
 </tbody></table><p class="note">The next model revision should replace lumped illustrative resistances with layered, spatially constrained material properties from the Giza survey and laboratory measurements. Until then, use this lab to understand sensitivity, not to estimate ancient energy production.</p></section>
-</main><footer>DEEP TIME · DRUMM MODEL TRACK · VERSION 0.1 · ALL DEFAULT VALUES ARE ILLUSTRATIVE</footer>
+</main><footer>DEEP TIME · DRUMM MODEL TRACK · VERSION 0.2 · GROUND RESISTIVITY FROM PUBLISHED GIZA SURVEY; GEOMETRY ASSUMED</footer>
 <script>
-const $=id=>document.getElementById(id), ids=['peak','rise','tail','sourceR','drummR','naturalR','returnR','cap'];let latest=[];
+const $=id=>document.getElementById(id), ids=['peak','rise','tail','sourceR','drummR','returnR','cap','groundRho','groundLength','groundArea'];let latest=[];
 const fmt=(x,u='')=>{if(!Number.isFinite(x))return '—';const a=Math.abs(x);if(a>0&&a<0.01)return x.toExponential(2)+u;return (a>=1e6?(x/1e6).toFixed(2)+' M':a>=1e3?(x/1e3).toFixed(2)+' k':x.toFixed(2))+u};
-function params(){return Object.fromEntries(ids.map(id=>[id,Number($(id).value)]))}
+function params(){const p=Object.fromEntries(ids.map(id=>[id,Number($(id).value)]));p.naturalR=p.groundRho*p.groundLength/p.groundArea;return p}
 function simulate(p,pathR){
  const dt=0.1e-6,T=0.003,N=Math.round(T/dt),C=p.cap*1e-9,Rsrc=p.sourceR,Rret=p.returnR;
  const tr=p.rise*1e-6,td=p.tail*1e-6,tPeak=tr*td/(td-tr)*Math.log(td/tr);
@@ -74,15 +74,15 @@ function draw(a,b){
  line(a.curve,'#d2b46b');line(b.curve,'#75a9d1');ctx.fillStyle='#b8b09c';ctx.fillText('Voltage (V)',left,13);ctx.fillText('Time (ms)',w/2-25,h-2);
 }
 function run(){
- const p=params();$('peakOut').textContent=fmt(p.peak,' A');$('riseOut').textContent=p.rise+' µs';$('tailOut').textContent=p.tail+' µs';$('sourceROut').textContent=fmt(p.sourceR,' Ω');$('drummROut').textContent=fmt(p.drummR,' Ω');$('naturalROut').textContent=fmt(p.naturalR,' Ω');$('returnROut').textContent=fmt(p.returnR,' Ω');$('capOut').textContent=p.cap+' nF';
+ const p=params();$('peakOut').textContent=fmt(p.peak,' A');$('riseOut').textContent=p.rise+' µs';$('tailOut').textContent=p.tail+' µs';$('sourceROut').textContent=fmt(p.sourceR,' Ω');$('drummROut').textContent=fmt(p.drummR,' Ω');$('naturalROut').textContent=fmt(p.naturalR,' Ω');$('returnROut').textContent=fmt(p.returnR,' Ω');$('capOut').textContent=p.cap+' nF';$('groundRhoOut').textContent=p.groundRho+' Ω·m';$('groundLengthOut').textContent=p.groundLength+' m';$('groundAreaOut').textContent=p.groundArea.toFixed(1)+' m²';
  const d=simulate(p,p.drummR),n=simulate(p,p.naturalR);latest=[['time_ms','proposed_voltage_V','natural_voltage_V'],...d.curve.map((pt,i)=>[pt[0],pt[1],n.curve[i]?.[1]??0])];
  $('dEnergy').textContent=fmt(d.Epath,' J');$('nEnergy').textContent=fmt(n.Epath,' J');$('dVolt').textContent=fmt(d.maxV,' V');$('dCurrent').textContent=fmt(d.maxI,' A');$('stored').textContent=fmt(d.stored,' J');$('balance').textContent=fmt(d.closure,' J');$('dSource').textContent=fmt(d.Esrc,' J');$('dSourceLoss').textContent=fmt(d.EsrcLoss,' J');$('dPathLoss').textContent=fmt(d.Epath,' J');$('dReturnLoss').textContent=fmt(d.Eret,' J');$('dStored').textContent=fmt(d.stored,' J');
  draw(d,n);
  const ratio=d.Epath/Math.max(n.Epath,1e-30),pct=100*Math.abs(d.closure)/Math.max(d.Esrc,1e-30);
  $('interpretation').textContent='In this chosen equivalent circuit, the proposed branch dissipates '+ratio.toFixed(2)+'× the energy of the natural comparison branch. That is a consequence of the selected resistance and capacitance values, not evidence that the proposed route existed or delivered useful chemical energy. Energy-balance mismatch: '+pct.toFixed(3)+'% of source input.';
 }
-ids.forEach(id=>$(id).addEventListener('input',run));
-$('reset').onclick=()=>{const defaults={peak:30000,rise:10,tail:350,sourceR:400,drummR:100000,naturalR:1000000,returnR:500000,cap:100};Object.entries(defaults).forEach(([k,v])=>$(k).value=v);run()};
+ids.forEach(id=>$(id).addEventListener('input',run));$('groundPreset').addEventListener('change',()=>{$('groundRho').value=$('groundPreset').value;run()});
+$('reset').onclick=()=>{const defaults={peak:30000,rise:10,tail:350,sourceR:400,drummR:100000,returnR:500000,cap:100,groundRho:60,groundLength:50,groundArea:5};Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('groundPreset').value='60';run()};
 $('download').onclick=()=>{const csv=latest.map(row=>row.join(',')).join('\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='drumm-physics-lab.csv';a.click();URL.revokeObjectURL(url)};
 run();
 </script></body></html>
