@@ -1,0 +1,148 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-09-MASS-ENERGY-BALANCES",
+  "version": "1.0.0",
+  "status": "theoretical-stoichiometric-screening",
+  "basis": "Theoretical minimum reactant masses for 1,000 kg of pure product, assuming complete conversion and no losses unless an adjustable recovery/purity assumption is explicitly applied. Not ancient plant performance.",
+  "molecular_masses_kg_per_kmol": {
+    "CH4": 16.043,
+    "H2O": 18.015,
+    "H2": 2.016,
+    "N2": 28.014,
+    "NH3": 17.031,
+    "CO2": 44.01,
+    "urea": 60.056,
+    "NH4HCO3": 79.056,
+    "HNO3": 63.012,
+    "S": 32.06,
+    "O2": 31.998,
+    "H2SO4": 98.079,
+    "NaCl": 58.44,
+    "Na2SO4": 142.04,
+    "HCl": 36.461
+  },
+  "processes": [
+    {
+      "id": "ammonia",
+      "site": "Dahshur · Red Pyramid (proposed)",
+      "product": "Ammonia (NH₃)",
+      "equation": "CH₄ + 2H₂O → CO₂ + 4H₂; then N₂ + 3H₂ → 2NH₃",
+      "inputs_kg_per_kg_product": {
+        "methane": 0.3531,
+        "water": 0.794,
+        "nitrogen": 0.8217
+      },
+      "outputs_kg_per_kg_product": {
+        "ammonia": 1,
+        "carbon_dioxide": 0.9691
+      },
+      "notes": "Idealised steam-methane reforming plus ammonia synthesis. Methane and water figures are stoichiometric minima; real reforming uses excess steam, fuel, heat, gas cleanup and losses. Nitrogen is separated from air in the modern benchmark; no ancient method is assumed.",
+      "energy": {
+        "reformer_reaction_heat_MJ_per_kg_product": 3.64,
+        "ammonia_synthesis_reaction_heat_released_MJ_per_kg_product": 2.71,
+        "net_standard_reaction_enthalpy_MJ_per_kg_product": 0.93,
+        "scope": "Standard reaction enthalpy only, near 25°C reference states; excludes steam generation, sensible heating, furnace losses, compression, purification and equipment."
+      }
+    },
+    {
+      "id": "urea",
+      "site": "Dahshur · Bent Pyramid (one alternative)",
+      "product": "Urea",
+      "equation": "2NH₃ + CO₂ → CO(NH₂)₂ + H₂O",
+      "inputs_kg_per_kg_product": {
+        "ammonia": 0.5672,
+        "carbon_dioxide": 0.7329
+      },
+      "outputs_kg_per_kg_product": {
+        "urea": 1,
+        "water": 0.3
+      },
+      "notes": "One of two separate Bent Pyramid product hypotheses. Does not establish that urea was made or used at Dahshur."
+    },
+    {
+      "id": "bicarbonate",
+      "site": "Dahshur · Bent Pyramid (one alternative)",
+      "product": "Ammonium bicarbonate",
+      "equation": "NH₃ + CO₂ + H₂O → NH₄HCO₃",
+      "inputs_kg_per_kg_product": {
+        "ammonia": 0.2154,
+        "carbon_dioxide": 0.5569,
+        "water": 0.2279
+      },
+      "outputs_kg_per_kg_product": {
+        "ammonium_bicarbonate": 1
+      },
+      "notes": "Separate from the urea and nitric-acid alternatives. Feedstocks, handling and residues differ."
+    },
+    {
+      "id": "nitric",
+      "site": "Dahshur · Bent Pyramid (one alternative)",
+      "product": "Nitric acid (HNO₃)",
+      "equation": "NH₃ + 2O₂ → HNO₃ + H₂O (overall ideal stoichiometry)",
+      "inputs_kg_per_kg_product": {
+        "ammonia": 0.2703,
+        "oxygen": 1.0156
+      },
+      "outputs_kg_per_kg_product": {
+        "nitric_acid": 1,
+        "water": 0.2859
+      },
+      "notes": "Simplified overall balance for ammonia oxidation and absorption. Real process has multiple stages, catalysts, NOx losses and heat management. This is not evidence for an ancient Ostwald-type plant."
+    },
+    {
+      "id": "sulfuric",
+      "site": "Giza · Great Pyramid (proposed)",
+      "product": "Sulfuric acid (H₂SO₄)",
+      "equation": "S + 1½O₂ + H₂O → H₂SO₄",
+      "inputs_kg_per_kg_product": {
+        "elemental_sulfur": 0.3269,
+        "oxygen": 0.4895,
+        "water": 0.1837
+      },
+      "outputs_kg_per_kg_product": {
+        "sulfuric_acid": 1
+      },
+      "notes": "Elemental-sulfur route only, selected to make the balance explicit. H₂S, sulfide ore and SO₂ routes have different balances and process stages; no sulfur feedstock at the Great Pyramid plant is established."
+    },
+    {
+      "id": "hydrochloric",
+      "site": "Giza · Menkaure complex (proposed)",
+      "product": "Hydrochloric acid (HCl)",
+      "equation": "2NaCl + H₂SO₄ → 2HCl + Na₂SO₄",
+      "inputs_kg_per_kg_product": {
+        "sodium_chloride": 1.6035,
+        "sulfuric_acid": 1.3434
+      },
+      "outputs_kg_per_kg_product": {
+        "hydrochloric_acid": 1,
+        "sodium_sulfate": 1.946
+      },
+      "notes": "One candidate salt-plus-sulfuric-acid route, not the only possible HCl route. It creates a large sodium-sulfate co-product stream. No ancient process or transfer from the proposed Great Pyramid acid plant is demonstrated."
+    }
+  ],
+  "assumptions": [
+    "100% reaction conversion and selectivity for theoretical balances; actual yields would be lower.",
+    "Pure finished products are used as the calculation basis; solution concentration changes the water and transport balance.",
+    "Catalysts are not consumed stoichiometrically but require supply, preparation, maintenance and replacement.",
+    "Air separation, compression, heating, cooling, pumping, storage, corrosion and purification require equipment and energy not included in simple reaction balances.",
+    "The methane purity and methane recovery sliders are illustrative sensitivity assumptions, not measurements from Saqqara.",
+    "No ancient production quantity, operating hours, plant efficiency or energy source is known from the evidence assembled here."
+  ],
+  "sources": [
+    {
+      "title": "Princeton University, Gas Processing Technology, Steam Methane Reforming",
+      "url": "https://acee.princeton.edu/wp-content/uploads/2016/10/no-279.pdf",
+      "supports": "CH₄ + H₂O → CO + 3H₂; approximately +206 MJ/kmol reaction enthalpy; industrial reforming requires high temperature and catalyst."
+    },
+    {
+      "title": "Johnson Matthey, Fundamentals of Steam Reforming (2024)",
+      "url": "https://matthey.com/documents/d/guest/01_fundamentals-of-steam-reforming-pdf",
+      "supports": "Steam methane reforming and water-gas shift reactions and heat demand."
+    },
+    {
+      "title": "Mines Chimie PC 2016 reaction enthalpy table",
+      "url": "https://www.doc-solus.fr/prepa/sci/adc/pdf/enonces.pdf/2016/PC_CHIMIE_MINES_1_2016.enonce.pdf",
+      "supports": "Ammonia synthesis reaction enthalpy, water-gas shift reaction and reference reaction data."
+    }
+  ],
+  "interpretation": "A stoichiometric balance is a conservation-of-mass floor, not a plant design. If a proposed plant requires feedstock or waste streams that cannot be sourced, transported or detected, the proposed route is weakened."
+}
