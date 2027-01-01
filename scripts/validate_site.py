@@ -469,6 +469,27 @@ try:
 except (json.JSONDecodeError, OSError, TypeError) as exc:
     errors.append(f"DT-GIZA-06 geology model missing or invalid: {exc}")
 
+# DT-GIZA-07: lightning nitrogen and mineral chemistry scenario model.
+try:
+    atmosphere = json.loads((ROOT / "data" / "drumm-atmospheric-model.json").read_text(encoding="utf-8"))
+    atmosphere_audit = json.loads((ROOT / "data" / "drumm-atmospheric-model-audit.json").read_text(encoding="utf-8"))
+    if atmosphere_audit.get("status") != "atmospheric-model-validated":
+        errors.append("DT-GIZA-07 atmospheric model audit did not pass")
+    pe = atmosphere.get("published_parameters", {}).get("lightning_nox_production_efficiency_mol_per_flash", {})
+    if (pe.get("min"), pe.get("max"), pe.get("central")) != (150, 350, 250):
+        errors.append("DT-GIZA-07 published lightning NOx range is missing or altered")
+    if len(atmosphere.get("evidence", [])) < 5:
+        errors.append("DT-GIZA-07 evidence register is incomplete")
+    if len(atmosphere.get("limitations", [])) < 7:
+        errors.append("DT-GIZA-07 required limitations are missing")
+    if atmosphere.get("scenario_defaults", {}).get("source_footprint_flashes_per_year", {}).get("status", "").find("no Giza local annual flash count") < 0:
+        errors.append("DT-GIZA-07 local flash count must remain a scenario input")
+    if "not a predicted field yield" not in atmosphere.get("model_equations", {}).get("pyrite_ceiling_note", ""):
+        errors.append("DT-GIZA-07 pyrite output must remain a stoichiometric ceiling")
+    print(f"Checked DT-GIZA-07 atmospheric model: {len(atmosphere.get('evidence', []))} evidence records; local flash/deposition inputs remain assumptions")
+except (json.JSONDecodeError, OSError, TypeError) as exc:
+    errors.append(f"DT-GIZA-07 atmospheric model missing or invalid: {exc}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
