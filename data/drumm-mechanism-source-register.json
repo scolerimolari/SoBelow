@@ -1,0 +1,578 @@
+{
+  "dataset_id": "SOBELOW-DT-GIZA-40-DRUMM-MECHANISM-SOURCE-REGISTER",
+  "version": "1.0.0",
+  "status": "source-led-claim-reconstruction-not-evidence-of-operation",
+  "purpose": "A source-indexed reconstruction of Geoffrey Drumm's publicly described mechanical, hydraulic, chemical, acoustic and electrical proposals. It records what he says, what the mechanism would require, what is independently established, and what could falsify the proposal.",
+  "method": [
+    "Podcast descriptions, chapter markers and accessible transcript excerpts are treated as evidence of what Drumm has proposed, not evidence that the proposed ancient mechanisms existed.",
+    "Where a full transcript or original diagram has not been independently archived, the entry is marked as a lead requiring direct capture and verification.",
+    "Established modern chemistry or physics is not evidence of ancient deployment.",
+    "Each claim must be tested at the level of components, chronology, materials, energy, scale, waste and archaeological context."
+  ],
+  "sources": [
+    {
+      "id": "SRC-01",
+      "title": "The Land of Chem: An Initiation Into Ancient Chemistry Through the Degrees of the Egyptian Pyramids",
+      "kind": "creator video / author introduction",
+      "date": "2020-08-15",
+      "url": "https://www.youtube.com/watch?v=ktNdOsXFOTg",
+      "access": "video description available",
+      "relevance": "Drumm describes the book as a fictional novella and outlines its claimed scientific plausibility. This is useful for provenance and the origin of the project, not technical verification."
+    },
+    {
+      "id": "SRC-02",
+      "title": "Industrial Alchemy in Ancient Egypt — Geoffrey Drumm, DemystifySci",
+      "kind": "long-form interview",
+      "date": "2023-05-07",
+      "url": "https://www.youtube.com/watch?v=MdYdg3OJfrI",
+      "access": "chaptered video description",
+      "anchors": [
+        "00:53:31 Chemical Reactions of the Red Pyramid",
+        "01:07:37 Ancient Chemistry",
+        "01:22:15 Haber Bosch Process",
+        "02:17:18 The Pump Shaft",
+        "02:22:53 Chemical Composition of the Residue",
+        "02:34:34 Bent Pyramid & Great Pyramid",
+        "02:43:27 Acoustic Catalysis",
+        "03:18:47 Coating of the Red Pyramid",
+        "03:26:21 Ultrasound and the Pyramids"
+      ],
+      "relevance": "Early long-form account of Red Pyramid chemistry, pump shafts, residue interpretation, Bent/Great Pyramid roles and acoustic catalysis."
+    },
+    {
+      "id": "SRC-03",
+      "title": "Danny Jones Podcast #240 — New Great Pyramid Theory: Evidence For Ancient Chemical Factories",
+      "kind": "long-form interview",
+      "date": "2024-05-27",
+      "url": "https://podcasts.apple.com/us/podcast/240-new-great-pyramid-theory-evidence-for-ancient-chemical/id1441238966?i=1000656925302",
+      "access": "chapter list and episode description",
+      "anchors": [
+        "00:12:37 Red & Bent Pyramid function",
+        "00:55:59 Lightning collection",
+        "01:05:09 Step Pyramid methane gas production",
+        "01:21:30 Red Pyramid ammonia processing",
+        "01:53:38 Great Pyramid chemical theory",
+        "02:09:04 Piezoelectricity",
+        "02:19:01 Electric granite",
+        "02:34:40 3D Doppler radar",
+        "02:56:47 Lightning and ancient storms"
+      ],
+      "relevance": "Lead list for Drumm's hydraulic, chemical, electrical and atmospheric proposals. Full transcript/diagrams still need direct capture."
+    },
+    {
+      "id": "SRC-04",
+      "title": "Danny Jones Podcast #360 — New Scans Expose An Unfortunate Secret Underneath the Pyramids",
+      "kind": "interview transcript",
+      "date": "2026-01-02",
+      "url": "https://fight.fudgie.org/search/show/djp/episode/20260102_Fri",
+      "access": "searchable transcript excerpts",
+      "anchors": [
+        "00:04:13 Bent Pyramid urea process sequence",
+        "00:40:31–00:41:55 proposed one-way valves and water pumping",
+        "00:45:48–00:47:25 sulfur dioxide, air shafts and sulfur trioxide proposal",
+        "01:33:13–01:34:56 proposed iron-vein network and boat-pit circuit breakers"
+      ],
+      "relevance": "Most detailed accessible transcript lead for the Bent Pyramid's ammonia/CO2/water sequence, Great Pyramid hydraulic pumping, sulfur oxidation and electrical-network claims."
+    },
+    {
+      "id": "SRC-05",
+      "title": "The Geoffrey Drumm Interview — Matt Beall Podcast",
+      "kind": "long-form interview / chaptered episode",
+      "date": "2026-01-01",
+      "url": "https://podcasts.apple.com/sg/podcast/the-geoffrey-drumm-interview-3-3-matt-beall-podcast/id1712917413?i=1000743428170",
+      "access": "chapter list and episode description",
+      "anchors": [
+        "01:06:59 King's Chamber function",
+        "01:17:22 Grand Gallery",
+        "01:28:25 acoustic catalyst antechamber",
+        "01:45:43 iron veins Giza Plateau",
+        "02:15:47 Queen's Chamber",
+        "02:29:14 Big Void"
+      ],
+      "relevance": "Further source lead for acoustic catalyst, iron-vein and chamber-function claims."
+    },
+    {
+      "id": "SRC-06",
+      "title": "We've Wildly Misunderstood the Great Pyramid — DemystifySci #411",
+      "kind": "chaptered interview",
+      "date": "2026-03-25",
+      "url": "https://podcasts.apple.com/ca/podcast/weve-wildly-misunderstood-the-great-pyramid-geoffrey/id176944741?i=1000757381127",
+      "access": "chapter list and episode description",
+      "anchors": [
+        "00:09:23 subterranean water movement",
+        "00:12:58 pump mechanics",
+        "00:17:04 gas reactions",
+        "00:24:36 anti-chamber catalyst",
+        "00:28:39 acoustic resonance",
+        "00:33:42 ultrasound",
+        "00:43:58 lightning trigger",
+        "01:01:22 electrical infrastructure and boat pits"
+      ],
+      "relevance": "Recent consolidated explanation of Great Pyramid water, gas, acoustic and electrical mechanisms. Confirm exact episode URL and obtain complete transcript before treating timestamps as primary anchors."
+    },
+    {
+      "id": "SCI-01",
+      "title": "Sustainability problems of the Giza pyramids",
+      "kind": "peer-reviewed materials/geology study",
+      "date": "2020",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "relevance": "Reports Giza bedrock, limestone and mortar mineralogy including calcite, gypsum, anhydrite and minor iron oxides. Does not establish conductive iron wiring or acid production."
+    },
+    {
+      "id": "SCI-02",
+      "title": "An investigation into the purpose of the southern shaft of the King's Chamber",
+      "kind": "archaeological interpretation paper",
+      "date": "2021",
+      "url": "https://archives.palarch.nl/index.php/jae/article/view/6706",
+      "relevance": "Reviews disputed shaft functions and argues for a solar-alignment interpretation. It is one interpretation, not a definitive resolution."
+    },
+    {
+      "id": "SCI-03",
+      "title": "The air-shafts in the Great Pyramid",
+      "kind": "archaeological/architectural study",
+      "date": "1993",
+      "url": "https://gizamedia.rc.fas.harvard.edu/documents/legon_de_27_1993.pdf",
+      "relevance": "Documents shaft geometry and the history of investigation; useful counterpoint to treating the shafts as established gas ducts."
+    },
+    {
+      "id": "SCI-04",
+      "title": "Sonophotocatalytic oxidation of elemental sulphur on titanium dioxide",
+      "kind": "laboratory sonochemistry study",
+      "date": "2007",
+      "url": "https://doi.org/10.1016/j.ultsonch.2006.07.002",
+      "relevance": "Shows ultrasound can enhance a specific modern photocatalytic sulfur oxidation system using titanium dioxide and controlled laboratory conditions. It does not establish an ancient acoustic catalyst or SO2-to-SO3 conversion in a pyramid."
+    },
+    {
+      "id": "SCI-05",
+      "title": "Effective degradation of sulfide ions and organic sulfides in cavitation-based advanced oxidation processes",
+      "kind": "laboratory/industrial sonochemistry study",
+      "date": "2019",
+      "url": "https://doi.org/10.1016/j.ultsonch.2019.05.027",
+      "relevance": "Shows controlled cavitation can intensify oxidation of sulfide-containing industrial effluent. Different reactants, oxidants, pH and equipment from Drumm's proposed pyramid mechanism."
+    },
+    {
+      "id": "SCI-06",
+      "title": "Giza boat pits and pyramid geology/materials",
+      "kind": "archaeological and geological context",
+      "date": "2020",
+      "url": "https://www.nature.com/articles/s40494-020-0356-9",
+      "relevance": "Records boat-pit observations and local bedrock. Boat-shaped pits have established funerary/ritual interpretations and cannot be relabelled as electrical switchgear without independent evidence."
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "M01",
+      "name": "Step Pyramid hydraulic / methane extraction system",
+      "domain": [
+        "hydraulic",
+        "geological",
+        "chemical"
+      ],
+      "claim": "Drumm proposes that the Step Pyramid complex and surrounding features formed a water-driven system associated with bedrock methane extraction, with Gisr el-Mudir interpreted as water treatment or reservoir infrastructure.",
+      "source_ids": [
+        "SRC-02",
+        "SRC-03"
+      ],
+      "reported_components": [
+        "External reservoir or water source",
+        "Gisr el-Mudir as proposed treatment/holding facility",
+        "Subterranean chambers, vertical shafts and connecting passages",
+        "Water-level manipulation / pump action",
+        "A proposed methane-bearing geological source and gas collection route"
+      ],
+      "physics_chemistry": "Hydraulic head, transient flow, gas-water separation, gas migration and sealing; methane generation or occurrence requires a credible geological or biological source and a recoverable reservoir.",
+      "independent_status": "The water features, enclosure and underground architecture are real archaeological features; their assignment to methane extraction and industrial water treatment is unverified.",
+      "key_unknowns": [
+        "Period-specific water source, level and sustainable yield",
+        "Actual shaft connectivity, dimensions, valves and seals",
+        "Site-specific methane source, pressure, composition and flow",
+        "Physical gas capture, storage and downstream transfer evidence"
+      ],
+      "tests": [
+        "Survey and model the connected hydraulic geometry from measured levels and sections",
+        "Establish palaeo-water levels and hydrological balance",
+        "Search for securely dated gas-handling residues, seals, pipes, corrosion and ventilation",
+        "Obtain site-specific deep geological evidence for source, reservoir, seal and migration"
+      ],
+      "falsifiers": [
+        "No connected hydraulic route at required elevations",
+        "No viable methane source or recoverable flow after targeted geological work",
+        "Required flow/pressure cannot be produced by available head",
+        "Chronology or material evidence incompatible with operation"
+      ],
+      "alternatives": [
+        "Water management, drainage, ritual or construction functions",
+        "Natural gas occurrence unrelated to the monument"
+      ],
+      "status": "proposed_unverified"
+    },
+    {
+      "id": "M02",
+      "name": "Red Pyramid ammonia synthesis",
+      "domain": [
+        "chemical",
+        "hydraulic",
+        "thermal"
+      ],
+      "claim": "Drumm assigns the Red Pyramid a role in ammonia production, described as a staged process with the pyramid's chambers corresponding to stages of nitrogen fixation and a proposed methane-derived hydrogen supply.",
+      "source_ids": [
+        "SRC-02",
+        "SRC-03",
+        "SRC-05"
+      ],
+      "reported_components": [
+        "Three internal chambers mapped to process stages",
+        "Hydrogen and nitrogen feed streams",
+        "Reaction, separation and product handling",
+        "Water and heat management"
+      ],
+      "physics_chemistry": "The Haber–Bosch reaction is N2 + 3 H2 ⇌ 2 NH3. Industrial synthesis requires activated nitrogen, suitable catalyst, elevated temperature and pressure, gas purification, compression, heat management and product separation. A chamber count alone does not supply these functions.",
+      "independent_status": "The chambers are documented architecture. No securely contextualised ancient ammonia synthesis installation, catalyst system, pressure vessel or production residue suite is established by the sources reviewed here.",
+      "key_unknowns": [
+        "Nitrogen fixation route and source",
+        "Hydrogen source and production route",
+        "Catalyst identity, preparation and replacement",
+        "Achievable temperature, pressure and throughput",
+        "Gas-tight containment and product recovery"
+      ],
+      "tests": [
+        "Build a full thermodynamic and kinetic process model with realistic ancient materials",
+        "Calculate compression, heating, cooling and feed purification requirements",
+        "Specify expected catalyst residues, vessel materials and corrosion products",
+        "Compare predictions with securely dated chamber samples and controls"
+      ],
+      "falsifiers": [
+        "No viable nitrogen activation route at required scale",
+        "Required pressure/temperature containment incompatible with architecture/materials",
+        "No expected residues in well-preserved, adequately sampled contexts"
+      ],
+      "alternatives": [
+        "Chambers serving funerary, ritual, storage, access or other architectural roles"
+      ],
+      "status": "proposed_unverified"
+    },
+    {
+      "id": "M03",
+      "name": "Bent Pyramid urea / ammonium-carbamate route",
+      "domain": [
+        "chemical",
+        "hydraulic"
+      ],
+      "claim": "In the 2026 transcript Drumm describes aqueous ammonia reacting with carbon dioxide to form ammonium bicarbonate or ammonium carbamate, followed by water addition and pumping through shafts to dissolve and extract the solid product. He links the satellite pyramid to hydraulic control of stone valves.",
+      "source_ids": [
+        "SRC-04"
+      ],
+      "anchors": [
+        "00:04:13–00:06:00"
+      ],
+      "physics_chemistry": "Ammonia and carbon dioxide can form ammonium carbamate and related ammonium carbonate/bicarbonate species depending on water content, temperature and pressure. Urea manufacture requires a further dehydration/rearrangement step and controlled conditions; the transcript excerpt does not by itself establish that a viable urea synthesis cycle is specified.",
+      "independent_status": "The transcript documents the proposed sequence as Drumm's claim. It does not establish that the pyramid contained the required feedstocks, pressure/temperature controls, valves or separation system.",
+      "key_unknowns": [
+        "Exact target product and reaction pathway",
+        "CO2 source, ammonia concentration and feed rates",
+        "Temperature, pressure and residence time",
+        "Valve design, sealing, pump displacement and operating cycle",
+        "Solid product recovery and waste stream"
+      ],
+      "tests": [
+        "Resolve whether the claimed product is ammonium carbamate, ammonium bicarbonate or urea at each stage",
+        "Balance every reaction and aqueous equilibrium",
+        "Reconstruct water and gas volumes from actual chamber geometry",
+        "Identify predicted salts, residues, seals and maintenance traces"
+      ],
+      "falsifiers": [
+        "Reaction sequence cannot reach claimed product under achievable conditions",
+        "Required pump head, valve operation or sealing is impossible",
+        "No coherent residue/product handling evidence in appropriate contexts"
+      ],
+      "alternatives": [
+        "Water movement for other purposes; salts from natural or later processes"
+      ],
+      "status": "proposed_unverified"
+    },
+    {
+      "id": "M04",
+      "name": "Great Pyramid water-pump and chamber-filling system",
+      "domain": [
+        "hydraulic",
+        "mechanical"
+      ],
+      "claim": "Drumm describes one-way valves and a retractable pump operating through the descending passage, with water levels manipulated in the subterranean chamber, Queen's Chamber and Grand Gallery.",
+      "source_ids": [
+        "SRC-04",
+        "SRC-05",
+        "SRC-06"
+      ],
+      "anchors": [
+        "00:40:31–00:41:55"
+      ],
+      "physics_chemistry": "A reciprocating pump requires a defined piston or displacement element, pressure-tight seal, check valves, mechanically supported stroke, inlet/outlet geometry and a driving force. Water levels must obey hydrostatic head and conservation of volume.",
+      "independent_status": "The chambers, passages and shafts are documented. The transcript's pump, valve locations and operational sequence are interpretations, not observed ancient machinery.",
+      "key_unknowns": [
+        "Exact pump element and sealing geometry",
+        "Valve type, orientation, material and seats",
+        "Water source elevation and sustainable flow",
+        "Pressure, stroke, displacement and operating force",
+        "Waterproofing, leakage, corrosion and drainage"
+      ],
+      "tests": [
+        "Build a dimensioned 3D hydraulic model from survey drawings",
+        "Run computational fluid dynamics and simple physical scale tests",
+        "Check pressure and flow against available head and structural limits",
+        "Search for valve seats, wear, seals, waterlines, mineral scale and dated deposits"
+      ],
+      "falsifiers": [
+        "No physically possible stroke/valve arrangement fits measured geometry",
+        "Required head or flow cannot be supplied",
+        "Expected wear, sealing or water alteration absent where preservation allows detection"
+      ],
+      "alternatives": [
+        "Construction, ventilation, symbolic, funerary or other water-related explanations"
+      ],
+      "status": "proposed_unverified"
+    },
+    {
+      "id": "M05",
+      "name": "Sulfur dioxide oxidation and sulfuric-acid production",
+      "domain": [
+        "chemical",
+        "gas-flow",
+        "acoustic"
+      ],
+      "claim": "Drumm proposes sulfur dioxide entering the King's Chamber from another pyramid, air being drawn through the King's Chamber shafts, oxidation to sulfur trioxide in an acoustic-catalyst antechamber, and absorption to form sulfuric acid.",
+      "source_ids": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-05",
+        "SRC-06"
+      ],
+      "anchors": [
+        "00:45:48–00:47:25"
+      ],
+      "physics_chemistry": "The contact process oxidises SO2 to SO3 using oxygen and a catalyst, then absorbs SO3 into sulfuric acid. The reaction is exothermic and industrial practice uses controlled gas composition, catalyst beds, temperature management and corrosion-resistant equipment. The transcript's claimed acoustic enhancement is a separate proposition requiring its own measured mechanism.",
+      "independent_status": "Sulfur chemistry and sulfate minerals are real; gypsum/anhydrite in mortar does not demonstrate sulfuric-acid manufacture. No confirmed gas duct, catalyst bed, acid absorber or inter-pyramid SO2 transfer is established.",
+      "key_unknowns": [
+        "Sulfur feedstock and SO2 generation route",
+        "Actual gas-tight route between sites",
+        "Oxygen flow and reaction temperature",
+        "Catalyst composition, surface area and replacement",
+        "Acid absorption, concentration, heat removal and corrosion control",
+        "Diagnostic co-products and waste"
+      ],
+      "tests": [
+        "Balance full sulfur and oxygen mass flows including losses",
+        "Calculate thermodynamic and heat-removal requirements",
+        "Identify candidate catalysts and realistic ancient operating windows",
+        "Specify unique residue assemblage and corrosion signature",
+        "Compare predicted gas paths with measured shaft geometry"
+      ],
+      "falsifiers": [
+        "No viable SO2 source or transfer route",
+        "No achievable catalyst/temperature regime",
+        "Required gas-tight plant and acid handling absent in preserved contexts"
+      ],
+      "alternatives": [
+        "Natural sulfate/gypsum, weathering, mortar manufacture and unrelated sulfur-bearing materials"
+      ],
+      "status": "proposed_unverified"
+    },
+    {
+      "id": "M06",
+      "name": "Acoustic catalyst / ultrasound enhancement",
+      "domain": [
+        "acoustic",
+        "chemical"
+      ],
+      "claim": "Drumm proposes that chamber geometry, resonance or ultrasound enhanced chemical reactions, including oxidation processes, and assigns a catalytic role to an antechamber.",
+      "source_ids": [
+        "SRC-02",
+        "SRC-05",
+        "SRC-06"
+      ],
+      "physics_chemistry": "Modern sonochemistry shows acoustic cavitation can generate local high-energy conditions and alter reaction rates in particular liquids and engineered reactors. Resonance alone is not catalysis; a reproducible coupling pathway, frequency, amplitude, medium and energy source are required.",
+      "independent_status": "Modern laboratory sonochemistry is established in specific setups. No evidence yet establishes ancient ultrasound generation, a functioning transducer, required power density or the claimed chamber-specific catalytic effect.",
+      "key_unknowns": [
+        "Source of acoustic energy and frequency spectrum",
+        "Resonant modes under actual chamber boundary conditions",
+        "Coupling medium and acoustic pressure at reaction site",
+        "Catalyst identity and reaction kinetics",
+        "Energy budget and operating stability"
+      ],
+      "tests": [
+        "Measure chamber acoustic modes using surveyed geometry",
+        "Model frequency response with realistic boundary conditions",
+        "Compare chemical kinetics with and without acoustic input in a controlled analogue",
+        "Determine minimum acoustic power and whether proposed source could supply it"
+      ],
+      "falsifiers": [
+        "No feasible energy source or coupling mechanism",
+        "Resonance frequencies/amplitudes incompatible with reaction enhancement",
+        "Controlled tests show no meaningful enhancement under proposed conditions"
+      ],
+      "alternatives": [
+        "Acoustic properties arising from architecture without industrial function"
+      ],
+      "status": "modern-analogue-established-ancient-use-unverified"
+    },
+    {
+      "id": "M07",
+      "name": "Iron-vein electrical network and boat-pit circuit breakers",
+      "domain": [
+        "electrical",
+        "geological",
+        "archaeological"
+      ],
+      "claim": "In the 2026 transcript Drumm describes iron veins connecting Giza structures, with boat pits interrupting the proposed network and containing dilute sulfuric or hydrochloric acid as conductive electrolytes or circuit-breaker solutions.",
+      "source_ids": [
+        "SRC-04",
+        "SRC-05",
+        "SRC-06"
+      ],
+      "anchors": [
+        "01:33:13–01:34:56"
+      ],
+      "physics_chemistry": "Electrical conduction requires a continuous conductive path, contacts, insulation or controlled switching, a source, return path and load. Electrolytes conduct ionically but are not automatically useful circuit breakers; dilute acids are corrosive and require containment. Bulk ground resistivity cannot establish conductivity of a proposed surface network.",
+      "independent_status": "Boat pits and local geology are documented. Published Giza material studies report limestone dominated by calcite with minor iron oxides in some samples; this does not establish continuous iron ore veins, metallic wiring or an electrical circuit. Boat pits have strong funerary/ritual context.",
+      "key_unknowns": [
+        "Mapped mineral identity, continuity, depth and conductivity of alleged veins",
+        "Independent survey coordinates and repeatable geochemical sampling",
+        "Electrical source, load, contacts and return path",
+        "Chemical identification and secure dating of alleged acid residues",
+        "Evidence that pits were engineered as switchgear rather than boat installations"
+      ],
+      "tests": [
+        "Map alleged veins with georeferenced geological survey and mineralogical confirmation",
+        "Measure in-situ conductivity and continuity, controlling for moisture and salts",
+        "Blindly analyse pit sediments/residues with blanks and independent labs",
+        "Reconstruct circuit topology and calculate current, voltage, heating and corrosion",
+        "Test chronological relationship between all proposed components"
+      ],
+      "falsifiers": [
+        "Features resolve into discontinuous natural iron staining/oxide rather than conductive veins",
+        "No circuit topology or plausible power source",
+        "No acid residues or evidence of engineered contacts in well-preserved contexts",
+        "Boat-pit construction and deposits align with funerary use"
+      ],
+      "alternatives": [
+        "Natural iron-oxide staining, joints and weathering; funerary boat pits and ritual deposits"
+      ],
+      "status": "proposed_unverified"
+    },
+    {
+      "id": "M08",
+      "name": "Lightning capture / atmospheric electrical trigger",
+      "domain": [
+        "atmospheric",
+        "electrical",
+        "geological"
+      ],
+      "claim": "Drumm proposes that lightning and atmospheric electricity supplied energy or triggered the wider pyramid system, with conductive geological pathways and associated structures directing electrical effects.",
+      "source_ids": [
+        "SRC-03",
+        "SRC-04",
+        "SRC-06"
+      ],
+      "physics_chemistry": "Lightning carries large, transient currents but is stochastic, destructive and difficult to store or condition. Demonstrating useful work requires a capture geometry, conductive path, protection, storage or direct process coupling, plus an energy and reliability budget.",
+      "independent_status": "Lightning produces nitrogen oxides and electrical transients as established science. No archaeological evidence currently establishes deliberate lightning interception or a controlled ancient power network at Giza.",
+      "key_unknowns": [
+        "Local palaeoclimate and strike frequency",
+        "Interception geometry and materials",
+        "Current path, grounding, protection and switching",
+        "Energy storage or direct reaction coupling",
+        "Archaeological signatures of repeated high-current events"
+      ],
+      "tests": [
+        "Reconstruct local palaeoclimate and lightning climatology for relevant periods",
+        "Model electrostatic attachment and current paths using measured geology",
+        "Search for diagnostic, spatially coherent thermal/electrical alteration",
+        "Calculate usable energy and reliability versus process demand"
+      ],
+      "falsifiers": [
+        "No plausible interception or return path",
+        "Energy/reliability orders of magnitude below required process demand",
+        "No expected alteration where preservation and sampling make absence meaningful"
+      ],
+      "alternatives": [
+        "Natural lightning with no engineered role; atmospheric nitrogen deposition without deliberate capture"
+      ],
+      "status": "natural-phenomenon-established-ancient-engineering-unverified"
+    },
+    {
+      "id": "M09",
+      "name": "Piezoelectric / electrically active stone",
+      "domain": [
+        "materials",
+        "electrical"
+      ],
+      "claim": "Drumm discusses piezoelectricity and electrically active granite as part of a possible energy or signal pathway in the pyramid system.",
+      "source_ids": [
+        "SRC-03",
+        "SRC-05"
+      ],
+      "physics_chemistry": "Piezoelectricity occurs in non-centrosymmetric crystals such as quartz; bulk rock response depends on mineral orientation, grain boundaries, connectivity, stress and electrode geometry. Granite containing quartz is not automatically a useful generator. A usable device needs repeatable stress, electrical collection and a load.",
+      "independent_status": "Piezoelectricity is established physics. No demonstrated ancient device, wiring, electrode system or useful output from pyramid masonry has been established.",
+      "key_unknowns": [
+        "Specific mineral phase and orientation",
+        "Bulk rock piezoelectric coefficient and anisotropy",
+        "Mechanical stress cycles and coupling",
+        "Electrodes, insulation, rectification and load",
+        "Measured output under realistic conditions"
+      ],
+      "tests": [
+        "Characterise representative stone samples by mineralogy and piezoelectric measurements",
+        "Model stress fields and charge cancellation in polycrystalline rock",
+        "Calculate output power and compare with proposed loads",
+        "Search for electrode/contact/insulation evidence"
+      ],
+      "falsifiers": [
+        "Bulk sample response cancels or is too small for claimed function",
+        "No plausible mechanical excitation or electrical collection system"
+      ],
+      "alternatives": [
+        "Stone selected for structural, geological or aesthetic properties"
+      ],
+      "status": "physical-principle-established-ancient-application-unverified"
+    },
+    {
+      "id": "M10",
+      "name": "Heat exchanger / thermal regulation",
+      "domain": [
+        "thermal",
+        "fluid"
+      ],
+      "claim": "Drumm's later explanations include a proposed heat-exchange or thermal-management role within the Great Pyramid's internal spaces.",
+      "source_ids": [
+        "SRC-04",
+        "SRC-05"
+      ],
+      "physics_chemistry": "Heat exchange requires a temperature gradient, transfer medium, sufficient surface area, flow path and a way to reject heat. A void or chamber alone does not establish a heat exchanger.",
+      "independent_status": "The chambers and void hypotheses are subjects of archaeological and geophysical investigation. A working ancient heat-exchange system is not established by the sources reviewed.",
+      "key_unknowns": [
+        "Hot and cold streams and their source",
+        "Flow paths, surface area and thermal contact",
+        "Heat load, duty cycle and rejected heat",
+        "Deposits, scale, thermal alteration and maintenance evidence"
+      ],
+      "tests": [
+        "Calculate heat balance for the proposed process",
+        "Model heat transfer using measured geometry and material properties",
+        "Search for dated flow paths, scale and thermally altered surfaces"
+      ],
+      "falsifiers": [
+        "No sustained thermal source/sink or circulation path",
+        "Required heat transfer exceeds physical capacity of the proposed geometry"
+      ],
+      "alternatives": [
+        "Structural voids, construction features, ventilation or symbolic architecture"
+      ],
+      "status": "proposed_unverified"
+    }
+  ],
+  "next_work": [
+    "Capture and preserve complete source transcripts and original diagrams for SRC-02 to SRC-06; verify episode URLs, dates and timestamps.",
+    "Create a source-to-claim crosswalk: every statement attributed to Drumm must point to an exact transcript passage or diagram.",
+    "Build separate engineering models for water pumping, gas flow, ammonia synthesis, sulfur oxidation, acoustic enhancement and electrical distribution.",
+    "For every mechanism, calculate mass, energy, pressure, temperature, flow, corrosion, waste and operating lifetime before joining mechanisms into a network.",
+    "Audit the archaeological record independently and give competing explanations equal evidential treatment."
+  ]
+}
