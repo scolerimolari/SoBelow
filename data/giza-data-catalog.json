@@ -284,18 +284,18 @@
     },
     {
       "id": "DT-DATA-014",
-      "title": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
+      "title": "Giza hydrogeology and Osiris Shaft — independently sourced evidence register",
       "theme": "Hydrogeology, subterranean archaeology and water",
       "kind": "Integrated research register",
-      "source": "Selim Hassan (1933–34 excavation report, published 1944); Hirayama & Moriya (2017); Mark Lehner / AERA (2008)",
+      "source": "Sharafeldin et al. (2019); Mark Lehner / AERAGRAM (2008); Selim Hassan, Excavations at Gîza 5 (1944), pending original-page verification; Angela M. H. Schuster / Archaeology Magazine (2000); Hirayama and Moriya (2017)",
       "url": "data/giza-hydrogeology-osiris-register.json",
       "year": 2019,
       "spatial_reference": "Source-specific horizontal and vertical datums; no unified registration yet.",
-      "availability": "New research register with source-linked observations and explicit evidence/hypothesis separation.",
-      "status": "research-register-created-not-yet-georeferenced",
+      "availability": "Six evidence records: peer-reviewed modern geophysics, 1981 groundwater observations, early excavation publication identified but page transcription not yet verified, contemporaneous magazine report, comparative architectural hypothesis, and an explicitly unestablished ancient hydraulic-use hypothesis.",
+      "status": "independent-source-register-created-primary-page-verification-pending",
       "in_app": false,
-      "limitations": "Zahi Hawass's publications and interpretations are excluded as evidence sources by project protocol. The Osiris Shaft entry is grounded in the earlier Selim Hassan excavation account and independent comparative analysis by Hirayama and Moriya (2017). The 1981 water-level measurements are independently reported by Mark Lehner/AERA. The early account is incomplete and must be checked against original plans and records. The modern aquifer model and historical water levels do not establish ancient hydraulic use.",
-      "next_step": "Recover and digitise Hassan's original plans and text; independently audit Hirayama and Moriya's architectural analysis; register water-level measurements; recover 2019 geophysical survey geometry and compare only after control/datum verification."
+      "limitations": "The register excludes Zahi Hawass as an evidential authority. Hassan's quoted early description is currently available through a secondary transcription and must be checked against the original scan. The 1981 water-level report lacks full field logs and coordinate control. Modern groundwater data do not establish ancient hydraulic use.",
+      "next_step": "Verify Hassan's original page and plans; ingest 2019 survey tables and map; recover original 1981 water-level field notes; georeference Osiris Shaft architecture and water observations only with defensible survey control."
     }
   ]
 }
