@@ -37,6 +37,8 @@ jobs:
           key: arce-sphinx-recovered-v1-${{ runner.os }}-${{ hashFiles('data/giza-data-catalog.json') }}
           restore-keys: |
             arce-sphinx-recovered-v1-${{ runner.os }}-
+      - name: Install image tooling for source-derived browser previews
+        run: python3 -m pip install --user --break-system-packages Pillow
       - name: Recover ARCE source assets and manifests
         run: python3 scripts/recover_arce_archive.py
       - name: Audit primary-source acquisition leads
