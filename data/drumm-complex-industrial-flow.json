@@ -258,7 +258,7 @@
       "id": "E1",
       "claim": "Giza pyramid and Sphinx mortars include gypsum, anhydrite and calcite; gypsum is prominent in several samples.",
       "tier": "documented_material_analysis",
-      "source": "Reller et al. (2011), Comparative Studies of Ancient Mortars from Giza and Nevali Çori; Regourd et al. (1988); 1986 XRD study.",
+      "source": "Regourd et al. (1988), Microstructure of mortars from three Egyptian pyramids; Ghorab, Ragai & Antar (1986), Surface and bulk properties of ancient Egyptian mortars, Part I.",
       "url": "https://doi.org/10.1016/0008-8846(88)90124-X"
     },
     {
@@ -277,10 +277,10 @@
     },
     {
       "id": "E4",
-      "claim": "A 2024 study of Khufu harbour sediments interprets copper contamination as evidence of metallurgical activity associated with construction.",
-      "tier": "documented_archaeological_geochemistry",
-      "source": "Geological Society of America, 2024.",
-      "url": "https://pubs.geoscienceworld.org/gsa/geology/article/52/10/774/645706/The-construction-of-the-Giza-pyramids-chronicled"
+      "claim": "The copper-contamination study supports local metallurgical activity during pyramid construction; it does not identify a chemical plant, industrial chemical product or the proposed five-site network.",
+      "tier": "documented_evidence_scope_limit",
+      "source": "Ghoneim et al. (2024), The construction of the Giza pyramids chronicled by human copper contamination.",
+      "url": "https://doi.org/10.1130/G51965.1"
     },
     {
       "id": "E5",
@@ -288,6 +288,13 @@
       "tier": "model_hypothesis",
       "source": "Drumm material-flow model already present in SoBelow; hypotheses explicitly separated from the documented construction baseline.",
       "url": "https://github.com/scolerimolari/SoBelow"
+    },
+    {
+      "id": "E6",
+      "claim": "Comparative analysis of mortars from the Khufu pyramid, Sphinx and Khafre pyramid found gypsum, anhydrite and calcite as principal constituents.",
+      "tier": "documented_material_analysis",
+      "source": "Reller et al. (1992), Comparative studies of ancient mortars from Giza, Egypt, and Nevali Çori, Turkey; Materials Research Society Symposium Proceedings 267, pp. 1007–1012.",
+      "url": "https://doi.org/10.1557/PROC-267-1007"
     }
   ],
   "rules": [
