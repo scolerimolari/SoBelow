@@ -13,6 +13,7 @@ assets = archive.get("downloaded_assets", [])
 original = next((x for x in assets if x.get("filename") == "d-gen-047.tif"), None)
 preview = next((x for x in assets if x.get("filename") == "d-gen-047-preview.jpg"), None)
 issues = []
+warnings = []
 original_path = RECOVERED / "d-gen-047.tif"
 preview_path = RECOVERED / "d-gen-047-preview.jpg"
 
@@ -72,11 +73,11 @@ if not original or original.get("checksum_verified") is not True:
 if not original_path.is_file():
     issues.append("Original d-gen-047 TIFF is missing from the recovered archive directory.")
 if not preview or preview.get("status") != "downloaded" or not preview_path.is_file():
-    issues.append("Browser preview of d-gen-047 was not recovered successfully.")
+    warnings.append("Browser preview of d-gen-047 was not recovered successfully; original TIFF remains the authoritative asset.")
 if preview_path.is_file():
     with preview_path.open("rb") as f:
         if not f.read(3) == bytes.fromhex("ffd8ff"):
-            issues.append("d-gen-047 preview does not have a valid JPEG signature.")
+            warnings.append("d-gen-047 preview does not have a valid JPEG signature.")
 
 metadata = None
 if original_path.is_file():
@@ -91,7 +92,7 @@ report = {
     "dataset_id": "SOBELOW-DT-GIZA-23-GEOLOGICAL-MAP-AUDIT",
     "version": "1.0.0",
     "generated_utc": datetime.now(timezone.utc).isoformat(),
-    "status": "source-and-preview-verified" if not issues else "review-required",
+    "status": "source-verified-preview-incomplete" if not issues and warnings else ("source-and-preview-verified" if not issues else "review-required"),
     "drawing_id": "d-gen-047",
     "title": "SPHINX: GEOLOGIC MAP OF ROCK UNITS",
     "source": "Mark Lehner, ARCE Sphinx Project 1979–1983 Archive, Open Context; CC BY 4.0.",
@@ -123,7 +124,8 @@ report = {
         "Record the original projection or local grid, if stated, and test control-point residuals.",
         "Digitise geological units only after map registration and preserve the original scan."
     ],
-    "issues": issues
+    "issues": issues,
+    "warnings": warnings
 }
 (DATA / "arce-sphinx-geology-audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print("DT-GIZA-23 geological map audit: " + report["status"])
