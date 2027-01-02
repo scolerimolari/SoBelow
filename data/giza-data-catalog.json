@@ -276,11 +276,11 @@
       "url": "https://www.youtube.com/@thelandofchem",
       "year": 2027,
       "spatial_reference": "Not a spatial dataset; individual site claims require source-specific archaeological coordinates and survey control.",
-      "availability": "First-pass channel catalogue trawl and transcript/source review completed; structured register created at data/land-of-chem-evidence-register.json.",
-      "status": "first-pass-evidence-register-in-app-data",
+      "availability": "Eight claim clusters catalogued; transcript-level audits completed for Danny Jones #360 (2026-01-02) and The Land of Chem Episode 128 (2024-06-06); independent technical cross-checks added.",
+      "status": "first-pass-register-plus-two-transcript-audits",
       "in_app": true,
-      "limitations": "Eight claim clusters are catalogued. This is not a full transcript-level review of every channel upload. Modern demonstrations and established physical phenomena do not establish ancient use. Chemical residue, electrical harnessing, acoustic processing, hydraulic function and cross-cultural technological continuity remain independently unverified.",
-      "next_step": "Complete transcript-level review of Episodes 197, 198 and 200 and Site Visits 133–135; extract timestamps, exact apparatus, measurements and cited papers; seek independent replication and archaeological controls before changing hypothesis confidence."
+      "limitations": "Not a complete review of the entire channel or all recent Episodes 197–200. Transcript mirrors may contain transcription errors; visual apparatus, demonstrations and measurements require direct video inspection. No ancient chemical plant, electrical network, ultrasound reactor or cross-cultural technological network is established.",
+      "next_step": "Obtain and audit original full videos/transcripts for Episodes 197, 198 and 200 and Site Visits 133–135; capture exact apparatus, measurements, controls, cited research and timecodes; seek independent replication and archaeological controls."
     }
   ]
 }
