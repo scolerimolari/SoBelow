@@ -1,0 +1,105 @@
+{
+  "dataset_id": "SOBELOW-GIZA-CONTROL-INGESTION-PLAN-2027-01-02",
+  "version": "1.0.0",
+  "status": "source-confirmed-download-and-coordinate-audit-pending",
+  "coordinate_policy": "Do not transform the GPMP grid into EPSG:32636 or WGS84 until the original files have been ingested, coordinate pairs have been checked, and a redundant transformation has passed independent checkpoint testing.",
+  "sources": [
+    {
+      "id": "SRC-GPMP-01",
+      "title": "AERA · Giza, Meter by Meter",
+      "url": "https://aeraweb.org/giza-meter-by-meter/",
+      "type": "primary project methodology",
+      "facts": [
+        "GPMP began in 1984.",
+        "An 11-station primary control traverse was established as a closed ovaloid polygon.",
+        "Grid origin values N100000 m and E500000 m were assigned to the calculated horizontal centre of Khufu's pyramid."
+      ],
+      "limitations": [
+        "Published narrative does not itself supply a downloadable control-coordinate table."
+      ]
+    },
+    {
+      "id": "SRC-GPMP-02",
+      "title": "Glen Dash Foundation · Surveys at Giza",
+      "url": "https://www.dashfoundation.org/Surveys-at-Giza.htm",
+      "type": "survey download index",
+      "facts": [
+        "GPMP-Control-Monuments.kmz is identified as plotting GPMP control monuments.",
+        "The survey KMZ placemarks may show latitude, longitude, elevation and GPMP grid location.",
+        "GDFS 2015, 2016, 2018, 2012, Petrie stations and pyramid corner/centre files are listed."
+      ],
+      "limitations": [
+        "The downloadable files have not yet been acquired or parsed by SoBelow."
+      ]
+    },
+    {
+      "id": "SRC-GPMP-03",
+      "title": "Dash & Paulson · The 2015 Survey of the Base of the Great Pyramid",
+      "url": "https://journals.sagepub.com/doi/10.1177/030751331610200114",
+      "type": "peer-reviewed survey paper",
+      "facts": [
+        "Four control monuments around Khufu were remapped.",
+        "84 points around the pyramid perimeter were measured.",
+        "The paper reports derived original footprint dimensions, orientation and error bounds."
+      ],
+      "limitations": [
+        "A paper abstract is not a substitute for raw observations and full coordinate tables."
+      ]
+    }
+  ],
+  "required_files": [
+    {
+      "name": "GPMP-Control-Monuments.kmz",
+      "priority": 1,
+      "role": "candidate primary control monument dataset"
+    },
+    {
+      "name": "GDFS-2015-Master-25iii17-edited-child.xlsx",
+      "priority": 2,
+      "role": "control monument remapping and 84 perimeter observations"
+    },
+    {
+      "name": "Giza-Corner-Points-2v17.kmz",
+      "priority": 3,
+      "role": "derived/estimated pyramid corners and centres; not primary control"
+    },
+    {
+      "name": "GDFS-2016-23ix18.xlsx",
+      "priority": 4,
+      "role": "survey observations and feature locations"
+    },
+    {
+      "name": "GDFS-2018-12xii18.xlsx",
+      "priority": 5,
+      "role": "Sphinx survey observations"
+    },
+    {
+      "name": "GDFS-2012-for-GE-21vii18.kmz",
+      "priority": 6,
+      "role": "earlier plateau survey points"
+    },
+    {
+      "name": "Petries-Stations.kmz",
+      "priority": 7,
+      "role": "historic survey stations; separate provenance class"
+    }
+  ],
+  "transformation_protocol": [
+    "Preserve original files and SHA-256 checksums.",
+    "Extract every KML Placemark name, description, geometry, altitude mode and coordinate tuple.",
+    "Parse any GPMP grid coordinates from placemark descriptions without assuming axis order or units.",
+    "Identify at least four well-distributed common control points; retain extra points as independent checkpoints.",
+    "Fit a documented 2D similarity transformation first; test affine only if justified by residual structure and survey methodology.",
+    "Report residuals, RMSE, maximum residual, leave-one-out results and independent checkpoint errors.",
+    "Do not force a fit using estimated pyramid corners or derived points.",
+    "Publish transformed geometry only after predeclared tolerances are met; otherwise preserve source coordinate systems as separate map layers."
+  ],
+  "current_project_status": {
+    "files_downloaded": 0,
+    "placemarks_parsed": 0,
+    "shared_control_points_verified": 0,
+    "transformation_solved": false,
+    "independent_checkpoints": 0,
+    "spatial_registration_released": false
+  }
+}
