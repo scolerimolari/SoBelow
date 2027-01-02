@@ -1,0 +1,54 @@
+name: Validate unified SoBelow restructure
+
+on:
+  push:
+    branches: [restructure/unified-deep-time]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: restructure-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Restore verified ARCE drawing cache
+        uses: actions/cache@v4
+        with:
+          path: data/arce-sphinx-recovered
+          key: arce-sphinx-recovered-v1-${{ runner.os }}-${{ hashFiles('data/giza-data-catalog.json') }}
+          restore-keys: |
+            arce-sphinx-recovered-v1-${{ runner.os }}-
+      - name: Recover ARCE source assets and manifests
+        run: python3 scripts/recover_arce_archive.py
+      - name: Audit primary-source acquisition leads
+        run: python3 scripts/audit_sphinx_primary_source.py
+      - name: Audit geology and atmosphere models
+        run: |
+          python3 scripts/audit_drumm_geology.py
+          python3 scripts/audit_drumm_atmospheric.py
+      - name: Audit industrial process and engineering models
+        run: |
+          python3 scripts/audit_drumm_complex_flow.py
+          python3 scripts/audit_drumm_mass_energy.py
+          python3 scripts/audit_drumm_complex_simulator.py
+          python3 scripts/audit_drumm_transport_energy.py
+          python3 scripts/audit_drumm_integrated_stress_test.py
+          python3 scripts/audit_drumm_saqqara_hydrocarbon.py
+          python3 scripts/audit_drumm_regional_logistics.py
+      - name: Audit Sphinx archive, drawings and spatial constraints
+        run: |
+          python3 scripts/audit_sphinx_temple_drawings.py
+          python3 scripts/audit_sphinx_geology.py
+          python3 scripts/audit_sphinx_core_blocks.py
+          python3 scripts/audit_sphinx_relationships.py
+          python3 scripts/audit_sphinx_registration.py
+          python3 scripts/audit_sphinx_hydro.py
+      - name: Validate every page, local link, ID and inline script
+        run: python3 scripts/validate_site.py
