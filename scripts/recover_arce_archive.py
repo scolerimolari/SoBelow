@@ -14,7 +14,7 @@ CATALOG_PATH = DATA / "giza-data-catalog.json"
 OUTPUT_PATH = DATA / "arce-sphinx-archive-audit.json"
 INVENTORY_PATH = DATA / "arce-sphinx-file-inventory.json"
 RESEARCH_PATH = DATA / "arce-sphinx-research-index.json"
-TIMEOUT = 45
+TIMEOUT = 20
 ZENODO_UA = "SoBelow-Research-Audit/1.0 (public research metadata retrieval)"
 OC_UA = "oc-api-client"
 
@@ -24,7 +24,7 @@ def request_json(url, agent=ZENODO_UA):
         raw = response.read()
     return json.loads(raw.decode("utf-8-sig")), raw
 
-def request_json_retry(url, agent=ZENODO_UA, attempts=4):
+def request_json_retry(url, agent=ZENODO_UA, attempts=2):
     """Retry transient archive API failures; preserve hard 4xx errors for diagnosis."""
     last_error = None
     for attempt in range(attempts):
@@ -194,7 +194,7 @@ def fetch_oc(item):
         return item["filename"], {"status": "no-open-context-uri"}
     url = uri.replace("http://opencontext.org/", "https://opencontext.org/").rstrip("/") + ".json"
     last_error = None
-    for attempt in range(4):
+    for attempt in range(2):
         try:
             data, raw = request_json(url, OC_UA)
             strings = []
@@ -209,7 +209,7 @@ def fetch_oc(item):
             return item["filename"], None
         except urllib.error.HTTPError as exc:
             last_error = type(exc).__name__ + ": " + str(exc)[:300]
-            if exc.code in (408, 425, 429, 500, 502, 503, 504, 521) and attempt < 3 and (exc.code != 521 or item.get("kind") == "drawing"):
+            if exc.code in (408, 425, 429, 500, 502, 503, 504, 521) and attempt < 1 and (exc.code != 521 or item.get("kind") == "drawing"):
                 retry = exc.headers.get("Retry-After")
                 try:
                     delay = max(float(retry), 2 ** (attempt + 1) * 2) if retry else 2 ** (attempt + 1) * 2
@@ -220,8 +220,8 @@ def fetch_oc(item):
             break
         except Exception as exc:
             last_error = type(exc).__name__ + ": " + str(exc)[:300]
-            if attempt < 2:
-                time.sleep(2 ** attempt)
+            if attempt < 1:
+                time.sleep(2)
                 continue
             break
     item["open_context_api_url"] = url
@@ -327,7 +327,7 @@ def main():
     targets = list(targets_by_uri.values())
     metadata_ok = 0
     metadata_failures = []
-    with ThreadPoolExecutor(max_workers=1) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         futures = [pool.submit(fetch_oc, x) for x in targets]
         for future in as_completed(futures):
             filename, error = future.result()
