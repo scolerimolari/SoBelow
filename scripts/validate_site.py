@@ -364,8 +364,10 @@ try:
         errors.append("DT-GIZA-23 geological map: original source and browser preview must pass recovery checks")
     if original.get("checksum_verified") is not True:
         errors.append("DT-GIZA-23 geological map: original TIFF checksum must match the archive manifest")
-    if preview.get("status") != "downloaded":
-        errors.append("DT-GIZA-23 geological map: browser preview is missing")
+    if preview.get("status") not in {"downloaded", "generated-from-verified-original"}:
+        errors.append("DT-GIZA-23 geological map: browser preview is missing or lacks verified source provenance")
+    if preview.get("status") == "generated-from-verified-original" and preview.get("source_filename") != "d-gen-047.tif":
+        errors.append("DT-GIZA-23 geological map: generated preview is not linked to the verified original TIFF")
     if not dimensions.get("width_px") or not dimensions.get("height_px"):
         errors.append("DT-GIZA-23 geological map: TIFF dimensions could not be verified")
     if geology.get("georeferencing_performed") is not False or geology.get("digitisation_performed") is not False:
