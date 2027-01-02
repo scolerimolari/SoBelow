@@ -1,0 +1,255 @@
+{
+  "register_id": "DT-LOC-001",
+  "title": "The Land of Chem — Geoffrey Drumm research leads",
+  "version": "1.0.0",
+  "updated_utc": "2027-01-02",
+  "review_status": "channel-catalogue-trawl-and-secondary-transcript-review; full-video-transcript-review-pending",
+  "purpose": "Capture Drumm's claims as research leads for DEEP TIME. Separate the existence of physical phenomena from evidence that ancient structures deliberately harnessed them.",
+  "source_channel": {
+    "name": "The Land of Chem",
+    "creator": "Geoffrey Drumm",
+    "url": "https://www.youtube.com/@thelandofchem",
+    "channel_description": "The channel explicitly proposes that Egyptian pyramids were designed to produce chemicals on an industrial scale.",
+    "catalogue_checked": "2027-01-02"
+  },
+  "evidence_rules": [
+    "A modern demonstration establishes only the demonstrated modern effect under its measured conditions.",
+    "A physical mechanism being possible does not establish ancient use.",
+    "Keep observations, interpretations and speculation in separate fields.",
+    "Require ancient-context samples, controls, provenance and independent replication for chemical-residue claims.",
+    "Do not infer a georeferenced ancient network from visual alignments or schematic diagrams."
+  ],
+  "claims": [
+    {
+      "id": "LOC-001",
+      "theme": "Chemical production in pyramids",
+      "claim": "Pyramids functioned as industrial chemical-production installations rather than primarily as tombs.",
+      "channel_material": [
+        "Episode 197: Fully Functional Red Pyramid Model & Sulfuric Acid on Limestone Experiments",
+        "Episode 200: The Crystal Pyramid UV Plasma Methanol Synthesis",
+        "Danny Jones interview, 2024"
+      ],
+      "source_urls": [
+        "https://www.youtube.com/@thelandofchem",
+        "https://www.youtube.com/watch?v=3grwZ9smp0c"
+      ],
+      "observations_reported": "The channel catalogue confirms model experiments involving a Red Pyramid replica, sulfuric acid and limestone, and a separate UV/plasma methanol synthesis episode. The 2024 interview outlines proposed acid, ammonia and methane production.",
+      "mechanism_to_test": "Mass balance, reactant supply, energy demand, reaction kinetics, product separation, corrosion and waste handling.",
+      "independent_evidence": "Ancient Egyptian mortars and pyramid stones have published mineralogical and chemical analyses, but these do not establish industrial chemical production. Giza mortar studies identify gypsum, calcite and silica; Giza pyramid stone studies describe predominantly calcitic limestone.",
+      "counter_explanations": "Construction materials, mortar composition, quarry variation, weathering, salts, biological deposits, visitor contamination and later use.",
+      "tests": [
+        "Publish complete experimental protocols and independent replication.",
+        "Identify securely provenanced ancient residues and compare with local geological, biological and conservation controls.",
+        "Demonstrate a coherent ancient feedstock, energy, product and waste pathway."
+      ],
+      "status": "hypothesis-unverified",
+      "priority": "very-high",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0008884686900049",
+        "https://www.nature.com/articles/s40494-020-0356-9",
+        "https://www.nature.com/articles/s40494-022-00699-1"
+      ]
+    },
+    {
+      "id": "LOC-002",
+      "theme": "Acoustic and cavitation chemistry",
+      "claim": "Granite structures and the Central Pyramid may have been used in an ultrasound/acoustic cavitation chemical process.",
+      "channel_material": [
+        "Episode 198: Red Granite Ultrasound Acoustic Cavitation Chemistry & Function of the Central Pyramid"
+      ],
+      "source_urls": [
+        "https://www.youtube.com/watch?v=YA7ymn0KLMg"
+      ],
+      "observations_reported": "The channel catalogue confirms a dedicated episode on red granite, ultrasound, acoustic cavitation and the Central Pyramid. The detailed apparatus and measurements have not yet been independently extracted from the full video.",
+      "mechanism_to_test": "Acoustic resonance, mechanical coupling, cavitation threshold, acoustic pressure, frequency response, heat generation and measurable chemical yields.",
+      "independent_evidence": "Acoustic cavitation is a real physical and chemical phenomenon in modern systems. This does not show that granite chambers generated the required acoustic fields or that ancient operators used them.",
+      "counter_explanations": "Natural room acoustics, incidental resonance, modern transducer effects and ordinary fluid/chemical processes.",
+      "tests": [
+        "Obtain the episode's exact apparatus, frequency, power and yield measurements.",
+        "Replicate with calibrated hydrophones and matched non-resonant controls.",
+        "Measure whether a stone chamber can produce the claimed field without hidden modern energy inputs."
+      ],
+      "status": "mechanism-real-ancient-application-unverified",
+      "priority": "very-high",
+      "sources": [
+        "https://www.youtube.com/watch?v=YA7ymn0KLMg"
+      ]
+    },
+    {
+      "id": "LOC-003",
+      "theme": "Natural electricity and telluric currents",
+      "claim": "Lightning and natural currents in the ground supplied energy to ancient chemical installations and were linked to conductive geology.",
+      "channel_material": [
+        "DemystifySci #398: Ancient Power Grid at Giza?",
+        "Danny Jones interview, 2024",
+        "Episode 190 announcement on lightning and Schumann resonance"
+      ],
+      "source_urls": [
+        "https://demystifysci.substack.com/p/are-the-giza-pyramids-remains-of",
+        "https://www.youtube.com/watch?v=3grwZ9smp0c"
+      ],
+      "observations_reported": "Drumm links mineral deposits, groundwater, subsurface conductivity, telluric currents and lightning strike locations, proposing that natural electrical phenomena could be harnessed.",
+      "mechanism_to_test": "Ground potential gradients, lightning-induced transient currents, electrode/grounding geometry, conductivity contrasts, charge transfer and available energy over time.",
+      "independent_evidence": "Telluric currents are established geophysical phenomena; lightning and space-weather processes can generate natural earth currents. The magnitude, duration and usable energy at Giza in antiquity are not established by that general fact.",
+      "counter_explanations": "Natural geophysical currents may be too weak, intermittent or poorly coupled for industrial chemical production; conductive geology does not itself demonstrate engineered collection.",
+      "tests": [
+        "Model local subsurface conductivity using measured geology and geophysics.",
+        "Quantify realistic lightning/current energy budgets and duty cycles.",
+        "Identify physical conductors, contacts, insulation, grounding and wear traces in archaeological context."
+      ],
+      "status": "natural-phenomena-established-ancient-harnessing-unverified",
+      "priority": "very-high",
+      "sources": [
+        "https://www.annalsofgeophysics.eu/index.php/annals/article/download/6184/6305",
+        "https://demystifysci.substack.com/p/are-the-giza-pyramids-remains-of"
+      ]
+    },
+    {
+      "id": "LOC-004",
+      "theme": "High-voltage reactor infrastructure",
+      "claim": "The Crystal Pyramid contained or represents high-voltage chemical-reactor infrastructure.",
+      "channel_material": [
+        "Site Visit 134: The Crystal Pyramid High-Voltage Chemical Reactor Infrastructure"
+      ],
+      "source_urls": [
+        "https://www.youtube.com/watch?v=mxkPBqbNVks"
+      ],
+      "observations_reported": "The channel catalogue confirms a site visit explicitly focused on proposed high-voltage reactor infrastructure. Detailed feature-by-feature evidence has not yet been transcribed.",
+      "mechanism_to_test": "Electrical breakdown, dielectric strength, conductive pathways, electrode spacing, insulation, discharge signatures and energy transfer.",
+      "independent_evidence": "High-voltage phenomena are well understood in modern engineering. No independent evidence has yet been identified here that validates the proposed ancient installation.",
+      "counter_explanations": "Architectural geometry, mineral inclusions, modern damage, natural weathering and non-electrical construction features.",
+      "tests": [
+        "Map each claimed component to a measurable engineering function.",
+        "Check whether the materials and geometry meet the necessary electrical specifications.",
+        "Seek archaeological traces of electrodes, conductors, insulation and maintenance."
+      ],
+      "status": "claim-catalogued-not-verified",
+      "priority": "high",
+      "sources": [
+        "https://www.youtube.com/watch?v=mxkPBqbNVks"
+      ]
+    },
+    {
+      "id": "LOC-005",
+      "theme": "Hydraulic and fluid collection systems",
+      "claim": "Ancient conduits and collection bowls at Abusir and elsewhere transported valuable chemical solutions rather than ordinary water.",
+      "channel_material": [
+        "Earth Ancients interview, 2025",
+        "Danny Jones interview, 2024",
+        "Site Visit 135: Ancient Hydraulic, Chemical & Gold Technology of Japan"
+      ],
+      "source_urls": [
+        "https://www.spreaker.com/episode/geoffrey-drumm-the-land-of-chem--67386609",
+        "https://www.youtube.com/watch?v=3grwZ9smp0c",
+        "https://www.youtube.com/@thelandofchem"
+      ],
+      "observations_reported": "In the 2025 interview transcript, Drumm describes a red quartzite collection bowl and conduit at the Niuserre complex at Abusir and interprets them as fluid collection infrastructure.",
+      "mechanism_to_test": "Hydraulic gradients, channel continuity, flow capacity, residues, corrosion, mineral scaling, catchment and discharge geometry.",
+      "independent_evidence": "The described conduit/bowl observation is a potentially testable archaeological feature; the identity and purpose of any fluid are not established by the interview description alone.",
+      "counter_explanations": "Drainage, ritual libation, water management, construction logistics or other non-industrial fluid handling.",
+      "tests": [
+        "Obtain excavation plans, photographs, conservation records and exact feature locations.",
+        "Analyse residues with blanks and local geological controls.",
+        "Reconstruct hydraulic flow using measured slopes, sections and connected features."
+      ],
+      "status": "physical-feature-lead-purpose-unverified",
+      "priority": "high",
+      "sources": [
+        "https://www.spreaker.com/episode/geoffrey-drumm-the-land-of-chem--67386609"
+      ]
+    },
+    {
+      "id": "LOC-006",
+      "theme": "Chemical residues and chamber staining",
+      "claim": "Odours, staining and surface deposits inside pyramids are residues of ancient chemical production.",
+      "channel_material": [
+        "Earth Ancients interview, 2025",
+        "Episode 197"
+      ],
+      "source_urls": [
+        "https://www.spreaker.com/episode/geoffrey-drumm-the-land-of-chem--67386609"
+      ],
+      "observations_reported": "Drumm recounts an ammonia-like smell and visible staining in the Red Pyramid chambers as part of the origin of his hypothesis.",
+      "mechanism_to_test": "Identify chemical species, depth profiles, mineral phases, deposition sequence and contamination history.",
+      "independent_evidence": "Published studies document complex mineralogy and weathering in Egyptian pyramid materials. Alternative explanations for dark deposits include biological material, soot, salts, visitor contamination and environmental alteration; these require direct sampling to distinguish.",
+      "counter_explanations": "Bat or other animal guano, soot, human breath/sweat, salts, microbial activity, groundwater and conservation treatments.",
+      "tests": [
+        "Use non-destructive mapping before sampling.",
+        "Sample multiple locations plus control surfaces and local reference materials.",
+        "Apply independent FTIR, Raman, XRD, SEM-EDS and ion chromatography where appropriate.",
+        "Establish stratigraphy and sample provenance."
+      ],
+      "status": "reported-observation-chemical-origin-unverified",
+      "priority": "very-high",
+      "sources": [
+        "https://www.nature.com/articles/s40494-022-00699-1",
+        "https://www.nature.com/articles/s40494-020-0356-9",
+        "https://www.jasoncolavito.com/blog/the-temple-of-akhmim-and-ancient-egyptian-pyramids-as-chemical-plants"
+      ]
+    },
+    {
+      "id": "LOC-007",
+      "theme": "Cross-cultural technological network",
+      "claim": "Stone circles, passage tombs and monuments across regions represent stages in a shared ancient physics/chemistry technology tradition.",
+      "channel_material": [
+        "Earth Ancients interview, 2025",
+        "Danny Jones interview, 2024",
+        "Site Visit 135 Japan",
+        "Episode 201 Angkor Wat"
+      ],
+      "source_urls": [
+        "https://www.spreaker.com/episode/geoffrey-drumm-the-land-of-chem--67386609",
+        "https://www.youtube.com/watch?v=3grwZ9smp0c",
+        "https://www.youtube.com/@thelandofchem"
+      ],
+      "observations_reported": "Drumm describes a proposed development from stone circles and passage tombs to pyramid-scale chemical technology and discusses sites beyond Egypt.",
+      "mechanism_to_test": "Shared construction sequences, transferable engineering features, dated contact routes, common material signatures and independently reproducible functional performance.",
+      "independent_evidence": "Architectural similarities and broad cultural parallels can generate comparative questions but do not independently establish a common technological network or chronology.",
+      "counter_explanations": "Independent invention, shared environmental constraints, ritual convergence, later cultural transmission and selective comparison.",
+      "tests": [
+        "Compare securely dated sites using a pre-registered feature taxonomy.",
+        "Require distinctive technical correspondences, not generic alignments or stone construction.",
+        "Test proposed material/chemical signatures across sites and controls."
+      ],
+      "status": "broad-hypothesis-highly-speculative",
+      "priority": "medium",
+      "sources": [
+        "https://www.spreaker.com/episode/geoffrey-drumm-the-land-of-chem--67386609"
+      ]
+    },
+    {
+      "id": "LOC-008",
+      "theme": "UV/plasma methanol synthesis",
+      "claim": "A crystal-pyramid configuration can support UV/plasma-driven methanol synthesis, potentially offering an analogue for the proposed ancient process.",
+      "channel_material": [
+        "Episode 200: The Crystal Pyramid UV Plasma Methanol Synthesis"
+      ],
+      "source_urls": [
+        "https://www.youtube.com/@thelandofchem"
+      ],
+      "observations_reported": "The channel catalogue confirms a dedicated research-special episode on UV/plasma methanol synthesis. The reaction conditions, feedstock, analytical confirmation and energy inputs have not yet been independently extracted.",
+      "mechanism_to_test": "Carbon source, hydrogen source, plasma chemistry, UV spectrum, catalyst composition, pressure, temperature, conversion, selectivity and product identification.",
+      "independent_evidence": "Plasma-assisted chemical synthesis is a legitimate modern research area; no conclusion about the specific demonstration or ancient use is possible without its protocol and analytical data.",
+      "counter_explanations": "Trace contamination, misidentified products, unreported feedstocks, modern catalysts or externally supplied energy.",
+      "tests": [
+        "Obtain complete experimental protocol and raw chromatograms/spectra.",
+        "Require blind product identification by an independent laboratory.",
+        "Publish blanks, replicates, energy balance and full material balance."
+      ],
+      "status": "experiment-catalogued-results-not-independently-verified",
+      "priority": "very-high",
+      "sources": [
+        "https://www.youtube.com/@thelandofchem"
+      ]
+    }
+  ],
+  "research_sequence": [
+    "Review Episode 197 and capture full experimental protocol, model geometry, chemical concentrations and controls.",
+    "Review Episode 198 and quantify acoustic/cavitation claims.",
+    "Review Episode 200 and require independent chemical product verification.",
+    "Review Site Visit 133 and 134 against archaeological plans and measured geometry.",
+    "Review Site Visit 135 and Episode 201 as cross-cultural comparative cases.",
+    "Then update DEEP TIME hypothesis map only where evidence changes confidence."
+  ],
+  "limitations": "This is a first-pass catalogue and evidence triage based on the channel catalogue, available interview transcripts and independent literature. It is not a full viewing/transcription of every video. Do not describe any claim as verified solely because it appears in this register."
+}
