@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 import struct
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -72,8 +73,29 @@ if not original or original.get("checksum_verified") is not True:
     issues.append("Original d-gen-047 TIFF checksum was not verified against the archive manifest.")
 if not original_path.is_file():
     issues.append("Original d-gen-047 TIFF is missing from the recovered archive directory.")
-if not preview or preview.get("status") != "downloaded" or not preview_path.is_file():
-    warnings.append("Browser preview of d-gen-047 was not recovered successfully; original TIFF remains the authoritative asset.")
+if not preview_path.is_file() and original_path.is_file():
+    # Create a lightweight browser preview from the checksum-verified source TIFF.
+    # This is a derived display asset, not a replacement source or a georeferenced map.
+    try:
+        with Image.open(original_path) as source_image:
+            source_image.seek(0)
+            image = source_image.convert("RGB")
+            image.thumbnail((1800, 2400), Image.Resampling.LANCZOS)
+            image.save(preview_path, format="JPEG", quality=88, optimize=True)
+        preview = {
+            "filename": "d-gen-047-preview.jpg",
+            "status": "generated-from-verified-original",
+            "asset_type": "preview",
+            "source_method": "local-thumbnail-from-checksum-verified-TIFF",
+            "source_filename": "d-gen-047.tif",
+            "width_px": image.width,
+            "height_px": image.height,
+            "note": "Derived browser preview; original TIFF remains authoritative."
+        }
+    except Exception as exc:
+        warnings.append("Could not generate browser preview from the verified TIFF: " + str(exc)[:250])
+if not preview_path.is_file():
+    warnings.append("Browser preview of d-gen-047 is unavailable; original TIFF remains the authoritative asset.")
 if preview_path.is_file():
     with preview_path.open("rb") as f:
         if not f.read(3) == bytes.fromhex("ffd8ff"):
@@ -92,13 +114,14 @@ report = {
     "dataset_id": "SOBELOW-DT-GIZA-23-GEOLOGICAL-MAP-AUDIT",
     "version": "1.0.0",
     "generated_utc": datetime.now(timezone.utc).isoformat(),
-    "status": "source-verified-preview-incomplete" if not issues and warnings else ("source-and-preview-verified" if not issues else "review-required"),
+    "status": "source-and-preview-verified" if not issues and preview_path.is_file() else ("source-verified-preview-incomplete" if not issues else "review-required"),
     "drawing_id": "d-gen-047",
     "title": "SPHINX: GEOLOGIC MAP OF ROCK UNITS",
     "source": "Mark Lehner, ARCE Sphinx Project 1979–1983 Archive, Open Context; CC BY 4.0.",
     "source_url": "https://opencontext.org/media/48fb6172-647a-40f6-a576-e50d006a4f52",
     "original_asset": original,
     "preview_asset": preview,
+    "preview_provenance": "Generated locally from the checksum-verified original TIFF when the hosted JPEG derivative was unavailable; preview is for browser display only.",
     "tiff_metadata": metadata,
     "map_scale": "not yet verified from original drawing",
     "map_crs": "unknown",
