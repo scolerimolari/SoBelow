@@ -23,11 +23,12 @@ targets = [
     {"id": "d-kvt-007-preview", "temple": "Khafre Valley Temple", "role": "mobile preview of d-kvt-007", "filename": "d-kvt-007-preview.jpg", "kind": "preview"}
 ]
 issues = []
+warnings = []
 records = []
 for target in targets:
     asset = assets.get(target["filename"])
     if not asset or asset.get("status") != "downloaded":
-        issues.append(target["id"] + ": selected archive asset not downloaded.")
+        (issues if target["kind"] == "original" else warnings).append(target["id"] + ": selected archive asset not downloaded.")
     elif target["kind"] == "original" and asset.get("checksum_verified") is not True:
         issues.append(target["id"] + ": original TIFF checksum not verified against archive manifest.")
     records.append({
@@ -45,7 +46,7 @@ report = {
     "dataset_id": "SOBELOW-DT-GIZA-28-TEMPLE-DRAWING-RECOVERY",
     "version": "1.0.0",
     "generated_utc": datetime.now(timezone.utc).isoformat(),
-    "status": "selected-temple-drawings-verified" if not issues else "review-required",
+    "status": "originals-verified-previews-incomplete" if not issues and warnings else ("selected-temple-drawings-verified" if not issues else "review-required"),
     "selected_asset_count": len(records),
     "original_tiff_count": sum(1 for x in records if x["kind"] == "original" and x["checksum_verified"] is True),
     "browser_preview_count": sum(1 for x in records if x["kind"] == "preview" and x["status"] == "downloaded"),
@@ -56,7 +57,8 @@ report = {
         "The Khafre Valley Temple plans are useful for comparing masonry layout and numbered units, but block-to-geology provenance must not be inferred from the drawing alone.",
         "No drawing has been georeferenced or used to transform the local ARCE grid."
     ],
-    "issues": issues
+    "issues": issues,
+    "warnings": warnings
 }
 (DATA / "sphinx-temple-drawing-recovery-audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print("DT-GIZA-28 temple drawing recovery: " + report["status"] + "; " + str(report["original_tiff_count"]) + " checksum-verified originals; " + str(report["browser_preview_count"]) + " previews.")
