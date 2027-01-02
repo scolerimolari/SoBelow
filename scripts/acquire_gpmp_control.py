@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 
-INDEX_URL = "https://dashfoundation.com/archaeology/survey.html"
+INDEX_URL = "https://www.dashfoundation.com/archaeology/survey.html"
 OUT = Path("build/gpmp-control")
 USER_AGENT = "SoBelow-research-data-acquisition/1.2 (+https://github.com/scolerimolari/SoBelow)"
 
