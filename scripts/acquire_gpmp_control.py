@@ -13,10 +13,11 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
+from datetime import datetime, timezone
 
-INDEX_URL = "https://www.dashfoundation.org/Surveys-at-Giza.htm"
+INDEX_URL = "https://dashfoundation.com/archaeology/survey.html"
 OUT = Path("build/gpmp-control")
-USER_AGENT = "SoBelow-research-data-acquisition/1.1 (+https://github.com/scolerimolari/SoBelow)"
+USER_AGENT = "SoBelow-research-data-acquisition/1.2 (+https://github.com/scolerimolari/SoBelow)"
 
 class SurveyIndexParser(HTMLParser):
     def __init__(self):
@@ -30,7 +31,7 @@ class SurveyIndexParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag in ("h1", "h2", "h3", "h4"):
+        if tag in ("h1", "h2", "h3", "h4", "h5"):
             self.heading_tag = tag
             self.capture_heading = True
             self.heading = ""
@@ -46,12 +47,15 @@ class SurveyIndexParser(HTMLParser):
 
     def handle_endtag(self, tag):
         if self.heading_tag == tag:
-            self.heading = re.sub(r"\\s+", " ", self.heading).strip()
+            self.heading = re.sub(r"\s+", " ", self.heading).strip()
             self.heading_tag = None
             self.capture_heading = False
         if tag == "a" and self.anchor_href is not None:
-            self.links.append({"heading": self.heading, "href": self.anchor_href,
-                               "text": re.sub(r"\\s+", " ", " ".join(self.anchor_text)).strip()})
+            self.links.append({
+                "heading": self.heading,
+                "href": self.anchor_href,
+                "text": re.sub(r"\s+", " ", " ".join(self.anchor_text)).strip()
+            })
             self.anchor_href = None
             self.anchor_text = []
 
@@ -81,14 +85,17 @@ def main():
     page = page_bytes.decode("utf-8", errors="replace")
     parser = SurveyIndexParser()
     parser.feed(page)
-    candidates = [x for x in parser.links
-                  if "gpmp control monuments" in x["heading"].lower()
-                  and x["href"] and (".kmz" in x["href"].lower()
-                                     or "download" in x["text"].lower())]
+    candidates = [
+        item for item in parser.links
+        if "gpmp control monuments" in item["heading"].lower()
+        and item["href"]
+        and (".kmz" in item["href"].lower() or "download" in item["text"].lower())
+    ]
     if not candidates:
-        section = re.search(r"GPMP Control Monuments.{0,2500}", page, re.I | re.S)
+        # Restrict fallback extraction to the GPMP section; never guess a URL.
+        section = re.search(r"GPMP Control Monuments.{0,5000}", page, re.I | re.S)
         if section:
-            match = re.search(r"""href=["']([^"']+\\.kmz(?:\\?[^"']*)?)["']""",
+            match = re.search(r"""href=["']([^"']+\.kmz(?:\?[^"']*)?)["']""",
                               section.group(0), re.I)
             if match:
                 candidates = [{"href": match.group(1)}]
@@ -97,12 +104,11 @@ def main():
 
     href = urljoin(page_url, html.unescape(candidates[0]["href"]))
     payload, source_url = fetch(href, 90)
-    if not payload.startswith(b"PK\\x03\\x04"):
+    if not payload.startswith(b"PK\x03\x04"):
         raise SystemExit("Resolved download is not a ZIP/KMZ archive; refusing to ingest.")
 
     kmz = OUT / "GPMP-Control-Monuments.kmz"
     kmz.write_bytes(payload)
-    from datetime import datetime, timezone
     manifest = {
         "dataset": "GPMP Control Monuments",
         "index_url": INDEX_URL,
@@ -114,9 +120,13 @@ def main():
         "acquired_utc": datetime.now(timezone.utc).isoformat(),
         "coordinate_policy": "Preserve KML coordinates and GPMP grid candidates separately; no transformation or registration is performed."
     }
-    (OUT / "source-manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
-    subprocess.run([sys.executable, "scripts/ingest_giza_kmz.py", str(kmz),
-                    "--output", str(OUT / "gpmp-control-audit.json")], check=True)
+    (OUT / "source-manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+    subprocess.run([
+        sys.executable, "scripts/ingest_giza_kmz.py", str(kmz),
+        "--output", str(OUT / "gpmp-control-audit.json")
+    ], check=True)
     print(json.dumps({"status": "acquired-and-audited", **manifest}))
 
 if __name__ == "__main__":
