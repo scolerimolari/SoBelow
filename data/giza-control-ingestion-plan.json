@@ -1,7 +1,7 @@
 {
   "dataset_id": "SOBELOW-GIZA-CONTROL-INGESTION-PLAN-2027-01-02",
   "version": "1.0.0",
-  "status": "source-confirmed-download-and-coordinate-audit-pending",
+  "status": "published-gpmp-control-table-ingested-kmz-acquisition-blocked-by-source-tls",
   "coordinate_policy": "Do not transform the GPMP grid into EPSG:32636 or WGS84 until the original files have been ingested, coordinate pairs have been checked, and a redundant transformation has passed independent checkpoint testing.",
   "sources": [
     {
@@ -97,9 +97,24 @@
   "current_project_status": {
     "files_downloaded": 0,
     "placemarks_parsed": 0,
+    "published_control_points_transcribed": 22,
     "shared_control_points_verified": 0,
     "transformation_solved": false,
     "independent_checkpoints": 0,
     "spatial_registration_released": false
-  }
+  },
+  "published_table_ingestion": {
+    "file": "data/gpmp-control-points.json",
+    "source": "Goodman, Giza Reports Vol. 1 (2007), Table 3.1, pp. 100–101",
+    "main_traverse_points": 11,
+    "additional_points": 11,
+    "total_points": 22,
+    "transformation_solved": false,
+    "registration_released": false
+  },
+  "notes": [
+    "The Foundation KMZ download index is confirmed, but both apex and www hosts return TLS certificate hostname mismatch from GitHub Actions runners. Certificate verification has not been bypassed.",
+    "A separate published GPMP coordinate table is now transcribed into data/gpmp-control-points.json and displayed in the survey map as an unregistered local-grid schematic.",
+    "Do not describe the Foundation KMZ as acquired; do not merge local-grid points onto the UTM basemap until a redundant transformation is independently validated."
+  ]
 }
