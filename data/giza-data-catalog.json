@@ -29,11 +29,11 @@
       "url": "https://aeraweb.org/projects/gpmp/",
       "year": 1984,
       "spatial_reference": "GPMP local survey grid; transformation to WGS84/UTM must use documented control",
-      "availability": "Project documentation; dataset access route identified",
-      "status": "request-or-locate-data",
+      "availability": "AERA GPMP methodology documented; Glen Dash Foundation publishes a GPMP Control Monuments KMZ with mapped control monuments.",
+      "status": "primary-control-source-confirmed-download-not-ingested",
       "in_app": false,
-      "limitations": "AERA documents the survey-control network and high-precision mapping programme. This page is not itself a downloadable GIS package.",
-      "next_step": "Find published GPMP control coordinates, datum/grid definition, control monument descriptions and current feature-layer access route."
+      "limitations": "AERA describes an 11-station closed primary traverse and assigns N100000/E500000 to the calculated horizontal centre of Khufu. The public KMZ is a candidate control dataset, but its actual contents, GPMP coordinate fields, precision and datum realization have not yet been inspected in this project.",
+      "next_step": "Acquire GPMP-Control-Monuments.kmz; inspect every placemark description and coordinate; identify shared points with independently measured WGS84 coordinates; solve and report a redundant 2D transformation with residuals and independent check points."
     },
     {
       "id": "DT-DATA-003",
@@ -44,11 +44,11 @@
       "url": "https://www.dashfoundation.org/Surveys-at-Giza.htm",
       "year": 2012,
       "spatial_reference": "Survey coordinates and Google Earth/KMZ representation; preserve source coordinates and verify datum",
-      "availability": "Public survey download index lists KMZ and spreadsheet files",
-      "status": "download-route-identified",
+      "availability": "Glen Dash Foundation's current survey index confirms KMZ/XLSX downloads for 2012, 2015, 2016 and 2018, plus GPMP control monuments, Petrie stations and pyramid corners/centres.",
+      "status": "public-download-index-verified-data-not-ingested",
       "in_app": false,
-      "limitations": "The source index lists GDFS-2012-for-GE-21vii18.kmz, GDFS-2015-Master-25iii17-edited-child.xlsx, GDFS-2016-23ix18.xlsx, GDFS-2018-12xii18.xlsx, GPMP-Control-Monuments.kmz, Petries-Stations.kmz and pyramid corner/centre KMZ. These are public source products, but none has yet been ingested into SoBelow. Preserve original coordinates and confirm local-grid transformations; Google Earth display coordinates are not a substitute for field-book records.",
-      "next_step": "Acquire and checksum the listed files. Start with GPMP-Control-Monuments.kmz and GDFS 2015/2016/2018 spreadsheets; document coordinate fields, units, feature IDs, source photos and local-grid links before converting or mapping."
+      "limitations": "The download index explains that Google Earth placemarks show latitude, longitude, elevation and GPMP grid location. Actual files have not yet been downloaded or independently parsed; KMZ display coordinates are not field-book control.",
+      "next_step": "Acquire original files, preserve checksums and metadata, parse KML coordinates and placemark descriptions, compare coordinate pairs, and separate survey observations from derived/estimated monument geometry."
     },
     {
       "id": "DT-DATA-004",
