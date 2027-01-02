@@ -281,6 +281,21 @@
       "in_app": true,
       "limitations": "Not a complete review of the entire channel or all recent Episodes 197–200. Transcript mirrors may contain transcription errors; visual apparatus, demonstrations and measurements require direct video inspection. No ancient chemical plant, electrical network, ultrasound reactor or cross-cultural technological network is established.",
       "next_step": "Obtain and audit original full videos/transcripts for Episodes 197, 198 and 200 and Site Visits 133–135; capture exact apparatus, measurements, controls, cited research and timecodes; seek independent replication and archaeological controls."
+    },
+    {
+      "id": "DT-DATA-014",
+      "title": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
+      "theme": "Hydrogeology, subterranean archaeology and water",
+      "kind": "Integrated research register",
+      "source": "Sharafeldin et al. (2019); AERA/AERAGRAM (2008); Hawass (2007)",
+      "url": "data/giza-hydrogeology-osiris-register.json",
+      "year": 2019,
+      "spatial_reference": "Source-specific horizontal and vertical datums; no unified registration yet.",
+      "availability": "New research register with source-linked observations and explicit evidence/hypothesis separation.",
+      "status": "research-register-created-not-yet-georeferenced",
+      "in_app": false,
+      "limitations": "The modern aquifer model and 1981 water levels do not establish ancient hydraulic use. The Osiris Shaft's architecture and finds are documented, but its chronology and funerary interpretation must be distinguished from physical observations.",
+      "next_step": "Digitise shaft plans, register water-level measurements, recover 2019 survey geometry and compare only after control/datum verification."
     }
   ]
 }
