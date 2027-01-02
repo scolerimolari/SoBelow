@@ -1,0 +1,216 @@
+{
+  "dataset_id": "SOBELOW-GPMP-CONTROL-001",
+  "version": "1.0.0",
+  "title": "Published GPMP survey-control coordinates",
+  "source": {
+    "title": "Goodman, D. — The GPMP Surveying and Mapping Control-Datums",
+    "publication": "Giza Reports, Volume 1 (2007), Table 3.1, pp. 100–101",
+    "source_url": "https://www.academia.edu/36669448/Giza_Reports_Vol_1_Project_History_Survey_Ceramics_and_the_Main_Street_and_Gallery_III_4_Operations",
+    "cross_check_url": "https://aeraweb.org/giza-meter-by-meter/",
+    "source_type": "Published survey-control table reproduced in indexed text of Giza Reports",
+    "accessed_utc": "2027-01-02",
+    "limitations": [
+      "Coordinates transcribed from the published table; not from the Foundation KMZ.",
+      "No WGS84/UTM transformation is applied.",
+      "GP3B and other secondary/Khufu traverse points are not members of the eleven-station main traverse.",
+      "Elevations are preserved as published; vertical datum and adjustment metadata require consultation of the full survey chapter."
+    ]
+  },
+  "coordinate_reference_system": {
+    "name": "GPMP local survey grid",
+    "units": "metres",
+    "axis_order": [
+      "northing",
+      "easting"
+    ],
+    "origin": {
+      "northing_m": 100000,
+      "easting_m": 500000,
+      "description": "Calculated horizontal centre of Khufu Pyramid assigned N100000 / E500000"
+    },
+    "transformation_status": "NOT TRANSFORMED; separate local coordinate layer"
+  },
+  "counts": {
+    "main_traverse": 11,
+    "additional_control_and_traverse": 11,
+    "total": 22
+  },
+  "points": [
+    {
+      "id": "GP1",
+      "network": "Main traverse",
+      "elevation_m": 59.396,
+      "northing_m": 99136.777,
+      "easting_m": 500354.168,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP2",
+      "network": "Main traverse",
+      "elevation_m": 63.887,
+      "northing_m": 98526.755,
+      "easting_m": 500330.626,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP3A",
+      "network": "Main traverse",
+      "elevation_m": 80.958,
+      "northing_m": 98399.708,
+      "easting_m": 499946.262,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP4",
+      "network": "Main traverse",
+      "elevation_m": 83.641,
+      "northing_m": 98762.847,
+      "easting_m": 499627.443,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP5",
+      "network": "Main traverse",
+      "elevation_m": 85.662,
+      "northing_m": 98936.506,
+      "easting_m": 499182.962,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP6",
+      "network": "Main traverse",
+      "elevation_m": 101.347,
+      "northing_m": 99261.575,
+      "easting_m": 498718.109,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP7",
+      "network": "Main traverse",
+      "elevation_m": 105.547,
+      "northing_m": 99576.9,
+      "easting_m": 498855.725,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP8",
+      "network": "Main traverse",
+      "elevation_m": 101.156,
+      "northing_m": 99823.854,
+      "easting_m": 499044.336,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP9",
+      "network": "Main traverse",
+      "elevation_m": 79.874,
+      "northing_m": 100154.421,
+      "easting_m": 499593.613,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP10",
+      "network": "Main traverse",
+      "elevation_m": 59.07,
+      "northing_m": 100150.18,
+      "easting_m": 500104.684,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP11",
+      "network": "Main traverse",
+      "elevation_m": 79.69,
+      "northing_m": 99856.032,
+      "easting_m": 500192.328,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GP3B",
+      "network": "Secondary control / triangle",
+      "elevation_m": 75.912,
+      "northing_m": 98905.79,
+      "easting_m": 499937.95,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GS1",
+      "network": "Secondary control",
+      "elevation_m": 23.17,
+      "northing_m": 99537.48,
+      "easting_m": 500413.56,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GS2",
+      "network": "Secondary control",
+      "elevation_m": 28.26,
+      "northing_m": 99486.74,
+      "easting_m": 500375.97,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GE1",
+      "network": "Secondary control",
+      "elevation_m": 24.19,
+      "northing_m": 99224.997,
+      "easting_m": 500634.775,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GI.1",
+      "network": "Khufu traverse",
+      "elevation_m": 59.696,
+      "northing_m": 100115.802,
+      "easting_m": 500115.607,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GI.2",
+      "network": "Khufu traverse",
+      "elevation_m": 59.374,
+      "northing_m": 99884.402,
+      "easting_m": 500115.858,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GI.3",
+      "network": "Khufu traverse",
+      "elevation_m": 59.87,
+      "northing_m": 99884.432,
+      "easting_m": 499884.628,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GI.4",
+      "network": "Khufu traverse",
+      "elevation_m": 59.603,
+      "northing_m": 100115.591,
+      "easting_m": 499884.148,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GI.5",
+      "network": "Khufu centre/control",
+      "elevation_m": 197.555,
+      "northing_m": 99998.554,
+      "easting_m": 499997.917,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GII.1",
+      "network": "Secondary control",
+      "elevation_m": 75,
+      "northing_m": 99664.27,
+      "easting_m": 499867.35,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    },
+    {
+      "id": "GII.2",
+      "network": "Secondary control",
+      "elevation_m": 80.88,
+      "northing_m": 99757.4,
+      "easting_m": 499527.7,
+      "coordinate_status": "published GPMP local-grid coordinate; not transformed"
+    }
+  ]
+}
