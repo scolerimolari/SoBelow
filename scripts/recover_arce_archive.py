@@ -209,7 +209,7 @@ def fetch_oc(item):
             return item["filename"], None
         except urllib.error.HTTPError as exc:
             last_error = type(exc).__name__ + ": " + str(exc)[:300]
-            if exc.code == 429 and attempt < 3:
+            if exc.code in (408, 425, 429, 500, 502, 503, 504, 521) and attempt < 3:
                 retry = exc.headers.get("Retry-After")
                 try:
                     delay = max(float(retry), 2 ** (attempt + 1) * 2) if retry else 2 ** (attempt + 1) * 2
