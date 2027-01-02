@@ -11,10 +11,10 @@
       "source": "Selim Hassan, Excavations at Gîza 5: 1933–1934 (Cairo Government Press, 1944), p. 193; Digital Giza / Harvard Giza Project catalogue",
       "source_url": "https://giza.fas.harvard.edu/pubdocs/238/full/",
       "primary_source_access": "Harvard Digital Giza catalogue provides a downloadable scan of the complete book; original page image and surrounding context still require direct inspection.",
-      "observation": "A 2012 secondary discussion transcribes Hassan's account of a shaft passing through the roof and floor of a tunnel beneath Khafre's causeway, descending through chambers to a deeper flooded level. It quotes Hassan as reporting repeated pumping over four years without lowering the water level, and that he had water analysed and used it for drinking. Treat the quoted wording as provisional until checked against the original scan.",
+      "observation": "A 2012 secondary discussion transcribes Hassan's account of a shaft passing through the roof and floor of a tunnel beneath Khafre's causeway, descending through chambers to a deeper flooded level. It quotes Hassan as reporting repeated pumping over four years without lowering the water level, and that he had water analysed and used it for drinking. This is a research lead only until checked against the original scan.",
       "status": "primary-publication-identified-secondary-transcription-not-yet-verified",
-      "confidence": "moderate for identification of the primary publication; provisional for exact transcription pending page-image verification",
-      "limitations": "The secondary article is not a substitute for the original page. The old description's dimensions, chamber count and terminology must be checked against the scan and any surviving plans. The claim of a spring is Hassan's inference, not a demonstrated hydrogeological diagnosis.",
+      "confidence": "moderate for identification of the primary publication; exact transcription and context remain unverified",
+      "limitations": "Do not treat the secondary transcription as primary evidence. The dimensions, chamber count, terminology, water analysis and pumping duration must be checked against the original page and plans. The claim of a spring is Hassan's inference, not a demonstrated hydrogeological diagnosis.",
       "next_step": "Inspect the original scan around p.193 and adjacent plans/plates; transcribe exactly; extract dimensions and plan geometry; distinguish direct observations from Hassan's explanations."
     },
     {
@@ -28,18 +28,6 @@
       "confidence": "moderate; journalistic site visit, not a substitute for excavation records or measured survey",
       "limitations": "The article is concise and does not provide a complete measured plan, raw survey data, stratigraphic sequence or independent dating dataset.",
       "next_step": "Recover the full magazine article and original photographs; compare visible features against Hassan's plan and later independently sourced survey documentation."
-    },
-    {
-      "id": "GEO-OSI-003",
-      "subject": "Osiris Shaft — modern comparative architectural hypothesis",
-      "theme": "Osiris Shaft archaeology",
-      "source": "Hiroshi Hirayama and Seiji Moriya, 'Osiris Shaft Reconsidered: Comparative Analyses with Khufu’s Pyramid at Giza, its Complex and their Passages' (2017)",
-      "source_url": "https://tamagawa.repo.nii.ac.jp/record/226/files/5_2017_153-171.pdf",
-      "observation": "The authors propose that the shaft may relate to a passage beneath Khafre's causeway and discuss possible alignment with features east of the Great Pyramid. These are comparative interpretations requiring independent spatial testing.",
-      "status": "published-hypothesis-not-established",
-      "confidence": "low to moderate; useful as a testable architectural hypothesis, not direct evidence of a connected subterranean network",
-      "limitations": "The paper references later excavation material. Its alignments and functional comparisons must be independently reconstructed from primary plans and survey control. Do not adopt unsupported chronology or details from excluded sources.",
-      "next_step": "Digitise only the paper's stated alignments as hypothesis lines; compare against independent survey coordinates and calculate uncertainty. Do not connect structures based on visual alignment alone."
     },
     {
       "id": "GEO-HYD-001",
