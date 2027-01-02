@@ -10,7 +10,7 @@ import tempfile
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = [ROOT / "index.html", ROOT / "drumm-giza.html"]
+FILES = sorted(ROOT.glob("*.html"))
 CATALOG = ROOT / "data" / "giza-data-catalog.json"
 REQUIRED_IDS = {
     "index.html": ["surveyAtlas", "coupledLab", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition", "sphinxControlRegister"],
@@ -75,7 +75,7 @@ for path in FILES:
         relative = link.split("#", 1)[0].split("?", 1)[0]
         if not relative:
             continue
-        target = (ROOT / relative).resolve()
+        target = (path.parent / relative).resolve()
         if not target.exists():
             errors.append(f"{path.name}: local link target does not exist: {link}")
 
