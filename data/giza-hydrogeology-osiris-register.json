@@ -2,7 +2,7 @@
   "register_version": "1.0.0",
   "updated_utc": "2027-01-02",
   "title": "Giza hydrogeology and Osiris Shaft research register",
-  "policy": "Keep direct observations, published interpretations and hypotheses separate. Preserve source coordinate systems and vertical datums. Do not infer ancient hydraulic function from present-day groundwater or flooding alone.",
+  "policy": "Keep direct observations, published interpretations and hypotheses separate. Preserve source coordinate systems and vertical datums. Do not infer ancient hydraulic function from present-day groundwater or flooding alone. Zahi Hawass's publications and interpretations are excluded as evidence sources by project protocol.",
   "records": [
     {
       "id": "GEO-HYD-001",
@@ -32,16 +32,36 @@
     },
     {
       "id": "GEO-OSI-001",
-      "subject": "Osiris Shaft construction, layout and chronology",
-      "source_url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_fs_oconnor.pdf",
-      "observation": "Hawass documents three shaft levels, multiple side chambers, a water-filled lower chamber and central sarcophagus emplacement. He suggests the earliest 6th Dynasty pottery indicates initial construction in that period, with Level 2 chambers and 26th Dynasty burial material reflecting later additions/use. His interpretation is a symbolic/funerary tomb associated with Osiris; that interpretation must be kept distinct from measured physical observations.",
-      "status": "published excavation account and interpretive chronology",
-      "confidence": "high for documented architecture and recovered finds as reported; construction sequence remains Hawass's interpretation",
+      "subject": "Osiris Shaft — early excavation record and competing architectural interpretations",
+      "source_url": "https://ancientneareast.org/2012/02/18/the-osiris-shaft-a-giza-cenotaph/",
+      "observation": "The earliest published excavation account identified in the literature is Selim Hassan's 1933–34 Giza season report (published in Excavations at Giza, Vol. V, 1944). Hassan describes a shaft passing through a subterranean passage beneath Khafre's causeway, a first chamber and descending shaft, a larger hall with seven burial chambers and sarcophagi, and a further flooded shaft. He reports repeated pumping over four years without lowering the water level and that he had the water analysed and used it as drinking water. This is a historical excavation account, not proof of a natural spring or engineered hydraulic system. Hirayama and Moriya (2017) independently analyse the feature's position, passage alignment and multi-level layout, proposing possible architectural relationships with nearby Old Kingdom structures; their chronology and functional interpretation remain hypotheses.",
+      "status": "historical-primary-account-and-independent-comparative-study",
+      "confidence": "high that Hassan's published account reports these observations; exact modern geometry, full lower-level plan and chronology require primary-plan verification",
       "theme": "Osiris Shaft archaeology",
       "source_record": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
       "spatial_reference": "Multiple source-specific systems. 2019 geophysical profile locations require source table/control verification; 1981 Osiris/Sphinx water levels are reported as elevations above sea level; Hawass shaft plans include local dimensions and levels. Do not merge geometries until common horizontal and vertical control is established.",
       "limitations": "The 2019 study identifies a fractured carbonate aquifer beneath the plateau and a Quaternary Nile-alluvium aquifer east of the Sphinx; groundwater is dynamic and modern recharge includes urban leakage/irrigation. AERA reports 1981 groundwater surfaces around 15.38–15.40 m above sea level at several locations hundreds of metres apart, including the Osiris Shaft, but this alone does not prove hydraulic continuity or ancient use. Hawass describes a multi-level shaft complex; earliest recovered material suggests a possible 6th Dynasty origin, while many Level 2 burials and the central sarcophagus are Late Period/26th Dynasty. The water-filled Level 3 emplacement has a strong funerary/Osiris interpretation in Hawass's paper. No evidence yet establishes an ancient hydraulic machine, engineered aquifer connection, or pre-Old-Kingdom shaft.",
-      "next_step": "Register the Hawass plans and dimensions; digitise 1981 water-level observations with source uncertainty; obtain the 2019 profile coordinates and water-level map; compare elevations, geology, fractures, natural sulfur/mineral zones and monument levels only after datum control. Investigate ancient water-management evidence separately from modern groundwater effects."
+      "next_step": "Obtain and digitise Hassan's original 1933–34 report plans and text; compare with Hirayama and Moriya (2017) plan/section; seek original excavation photographs, object catalogue and independent survey control. Do not use Hawass's 1999 excavation summary or interpretations as evidence.",
+      "excluded_sources": [
+        "Zahi Hawass, 2007, The Discovery of the Osiris Shaft at Giza — excluded by research protocol; not used as evidence."
+      ],
+      "supporting_sources": [
+        {
+          "title": "Selim Hassan, Excavations at Giza, Vol. V: 1933–1934 (1944), pp. 193 onward",
+          "url": "https://archive.org/search?query=Selim+Hassan+Excavations+at+Giza+Volume+V+1933+1934",
+          "role": "earlier excavation account; primary source to recover and verify"
+        },
+        {
+          "title": "Hirayama and Moriya, Osiris Shaft Reconsidered (2017)",
+          "url": "https://tamagawa.repo.nii.ac.jp/record/226/files/5_2017_153-171.pdf",
+          "role": "independent comparative architectural analysis; explicitly treats key links and dating as hypotheses"
+        },
+        {
+          "title": "Lehner, AERAGRAM 9/1 (2008), Lost City Site, Flooded",
+          "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_aeragram9_1_2008.pdf#page=6",
+          "role": "independent published groundwater measurements including the Osiris Shaft location"
+        }
+      ]
     },
     {
       "id": "GEO-HYD-003",
