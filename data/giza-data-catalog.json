@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "updated_utc": "2026-12-31",
+  "updated_utc": "2027-01-02",
   "canonical_analysis_crs": "EPSG:32636",
   "display_crs": "EPSG:4326",
   "policy": "Preserve source coordinates and CRS. Reproject only through a documented transformation. Never promote a figure trace or approximate map pin to survey-grade geometry.",
@@ -29,11 +29,11 @@
       "url": "https://aeraweb.org/projects/gpmp/",
       "year": 1984,
       "spatial_reference": "GPMP local survey grid; transformation to WGS84/UTM must use documented control",
-      "availability": "AERA GPMP methodology documented; Glen Dash Foundation publishes a GPMP Control Monuments KMZ with mapped control monuments.",
-      "status": "primary-control-source-confirmed-download-not-ingested",
-      "in_app": false,
-      "limitations": "AERA describes an 11-station closed primary traverse and assigns N100000/E500000 to the calculated horizontal centre of Khufu. The public KMZ is a candidate control dataset, but its actual contents, GPMP coordinate fields, precision and datum realization have not yet been inspected in this project.",
-      "next_step": "Acquire GPMP-Control-Monuments.kmz; inspect every placemark description and coordinate; identify shared points with independently measured WGS84 coordinates; solve and report a redundant 2D transformation with residuals and independent check points."
+      "availability": "AERA GPMP methodology plus published control-coordinate table transcribed from Goodman, Giza Reports Vol. 1 (2007), Table 3.1, pp. 100–101. Glen Dash Foundation also lists GPMP-Control-Monuments.kmz, but the KMZ remains inaccessible due to TLS hostname mismatch.",
+      "status": "published-control-coordinates-ingested-local-grid-only",
+      "in_app": true,
+      "limitations": "Twenty-two published local-grid points have been transcribed: eleven primary traverse stations and eleven additional secondary/Khufu traverse points. The original Foundation KMZ has not been downloaded or inspected. No GPMP-to-WGS84/UTM transformation has been solved or released; points must remain in a separate local-grid layer.",
+      "next_step": "Verify transcription against the full Giza Reports table and source KMZ when accessible; identify common points with independently georeferenced coordinates; solve a redundant transformation and report residuals plus independent checkpoints."
     },
     {
       "id": "DT-DATA-003",
