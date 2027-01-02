@@ -266,6 +266,21 @@
       "in_app": false,
       "limitations": "The 1977 preliminary work used eight resistivity traverses. The 1978 follow-up mapped resistivity contours and used acoustic checks, five boreholes and borescope inspection. Lehner reports that drilled anomalies were natural limestone cavities and that no significant cavities were found; one acoustic blind spot beneath the south masonry box was not drilled. The original logs/printouts have not been located. This is not proof of a tunnel or engineered system.",
       "next_step": "Digitise the published resistivity-contour figure only with its original grid and scale; locate Vickers (1981) and Dolphin et al. (1977); preserve the unresolved anomaly as unresolved and compare with later surveys only after spatial registration."
+    },
+    {
+      "id": "DT-DATA-013",
+      "title": "The Land of Chem — Geoffrey Drumm research claims and experimental leads",
+      "theme": "Cross-disciplinary ancient technology hypotheses",
+      "kind": "Video research catalogue, experimental claims and independent evidence register",
+      "source": "The Land of Chem / Geoffrey Drumm; independent scientific and archaeological references",
+      "url": "https://www.youtube.com/@thelandofchem",
+      "year": 2027,
+      "spatial_reference": "Not a spatial dataset; individual site claims require source-specific archaeological coordinates and survey control.",
+      "availability": "First-pass channel catalogue trawl and transcript/source review completed; structured register created at data/land-of-chem-evidence-register.json.",
+      "status": "first-pass-evidence-register-in-app-data",
+      "in_app": true,
+      "limitations": "Eight claim clusters are catalogued. This is not a full transcript-level review of every channel upload. Modern demonstrations and established physical phenomena do not establish ancient use. Chemical residue, electrical harnessing, acoustic processing, hydraulic function and cross-cultural technological continuity remain independently unverified.",
+      "next_step": "Complete transcript-level review of Episodes 197, 198 and 200 and Site Visits 133–135; extract timestamps, exact apparatus, measurements and cited papers; seek independent replication and archaeological controls before changing hypothesis confidence."
     }
   ]
 }
