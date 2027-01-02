@@ -19,6 +19,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Acquire and audit GPMP control monuments
+        run: python3 scripts/acquire_gpmp_control.py
+      - name: Preserve GPMP source and audit as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpmp-control-source-and-audit
+          path: build/gpmp-control/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Restore verified ARCE drawing cache
         uses: actions/cache@v4
         with:
