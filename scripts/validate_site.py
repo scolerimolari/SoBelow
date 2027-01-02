@@ -123,7 +123,9 @@ else:
         allowed = {"partially-in-app", "request-or-locate-data", "download-route-identified",
                    "archive-identified-not-ingested", "archive-files-identified-not-ingested",
                    "archive-inventory-recovered-selected-assets-ingested",
-                   "profile-original-drawing-recovered-values-not-transcribed", "report-only", "digitised-reference-only", "reference-only"}
+                   "profile-original-drawing-recovered-values-not-transcribed", "report-only", "digitised-reference-only", "reference-only",
+                   "primary-control-source-confirmed-download-not-ingested",
+                   "public-download-index-verified-data-not-ingested"}
         required_fields = {"id", "title", "theme", "kind", "source", "url", "year",
                            "spatial_reference", "availability", "status", "in_app",
                            "limitations", "next_step"}
