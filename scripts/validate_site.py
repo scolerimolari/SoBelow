@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = sorted(ROOT.glob("*.html"))
 CATALOG = ROOT / "data" / "giza-data-catalog.json"
 REQUIRED_IDS = {
-    "index.html": ["surveyAtlas", "coupledLab", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition", "sphinxControlRegister"],
+    "explore.html": ["surveyAtlas", "coupledLab", "spatialIntelligence", "dtSpatialAudit", "stage4Mechanisms", "dt4FeasibilityBench", "dataAcquisition", "sphinxControlRegister"],
     "drumm-giza.html": ["nodeInspector", "stormSimulator", "materialFlow", "modelBoundary"],
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
@@ -39,32 +39,40 @@ for path in FILES:
         errors.append(f"{path.name}: required application sections missing: {', '.join(required)}")
 
     if path.name == "index.html":
+        for token in ('id="landscape"', 'id="evidence"', 'id="mechanisms"', 'id="processes"', 'id="engineering"', 'id="challenge"', 'id="toolCatalog"', 'id="toolSearch"'):
+            if token not in source:
+                errors.append(f"index.html: unified research hub missing {token}")
+        for target in ("./explore.html", "./drumm-complex-flow.html", "./drumm-complex-simulator.html", "./drumm-mass-energy.html", "./drumm-archaeological-tests.html"):
+            if target not in source:
+                errors.append(f"index.html: unified navigation target missing {target}")
+
+    if path.name == "explore.html":
         # predictionBench is deliberately created at runtime; verify its creator in JS rather than static markup.
         if not re.search(r"bench\.id\s*=\s*['\"]predictionBench['\"]", source):
-            errors.append("index.html: dynamic prediction bench creation is missing")
+            errors.append("explore.html: dynamic prediction bench creation is missing")
         main_start = source.find("<main")
         main_end = source.find("</main>", main_start)
         for section_id in ("surveyAtlas", "spatialIntelligence", "stage4Mechanisms", "dataAcquisition", "sphinxControlRegister"):
             position = source.find(f'id="{section_id}"')
             if main_start < 0 or main_end < 0 or not (main_start < position < main_end):
-                errors.append(f"index.html: {section_id} must be inside the scrollable main workspace")
+                errors.append(f"explore.html: {section_id} must be inside the scrollable main workspace")
         stage4 = re.search(r"""<section[^>]+id=["']stage4Mechanisms["'][^>]*>\s*<div[^>]*class=["'][^"']*eyebrow""", source, re.I)
         if not stage4:
-            errors.append("index.html: Stage 4 heading is not discoverable by the mobile section navigator")
+            errors.append("explore.html: Stage 4 heading is not discoverable by the mobile section navigator")
         if source.find('sobelow-black-gold-blue-theme') > source.find('</head>'):
-            errors.append("index.html: shared theme styles must remain in the document head")
+            errors.append("explore.html: shared theme styles must remain in the document head")
         if 'id="dt4-feasibility-bench-engine"' not in source or 'data-dt4-bench="electrical"' not in source:
-            errors.append("index.html: Stage 4 site-grounded calculation bench is missing")
+            errors.append("explore.html: Stage 4 site-grounded calculation bench is missing")
         if "dataAcquisition:'Data acquisition'" not in source:
-            errors.append("index.html: Stage 5 is missing from the mobile section navigator")
+            errors.append("explore.html: Stage 5 is missing from the mobile section navigator")
         if "link.rel='noopener noreferrer'" not in source:
-            errors.append("index.html: Stage 5 source links must set noopener noreferrer")
+            errors.append("explore.html: Stage 5 source links must set noopener noreferrer")
         for token in ('id="sobelow-sphinx-control-loader"', 'id="scWaterChart"', 'id="scArchiveGisStatus"', 'id="scArchiveGisDownload"', 'HISTORIC LINK · PARAMETERS NOT RECOVERED', 'SOURCE RECOVERED · NOT MAPPED'):
             if token not in source:
-                errors.append(f"index.html: Sphinx spatial control viewer missing expected element/text: {token}")
+                errors.append(f"explore.html: Sphinx spatial control viewer missing expected element/text: {token}")
         for token in ('data-dt4="electrical"', 'data-dt4="hydraulic"', 'data-dt4="chemical"', 'data-dt4="materials"'):
             if token not in source:
-                errors.append(f"index.html: Stage 4 mechanism control missing: {token}")
+                errors.append(f"explore.html: Stage 4 mechanism control missing: {token}")
 
     if re.search(r"""<a\b(?=[^>]*target=["']_blank["'])(?![^>]*rel=["'][^"']*noopener)[^>]*>""", source, re.I):
         errors.append(f"{path.name}: target=_blank link without rel=noopener")

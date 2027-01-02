@@ -1,0 +1,188 @@
+{
+  "title": "SoBelow · DEEP TIME",
+  "version": 1,
+  "principle": "One investigation; evidence, established science, attributed proposals and model outputs remain distinguishable.",
+  "sections": [
+    {
+      "id": "landscape",
+      "title": "Explore the landscape",
+      "summary": "Map the plateau, monuments, geological relationships and survey geometry.",
+      "pages": [
+        {
+          "title": "Interactive Giza landscape",
+          "href": "./explore.html",
+          "role": "Primary geographic workspace"
+        },
+        {
+          "title": "GIZA–04 archive",
+          "href": "./giza04-archive.html",
+          "role": "Historical project and archive"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence observatory",
+      "summary": "Trace sources, measurements, provenance, residues and archaeological observations.",
+      "pages": [
+        {
+          "title": "Material provenance",
+          "href": "./drumm-material-provenance.html",
+          "role": "Materials and sourcing"
+        },
+        {
+          "title": "Residue register",
+          "href": "./drumm-residue-register.html",
+          "role": "Potential chemical signatures"
+        },
+        {
+          "title": "Archaeological tests",
+          "href": "./drumm-archaeological-tests.html",
+          "role": "Predictions and discriminating tests"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms",
+      "title": "Physical mechanisms",
+      "summary": "Investigate geology, electrical, hydraulic, atmospheric and acoustic mechanisms.",
+      "pages": [
+        {
+          "title": "Geology laboratory",
+          "href": "./drumm-geology-lab.html",
+          "role": "Geological setting and constraints"
+        },
+        {
+          "title": "Physics laboratory",
+          "href": "./drumm-physics-lab.html",
+          "role": "Physical mechanism scenarios"
+        },
+        {
+          "title": "Atmospheric nitrogen laboratory",
+          "href": "./drumm-atmosphere-lab.html",
+          "role": "Lightning, nitrogen and chemistry"
+        },
+        {
+          "title": "Water network",
+          "href": "./drumm-water-network.html",
+          "role": "Water supply and hydraulic assumptions"
+        }
+      ]
+    },
+    {
+      "id": "processes",
+      "title": "Chemical processes",
+      "summary": "Follow proposed plant operations, reaction sequences and whole-complex flows.",
+      "pages": [
+        {
+          "title": "Whole-complex process flow",
+          "href": "./drumm-complex-flow.html",
+          "role": "Process architecture and source-attributed proposals"
+        },
+        {
+          "title": "Whole-complex coupling",
+          "href": "./drumm-coupled-complex.html",
+          "role": "Dependencies and transfers"
+        },
+        {
+          "title": "Saqqara hydrocarbon audit",
+          "href": "./drumm-saqqara-hydrocarbon-audit.html",
+          "role": "Feedstock source audit"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Industrial network",
+      "summary": "Connect proposed plants, feedstocks, intermediate streams, products and waste.",
+      "pages": [
+        {
+          "title": "Production simulator",
+          "href": "./drumm-complex-simulator.html",
+          "role": "Production targets and material dependencies"
+        },
+        {
+          "title": "Regional logistics",
+          "href": "./drumm-regional-logistics.html",
+          "role": "Distance, transport and supply assumptions"
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering laboratory",
+      "summary": "Stress-test mass, energy, pressure, water, throughput and transport requirements.",
+      "pages": [
+        {
+          "title": "Mass and energy balance",
+          "href": "./drumm-mass-energy.html",
+          "role": "Stoichiometry and energy demand"
+        },
+        {
+          "title": "Transport and energy",
+          "href": "./drumm-transport-energy.html",
+          "role": "Transport loads and energy"
+        },
+        {
+          "title": "Integrated stress test",
+          "href": "./drumm-integrated-stress-test.html",
+          "role": "Cross-system engineering audit"
+        },
+        {
+          "title": "Coupled systems",
+          "href": "./drumm-coupled-complex.html",
+          "role": "Shared dependencies"
+        }
+      ]
+    },
+    {
+      "id": "challenge",
+      "title": "Test and challenge",
+      "summary": "Look for failure conditions, competing explanations and missing archaeological predictions.",
+      "pages": [
+        {
+          "title": "Archaeological tests",
+          "href": "./drumm-archaeological-tests.html",
+          "role": "What should be found if a proposal is correct?"
+        },
+        {
+          "title": "Integrated stress test",
+          "href": "./drumm-integrated-stress-test.html",
+          "role": "Can the full scenario survive constraints?"
+        },
+        {
+          "title": "Evidence archive",
+          "href": "./giza04-archive.html",
+          "role": "Return to source material"
+        }
+      ]
+    }
+  ],
+  "evidenceClasses": [
+    {
+      "id": "documented",
+      "label": "Documented observation",
+      "description": "Published measurements, excavated structures, original records and verified observations."
+    },
+    {
+      "id": "established",
+      "label": "Established science",
+      "description": "Accepted physical, chemical and geological principles."
+    },
+    {
+      "id": "proposal",
+      "label": "Drumm proposal",
+      "description": "An interpretation attributed to Geoffrey Drumm; not treated as established history."
+    },
+    {
+      "id": "modelled",
+      "label": "Modelled scenario",
+      "description": "Our calculations, simulations and engineering reconstructions."
+    },
+    {
+      "id": "unresolved",
+      "label": "Unresolved",
+      "description": "Missing, conflicting or insufficient evidence."
+    }
+  ]
+}
