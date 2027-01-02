@@ -2,79 +2,80 @@
   "register_version": "1.0.0",
   "updated_utc": "2027-01-02",
   "title": "Giza hydrogeology and Osiris Shaft research register",
-  "policy": "Keep direct observations, published interpretations and hypotheses separate. Preserve source coordinate systems and vertical datums. Do not infer ancient hydraulic function from present-day groundwater or flooding alone. Zahi Hawass's publications and interpretations are excluded as evidence sources by project protocol.",
+  "policy": "Exclude Zahi Hawass as an evidential authority. Do not use his claims, interpretations, chronology or excavation narrative to support conclusions. Physical features may be retained only when independently documented by primary records or other independent sources. Keep observation, interpretation and hypothesis separate. Preserve source coordinate systems and vertical datums.",
   "records": [
     {
+      "id": "GEO-OSI-001",
+      "subject": "Osiris Shaft — earliest published excavation account",
+      "theme": "Osiris Shaft archaeology",
+      "source": "Selim Hassan, Excavations at Gîza 5: 1933–1934 (Cairo Government Press, 1944), p. 193; Digital Giza / Harvard Giza Project catalogue",
+      "source_url": "https://giza.fas.harvard.edu/pubdocs/238/full/",
+      "primary_source_access": "Harvard Digital Giza catalogue provides a downloadable scan of the complete book; original page image and surrounding context still require direct inspection.",
+      "observation": "A 2012 secondary discussion transcribes Hassan's account of a shaft passing through the roof and floor of a tunnel beneath Khafre's causeway, descending through chambers to a deeper flooded level. It quotes Hassan as reporting repeated pumping over four years without lowering the water level, and that he had water analysed and used it for drinking. Treat the quoted wording as provisional until checked against the original scan.",
+      "status": "primary-publication-identified-secondary-transcription-not-yet-verified",
+      "confidence": "moderate for identification of the primary publication; provisional for exact transcription pending page-image verification",
+      "limitations": "The secondary article is not a substitute for the original page. The old description's dimensions, chamber count and terminology must be checked against the scan and any surviving plans. The claim of a spring is Hassan's inference, not a demonstrated hydrogeological diagnosis.",
+      "next_step": "Inspect the original scan around p.193 and adjacent plans/plates; transcribe exactly; extract dimensions and plan geometry; distinguish direct observations from Hassan's explanations."
+    },
+    {
+      "id": "GEO-OSI-002",
+      "subject": "Osiris Shaft — independent contemporary archaeological reporting",
+      "theme": "Osiris Shaft archaeology",
+      "source": "Angela M. H. Schuster, Archaeology Magazine, 'Tales from the Crypt', September/October 2000",
+      "source_url": "https://archive.archaeology.org/0009/abstracts/crypt.html",
+      "observation": "A contemporaneous visit report describes the shaft location beneath Khafre's causeway, the upper hall, deeper shaft, burial chambers, sarcophagi and water around the lowest central structure. It also questions the popular interpretation and history of exploration.",
+      "status": "independent-contemporary-report",
+      "confidence": "moderate; journalistic site visit, not a substitute for excavation records or measured survey",
+      "limitations": "The article is concise and does not provide a complete measured plan, raw survey data, stratigraphic sequence or independent dating dataset.",
+      "next_step": "Recover the full magazine article and original photographs; compare visible features against Hassan's plan and later independently sourced survey documentation."
+    },
+    {
+      "id": "GEO-OSI-003",
+      "subject": "Osiris Shaft — modern comparative architectural hypothesis",
+      "theme": "Osiris Shaft archaeology",
+      "source": "Hiroshi Hirayama and Seiji Moriya, 'Osiris Shaft Reconsidered: Comparative Analyses with Khufu’s Pyramid at Giza, its Complex and their Passages' (2017)",
+      "source_url": "https://tamagawa.repo.nii.ac.jp/record/226/files/5_2017_153-171.pdf",
+      "observation": "The authors propose that the shaft may relate to a passage beneath Khafre's causeway and discuss possible alignment with features east of the Great Pyramid. These are comparative interpretations requiring independent spatial testing.",
+      "status": "published-hypothesis-not-established",
+      "confidence": "low to moderate; useful as a testable architectural hypothesis, not direct evidence of a connected subterranean network",
+      "limitations": "The paper references later excavation material. Its alignments and functional comparisons must be independently reconstructed from primary plans and survey control. Do not adopt unsupported chronology or details from excluded sources.",
+      "next_step": "Digitise only the paper's stated alignments as hypothesis lines; compare against independent survey coordinates and calculate uncertainty. Do not connect structures based on visual alignment alone."
+    },
+    {
       "id": "GEO-HYD-001",
-      "subject": "Regional aquifer setting",
-      "source_url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html",
-      "observation": "The paper describes a Quaternary Nile-alluvium aquifer east of the Sphinx and a fractured carbonate aquifer beneath the pyramid plateau/Sphinx area. The authors combine electrical resistivity imaging, shallow seismic refraction and ground-penetrating radar.",
-      "status": "published-geophysical interpretation",
-      "confidence": "high for existence of modern groundwater-bearing units; site-specific geometry and ancient conditions remain separate questions",
-      "theme": "Giza hydrogeology",
-      "source_record": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
-      "spatial_reference": "Multiple source-specific systems. 2019 geophysical profile locations require source table/control verification; 1981 Osiris/Sphinx water levels are reported as elevations above sea level; Hawass shaft plans include local dimensions and levels. Do not merge geometries until common horizontal and vertical control is established.",
-      "limitations": "The 2019 study identifies a fractured carbonate aquifer beneath the plateau and a Quaternary Nile-alluvium aquifer east of the Sphinx; groundwater is dynamic and modern recharge includes urban leakage/irrigation. AERA reports 1981 groundwater surfaces around 15.38–15.40 m above sea level at several locations hundreds of metres apart, including the Osiris Shaft, but this alone does not prove hydraulic continuity or ancient use. Hawass describes a multi-level shaft complex; earliest recovered material suggests a possible 6th Dynasty origin, while many Level 2 burials and the central sarcophagus are Late Period/26th Dynasty. The water-filled Level 3 emplacement has a strong funerary/Osiris interpretation in Hawass's paper. No evidence yet establishes an ancient hydraulic machine, engineered aquifer connection, or pre-Old-Kingdom shaft.",
-      "next_step": "Register the Hawass plans and dimensions; digitise 1981 water-level observations with source uncertainty; obtain the 2019 profile coordinates and water-level map; compare elevations, geology, fractures, natural sulfur/mineral zones and monument levels only after datum control. Investigate ancient water-management evidence separately from modern groundwater effects."
+      "subject": "Giza plateau aquifer setting",
+      "theme": "Hydrogeology",
+      "source": "Sharafeldin et al. (2019), Geoscientific Instrumentation, Methods and Data Systems 8, 29–43",
+      "source_url": "https://gi.copernicus.org/articles/8/29/2019/",
+      "observation": "The study reports 10 electrical resistivity imaging profiles, 26 shallow seismic refraction profiles and 19 ground-penetrating radar profiles. It distinguishes a Quaternary Nile-alluvium aquifer east of the Sphinx from a fractured carbonate aquifer beneath the plateau and Sphinx. The authors report water-table depths of about 4–7 m below ground in the fractured carbonate aquifer and discuss modern recharge from leakage, irrigation and urbanisation.",
+      "status": "peer-reviewed-geophysical-study",
+      "confidence": "high for modern survey observations and the authors' interpreted hydrogeological model; not evidence of ancient conditions",
+      "limitations": "The aquifer model describes modern conditions. Recharge has been substantially affected by recent human activity. Geophysical inversion is interpretive and must be read with its resolution, assumptions and uncertainty.",
+      "next_step": "Ingest the published profile endpoint tables and groundwater contour map; preserve UTM zone 36N; register figure-derived contours separately from measured profile geometry; inspect source XLSX and raw data availability."
     },
     {
       "id": "GEO-HYD-002",
-      "subject": "Historical water-level observations including Osiris Shaft",
+      "subject": "Historical groundwater levels at the Osiris Shaft and surrounding monuments",
+      "theme": "Hydrogeology",
+      "source": "Mark Lehner, AERAGRAM 9/1 (Spring 2008), 'Lost City Site, Flooded'",
       "source_url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_aeragram9_1_2008.pdf",
-      "observation": "Mark Lehner measured groundwater surfaces in 1981 at several Giza locations hundreds of metres apart, including the Osiris Shaft, reporting a relatively uniform elevation around 15.38–15.40 m above sea level. AERA also reports substantial later groundwater rise at the Lost City site, linked in their interpretation to local canal infilling and altered recharge.",
-      "status": "published historical measurements and interpretation",
-      "confidence": "high that measurements were reported; hydraulic connectivity and ancient water levels not established",
-      "theme": "Giza hydrogeology",
-      "source_record": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
-      "spatial_reference": "Multiple source-specific systems. 2019 geophysical profile locations require source table/control verification; 1981 Osiris/Sphinx water levels are reported as elevations above sea level; Hawass shaft plans include local dimensions and levels. Do not merge geometries until common horizontal and vertical control is established.",
-      "limitations": "The 2019 study identifies a fractured carbonate aquifer beneath the plateau and a Quaternary Nile-alluvium aquifer east of the Sphinx; groundwater is dynamic and modern recharge includes urban leakage/irrigation. AERA reports 1981 groundwater surfaces around 15.38–15.40 m above sea level at several locations hundreds of metres apart, including the Osiris Shaft, but this alone does not prove hydraulic continuity or ancient use. Hawass describes a multi-level shaft complex; earliest recovered material suggests a possible 6th Dynasty origin, while many Level 2 burials and the central sarcophagus are Late Period/26th Dynasty. The water-filled Level 3 emplacement has a strong funerary/Osiris interpretation in Hawass's paper. No evidence yet establishes an ancient hydraulic machine, engineered aquifer connection, or pre-Old-Kingdom shaft.",
-      "next_step": "Register the Hawass plans and dimensions; digitise 1981 water-level observations with source uncertainty; obtain the 2019 profile coordinates and water-level map; compare elevations, geology, fractures, natural sulfur/mineral zones and monument levels only after datum control. Investigate ancient water-management evidence separately from modern groundwater effects."
-    },
-    {
-      "id": "GEO-OSI-001",
-      "subject": "Osiris Shaft — early excavation record and competing architectural interpretations",
-      "source_url": "https://ancientneareast.org/2012/02/18/the-osiris-shaft-a-giza-cenotaph/",
-      "observation": "The earliest published excavation account identified in the literature is Selim Hassan's 1933–34 Giza season report (published in Excavations at Giza, Vol. V, 1944). Hassan describes a shaft passing through a subterranean passage beneath Khafre's causeway, a first chamber and descending shaft, a larger hall with seven burial chambers and sarcophagi, and a further flooded shaft. He reports repeated pumping over four years without lowering the water level and that he had the water analysed and used it as drinking water. This is a historical excavation account, not proof of a natural spring or engineered hydraulic system. Hirayama and Moriya (2017) independently analyse the feature's position, passage alignment and multi-level layout, proposing possible architectural relationships with nearby Old Kingdom structures; their chronology and functional interpretation remain hypotheses.",
-      "status": "historical-primary-account-and-independent-comparative-study",
-      "confidence": "high that Hassan's published account reports these observations; exact modern geometry, full lower-level plan and chronology require primary-plan verification",
-      "theme": "Osiris Shaft archaeology",
-      "source_record": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
-      "spatial_reference": "Multiple source-specific systems. 2019 geophysical profile locations require source table/control verification; 1981 Osiris/Sphinx water levels are reported as elevations above sea level; Hawass shaft plans include local dimensions and levels. Do not merge geometries until common horizontal and vertical control is established.",
-      "limitations": "The 2019 study identifies a fractured carbonate aquifer beneath the plateau and a Quaternary Nile-alluvium aquifer east of the Sphinx; groundwater is dynamic and modern recharge includes urban leakage/irrigation. AERA reports 1981 groundwater surfaces around 15.38–15.40 m above sea level at several locations hundreds of metres apart, including the Osiris Shaft, but this alone does not prove hydraulic continuity or ancient use. Hawass describes a multi-level shaft complex; earliest recovered material suggests a possible 6th Dynasty origin, while many Level 2 burials and the central sarcophagus are Late Period/26th Dynasty. The water-filled Level 3 emplacement has a strong funerary/Osiris interpretation in Hawass's paper. No evidence yet establishes an ancient hydraulic machine, engineered aquifer connection, or pre-Old-Kingdom shaft.",
-      "next_step": "Obtain and digitise Hassan's original 1933–34 report plans and text; compare with Hirayama and Moriya (2017) plan/section; seek original excavation photographs, object catalogue and independent survey control. Do not use Hawass's 1999 excavation summary or interpretations as evidence.",
-      "excluded_sources": [
-        "Zahi Hawass, 2007, The Discovery of the Osiris Shaft at Giza — excluded by research protocol; not used as evidence."
-      ],
-      "supporting_sources": [
-        {
-          "title": "Selim Hassan, Excavations at Giza, Vol. V: 1933–1934 (1944), pp. 193 onward",
-          "url": "https://archive.org/search?query=Selim+Hassan+Excavations+at+Giza+Volume+V+1933+1934",
-          "role": "earlier excavation account; primary source to recover and verify"
-        },
-        {
-          "title": "Hirayama and Moriya, Osiris Shaft Reconsidered (2017)",
-          "url": "https://tamagawa.repo.nii.ac.jp/record/226/files/5_2017_153-171.pdf",
-          "role": "independent comparative architectural analysis; explicitly treats key links and dating as hypotheses"
-        },
-        {
-          "title": "Lehner, AERAGRAM 9/1 (2008), Lost City Site, Flooded",
-          "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_aeragram9_1_2008.pdf#page=6",
-          "role": "independent published groundwater measurements including the Osiris Shaft location"
-        }
-      ]
+      "observation": "The article reports that Mark Lehner measured groundwater surface elevations in 1981 at several locations hundreds of metres apart, including the Osiris Shaft, a shaft under the rear of the Sphinx, the Khafre causeway, the Khafre Valley Temple and near the Menkaure Valley Temple. Reported elevations were relatively uniform at approximately 15.38–15.40 m above sea level.",
+      "status": "published-historical-measurements",
+      "confidence": "moderate to high for the reported 1981 observations; original field sheets and precise survey control not yet ingested",
+      "limitations": "A small number of historical measurements do not prove hydraulic continuity, a common aquifer, ancient water levels or deliberate design. The article does not publish full field logs, measurement uncertainties or a modern coordinate file.",
+      "next_step": "Locate the original field notes and survey datum; map observation points only where independently controlled; compare with 2019 piezometers and geophysical groundwater contours without treating them as a continuous time series."
     },
     {
       "id": "GEO-HYD-003",
-      "subject": "Potential ancient exploitation of groundwater",
-      "source_url": "https://gi.copernicus.org/articles/8/29/2019/gi-8-29-2019.html",
-      "observation": "A deliberate ancient hydraulic use is a research hypothesis only. It requires evidence of ancient water control, engineered channels or intakes, hydraulic head, flow capacity, dating, and functional links to installations. Present-day aquifer maps cannot be projected unchanged into the Old Kingdom.",
-      "status": "open hypothesis",
+      "subject": "Ancient exploitation or deliberate management of groundwater",
+      "theme": "Hydrogeology and ancient technology",
+      "source": "Research hypothesis; to be tested against independently dated archaeological and geological evidence",
+      "source_url": "https://gi.copernicus.org/articles/8/29/2019/",
+      "observation": "Ancient hydraulic use remains an open hypothesis. Evidence would need to include dated channels, intakes, water-control structures, hydraulic head or flow capacity, material residues, and a demonstrated functional relationship to installations. Present-day groundwater maps cannot be projected unchanged into the Old Kingdom.",
+      "status": "unestablished-hypothesis",
       "confidence": "unestablished",
-      "theme": "Giza hydrogeology",
-      "source_record": "Giza hydrogeology and Osiris Shaft — groundwater, geology and archaeological context",
-      "spatial_reference": "Multiple source-specific systems. 2019 geophysical profile locations require source table/control verification; 1981 Osiris/Sphinx water levels are reported as elevations above sea level; Hawass shaft plans include local dimensions and levels. Do not merge geometries until common horizontal and vertical control is established.",
-      "limitations": "The 2019 study identifies a fractured carbonate aquifer beneath the plateau and a Quaternary Nile-alluvium aquifer east of the Sphinx; groundwater is dynamic and modern recharge includes urban leakage/irrigation. AERA reports 1981 groundwater surfaces around 15.38–15.40 m above sea level at several locations hundreds of metres apart, including the Osiris Shaft, but this alone does not prove hydraulic continuity or ancient use. Hawass describes a multi-level shaft complex; earliest recovered material suggests a possible 6th Dynasty origin, while many Level 2 burials and the central sarcophagus are Late Period/26th Dynasty. The water-filled Level 3 emplacement has a strong funerary/Osiris interpretation in Hawass's paper. No evidence yet establishes an ancient hydraulic machine, engineered aquifer connection, or pre-Old-Kingdom shaft.",
-      "next_step": "Register the Hawass plans and dimensions; digitise 1981 water-level observations with source uncertainty; obtain the 2019 profile coordinates and water-level map; compare elevations, geology, fractures, natural sulfur/mineral zones and monument levels only after datum control. Investigate ancient water-management evidence separately from modern groundwater effects."
+      "limitations": "Flooding, water persistence, a water-filled chamber or proximity to an aquifer does not establish engineered hydraulic use. Natural springs, fractures, perched groundwater, seasonal recharge and modern leakage must be considered.",
+      "next_step": "Build a time-aware hydrogeological reconstruction using dated palaeoclimate, Nile levels, geological stratigraphy, fracture mapping, ancient water-management remains and archaeological context."
     }
   ]
 }
