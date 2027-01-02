@@ -471,6 +471,12 @@ def main():
         if not preview_url:
             preview_url = item.get("zenodo_preview_url")
             preview_source = "zenodo-manifest-fallback"
+        # The public ARCE/Open Context static mirror exposes JPEG derivatives
+        # even when the Open Context item API is unavailable or rate-limited.
+        if not preview_url:
+            preview_url = ("https://artiraq.org/static/opencontext/giza-sphinx/preview/Drawings/"
+                           + slug + ".jpg")
+            preview_source = "artiraq-public-preview-mirror"
         output_name = slug.replace("101-drawing-", "") + "-preview.jpg"
         if not preview_url:
             downloaded_assets.append({"filename": output_name, "status": "missing-file-link", "asset_type": "preview"})
@@ -672,8 +678,10 @@ def main():
             }, ensure_ascii=False, sort_keys=True))
     for failure in metadata_failures:
         print("OPEN_CONTEXT_METADATA_FAILURE: " + json.dumps(failure, ensure_ascii=False, sort_keys=True))
-    for slug in ("101-drawing-d-kvt-006", "101-drawing-d-kvt-007"):
-        matches = [x for x in downloaded_assets if x.get("filename", "").startswith(slug)]
+    for slug in ("101-drawing-d-st-014", "101-drawing-d-kvt-006", "101-drawing-d-kvt-007"):
+        output_prefix = slug.replace("101-drawing-", "")
+        matches = [x for x in downloaded_assets
+                   if x.get("filename", "").startswith(output_prefix)]
         print("TEMPLE_DRAWING_RECOVERY: " + slug + " " + json.dumps(matches, ensure_ascii=False, sort_keys=True))
 
 if __name__ == "__main__":
