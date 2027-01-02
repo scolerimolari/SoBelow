@@ -504,32 +504,33 @@ def main():
         metadata = geology_target.get("open_context_metadata") or {}
         preview_file = next((v for v in metadata.get("oc-gen:has-files", [])
                              if v.get("type") == "oc-gen:preview"), None)
-        if preview_file and preview_file.get("id"):
-            preview_path = recovered_dir / "d-gen-047-preview.jpg"
-            try:
-                req = urllib.request.Request(preview_file["id"], headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
-                with urllib.request.urlopen(req, timeout=45) as response:
-                    preview_bytes = response.read()
-                if not preview_bytes.startswith(bytes.fromhex("ffd8ff")):
-                    raise ValueError("Open Context preview is not a JPEG image")
-                preview_path.write_bytes(preview_bytes)
-                downloaded_assets.append({
-                    "filename": preview_path.name, "status": "downloaded",
-                    "asset_type": "preview", "source_url": preview_file["id"],
-                    "bytes": len(preview_bytes), "sha256": hashlib.sha256(preview_bytes).hexdigest(),
-                    "site_path": "./data/arce-sphinx-recovered/d-gen-047-preview.jpg",
-                    "preview_of": "d-gen-047.tif"
-                })
-            except Exception as exc:
-                downloaded_assets.append({
-                    "filename": "d-gen-047-preview.jpg", "status": "download-failed",
-                    "asset_type": "preview", "source_url": preview_file["id"],
-                    "error": type(exc).__name__ + ": " + str(exc)[:300]
-                })
-        else:
+        preview_url = preview_file.get("id") if preview_file else None
+        preview_source = "open-context"
+        if not preview_url:
+            preview_url = "https://artiraq.org/static/opencontext/giza-sphinx/preview/Drawings/101-drawing-d-gen-047.jpg"
+            preview_source = "artiraq-public-preview-mirror"
+        preview_path = recovered_dir / "d-gen-047-preview.jpg"
+        try:
+            req = urllib.request.Request(preview_url, headers={"User-Agent": ZENODO_UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=60) as response:
+                preview_bytes = response.read()
+            if not preview_bytes.startswith(bytes.fromhex("ffd8ff")):
+                raise ValueError("Geological drawing preview is not a JPEG image")
+            preview_path.write_bytes(preview_bytes)
             downloaded_assets.append({
-                "filename": "d-gen-047-preview.jpg", "status": "missing-file-link",
-                "asset_type": "preview"
+                "filename": preview_path.name, "status": "downloaded",
+                "asset_type": "preview", "source_url": preview_url,
+                "source_method": preview_source, "bytes": len(preview_bytes),
+                "sha256": hashlib.sha256(preview_bytes).hexdigest(),
+                "site_path": "./data/arce-sphinx-recovered/d-gen-047-preview.jpg",
+                "preview_of": "d-gen-047.tif"
+            })
+        except Exception as exc:
+            downloaded_assets.append({
+                "filename": "d-gen-047-preview.jpg", "status": "download-failed",
+                "asset_type": "preview", "source_url": preview_url,
+                "source_method": preview_source,
+                "error": type(exc).__name__ + ": " + str(exc)[:300]
             })
 
     # Retrieve the published Open Context project geospatial records as a separate,
