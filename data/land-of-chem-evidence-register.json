@@ -63,13 +63,14 @@
       ],
       "observations_reported": "The channel catalogue confirms a dedicated episode on red granite, ultrasound, acoustic cavitation and the Central Pyramid. The detailed apparatus and measurements have not yet been independently extracted from the full video.",
       "mechanism_to_test": "Acoustic resonance, mechanical coupling, cavitation threshold, acoustic pressure, frequency response, heat generation and measurable chemical yields.",
-      "independent_evidence": "Sonochemistry and acoustic cavitation are established, but granite's piezoelectric response depends on quartz fabric and is not equivalent to a purpose-built transducer. An applied electric field and measured coupling are required for the inverse effect.",
+      "independent_evidence": "Sonochemistry and acoustic cavitation are established. Modern research confirms sonicated water can produce hydrogen, but yield depends strongly on frequency, acoustic intensity, dissolved gas, temperature, pressure and reactor geometry; energy consumption and scale-up remain central engineering constraints. Granite's piezoelectric response depends on quartz fabric and is not equivalent to a purpose-built transducer.",
       "counter_explanations": "Natural room acoustics, incidental resonance, modern transducer effects and ordinary fluid/chemical processes.",
       "tests": [
         "Obtain the episode's exact apparatus, frequency, power and yield measurements.",
         "Replicate with calibrated hydrophones and matched non-resonant controls.",
         "Measure whether a stone chamber can produce the claimed field without hidden modern energy inputs.",
-        "Test actual granite samples for quartz fabric and piezoelectric coefficients; map crystal orientation and quantify electric field, strain, resonant frequency and acoustic output."
+        "Test actual granite samples for quartz fabric and piezoelectric coefficients; map crystal orientation and quantify electric field, strain, resonant frequency and acoustic output.",
+        "For the Serapeum hydrogen-generator proposal, demand a measured complete-chain demonstration: source electric field, field coupling to stone, acoustic power delivered to water, gas yield and composition, collection efficiency, and net energy balance."
       ],
       "status": "mechanism-real-ancient-application-unverified",
       "priority": "very-high",
@@ -342,6 +343,65 @@
         "https://www.sciencedirect.com/science/article/pii/0040195181902687",
         "https://www.sciencedirect.com/science/article/pii/0040195177901482",
         "https://www.sciencedirect.com/science/article/pii/135041779400010P"
+      ]
+    },
+    {
+      "source_title": "Episode 128 — Ancient Technology: The Function of the Serapeum",
+      "source_url": "https://www.tubechat.video/v/4n_f6EKkucM",
+      "date": "2024-06-06",
+      "runtime": "28:42",
+      "coverage": "Full transcript indexed and reviewed from a third-party transcript mirror; verify key visual details against the original video before relying on them.",
+      "key_timestamps": [
+        {
+          "time": "08:32–15:29",
+          "topic": "Stone circles and avenues interpreted as lightning attractors, current distributors and electric-field transformers."
+        },
+        {
+          "time": "15:29–18:35",
+          "topic": "Modern sonohydrogen research used to propose hydrogen production through ultrasound-induced cavitation."
+        },
+        {
+          "time": "18:35–20:07",
+          "topic": "Claim that external lightning fields activate inverse piezoelectric behaviour in quartz-bearing stone."
+        },
+        {
+          "time": "21:56–25:11",
+          "topic": "Serapeum granite containers proposed as ultrasound generators driven by distributed electric fields."
+        },
+        {
+          "time": "25:11–26:41",
+          "topic": "Claim that cavitation in water generated hydrogen and oxygen collected in the upper vault and roof channels."
+        }
+      ],
+      "audit_findings": [
+        {
+          "id": "TR128-001",
+          "finding": "The basic sonochemical mechanism is real: ultrasound-driven cavitation in water can produce reactive radicals and measurable hydrogen. Peer-reviewed reviews also identify strong dependence on frequency, acoustic intensity, dissolved gas, temperature, pressure, reactor geometry and measurement method.",
+          "assessment": "Physical chemistry supported; ancient installation not established."
+        },
+        {
+          "id": "TR128-002",
+          "finding": "The video moves from modern laboratory sonohydrogen research to a claim that large granite containers could generate useful quantities of hydrogen. The modern literature treats yield, acoustic/electrical energy consumption, reactor geometry and scale-up as major challenges. The channel's argument does not provide a measured ancient input-energy budget, hydrogen output, gas purity, collection efficiency or operating duration.",
+          "assessment": "Critical missing engineering evidence is a complete energy and mass balance."
+        },
+        {
+          "id": "TR128-003",
+          "finding": "The proposed lightning-to-granite-to-ultrasound chain requires a reproducible electrical field at the stone, suitable quartz fabric, electrodes or field-coupling geometry, resonant mechanical response, and sufficient acoustic power in the liquid. The transcript does not provide measured values for these links.",
+          "assessment": "Multiple individually possible mechanisms are joined without demonstrating the complete conversion chain."
+        },
+        {
+          "id": "TR128-004",
+          "finding": "The claimed hydrogen/oxygen separation and collection in Serapeum vaults and roof channels is an architectural interpretation. It needs independent confirmation of channel continuity, gas-tightness, ventilation, corrosion, residue and collection arrangements.",
+          "assessment": "Archaeological test lead, not established function."
+        }
+      ],
+      "source_references": [
+        "https://www.sciencedirect.com/science/article/pii/S1350417718309702",
+        "https://www.sciencedirect.com/science/article/pii/S036031992201655X",
+        "https://www.sciencedirect.com/science/article/pii/S0360319921020437",
+        "https://www.sciencedirect.com/science/article/pii/S0360544220311130",
+        "https://www.sciencedirect.com/science/article/pii/0040195181902687",
+        "https://www.sciencedirect.com/science/article/pii/0040195177901482"
       ]
     }
   ]
