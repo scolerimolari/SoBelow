@@ -37,10 +37,10 @@ A successful calculation does not demonstrate that an ancient process occurred. 
 - **Mechanisms:** geology, physics, atmosphere and water.
 - **Processes:** whole-complex process flow, coupled dependencies and Saqqara feedstock audit.
 - **Industrial network:** production simulator and regional logistics.
-- **Engineering:** mass/energy, transport/energy, water and integrated stress testing.
+- **Engineering:** shared process and logistics engine, mass/energy, transport/energy, water and integrated stress testing. The shared engine applies one calculation core to scaled reaction balances, feedstock totals, minimum loaded trips and illustrative tonne-kilometre energy screens; it remains a scenario tool, not evidence of ancient operation.
 - **Challenge:** archaeological predictions, competing explanations and failure criteria.
 
-The machine-readable navigation register is [data/research-navigation.json](./data/research-navigation.json). It records the common section structure and evidence classifications.
+The machine-readable navigation register is [data/research-navigation.json](./data/research-navigation.json). It records the common section structure and evidence classifications. The shared calculation core is [assets/deep-time-engine.js](./assets/deep-time-engine.js), with an interactive workspace at [deep-time-process-engine.html](./deep-time-process-engine.html).
 
 ## Spatial reconstruction limits
 
