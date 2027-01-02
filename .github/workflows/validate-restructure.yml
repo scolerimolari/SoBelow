@@ -19,7 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Acquire and audit GPMP control monuments
+      - name: Acquire and audit GPMP control monuments (external source may be unavailable)
+        continue-on-error: true
         run: python3 scripts/acquire_gpmp_control.py
       - name: Preserve GPMP source and audit as workflow artifact
         if: always()
